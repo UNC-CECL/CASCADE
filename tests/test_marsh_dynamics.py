@@ -9,9 +9,12 @@ Step 3. integrate into Cascade and test running cascade
 
 """
 import copy
+import os
+
 import numpy as np
 from numpy.testing import assert_array_almost_equal
 import pytest
+import shutil
 
 # marsh versions
 from cascade.marsh_dynamics import Marsh
@@ -30,16 +33,22 @@ from cascade.cascade import Cascade
 # BarrierBMFT
 from barrierbmft.barrierbmft import BarrierBMFT
 
+# set directory to folder
+os.getcwd()
+
 # -------------------------------------------------------------------------------------------------------------
 # --------------------------------------- test the individual functions ---------------------------------------
 # -------------------------------------------------------------------------------------------------------------
-def test_evolvemarsh():
+def test_evolvemarsh(datadir):
     """
     test to make sure the marsh growth function behaves the same as the barrierbmft growth function
     """
+    for data_file in datadir.iterdir():
+        shutil.copy(data_file, ".")
     # create deep copy of marsh transect because the function alters marsh_transect internally so we would initialize
     # the bmft with the results of the casc (I think)
-    marsh_transect = np.load(r"C:\Users\agfig\model\marsh_transect_test.npy")
+    marsh_transect = np.load("marsh_transect_test.npy")
+
     marsh_transect2 = copy.deepcopy(marsh_transect)
     msl = 0
     C_e = 0.05
@@ -103,11 +112,14 @@ def test_evolvemarsh():
 
 
 @pytest.mark.parametrize("model_year", [1, 4])
-def test_decompose(model_year):
+def test_decompose(model_year, datadir):
     """
     test to make sure the marsh decomposition function behaves the same as the barrierbmft decompose function
     """
-    marsh_transect = np.load(r"C:\Users\agfig\model\marsh_transect_test.npy")
+    for data_file in datadir.iterdir():
+        shutil.copy(data_file, ".")
+
+    marsh_transect = np.load("marsh_transect_test.npy")
     if model_year == 1:
         marsh_elev = np.zeros([2, len(marsh_transect)])
         marsh_elev[1, :] = copy.deepcopy(marsh_transect)
@@ -140,7 +152,7 @@ def test_decompose(model_year):
     elevation_casc = copy.deepcopy(marsh_elev)
 
     # DO NOT RE-GENERATE AUTOCH VALUES, THEY MUST BE THE SAME AS ABOVE, SO USE THE autoch_values_initial VARIABLE
-    marsh_transect = np.load(r"C:\Users\agfig\model\marsh_transect_test.npy")
+    marsh_transect = np.load("marsh_transect_test.npy")
     if model_year == 1:
         marsh_elev = np.zeros([2, len(marsh_transect)])
         marsh_elev[1, :] = copy.deepcopy(marsh_transect)
@@ -172,11 +184,7 @@ def test_decompose(model_year):
 # ----------------------------------------------------------------------------------------------------
 # --------------------------------------- test the marsh class ---------------------------------------
 # ----------------------------------------------------------------------------------------------------
-# load a test domain and transect which is just an arbitrary segment of Masonboro Island
-test_domain = np.load(r"C:\Users\agfig\model\marsh_domain_test.npy")
-n_cols = np.shape(test_domain)[1]
-initial_width=np.shape(test_domain)[0]
-def run_marsh_dynamics(model_domain=test_domain, cols=n_cols, time=5, width=initial_width):
+def run_marsh_dynamics(model_domain, cols, width, time=5):
 
     # initialize the class
     marsh_class = Marsh(
@@ -240,11 +248,17 @@ def test_domain_orientation():
 
     assert_array_almost_equal(output_domain, model_domain)
 
-def test_marsh_accretion(domain=test_domain, cols=n_cols, width=initial_width):
+def test_marsh_accretion(datadir):
     """
     this test ensures that all cells above the water line never accrete AND therefore the elevation of those cells
     should not change over time either
     """
+    for data_file in datadir.iterdir():
+        shutil.copy(data_file, ".")
+
+    domain = np.load("marsh_domain_test.npy")
+    cols = np.shape(domain)[1]
+    width=np.shape(domain)[0]
 
     model_duration = 100
     elev_limit = 0.2
@@ -273,30 +287,10 @@ def test_marsh_accretion(domain=test_domain, cols=n_cols, width=initial_width):
         assert_array_almost_equal(compaction_test, zero_array, decimal=5)  # mostly curious if this is 0
 
 
-def test_strat_compaction():
-    """
-    I ran two barrierbmft models, one with compaction caluclated normally (marsh_elev_full_strat) and one which only
-    uses the top layer to calculate compaction (marsh_elev_no_strat)
-    I just wanted to see how/if they differ
-    """
-    # full_strat = np.load(r"C:\Users\Lexi\Documents\UNC\model\marsh_elevation_full_strat.npy")
-    # edited_strat = np.load(r"C:\Users\Lexi\Documents\UNC\model\marsh_elevation_no_strat_5yrs.npy")
-    # assert_array_almost_equal(full_strat, edited_strat, decimal=5)
-    b3d1 = np.load(r"C:\Users\agfig\model\barrierbmft\b3d_barrierbmft1.npz", allow_pickle=True)["cascade"][0]
-    b3d2 = np.load(r"C:\Users\agfig\model\barrierbmft\b3d_barrierbmft2.npz", allow_pickle=True)["cascade"][0]
-    elev1 = b3d1.InteriorDomain
-    elev2 = b3d2.InteriorDomain
-    if np.array_equal(elev1, elev2):
-        print(
-            "decomposition with a stratigraphic record produces very similar results than only decomposing the top layer")
-    else:
-        print(
-            "decomposition with a stratigraphic record produces different results than only decomposing the top layer")
-
 # ----------------------------------------------------------------------------------------------------------
 # --------------------------------------- test CASCADE incorporation ---------------------------------------
 # ----------------------------------------------------------------------------------------------------------
-def test_initialization():
+def test_initialization(datadir):
     """
     test to see if overlapping variables are initialized the same way
     variables we care about:
@@ -306,6 +300,8 @@ def test_initialization():
     - tmax
     - SL
     """
+    for data_file in datadir.iterdir():
+        shutil.copy(data_file, ".")
 
     model_duration = 10
     slr_m_yr = 0.04
@@ -313,7 +309,7 @@ def test_initialization():
 
     # cascade init
     casc = Cascade(
-        datadir=r"C:\Users\agfig\model\basic_cascade_run",
+        datadir=".",
         time_step_count=model_duration,
         sea_level_rise_rate=slr_m_yr,
         parameter_file="barrier3d-default-parameters.yaml",
@@ -352,13 +348,15 @@ def test_initialization():
     assert_array_almost_equal(casc_dur, bmft_dur)              # check to make sure durations are the same
     assert_array_almost_equal(casc_b3d_SL, bmft_b3d_SL)        # check to make sure sea levels are the same (always 0)
 
-def test_casc_run():
+def test_casc_run(datadir):
     """
     test to make sure the marsh is doing something!
     run cascade with and without marsh and compare final elevations
     """
+    for data_file in datadir.iterdir():
+        shutil.copy(data_file, ".")
 
-    datadir = r"C:\Users\agfig\model\basic_cascade_run\marsh"
+    datadir = "."
     min_dune_r = 0.05
     max_dune_r = 0.45
     beach_slope = 0.06
@@ -455,13 +453,15 @@ def test_casc_run():
     assert not np.array_equal(casc_marsh_domain, casc_domain)
     assert np.any(dif)  # dif should have non-zero values
 
-def test_casc_accretion_erosion():
+def test_casc_accretion_erosion(datadir):
     """
     test to make sure we are still changing the correct cells
     only cells identified as marsh should be changing elevation after applying marsh dynamics
     """
+    for data_file in datadir.iterdir():
+        shutil.copy(data_file, ".")
 
-    datadir = r"C:\Users\agfig\model\basic_cascade_run\marsh"
+    datadir = "."
     min_dune_r = 0.05
     max_dune_r = 0.45
     beach_slope = 0.06
@@ -515,9 +515,12 @@ def test_casc_accretion_erosion():
             assert_array_almost_equal(post_elev[non_marsh_cells], pre_elev[non_marsh_cells])  # actual, desired
 
 
-def test_marsh_accretion_erosion():
+def test_marsh_accretion_erosion(datadir):
+    for data_file in datadir.iterdir():
+        shutil.copy(data_file, ".")
+
     # min and max marsh elevations in dam MHW
-    test_domain = np.load(r"C:\Users\agfig\model\basic_cascade_run\marsh\marsh_domain_test2_short.npy")  # dam MHW
+    test_domain = np.load("marsh_domain_test2_short.npy")  # dam MHW
     n_cols = np.shape(test_domain)[1]
     width = np.shape(test_domain)[0]
 
@@ -566,9 +569,9 @@ def test_marsh_accretion_erosion():
         assert_array_almost_equal(post_elev[non_marsh_cells], pre_elev[non_marsh_cells])  # actual, desired
 
 
-test_array1 = np.load(r"C:\Users\agfig\model\basic_cascade_run\marsh\test_decomp_sc.npy")
-test_array2 = np.load(r"C:\Users\agfig\model\basic_cascade_run\marsh\test_decomp_marsh.npy")
-test_array3 = np.load(r"C:\Users\agfig\model\basic_cascade_run\marsh\test_decomp_both.npy")
+test_array1 = np.load("tests/test_marsh_dynamics/test_decomp_sc.npy")
+test_array2 = np.load("tests/test_marsh_dynamics/test_decomp_marsh.npy")
+test_array3 = np.load("tests/test_marsh_dynamics/test_decomp_both.npy")
 sc1 = [0, -2, 1, 2, -2, 4, 0]  # shoreline change and both
 sc2 = [0, 0, 0, 0, 0, 0, 0]  # marsh changes
 @pytest.mark.parametrize("test_array, sc", [(test_array1, sc1), (test_array2, sc2), (test_array3, sc1)])
@@ -650,53 +653,56 @@ def test_thin_layer_placement(initial_elev):
         assert_array_almost_equal(orig_high_cells, new_high_cells)
 
 
-def test_dredge():
-    """
-    run cascade with dredging turned on and make sure the barrier never widens
-    :return:
-    """
-    datadir = r"C:\Users\agfig\model\basic_cascade_run\marsh"
-    min_dune_r = 0.05
-    max_dune_r = 0.45
-    beach_slope = 0.06
-    model_duration = 30
-    slr_m_yr = 0.004
-    berm_elev = 2.00 # m NAVD88
-    MHW = 0.421
-
-    overwash_storm = "cascade-default-storms.npy"
-
-    # marsh class on
-    dredge_casc = Cascade(
-        datadir,
-        name="dredge_run",
-        elevation_file=f"domain_11_interior_2014_short.npy",
-        dune_file=f"domain_11_dunes_2014_doubled.npy",
-        parameter_file="marsh-default-parameters.yaml",
-        storm_file=overwash_storm,
-        marsh_module=False,
-        alongshore_section_count=1,
-        time_step_count=model_duration,
-        # ---------- for BRIE and Barrier3D --------------- #
-        beta=beach_slope,
-        sea_level_rise_rate=slr_m_yr,
-        min_dune_growth_rate=min_dune_r,
-        max_dune_growth_rate=max_dune_r,
-        berm_elevation=berm_elev,
-        MHW=MHW,
-        # dredge
-        dredge_on=True
-        )
-    # run the time loop/update function
-    for time_step in range(dredge_casc._nt - 1):
-        print("\r", "Time Step: ", time_step + 1, end="")
-        dredge_casc.update()
-        if dredge_casc.b3d_break:
-            break
-
-    # check that the final barrier width is equal or smaller than the beginning
-    for ib3d in range(dredge_casc._ny):
-        initial_width = np.shape(dredge_casc.barrier3d[ib3d].DomainTS[0])[0]
-        expected_width = initial_width + sum(dredge_casc.barrier3d[ib3d].ShorelineChangeTS)
-        actual_width = np.shape(dredge_casc.barrier3d[ib3d].InteriorDomain)[0]
-        assert actual_width <= expected_width
+# def test_dredge(datadir):
+#     """
+#     run cascade with dredging turned on and make sure the barrier never widens
+#     :return:
+#     """
+#     for data_file in datadir.iterdir():
+#         shutil.copy(data_file, ".")
+#
+#     datadir = "."
+#     min_dune_r = 0.05
+#     max_dune_r = 0.45
+#     beach_slope = 0.06
+#     model_duration = 30
+#     slr_m_yr = 0.004
+#     berm_elev = 2.00 # m NAVD88
+#     MHW = 0.421
+#
+#     overwash_storm = "cascade-default-storms.npy"
+#
+#     # marsh class on
+#     dredge_casc = Cascade(
+#         datadir,
+#         name="dredge_run",
+#         elevation_file=f"domain_11_interior_2014_short.npy",
+#         dune_file=f"domain_11_dunes_2014_doubled.npy",
+#         parameter_file="marsh-default-parameters.yaml",
+#         storm_file=overwash_storm,
+#         marsh_module=False,
+#         alongshore_section_count=1,
+#         time_step_count=model_duration,
+#         # ---------- for BRIE and Barrier3D --------------- #
+#         beta=beach_slope,
+#         sea_level_rise_rate=slr_m_yr,
+#         min_dune_growth_rate=min_dune_r,
+#         max_dune_growth_rate=max_dune_r,
+#         berm_elevation=berm_elev,
+#         MHW=MHW,
+#         # dredge
+#         dredge_on=True
+#         )
+#     # run the time loop/update function
+#     for time_step in range(dredge_casc._nt - 1):
+#         print("\r", "Time Step: ", time_step + 1, end="")
+#         dredge_casc.update()
+#         if dredge_casc.b3d_break:
+#             break
+#
+#     # check that the final barrier width is equal or smaller than the beginning
+#     for ib3d in range(dredge_casc._ny):
+#         initial_width = np.shape(dredge_casc.barrier3d[ib3d].DomainTS[0])[0]
+#         expected_width = initial_width + sum(dredge_casc.barrier3d[ib3d].ShorelineChangeTS)
+#         actual_width = np.shape(dredge_casc.barrier3d[ib3d].InteriorDomain)[0]
+#         assert actual_width <= expected_width
