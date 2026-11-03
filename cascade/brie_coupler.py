@@ -377,6 +377,16 @@ class BrieCoupler:
                 ]
 
     def offset_shoreline(self, enable_shoreline_offset, offset_values, ny):
+        """
+        updates the shoreline and toe positions of each alongshore segment based on the initial calculated values
+        since brie is in meters (x_s, x_t), the input list must also be in meters
+        :param enable_shoreline_offset: boolean
+        :param offset_values: list of floats or ints
+            new offset values [m]
+        :param ny: int
+            number of alongshore segments
+        :return: updated toe and shoreline positions for each alongshore segment [m]
+        """
         if enable_shoreline_offset:
             for i in range(ny):
                 self._brie.x_t[i] = self._brie.x_t[i] + offset_values[i]
