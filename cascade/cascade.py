@@ -198,8 +198,8 @@ class Cascade:
         tidal_period=12.5,
         settling_velocity=0.05 * 10 ** (-3),
         max_biomass=2500,
-        min_depth_marsh_growth=0,
-        max_depth_marsh_growth=0.4,
+        min_depth_veg_growth=0,
+        max_depth_veg_growth=0.4,
         density_organic_matter=85,
         density_sediment=2000,
         max_depth_decomp=0.4,
@@ -380,9 +380,9 @@ class Cascade:
             settling velocity of the marsh material [m/s]
         max_biomass: float
             maximum biomass productivity [g/m2]
-        min_depth_marsh_growth: float
+        min_depth_veg_growth: float
             minimum depth below high water that marsh vegetation can grow [m]
-        max_depth_marsh_growth: float
+        max_depth_veg_growth: float
             maximum depth below high water that marsh vegetation can grow [m]
         density_organic_matter: int or float
             organic matter bulk density [kg/m3]
@@ -709,8 +709,8 @@ class Cascade:
                         ws=settling_velocity,
                         n_tidal_cycles=n_tidal_cycles,
                         Bmax=max_biomass,
-                        Dmin=min_depth_marsh_growth,
-                        Dmax=max_depth_marsh_growth,
+                        Dmin=min_depth_veg_growth,
+                        Dmax=max_depth_veg_growth,
                         rhoo=density_organic_matter,
                         rhos=density_sediment,
                         mui=max_depth_decomp,
