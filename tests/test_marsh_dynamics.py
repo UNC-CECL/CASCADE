@@ -395,7 +395,6 @@ def test_casc_run(datadir):
         settling_velocity=0.05 * 10 ** (-3),
         max_biomass=2500,
         min_depth_veg_growth=0,
-        max_depth_veg_growth=0.4,
         density_organic_matter=85,
         density_sediment=2000,
         max_depth_decomp=0.4,
@@ -493,7 +492,6 @@ def test_casc_accretion_erosion(datadir):
         MHW=MHW,
         # --------------- marsh dynamics -----------------------------------
         min_depth_veg_growth=0,
-        max_depth_veg_growth=0.4,
         max_depth_decomp=0.4,
         min_elev_marsh=-0.3,
         max_elev_marsh=0,

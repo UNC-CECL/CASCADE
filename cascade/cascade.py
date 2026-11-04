@@ -199,7 +199,6 @@ class Cascade:
         settling_velocity=0.05 * 10 ** (-3),
         max_biomass=2500,
         min_depth_veg_growth=0,
-        max_depth_veg_growth=0.4,
         density_organic_matter=85,
         density_sediment=2000,
         max_depth_decomp=0.4,
@@ -382,8 +381,6 @@ class Cascade:
             maximum biomass productivity [g/m2]
         min_depth_veg_growth: float
             minimum depth below high water that marsh vegetation can grow [m]
-        max_depth_veg_growth: float
-            maximum depth below high water that marsh vegetation can grow [m]
         density_organic_matter: int or float
             organic matter bulk density [kg/m3]
         density_sediment: int or float
@@ -455,6 +452,7 @@ class Cascade:
         # for marsh dynamics
         tidal_period_s = tidal_period * 3600 * 1  # tidal period in seconds
         n_tidal_cycles = 365 * (24 / tidal_period)  # number of tidal cycles per year, (1 tide/X hrs) * (24 hr/1 day) * (365 days)
+        max_depth_veg_growth = 0.7167*(2*tidal_amplitude) - 0.483  # m, same as CoLT and BarrierBMFT, Kirwan and Guntenspergen (2010)
         # offsets
         self._enable_shoreline_offset = enable_shoreline_offset
         self._shoreline_offset = shoreline_offset
