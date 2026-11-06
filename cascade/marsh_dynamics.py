@@ -167,7 +167,7 @@ def evolvemarsh(
         P,                  # tidal period, 12.5 hours for semi-diurnal tide, converted to seconds
         ws,                 # settling velocity (m/s), currently set to 5 x 10-5
         timestep,           # 365 * (24 / 12.5)  # number of tidal cycles per year
-        Bmax,               # maximum biomass (g)
+        Bmax,               # maximum biomass (g/yr)
         Dmin,               # minimum depth below high water that marsh vegetation can grow (m)
         Dmax,               # maximum depth below high water that marsh vegetation can grow (m)
         rhoo,               # organic matter bulk density (kg/m3), set to 85
@@ -180,8 +180,8 @@ def evolvemarsh(
     frequency
 
     :param marshelevation: 1D array
-        elevation domain [m MSL]
-        here it is the full range of marsh cells (which may include some non-marsh cells)
+        elevation transect [m MSL]
+        here it is the full range of marsh cells (which may include some non-marsh cells by elev)
     :param msl: float
         this year's sea level [m MSL]
     :param C_e: float
@@ -199,7 +199,7 @@ def evolvemarsh(
     :param timestep: int
         number of tidal cycles per year
     :param Bmax: int
-        maximum biomass [g]
+        maximum biomass [g/yr]
     :param Dmin: float
         minimum depth below high water that marsh vegetation can grow [m[
     :param Dmax: float
@@ -283,10 +283,10 @@ def evolvemarsh(
         elif dm[ii] <= Dmin:  # If depth is too shallow to sustain vegetation, there is very little belowground productivity
             bgb[ii] = 0.1  # [g] "Forest" - really high marsh
             # bgb[ii] = 0  # [g] "Forest" - really high marsh
-            organic_autoch[ii] = bgb[ii]  # [g] Forest organic matter stored in soil
+            organic_autoch[ii] = bgb[ii]  # [g/yr] Forest organic matter stored in soil
         else:  # water depth is ideal for vegetation growth
-            bgb[ii] = Bmax * (dm[ii] - Dmax) * (dm[ii] - Dmin) / (0.25 * (-Dmin - Dmax) * (Dmax - 3 * Dmin))  # [g] Marsh
-            organic_autoch[ii] = bgb[ii]  # [g] As mentioned above, no longer multiply by lingin content
+            bgb[ii] = Bmax * (dm[ii] - Dmax) * (dm[ii] - Dmin) / (0.25 * (-Dmin - Dmax) * (Dmax - 3 * Dmin))  # [g/yr] Marsh
+            organic_autoch[ii] = bgb[ii]  # [g/yr] As mentioned above, no longer multiply by lingin content
 
     if plot_on:
         # FIRST SUBPLOT
@@ -307,36 +307,34 @@ def evolvemarsh(
     # -------------------------
     # Mineral Deposition
     # contribution of sediment that is just suspended in the channel
+    coeff = -0.0031  # Coefficient of -0.0031 is a fitted parameter for realistic marsh topography
+    distance = 0  # [m] Initialize, distance from marsh edge
     if min_dep_method == 1:
         # Original (PyBMFTC version)
         # deposition of alloch. depends on autoch. (which represents presence of vegetation)
         # assumes that cells with vegetation will retain more sediment than cells without vegetation
-        coeff = -0.002  # Coefficient of -0.0031 is a fitted parameter for realistic marsh topography
-        distance = 0  # [m] Initialize, distance from marsh edge
         pond_index = []
         pond_y = []
         pond = False
         for xx in range(L):
             if bgb[xx] > 0:
                 pond = False
-                distance += 1  # [m]
+                distance += 10  # [m] each cell is 10m in the cross-shore direction
                 C[xx] = C_e * math.exp(coeff * distance)  # [kg/m3] Concentration at each marsh cell. Coefficient of -0.0031 is a fitted parameter for realistic marsh topography
             else:
                 if not pond:  # Allow sediment supply to beyond first ponded cell: this is an ALTERATION/NEW ADDITION not included in original Matlab CoLT version
                     C_e = C_e * 0.9  # Decrease concentration at the new "marsh edge" by 10% with each subsequent pond formation
                     pond = True
-                distance = 1  # [m]
-                C[xx] = C_e
+                distance = 10  # [m]
+                C[xx] = C_e  # [kg/m3]
                 pond_index.append(xx)
                 pond_y.append(C_e)
 
     elif min_dep_method == 2:
         # Brad's suggestion: always distribute sediment exponentially regardless of vegetation presence
         # does not include Ian's "pond" rule
-        coeff = -0.002  # Coefficient of -0.0031 is a fitted parameter for realistic marsh topography
-        distance = 0  # [m] Initialize, distance from marsh edge
         for xx in range(L):
-            distance += 1  # [m]
+            distance += 10  # [m] each cell is 10m in the cross-shore direction
             C[xx] = C_e * math.exp(
                 coeff * distance)  # [kg/m3] Concentration at each marsh cell
 
@@ -616,7 +614,7 @@ class Marsh:
         P,                  # tidal period, 12.5 hours for semi-diurnal tide, converted to seconds
         ws,                 # settling velocity (m/s), currently set to 5 x 10-5
         n_tidal_cycles,     # 365 * (24 / 12.5)  # number of tidal cycles per year
-        Bmax,               # g/m2 (I think this is maximum biomass)
+        Bmax,               # g/m2/yr
         Dmin,               # minimum depth below high water that marsh vegetation can grow (m)
         Dmax,               # maximum depth below high water that marsh vegetation can grow (m)
         rhoo,               # organic matter bulk density (kg/m3), set to 85
@@ -648,7 +646,7 @@ class Marsh:
         self._P = P  # seconds
         self._ws = ws  # m/s
         self._n_tides = n_tidal_cycles
-        self._Bmax = Bmax * (10*10)  # g - adjusted for a 10mx10m cell
+        self._Bmax = Bmax * (10*10)  # g/yr - adjusted for a 10mx10m cell
         self._Dmin = Dmin  # m
         self._Dmax = Dmax  # m
         self._rhoo = rhoo  # kg/m3
