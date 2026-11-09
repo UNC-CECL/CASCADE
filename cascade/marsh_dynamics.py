@@ -174,6 +174,7 @@ def evolvemarsh(
         rhos,               # sediment bulk density (kg/m3), set to 2000
         min_dep_method,     # method for mineral deposition, see options below
         plot,
+        coeff               # coefficient for exponential distribution of mineral sediment
 ):
     """
     Calculates biomass and mineral and organic deposition for each cell in the marsh as a function of flooding
@@ -307,7 +308,7 @@ def evolvemarsh(
     # -------------------------
     # Mineral Deposition
     # contribution of sediment that is just suspended in the channel
-    coeff = -0.0031  # Coefficient of -0.0031 is a fitted parameter for realistic marsh topography
+    # coeff = -0.002  # Coefficient of -0.0031 is a fitted parameter for realistic marsh topography
     distance = 0  # [m] Initialize, distance from marsh edge
     if min_dep_method == 1:
         # Original (PyBMFTC version)
@@ -621,6 +622,7 @@ class Marsh:
         rhos,               # sediment bulk density (kg/m3), set to 2000
         mui,                # depth in marsh where decomp goes to 0 (m)
         mki,                # decomp coefficient
+        mineral_sed_decay_coeff,  # exponential decay coefficient for distribution of mineral sediment
         m_min,              # minimum elevation that is considered marsh (dam MHW)
         m_max,              # maximum elevation that is considered marsh (dam MHW)
         time_step_count,    # total model time steps
@@ -665,6 +667,7 @@ class Marsh:
         self._TLP_years = TLP_years
         self._min_TLP = min_TLP
         self._max_TLP = max_TLP
+        self._mineral_sed_decay_coeff = mineral_sed_decay_coeff
 
         # initialize other variables that do not have inputs
         self._inundation_time = P / numiterations  # seconds
@@ -801,7 +804,8 @@ class Marsh:
                     rhoo=self._rhoo,
                     rhos=self._rhos,
                     plot=False,
-                    min_dep_method=self._accretion_method
+                    min_dep_method=self._accretion_method,
+                    coeff=self._mineral_sed_decay_coeff,
                     )
 
                 # store accretion values

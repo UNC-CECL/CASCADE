@@ -203,6 +203,7 @@ class Cascade:
         density_sediment=2000,
         max_depth_decomp=0.4,
         decomp_coeff=0.1,
+        mineral_deposition_coeff=-0.0031,
         min_elev_marsh=-0.3,
         max_elev_marsh=0,
         tidal_amplitude=0.7,
@@ -389,6 +390,8 @@ class Cascade:
             depth in marsh where decomp goes to 0 [m]
         decomp_coeff: float
             decomp coefficient
+        mineral_deposition_coeff: float
+            exponential decay coefficient for distribution of mineral sediment across marsh
         min_elev_marsh: float
             minimum elev that is considered marsh [dam MHW]
         max_elev_marsh: float
@@ -725,6 +728,7 @@ class Cascade:
                         TLP_years=tlp,
                         min_TLP=min_thin_layer_placement_elev,
                         max_TLP=max_thin_layer_placement_elev,
+                        mineral_sed_decay_coeff=mineral_deposition_coeff
                     )
                 )
 
