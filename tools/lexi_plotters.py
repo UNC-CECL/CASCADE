@@ -543,6 +543,7 @@ def plot_avg_increase_marsh_elev(
 
     # plot the avg per domain and the avg of all domains
     overall_avg = round(np.nanmean(avg_elev_change_ib3d),3)
+    std = round(np.nanstd(avg_elev_change_ib3d),3)
     domains = np.arange(0,ib3ds,1)
     fig1, ax1 = plt.subplots(figsize=figsize)
     plt.plot(avg_elev_change_ib3d, marker="o")
@@ -551,9 +552,10 @@ def plot_avg_increase_marsh_elev(
     plt.xticks(domains, domains)
     plt.ylim(0,0.2)
     ax1.text(x=0.02,y=0.92,s="overall avg = {0} m".format(overall_avg), transform=ax1.transAxes)
+    ax1.text(x=0.02,y=0.86,s="std deviation = {0} m".format(std), transform=ax1.transAxes)
     plt.xlabel("iB3D Domain")
     plt.ylabel("avg change in elevation (m)")
-    plt.title("avg change in elevation of cells initially defined as 'marsh'")
+    plt.title("avg change in elevation of cells defined as 'marsh'")
     plt.tight_layout()
     fig1.savefig(os.path.join(save_dir, "avg_change_marsh_elev.png"))
     plt.close()
