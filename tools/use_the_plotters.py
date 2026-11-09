@@ -15,32 +15,36 @@ from tools.lexi_plotters import (
     plot_linear_dune_dif,
     plot_shoreline_all_domains,
     plot_shoreline_change_all_domains,
-    plot_avg_increase_marsh_elev
+    plot_avg_increase_marsh_elev,
+    plot_percent_organic_mineral_accretion
     )
 
 # choose whether to plot and save the cascade animations since it is automatic
 # the other plots just produce and output on screen
-plot_and_save_elev_anim = True
-plot_dunes = True
-plot_overwash = True
-plot_domain_comparison = True
-plot_linear_dune = True
-plot_shoreline = True
-plot_shoreline_change = True
-plot_marsh_elev_change = True
+# plot_and_save_elev_anim = True
+# plot_dunes = True
+# plot_overwash = True
+# plot_domain_comparison = True
+# plot_linear_dune = True
+# plot_shoreline = True
+# plot_shoreline_change = True
+# plot_marsh_elev_change = True
+plot_accretion_percent = True
 
-# plot_and_save_elev_anim = False
-# plot_dunes = False
-# plot_overwash = False
-# plot_domain_comparison = False
-# plot_linear_dune = False
-# plot_shoreline = False
-# plot_shoreline_change = False
-# plot_marsh_elev_change = False
+plot_and_save_elev_anim = False
+plot_dunes = False
+plot_overwash = False
+plot_domain_comparison = False
+plot_linear_dune = False
+plot_shoreline = False
+plot_shoreline_change = False
+plot_marsh_elev_change = False
+# plot_accretion_percent = False
+
 
 # model results
 datadir = r"C:\Users\agfig\model\calibration"
-run_name = "calib_12"
+run_name = "calib_21"
 file = os.path.join(datadir, "results", "{0}.npz".format(run_name))
 calib = np.load(file, allow_pickle=True)["cascade"][0]
 calib_b3d = calib.barrier3d  # all domains
@@ -90,7 +94,7 @@ if plot_and_save_elev_anim:
         beach_management_ny=None,  # list of bool the length of ny, or None for all False
         roadway_management_ny=None,
         # y_lim=(0, 300),
-        y_lim=(150, 350),
+        y_lim=(150, 375),
         z_lim=5,
         fig_size=(20, 5),
         fig_eps=False,
@@ -158,5 +162,12 @@ if plot_shoreline_change:
 if plot_marsh_elev_change:
     plot_avg_increase_marsh_elev(
         cascade=calib,
-        save_dir=r"C:\Users\agfig\model\calibration\results\{0}".format(run_name)
+        save_dir=r"C:\Users\agfig\model\calibration\results\{0}".format(run_name),
+        target_elev_change=0.05,
+    )
+
+if plot_accretion_percent:
+    plot_percent_organic_mineral_accretion(
+        cascade=calib,
+        save_dir=r"C:\Users\agfig\model\calibration\results\{0}\accretion_percents".format(run_name),
     )

@@ -451,7 +451,7 @@ def evolvemarsh(
     # Update elevation
     marshelevation += accretion
 
-    return marshelevation, accretion, organic_autoch
+    return marshelevation, accretion, organic_autoch, organic_alloch, mineral
 
 
 def decompose(
@@ -681,6 +681,8 @@ class Marsh:
         self._cols_added_barrier = np.zeros(alongshore_length, dtype=int)
         self._pre_marsh_elev = [np.nan] * self._nt
         self._non_marsh_cells = [np.nan] * self._nt # this will be filled with tuples
+        self._mineral_accretion_TS = np.zeros(self._nt)  # track mineral vs organic contributions to accretion
+        self._organic_accretion_TS = np.zeros(self._nt)  # track mineral vs organic contributions to accretion
 
         # initialize arrays for decomp so the rows are the total model duration and columns are barrier width
         # NOTE: I added code in the update function to account for varying barrier width through time
@@ -783,7 +785,7 @@ class Marsh:
             # if marsh_transect is empty, there are no marsh cells and we skip the calcs
             if len(marsh_transect) != 0:
                 # marsh accretion
-                marsh_transect, accretion, organic_autoch = evolvemarsh(
+                marsh_transect, accretion, organic_autoch, organic_alloch, mineral = evolvemarsh(
                     marshelevation=marsh_transect,
                     msl=self._msl[model_year],
                     C_e=self._SSCb,
@@ -805,6 +807,9 @@ class Marsh:
                 # store accretion values
                 # currently oriented with marsh on top, dunes/ocean on bottom
                 self._accretion_TS[model_year][start_marsh_cell:end_marsh_cell+1, c] = accretion  # [m]
+                total_organic = np.sum(organic_autoch) + np.sum(organic_autoch)
+                self._organic_accretion_TS[model_year] += total_organic  # we just want the overall value
+                self._mineral_accretion_TS[model_year] += np.sum(mineral)
 
                 # oriented marsh at column 0, barrier dunes at last column, newest elevation layer on bottom, older on top
                 # add the most recent marsh transect to the marsh cells

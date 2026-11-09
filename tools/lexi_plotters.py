@@ -520,10 +520,10 @@ def plot_avg_increase_marsh_elev(
             final_elev = b3d[i].DomainTS[comparison_year]
 
         # initial cells that were identified as marsh cells
-        # min_marsh_elev = marsh[i]._m_min  # dam MHW
-        # max_marsh_elev = marsh[i]._m_max  # dam MHW
-        min_marsh_elev = -0.2
-        max_marsh_elev = 0.05 # dam MHW
+        min_marsh_elev = marsh[i]._m_min  # dam MHW
+        max_marsh_elev = marsh[i]._m_max  # dam MHW
+        # min_marsh_elev = -0.29
+        # max_marsh_elev = 0 # dam MHW
         initial_marsh_cells = np.where((initial_elev > min_marsh_elev) & (initial_elev < max_marsh_elev))
         # since barrier changes width over time, cells that existed to start with
         # may no longer exist, or the indices could be different, so find new marsh cells
@@ -558,3 +558,86 @@ def plot_avg_increase_marsh_elev(
     plt.close()
 
 
+def plot_percent_organic_mineral_accretion(
+        cascade,
+        save_dir,
+        figsize=(15,6),
+):
+    """
+    plots the mineral vs organic contributions to accretion
+    :param cascade: cascade class loaded from the output npz file
+    :param save_dir: directory to save the figure
+    :param figsize: size of the output figure
+    :return: fig
+    """
+    plt.rcParams["font.size"] = 16
+    # create the save folder if it does not already exist
+    if not os.path.exists(save_dir):
+        os.makedirs(save_dir)
+
+    # set barrier3d and marsh classes for easier calling
+    ib3ds = cascade._ny
+    marsh = cascade.marsh
+    years = cascade._nt
+    years_array = np.arange(0,years)
+
+    blues_cmap = colormaps['Blues']
+    blues = blues_cmap(np.linspace(0.2, 1, years))  # n evenly spaced colors
+    fig2, ax2 = plt.subplots(figsize=figsize)  # plot all years on one figure
+
+    domains = np.arange(0, ib3ds, 1)
+    legend_elements = []
+
+    for y in years_array:
+        # initialize empty lists each year bc we want to plot all ib3ds for a single year
+        percent_o_list = []
+        percent_m_list = []
+        fig1, ax1 = plt.subplots(figsize=figsize)
+        # loop through each domain
+        for i in range(ib3ds):
+            organic = marsh[i]._organic_accretion_TS[y]  # organic contribution for this ib3d and this year
+            mineral = marsh[i]._mineral_accretion_TS[y]  # mineral contribution for this ib3d and this year
+            total = organic + mineral  # total for this ib3d this year
+            # if total is zero, set to 0 for calcs
+            if total == 0:
+                percent_o = 0  # percent for this ib3d this year
+                percent_m = 0
+            else:
+                percent_o = organic/total * 100  # percent for this ib3d this year
+                percent_m = mineral/total * 100
+            percent_o_list.append(percent_o)
+            percent_m_list.append(percent_m)
+
+        # plot all ib3d for this year - stacked bar chart
+        # organic percent on bottom of the bar
+        ax1.bar(domains, percent_o_list, label="organic")
+        # stack mineral on top
+        ax1.bar(domains, percent_m_list, bottom=percent_o_list, label="mineral")
+        # combined line plot
+        ax2.plot(domains, percent_o_list, c=blues[y], marker="o")
+        ax2.plot(domains, percent_m_list, c=blues[y], marker="x")
+        # create custom legend items for the combined plot (ax2)
+        if y==0:
+            legend_elements.append(Line2D([0],[0], marker="o", color="w", markerfacecolor='k', label="organic"))
+            legend_elements.append(Line2D([0], [0], marker="x", color="w", markeredgecolor='k', label="mineral"))
+        legend_elements.append(Line2D([0],[0], color=blues[y], label="year {0}".format(y)))
+        ax1.set_xticks(domains, domains)
+        # plt.ylim(0,0.2)
+        ax1.set_xlabel("iB3D Domain")
+        ax1.set_ylabel("percent")
+        ax1.set_title("Year {0} \n organic vs mineral contributions to accretion".format(y))
+        ax1.legend()
+        fig1.tight_layout()
+        fig1.savefig(os.path.join(save_dir, "accretion_contributions_year{0}.png").format(y))
+        plt.close()
+
+
+    ax2.set_xlabel("iB3D Domain")
+    ax2.set_ylabel("percent")
+    ax2.set_title("organic vs mineral contributions to accretion")
+    ax2.set_xticks(domains, domains)
+    # custom legend
+    ax2.legend(handles=legend_elements, fontsize=10, loc="center right")
+    fig2.tight_layout()
+    fig2.savefig(os.path.join(save_dir, "accretion_contributions.png"))
+    plt.close()
