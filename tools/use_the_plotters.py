@@ -16,7 +16,8 @@ from tools.lexi_plotters import (
     plot_shoreline_all_domains,
     plot_shoreline_change_all_domains,
     plot_avg_increase_marsh_elev,
-    plot_percent_organic_mineral_accretion
+    plot_percent_organic_mineral_accretion,
+    plot_percent_marsh
     )
 
 # choose whether to plot and save the cascade animations since it is automatic
@@ -29,7 +30,8 @@ from tools.lexi_plotters import (
 # plot_shoreline = True
 # plot_shoreline_change = True
 # plot_marsh_elev_change = True
-plot_accretion_percent = True
+# plot_accretion_percent = True
+plot_marsh_percent = True
 
 plot_and_save_elev_anim = False
 plot_dunes = False
@@ -39,7 +41,9 @@ plot_linear_dune = False
 plot_shoreline = False
 plot_shoreline_change = False
 plot_marsh_elev_change = False
-# plot_accretion_percent = False
+plot_accretion_percent = False
+# plot_marsh_percent = False
+
 
 
 # model results
@@ -170,4 +174,10 @@ if plot_accretion_percent:
     plot_percent_organic_mineral_accretion(
         cascade=calib,
         save_dir=r"C:\Users\agfig\model\calibration\results\{0}\accretion_percents".format(run_name),
+    )
+
+if plot_marsh_percent:
+    plot_percent_marsh(
+        cascade=calib,
+        save_dir=r"C:\Users\agfig\model\calibration\results\{0}".format(run_name),
     )

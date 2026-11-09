@@ -13,6 +13,7 @@ from matplotlib.lines import Line2D
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import colormaps
+from matplotlib.pyplot import ylim
 
 
 # new from Lexi
@@ -641,3 +642,65 @@ def plot_percent_organic_mineral_accretion(
     fig2.tight_layout()
     fig2.savefig(os.path.join(save_dir, "accretion_contributions.png"))
     plt.close()
+
+
+def plot_percent_marsh(
+        cascade,
+        save_dir,
+        figsize=(15,6),
+):
+    """
+    calculates the average change in elevation between "marsh" cells and
+    plots the average for each ib3d domain, along with the overall average
+    of all domains
+    :param cascade: cascade class loaded from the output npz file
+    :param save_dir: directory to save the figure
+    :param figsize: size of the output figure
+    :return: fig
+    """
+    plt.rcParams["font.size"] = 16
+
+    # set barrier3d and marsh classes for easier calling
+    ib3ds = cascade._ny
+    b3d = cascade.barrier3d
+    marsh = cascade.marsh
+    years = cascade._nt
+    years_array = np.arange(0,years)
+
+    blues_cmap = colormaps['Blues']
+    blues = blues_cmap(np.linspace(0.2, 1, years))  # n evenly spaced colors
+    fig1, ax1 = plt.subplots(figsize=figsize)  # plot all years on one figure
+
+    domains = np.arange(0, ib3ds, 1)
+
+    for y in years_array:
+        # initialize empty lists each year bc we want to plot all ib3ds for a single year
+        percent_marsh_list = []
+        # loop through each domain
+        for i in range(ib3ds):
+            domain = b3d[i].DomainTS[y]  # domain for this ib3d this year, dam MHW
+            # cells that are identified as marsh cells
+            min_marsh_elev = marsh[i]._m_min  # dam MHW
+            max_marsh_elev = marsh[i]._m_max  # dam MHW
+            marsh_cells = np.where((domain > min_marsh_elev) & (domain < max_marsh_elev))
+            total_marsh = len(marsh_cells[0])  # since np.where returns rows and cols in two separate arrays, they are
+            # the same size and we can use either to get total number of cells
+            total_cells = np.shape(domain)[0] * np.shape(domain)[1]
+            percent_marsh = total_marsh/total_cells*100
+            percent_marsh_list.append(percent_marsh)
+
+        ax1.plot(domains, percent_marsh_list, c=blues[y], label=y)
+
+    ax1.set(
+        xlabel="iB3D Domain",
+        ylabel="percent marsh",
+        title="percent of cells defined as 'marsh'",
+        xticks=domains,
+        xticklabels=domains,
+        ylim=[0,100]
+    )
+    ax1.legend(title="year", loc="upper right", bbox_to_anchor=(1.1, 1))
+    fig1.tight_layout()
+    fig1.savefig(os.path.join(save_dir, "marsh_percents.png"))
+    plt.close()
+
