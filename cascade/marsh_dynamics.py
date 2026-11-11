@@ -744,7 +744,7 @@ class Marsh:
 
         for c in range(n_cols):
             # initial transect
-            transect = interior_domain[:, c]
+            transect = copy.deepcopy(interior_domain[:, c])
 
             # add year 0 elevation to yearly decomposition elevation array
             if model_year == 1:
@@ -814,6 +814,8 @@ class Marsh:
                 total_organic = np.sum(organic_autoch) + np.sum(organic_autoch)
                 self._organic_accretion_TS[model_year] += total_organic  # we just want the overall value
                 self._mineral_accretion_TS[model_year] += np.sum(mineral)
+                # update the interior domain
+                interior_domain[start_marsh_cell:end_marsh_cell+1, c] += accretion  # [m]
 
                 # oriented marsh at column 0, barrier dunes at last column, newest elevation layer on bottom, older on top
                 # add the most recent marsh transect to the marsh cells
@@ -836,10 +838,12 @@ class Marsh:
                 # store compaction values
                 # currently oriented with marsh on top, dunes/ocean on bottom
                 self._compaction_TS[model_year][:, c] = compaction  # [m] compaction is the full transect, not just marsh
+                # update the interior domain
+                interior_domain[:, c] -= compaction  # [m]
 
         # re-flip the domain so it is oriented correctly for b3d (marsh/bay on bottom, barrier/ocean on top)
         interior_domain = np.flip(interior_domain, axis=0)
-        # convert back to dam MHW
+        # convert back to m MHW
         interior_domain[interior_domain!=bay_depth_mMSL] = interior_domain[interior_domain!=bay_depth_mMSL] - (self._msl[model_year] + self._amp + self._RSLR)  # convert to MSL
         interior_domain[interior_domain==bay_depth_mMSL] = interior_domain[interior_domain==bay_depth_mMSL] - (self._amp + self._RSLR)  # convert to MSL
 
