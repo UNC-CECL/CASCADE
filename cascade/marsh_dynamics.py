@@ -719,10 +719,12 @@ class Marsh:
 
         # we will need to convert the interior domain from dam MHW to m MSL
         interior_domain = interior_domain * 10  # convert to m
+        water_cells = np.where(interior_domain == bay_depth_mMHW)
+        non_water_cells = np.where(interior_domain != bay_depth_mMHW)
         # cells that are at -3 m are not changing over time, so we need to keep them constant here as well
-        interior_domain[interior_domain!=bay_depth_mMHW] = interior_domain[interior_domain!=bay_depth_mMHW] + self._msl[model_year] + self._amp + self._RSLR  # convert to MSL
-        # cells that are not at -3 have been lowered every year and need to be adjusted back up
-        interior_domain[interior_domain==bay_depth_mMHW] = interior_domain[interior_domain==bay_depth_mMHW] + self._amp + self._RSLR  # convert to MSL
+        interior_domain[water_cells] = interior_domain[water_cells] + self._amp + self._RSLR
+        # cells that are not at -3 have been lowered every year and need to be adjusted back up to SL
+        interior_domain[non_water_cells] = interior_domain[non_water_cells] + self._msl[model_year] + self._amp + self._RSLR  # convert to MSL
         # interior_domain + self._msl[model_year] resets the barrier back to initial reference SL
         # self._amp + self._RSLR then converts MHW to MSL (I think)
 
@@ -841,18 +843,21 @@ class Marsh:
                 # update the interior domain
                 interior_domain[:, c] -= compaction  # [m]
 
+        # convert back to m MHW - note that we have to apply the same conversion method as we did at the start
+        # the water and non-water cells were identified after flipping so top was marsh edge, bottom was barrier edge
+        # which is the current orientation bc we have not flipped it back yet
+        interior_domain[non_water_cells] = interior_domain[non_water_cells] - (self._msl[model_year] + self._amp + self._RSLR)  # convert to MSL
+        interior_domain[water_cells] = interior_domain[water_cells] - (self._amp + self._RSLR)  # convert to MSL
+        # convert back to dam
+        interior_domain = interior_domain / 10
+
         # re-flip the domain so it is oriented correctly for b3d (marsh/bay on bottom, barrier/ocean on top)
         interior_domain = np.flip(interior_domain, axis=0)
-        # convert back to m MHW
-        interior_domain[interior_domain!=bay_depth_mMSL] = interior_domain[interior_domain!=bay_depth_mMSL] - (self._msl[model_year] + self._amp + self._RSLR)  # convert to MSL
-        interior_domain[interior_domain==bay_depth_mMSL] = interior_domain[interior_domain==bay_depth_mMSL] - (self._amp + self._RSLR)  # convert to MSL
+        self._marsh_elevation[model_year] = copy.deepcopy(interior_domain)  # dam MHW
 
         # keep in same orientation as b3d domain for comparison
         self._accretion_TS[model_year] = np.flip(self._accretion_TS[model_year], axis=0)
         self._compaction_TS[model_year] = np.flip(self._compaction_TS[model_year], axis=0)
-
-        interior_domain = interior_domain / 10  # convert to dam
-        self._marsh_elevation[model_year] = copy.deepcopy(interior_domain)  # dam MHW
 
         # save non-marsh cell rows and cols as tuple for easy implementation
         self._non_marsh_cells[model_year] = (total_non_marsh_rows, total_non_marsh_cols)

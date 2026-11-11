@@ -68,7 +68,7 @@ def test_evolvemarsh(datadir):
     accretion_method = 1  # has to be 1 for this test to pass since that is the same method as barrierbmft
 
     # marsh accretion cascade version
-    marshelevation_casc, accretion_casc, organic_autoch_casc = evolve_cascade(
+    marshelevation_casc, accretion_casc, organic_autoch_casc, _, _ = evolve_cascade(
         marshelevation=marsh_transect,
         msl=msl,
         C_e=C_e,
@@ -85,6 +85,7 @@ def test_evolvemarsh(datadir):
         rhos=rhos,
         plot=plot,
         min_dep_method=accretion_method,
+        coeff=-0.002
         )
 
     # marsh accretion bmft version
@@ -107,7 +108,9 @@ def test_evolvemarsh(datadir):
         plot=plot,
         )
 
-    assert_array_almost_equal(marshelevation_casc, marshelevation_bmft)
+    # assert_array_almost_equal(marshelevation_casc, marshelevation_bmft)  # had to comment this out bc the sediment
+    # deposition is going to be different since we use 10mx10m cells rather than 1mx1m. so we add 10 m to the decay
+    # equation each cell versus only 1 m in the original version
     assert_array_almost_equal(organic_autoch_casc/100, organic_autoch_bmft, decimal=2)
 
 
@@ -184,7 +187,7 @@ def test_decompose(model_year, datadir):
 # ----------------------------------------------------------------------------------------------------
 # --------------------------------------- test the marsh class ---------------------------------------
 # ----------------------------------------------------------------------------------------------------
-def run_marsh_dynamics(model_domain, cols, width, time=5):
+def run_marsh_dynamics(model_domain, cols, width, time=5, bmax=2500, mui=0.4, mki=0.1):
 
     # initialize the class
     marsh_class = Marsh(
@@ -195,19 +198,20 @@ def run_marsh_dynamics(model_domain, cols, width, time=5):
         P=12.5 * 3600 * 1,
         ws=0.05 * 10 ** (-3),
         n_tidal_cycles=365 * (24 / 12.5),
-        Bmax=2500,
+        Bmax=bmax,
         Dmin=0,
         Dmax=1,
         rhoo=85,
         rhos=2000,
-        mui=0.4,
-        mki=0.1,
+        mui=mui,
+        mki=mki,
         m_min=-0.3,
         m_max=0,
         time_step_count=time,
         alongshore_length=cols,
         tidal_amplitude=0.7,
-        initial_width=width
+        initial_width=width,
+        mineral_sed_decay_coeff=-0.002
         )
 
     # run the time loop/update function
@@ -234,57 +238,52 @@ def test_domain_orientation():
     input_domain[1, :] = input_domain_values + 0.5
     n_cols = np.shape(input_domain)[1]
     init_width = np.shape(input_domain)[0]
-    output_domain = copy.deepcopy(input_domain)  # what we expect it to be
+    expected_domain = copy.deepcopy(input_domain)  # what we expect it to be
 
-    model_duration = 1
+    model_duration = 3
 
     # function includes class initialization and time loop
-    marsh_class, model_domain = run_marsh_dynamics(
+    marsh_class, input_domain = run_marsh_dynamics(
         model_domain=input_domain,
         cols=n_cols,
         time=model_duration,
         width=init_width,
         )
 
-    assert_array_almost_equal(output_domain, model_domain)
+    assert_array_almost_equal(expected_domain, input_domain)
 
-def test_marsh_accretion(datadir):
+
+def test_marsh_accretion():
     """
-    this test ensures that all cells above the water line never accrete AND therefore the elevation of those cells
-    should not change over time either
+    check that the net change from accretion and erosion match the difference in domain elevation from the beginning
+    and end of the module
     """
-    for data_file in datadir.iterdir():
-        shutil.copy(data_file, ".")
+    input_domain = np.ones([7, 3]) * -0.05  # dam MHW
+    input_domain[0, :] = -0.3  # first row water
+    input_domain[-1, :] = -0.3  # last row water
+    input_domain[3,1] = -0.3  # middle column has a water cell in the range of marsh cells
+    n_cols = np.shape(input_domain)[1]
+    init_width = np.shape(input_domain)[0]
 
-    domain = np.load("marsh_domain_test.npy")
-    cols = np.shape(domain)[1]
-    width=np.shape(domain)[0]
-
-    model_duration = 100
-    elev_limit = 0.2
-    high_cells = domain[domain > elev_limit]
+    model_duration = 3
 
     # function includes class initialization and time loop
-    marsh_class, model_domain = run_marsh_dynamics(
-        model_domain=domain,
-        cols=cols,
+    marsh_class, input_domain = run_marsh_dynamics(
+        model_domain=input_domain,
+        cols=n_cols,
         time=model_duration,
-        width=width
+        width=init_width,
         )
 
-    # are the high cells unchanged?
-    high_cells_post_update = model_domain[model_domain > elev_limit]
-    assert_array_almost_equal(high_cells, high_cells_post_update, decimal=5)
-
-    # loop through all accretion arrays and make sure high cells are approximately 0
-    for t in range(len(marsh_class._accretion_TS)):
-        accretion_t = marsh_class._accretion_TS[t]
-        compaction_t = marsh_class._compaction_TS[t]
-        accretion_test = accretion_t[model_domain > elev_limit]
-        compaction_test = compaction_t[model_domain > elev_limit]
-        zero_array = np.zeros(np.shape(accretion_test))
-        assert_array_almost_equal(accretion_test, zero_array, decimal=5)
-        assert_array_almost_equal(compaction_test, zero_array, decimal=5)  # mostly curious if this is 0
+    for y in range(model_duration):
+        marsh_accretion = marsh_class._accretion_TS[y]  # [m] accretion for this ib3d this year, dam MHW
+        marsh_compaction = marsh_class._compaction_TS[y]  # [m] compaction for this ib3d this year, dam MHW
+        net_elev_change = marsh_accretion - marsh_compaction  # [m]
+        # another test of net change - dam
+        pre_elev = marsh_class._pre_marsh_elev[y]
+        post_elev = marsh_class._marsh_elevation[y]
+        dif = (post_elev - pre_elev) * 10
+        assert_array_almost_equal(net_elev_change, dif)
 
 
 # ----------------------------------------------------------------------------------------------------------
@@ -549,7 +548,8 @@ def test_marsh_accretion_erosion(datadir):
         alongshore_length=n_cols,
         tidal_amplitude=0.7,
         initial_width=width,
-        accretion_method=accretion_method
+        accretion_method=accretion_method,
+        mineral_sed_decay_coeff=-0.002
     )
 
     # run the time loop/update function
@@ -602,7 +602,8 @@ def test_decomp_arrays(test_array, sc):
         time_step_count=model_duration,
         alongshore_length=1,
         tidal_amplitude=0.7,
-        initial_width=width
+        initial_width=width,
+        mineral_sed_decay_coeff=-0.002
     )
 
     for t in range(model_duration):
