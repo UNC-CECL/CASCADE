@@ -17,7 +17,8 @@ from tools.lexi_plotters import (
     plot_shoreline_change_all_domains,
     plot_avg_increase_marsh_elev,
     plot_percent_organic_mineral_accretion,
-    plot_percent_marsh
+    plot_percent_marsh,
+    plot_marsh_elev_change_per_domain
     )
 
 # choose whether to plot and save the cascade animations since it is automatic
@@ -31,7 +32,8 @@ from tools.lexi_plotters import (
 # plot_shoreline_change = True
 # plot_marsh_elev_change = True
 # plot_accretion_percent = True
-plot_marsh_percent = True
+# plot_marsh_percent = True
+plot_marsh_changes_per_domain = True
 
 plot_and_save_elev_anim = False
 plot_dunes = False
@@ -42,13 +44,12 @@ plot_shoreline = False
 plot_shoreline_change = False
 plot_marsh_elev_change = False
 plot_accretion_percent = False
-# plot_marsh_percent = False
-
-
+plot_marsh_percent = False
+# plot_marsh_changes_per_domain = False
 
 # model results
 datadir = r"C:\Users\agfig\model\calibration"
-run_name = "calib_21"
+run_name = "test_17.5"
 file = os.path.join(datadir, "results", "{0}.npz".format(run_name))
 calib = np.load(file, allow_pickle=True)["cascade"][0]
 calib_b3d = calib.barrier3d  # all domains
@@ -180,4 +181,10 @@ if plot_marsh_percent:
     plot_percent_marsh(
         cascade=calib,
         save_dir=r"C:\Users\agfig\model\calibration\results\{0}".format(run_name),
+    )
+
+if plot_marsh_changes_per_domain:
+    plot_marsh_elev_change_per_domain(
+            cascade=calib,
+            save_dir=r"C:\Users\agfig\model\calibration\results\{0}\marsh_dynamics".format(run_name),
     )

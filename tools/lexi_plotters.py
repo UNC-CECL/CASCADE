@@ -6,14 +6,13 @@
 Copyright (C) 2022 Katherine Anarde
 ----------------------------------------------------"""
 
-import math
 import os
 from matplotlib.lines import Line2D
 
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import colormaps
-from matplotlib.pyplot import ylim
+import imageio.v2 as iio
 
 
 # new from Lexi
@@ -662,6 +661,10 @@ def plot_percent_marsh(
     """
     plt.rcParams["font.size"] = 16
 
+    # create the save folder if it does not already exist
+    if not os.path.exists(save_dir):
+        os.makedirs(save_dir)
+
     # set barrier3d and marsh classes for easier calling
     ib3ds = cascade._ny
     b3d = cascade.barrier3d
@@ -705,4 +708,114 @@ def plot_percent_marsh(
     fig1.tight_layout()
     fig1.savefig(os.path.join(save_dir, "marsh_percents.png"))
     plt.close()
+
+
+def plot_marsh_elev_change_per_domain(
+        cascade,
+        save_dir,
+        figsize=(15,10),
+):
+    """
+    calculates the average change in elevation between "marsh" cells and
+    plots the average for each ib3d domain, along with the overall average
+    of all domains
+    :param cascade: cascade class loaded from the output npz file
+    :param save_dir: directory to save the figure
+    :param figsize: size of the output figure
+    :return: fig
+    """
+    plt.rcParams["font.size"] = 16
+    plt.ioff()  # dont show figure pop-up when it's first created
+
+    # set barrier3d and marsh classes for easier calling
+    ib3ds = cascade._ny
+    marsh = cascade.marsh
+    years = cascade._nt
+    years_array = np.arange(1,years)
+    # years_array = [1]
+
+    # create the save folder if it does not already exist
+    if not os.path.exists(save_dir):
+        os.makedirs(save_dir)
+
+    # add all years to a single folder for ib3ds
+    # loop through each domain
+    for i in range(0,ib3ds):
+        # make subfolders for each domain to save their individual years in a single folder
+        local_save_dir = os.path.join(save_dir, "ib3d_{0}".format(i))
+        # create the save folder if it does not already exist
+        if not os.path.exists(local_save_dir):
+            os.makedirs(local_save_dir)
+        # create a gif for each ib3d
+        frames = []
+        for y in years_array:
+            marsh_accretion = marsh[i]._accretion_TS[y]  # [m] accretion for this ib3d this year, dam MHW
+            marsh_compaction = marsh[i]._compaction_TS[y]  # [m] compaction for this ib3d this year, dam MHW
+            net_elev_change = marsh_accretion - marsh_compaction  # [m]
+            pre_elev = marsh[i]._pre_marsh_elev[y]
+
+            fig1= plt.figure(figsize=figsize)
+
+            # elevation changes from marsh dynamics
+            ax1 = fig1.add_subplot(121)  # rows, cols, plot number
+            mat1 = ax1.matshow(
+                pre_elev*10,
+                cmap="terrain",
+                vmin=-3,
+                vmax=5,
+            )
+            cbar = fig1.colorbar(mat1)
+            cbar.set_label('m MHW', rotation=270, labelpad=10)
+            ax1.set(
+                xlabel="alongshore distance",
+                ylabel="cross-shore distance",
+                # title="domain at start of marsh dynamics".format(y),
+            )
+            ax1.set_title("domain at start of marsh dynamics".format(y), fontsize=16)
+            plt.gca().xaxis.tick_bottom()
+            # also plot the marsh cells on ax3 as dots
+            # initial cells that were identified as marsh cells
+            min_marsh_elev = marsh[i]._m_min  # dam MHW
+            max_marsh_elev = marsh[i]._m_max  # dam MHW
+            initial_marsh_cells = np.where((pre_elev > min_marsh_elev) & (pre_elev < max_marsh_elev))
+            rows = initial_marsh_cells[0]
+            cols = initial_marsh_cells[1]
+            ax1.scatter(cols, rows, color="k", s=3, label="marsh cells")
+            ax1.legend(loc="lower left", markerscale=3, fontsize=12)
+
+            # elevation changes from marsh dynamics
+            ax2 = fig1.add_subplot(122)  # rows, cols, plot number
+            mat2 = ax2.matshow(
+                net_elev_change,
+                cmap="bwr_r",
+                vmin=-0.03,
+                vmax=0.03,
+            )
+            cbar = fig1.colorbar(mat2)
+            cbar.set_label('meters', rotation=270, labelpad=10)
+            ax2.set(
+                xlabel="alongshore distance",
+                ylabel="cross-shore distance",
+                title="change in elevation from marsh dynamics",
+            )
+            plt.gca().xaxis.tick_bottom()
+            ax2.set_title("change in elevation from marsh dynamics".format(y), fontsize=16)
+
+            # ax2.scatter(cols, rows, color="k", s=3, label="marsh cells")
+            # ax2.legend(loc="lower left", markerscale=3, fontsize=12)
+
+
+            fig1.suptitle("iB3D {0} - Year {1}".format(i, y))
+            # once all years are plotted, save the figure
+            fig1.tight_layout()
+            fig1.savefig(os.path.join(local_save_dir, "iB3D{0}_year{1}.png".format(i, y)))
+            plt.close(fig1)
+            # for the gif
+            filename = os.path.join(local_save_dir, "iB3D{0}_year{1}.png".format(i, y))
+            frames.append(iio.imread(filename))
+
+        # make a gif of all of them!
+        iio.mimwrite(os.path.join(local_save_dir,"marsh.gif"), ims=frames, duration=500, loop=0)
+        print()
+        print("[ * iB3D {0} GIF successfully generated * ]".format(i))
 
