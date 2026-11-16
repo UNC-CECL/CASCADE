@@ -79,8 +79,8 @@ def adjust_decomp_array_size(self, interior_transect, sc_TS, year, c):
     # if the shoreline has moved seaward, add cells to the end of the arrays to account for wider interior
     # Note: if the shoreline has moved landward, the transect is smaller and fits within the current array
     if shoreline_change > 0:
-        add_cells = sum(sc_TS[0:year + 1]) - self._cols_added_barrier[
-            c]  # check if we need to extend the array on the barrier side
+        add_cells = int(sum(sc_TS[0:year + 1]) - self._cols_added_barrier[
+            c])  # check if we need to extend the array on the barrier side
         if add_cells > 0:
             new_cols = np.ones([self._nt, add_cells]) * np.nan
             self._yearly_decomp_elev_TS[c] = np.append(self._yearly_decomp_elev_TS[c], new_cols, axis=1)
@@ -465,18 +465,19 @@ def decompose(
         mui,
         mki,
         rhoo,
+        shift_cells=0,
 ):
     """
     Decomposes all the autochthonous organic sediment within the marsh soil profile at a rate determined by depth
 
     :param x_m: int
-        the index of the first marsh cell
+        the index of the first marsh cell in the full transect (but not shofted array)
     :param x_f: int
-        the index of the last marsh cell
+        the index of the last marsh cell in the full transect (but not shifted array)
     :param yr: int
         current model year
     :param organic_dep_autoch: array
-        the yearly array of autoch. organic matter values [g]
+        the yearly array of autoch. organic matter values [g/yr]
         the array is for one FULL transect extending from the first interior cell to the bay
         each row corresponds to a model year, so most recent years are on the bottom
     :param elevation: array
@@ -492,34 +493,40 @@ def decompose(
         decomposition coefficient
     :param rhoo: int or float
         organic matter bulk density [kg/m3]
+    :param shift_cells: int
+        the adjustment that is made to align the yearly elevation and autoch. matter arrays over time
+    :return
+        updated yearly elevation array with compaction,
+        compaction array that is only the length of the transect (not historical adjustments),
+        updated organic autoch values
     """
-
+    # compaction values are calculated for the whole transect, not just the marsh transect
     compaction = np.zeros([B])
     compaction_volume = np.zeros([B])
 
     # Decompose the marsh sediment
-    for x in range(x_m, x_f):  # Loop through each marsh cell in the domain
-        decomp = np.zeros([yr + 1])
+    # yearly elev and autoch. matter are in the shifted frame of reference
+    for x in range(x_m, x_f+1):  # Loop through each marsh cell in the domain
+        decomp = np.zeros([yr + 1])  # [m]
         for tempyr in range(yr, 0, -1):  # Loop through each layer of sediment in each cell, starting at the most recently deposited layer of sediment at the surface
             # but the most recent layer is actually on the "bottom" of the array because row number increases as you go down the rows
-            depth = elevation[yr, x] - elevation[tempyr, x]  # Depth of sediment layer below the surface
+            depth = elevation[yr, x+shift_cells] - elevation[tempyr, x+shift_cells]  # Depth of sediment layer below the surface
             if np.isnan(depth):
                 depth = 0
             if depth > mui:  # Maximum depth at which decomposition occurs
                 decomp[tempyr] = 0
                 break
             else:
-                decomp[tempyr] = organic_dep_autoch[tempyr, x] * (mki * math.exp(-depth / mui))  # [g] Mass of organic material decomposed from a given "pocket" of sediment
-                # decomp[tempyr] = organic_dep_autoch[tempyr][x] * (mki * math.exp(-depth / mui))  # [g] Mass of organic material decomposed from a given "pocket" of sediment
-                # organic_dep_autoch[tempyr][x] -= decomp[tempyr]  # [g] Autochthonous organic material in a given "pocket" of sediment updated for decomposition
-                organic_dep_autoch[tempyr, x] -= decomp[tempyr]  # [g] Autochthonous organic material in a given "pocket" of sediment updated for decomposition
+                decomp[tempyr] = organic_dep_autoch[tempyr, x+shift_cells] * (mki * math.exp(-depth / mui))  # [g] Mass of organic material decomposed from a given "pocket" of sediment
+                organic_dep_autoch[tempyr, x+shift_cells] -= decomp[tempyr]  # [g] Autochthonous organic material in a given "pocket" of sediment updated for decomposition
+        # compaction is in reference to just the transect length, not the shifted cells
         compaction_volume[x] = np.sum(decomp) / 1000 / rhoo  # [m3] Total compaction in a given cell is a result of the sum of all decomposition in that cell
         compaction[x] = compaction_volume[x] / (10 * 10)  # [m] Total compaction based on cell size is 10 m by 10 m
 
     # Update the elevation of only the most recent layer
-    elevation[yr, x_m:x_f] -= compaction[x_m:x_f]
+    elevation[yr, x_m+shift_cells:x_f+shift_cells+1] -= compaction[x_m:x_f+1]
 
-    return elevation[yr, x_m:x_f], compaction, organic_dep_autoch
+    return elevation[yr, x_m+shift_cells:x_f+shift_cells+1], compaction, organic_dep_autoch
 
 
 def thin_layer_placement(
@@ -702,7 +709,6 @@ class Marsh:
         self._time_index = model_year
         self._pre_marsh_elev[model_year] = copy.deepcopy(interior_domain)  # used for testing, dam MHW
         bay_depth_mMHW = -self._bay_depth
-        bay_depth_mMSL = bay_depth_mMHW + self._amp + self._RSLR
 
         # bmft assumes the domain starts at the marsh edge and ends at the higher elevation "forest", so we need
         # to flip our domain so that 0 is the marsh edge (top is marsh edge, bottom is barrier edge)
@@ -748,10 +754,6 @@ class Marsh:
             # initial transect
             transect = copy.deepcopy(interior_domain[:, c])
 
-            # add year 0 elevation to yearly decomposition elevation array
-            if model_year == 1:
-                self._yearly_decomp_elev_TS[c][0, 0:barrier_width] = copy.deepcopy(transect)  # set the first row to the initial transect elevation
-
             # adjust the decomposition arrays that track marsh transects through time to account for shoreline and
             # marsh edge movements so they remain aligned properly
             shift_marsh = adjust_decomp_array_size(
@@ -761,6 +763,10 @@ class Marsh:
                 year=model_year,
                 c=c,
             )
+
+            # add year 0 elevation to yearly decomposition elevation array
+            if model_year == 1:
+                self._yearly_decomp_elev_TS[c][0, 0:barrier_width+shift_marsh] = copy.deepcopy(transect)  # set the first row to the initial transect elevation
 
             # add this model year's transect, which should align correctly
             self._yearly_decomp_elev_TS[c][model_year, shift_marsh:barrier_width+shift_marsh] = copy.deepcopy(transect)  # m MSL
@@ -819,15 +825,15 @@ class Marsh:
                 # update the interior domain
                 interior_domain[start_marsh_cell:end_marsh_cell+1, c] += accretion  # [m]
 
-                # oriented marsh at column 0, barrier dunes at last column, newest elevation layer on bottom, older on top
+                # oriented marsh at column 0, dunes at last column, newest elevation layer on bottom, older on top
                 # add the most recent marsh transect to the marsh cells
                 self._yearly_decomp_elev_TS[c][model_year, start_marsh_cell+shift_marsh:end_marsh_cell+shift_marsh+1] = copy.deepcopy(marsh_transect)  # m MSL
                 # previous time periods as well as marsh_transect updates
                 self._yearly_organic_autoch_TS[c][model_year, start_marsh_cell+shift_marsh:end_marsh_cell+shift_marsh+1] = organic_autoch
 
                 marsh_transect, compaction, organic_dep_autoch = decompose(
-                        x_m=start_marsh_cell+shift_marsh,
-                        x_f=end_marsh_cell+shift_marsh+1,
+                        x_m=start_marsh_cell,
+                        x_f=end_marsh_cell,
                         yr=model_year,
                         organic_dep_autoch=self._yearly_organic_autoch_TS[c],
                         elevation=self._yearly_decomp_elev_TS[c],
@@ -835,6 +841,7 @@ class Marsh:
                         mui=self._mui,
                         mki=self._mki,
                         rhoo=self._rhoo,
+                        shift_cells=shift_marsh
                     )
 
                 # store compaction values

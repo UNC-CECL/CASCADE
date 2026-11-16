@@ -143,9 +143,9 @@ def test_decompose(model_year, datadir):
     # marsh decomposition cascade
     marsh_transect, compaction_casc, organic_dep_autoch_casc = decomp_cascade(
         x_m=x_m,
-        x_f=len(marsh_transect),
+        x_f=len(marsh_transect)-1,
         yr=model_year,
-        organic_dep_autoch=autoch_values*100,
+        organic_dep_autoch=autoch_values*100,  # since we have larger cell sizes, if we use 100x the OM, it will produce the same change in elevation as bmft
         elevation=marsh_elev,
         B=len(marsh_transect),
         mui=mui,
@@ -579,7 +579,7 @@ def test_decomp_arrays(test_array, sc):
     # remaining input variables
     model_duration = np.shape(test_array)[0]  # yrs
     shoreline_change=sc
-    c=0
+    column=0
 
     # initialize the class
     marsh_class = Marsh(
@@ -606,26 +606,121 @@ def test_decomp_arrays(test_array, sc):
         mineral_sed_decay_coeff=-0.002
     )
 
+    # create the yearly decomp array 1 year at a time as would happen in marsh dynamics
     for t in range(model_duration):
         transect = test_array[t]
-        transect = transect[~np.isnan(transect)]
+        transect = transect[~np.isnan(transect)]  # this is what the transect would actually look like coming from cascade
         barrier_width = len(transect)
-        # add year 0 elevation to yearly decomposition elevation array
-        if t == 0:
-            marsh_class._yearly_decomp_elev_TS[c][0, 0:barrier_width] = copy.deepcopy(
-                transect)  # set the first row to the initial transect elevation
+
         shift_marsh = adjust_decomp_array_size(
             self=marsh_class,
             interior_transect=transect,
             sc_TS=shoreline_change,
             year=t,
-            c=0)
+            c=column)
+
+        # add year 0 elevation to yearly decomposition elevation array
+        if t == 0:
+            marsh_class._yearly_decomp_elev_TS[column][0, 0:barrier_width+shift_marsh] = copy.deepcopy(
+                transect)  # set the first row to the initial transect elevation
+
+        # manually set start and end marsh cell
+        start_marsh_cell = 0  # these are in reference to the transect, not the decomp arrays
+        end_marsh_cell = len(transect) - 1
 
         # add this model year's transect, which should align correctly
-        marsh_class._yearly_decomp_elev_TS[c][t, shift_marsh:barrier_width + shift_marsh] = copy.deepcopy(
+        marsh_class._yearly_decomp_elev_TS[column][t, start_marsh_cell+shift_marsh:end_marsh_cell+shift_marsh+1] = copy.deepcopy(
             transect)  # m MSL
 
-    assert_array_almost_equal(marsh_class._yearly_decomp_elev_TS[c], test_array)
+    assert_array_almost_equal(marsh_class._yearly_decomp_elev_TS[column], test_array)
+
+
+# this test uses same parameterization as the one above it (test_decomp_arrays)
+@pytest.mark.parametrize("test_array, sc", [(test_array1, sc1), (test_array2, sc2), (test_array3, sc1)])
+def test_decomposition_shift(test_array, sc):
+    # initial width
+    width = np.count_nonzero(~np.isnan(test_array[0]))
+    # remaining input variables
+    model_duration = np.shape(test_array)[0]  # yrs
+    shoreline_change=sc
+    column=0
+
+    # initialize the class
+    marsh_class = Marsh(
+        RSLR=0.05,  # this will get replaced with cascade: self._sea_level_rise_rate which is in m/yr
+        C_e=0.05,
+        OCb=0,
+        numiterations=500,
+        P=12.5 * 3600 * 1,
+        ws=0.05 * 10 ** (-3),
+        n_tidal_cycles=365 * (24 / 12.5),
+        Bmax=2500,
+        Dmin=0,
+        Dmax=0.4,
+        rhoo=85,
+        rhos=2000,
+        mui=0.4,
+        mki=0.1,
+        m_min=-0.3,
+        m_max=0,
+        time_step_count=model_duration,
+        alongshore_length=1,
+        tidal_amplitude=0.7,
+        initial_width=width,
+        mineral_sed_decay_coeff=-0.002
+    )
+
+    # create the yearly decomp array 1 year at a time as would happen in marsh dynamics
+    for t in range(model_duration):
+        transect = test_array[t]
+        transect = transect[~np.isnan(transect)]  # this is what the transect would actually look like coming from cascade
+        barrier_width = len(transect)
+
+        shift_marsh = adjust_decomp_array_size(
+            self=marsh_class,
+            interior_transect=transect,
+            sc_TS=shoreline_change,
+            year=t,
+            c=column)
+
+        # add year 0 elevation to yearly decomposition elevation array
+        if t == 0:
+            marsh_class._yearly_decomp_elev_TS[column][0, 0:barrier_width+shift_marsh] = copy.deepcopy(
+                transect)  # set the first row to the initial transect elevation
+
+        # manually set start and end marsh cell
+        start_marsh_cell = 0  # these are in reference to the transect, not the decomp arrays
+        end_marsh_cell = len(transect) - 1
+
+        # add this model year's transect, which should align correctly
+        marsh_class._yearly_decomp_elev_TS[column][t, start_marsh_cell+shift_marsh:end_marsh_cell+shift_marsh+1] = copy.deepcopy(
+            transect)  # m MSL
+        marsh_class._yearly_organic_autoch_TS[column][
+            t, start_marsh_cell + shift_marsh:end_marsh_cell + shift_marsh + 1] = 10000  # just assign value to this
+
+        # test compaction to make sure the correct cells are changing
+        # manually choose the "marsh" cells which will be the only cells that change
+        xm = 1
+        xf = 4
+        marsh_transect, compaction, _ = decomp_cascade(
+            x_m=xm,
+            x_f=xf,
+            yr=t,
+            organic_dep_autoch=marsh_class._yearly_organic_autoch_TS[column],
+            elevation=marsh_class._yearly_decomp_elev_TS[column],
+            B=len(transect),
+            mui=marsh_class._mui,
+            mki=marsh_class._mki,
+            rhoo=marsh_class._rhoo,
+            shift_cells=shift_marsh
+        )
+
+        # the only cells that should have changed elevation are between x_m to x_f
+        assert np.all(compaction[0:xm]==0) and np.all(compaction[xf+1:]==0)
+        assert np.all(marsh_class._yearly_decomp_elev_TS[column][t, shift_marsh:xm+shift_marsh] == 1)
+        assert np.all(marsh_class._yearly_decomp_elev_TS[column][t, xf+shift_marsh+1:len(transect)] == 1)
+        assert np.all(marsh_class._yearly_organic_autoch_TS[column][t, shift_marsh:xm+shift_marsh] == 10000)
+        assert np.all(marsh_class._yearly_organic_autoch_TS[column][t, xf+shift_marsh+1:len(transect)] == 10000)
 
 
 test_array1 = np.zeros([10,10])
