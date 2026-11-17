@@ -780,7 +780,7 @@ def plot_marsh_elev_change_per_domain(
             initial_marsh_cells = np.where((pre_elev > min_marsh_elev) & (pre_elev < max_marsh_elev))
             rows = initial_marsh_cells[0]
             cols = initial_marsh_cells[1]
-            ax1.scatter(cols, rows, color="k", s=3, label="marsh cells")
+            ax1.scatter(cols, rows, color="k", s=2, label="marsh cells")
             ax1.legend(loc="lower left", markerscale=3, fontsize=12)
 
             # elevation changes from marsh dynamics
