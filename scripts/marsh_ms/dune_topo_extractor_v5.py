@@ -169,12 +169,8 @@ def process_domain_file(
                         dune_elev_array[i,col] = dune_elev
 
             # 5) Dune height above berm, min 0.1 m
-            dune_h_m = dune_elev_array - (BERM_ELEV_NAVD_M - MHW_M)
-            dune_h_m[dune_h_m < 0] = 0.1
-            # dune_h_m = dune_elev - (BERM_ELEV_NAVD_M - MHW_M)  # both MHW-relative
-            # if dune_h_m < 0.0:
-            #     dune_h_m = 0.1
-            # # dune_m[i] = dune_h_m
+            dune_m = dune_elev_array - (BERM_ELEV_NAVD_M - MHW_M)  # meters above the berm
+            dune_m[dune_m < 0] = 0.1
 
             # 6) Island interior starts immediately landward of the dune
             start_island = int(np.max(dune_loc_array[i]) + 1)  # if there is more than one dune row, use the max from this column

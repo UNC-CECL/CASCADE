@@ -7,6 +7,7 @@ import numpy as np
 import os
 from matplotlib import pyplot as plt
 import pickle
+from matplotlib import colormaps
 
 
 def remove_water_rows(domain_array, w_elev):
@@ -24,6 +25,9 @@ def remove_water_rows(domain_array, w_elev):
 
 plt.rcParams["font.size"]=12
 plt.ioff()
+# plot_colors = colormaps['tab10'].colors
+plot_colors = ["black", "red"]
+
 year = "2004"
 version = "final_v1_berm2pt0_2dunerows_auto"  # same version name from the dune_topo_extractor
 
@@ -73,6 +77,7 @@ for d in range(start_domain, stop_domain + 1):
     gis_domain = gis_domain - MHW
     casc_domain = casc_domain * 10
     casc_dunes = (casc_dunes * 10) + berm_elev_mMHW
+    casc_dunes = np.transpose(casc_dunes)
 
     # put domains in the same orientation
     # GIS domain has ocean on the right, cascade domain has ocean on top 
@@ -162,7 +167,8 @@ for d in range(start_domain, stop_domain + 1):
         )
         # cbar = fig1.colorbar(mat1)
         # cbar.set_label('m MHW', rotation=270, labelpad=10)
-        ax3.scatter(np.arange(0, max_col), dune_locs_d, color="red", s=5)
+        for dune_row in range(np.shape(dune_locs_d)[1]):
+            ax3.scatter(np.arange(0, max_col), dune_locs_d[:,dune_row], color=plot_colors[dune_row], s=5)
         ax3.plot(np.arange(0, max_col), int_locs_d[0], color="magenta")
         ax3.set_title("GIS domain")
         # ax3.set_ylabel(ylabel)
