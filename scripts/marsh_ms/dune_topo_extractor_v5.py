@@ -49,21 +49,23 @@ def process_domain_file(
         TOPO_ROWS=200,
         ALONG_COLS=50,
         OCEAN_LOC="bottom",
-        SHIFT_CELLS=False,
         use_const_interior=False,
         year=2020,
         dune_loc_dict = {},
         interior_loc_dict = {},
         set_dune_row_start=False,
         dune_row_start=5,
-        ) -> None:
+        dune_rows=1,
+        dunes_method="auto"
+        ):
     """Process a single domain elevation array and write topography and dune outputs."""
     arr = np.load(in_path).astype(float, copy=False)
     if arr.ndim != 2:
         print(f"[skip] {in_path.name}: expected 2D array, got {arr.ndim}D")
         return
 
-    # flip domains so that the ocean is on the right since that is how the code was written
+    # flip domains so that the ocean is on the right since that is how the code was written and I dont have time to
+    # change it right now
     if OCEAN_LOC == "left":
         arr = np.flip(arr)
     elif OCEAN_LOC == "bottom":
@@ -98,7 +100,9 @@ def process_domain_file(
     topo_m = np.full((TOPO_ROWS, ALONG_COLS), fill_value=SENTINEL_WATER_M, dtype=float)
     dune_m = np.full((ALONG_COLS,), fill_value=SENTINEL_WATER_M, dtype=float)
 
-    dune_loc_array = []
+    # dunes are oriented as two cols with first col (left) closest to the ocean and last col (right) closest to land
+    dune_loc_array = np.ones([n_along, dune_rows]) * np.nan  # lexi added to track chosen dune rows
+    dune_elev_array = np.ones([n_along, dune_rows]) * np.nan
     start_interior_array = np.ones([1, n_along]) * np.nan
 
     # Process up to ALONG_COLS alongshore profiles
@@ -109,11 +113,11 @@ def process_domain_file(
         # Ensure index 0 == ocean
         prof = np.flip(prof_lr)  # ocean is now on top
 
-        # 1) First index where z > 0.5 m (MHW-relative)
+        # 1) First index where z > 0.5 m (MHW-relative) OR z > specified beach elevation
         idx = np.where(prof > BEACH_START_THR_M)[0]
         if idx.size == 0 and set_dune_row_start is False:
             # there are no cells above the beach threshold
-            dune_loc_array.append(np.nan)  # just make the dune cell nan
+            dune_loc_array[i,:] = np.nan  # just make the dune cell nan
         else:
             # either use the beach width or set dune row to locate dunes
             if set_dune_row_start:
@@ -121,13 +125,8 @@ def process_domain_file(
                 start_beach = dune_row_start
             else:
                 start_beach = int(idx[0])
-                if "domain_24" in str(in_path) and year == 2004:
-                    if i == 8 or i == 9:
-                        start_beach = 14
-                    elif i == 36:
-                        start_beach = 20
 
-            # 2) 8-pixel window landward of that point
+            # 2) n-pixel window landward of that point OR specified dune window size
             end_beach = min(start_beach + DUNE_WINDOW_PX, prof.size)
             if end_beach <= start_beach:
                 continue
@@ -137,18 +136,48 @@ def process_domain_file(
             if window.size == 0:
                 continue
 
-            dune_elev = float(np.max(window))
+            # if we have multiple rows, find highest for all rows
+            if dune_rows==1:
+                dune_elev = float(np.max(window))
+                dune_elev_array[i] = dune_elev
 
-            # 4) Dune location = first index in ENTIRE profile equal to dune_elev
-            matches = np.where(prof == dune_elev)[0]
-            if matches.size == 0:
-                continue
+                # 4) Dune location = first index in ENTIRE profile equal to dune_elev
+                matches = np.where(prof == dune_elev)[0]
+                if matches.size == 0:
+                    continue
 
-            dune_loc = int(matches[0])
-            dune_loc_array.append(dune_loc)
+                dune_loc = int(matches[0])
+                dune_loc_array[i] = dune_loc
+            else:
+                if dunes_method == "auto":  # just assign the indices in front
+                    dune_elev = float(np.max(window))
+                    dune_elev_array[i,-1] = dune_elev  # this is the cell closest to the land
 
-            # 5) Island interior starts immediately landward of the dune
-            start_island = dune_loc + 1
+                    # 4) Dune location = first index in ENTIRE profile equal to dune_elev
+                    matches = np.where(prof == dune_elev)[0]
+                    if matches.size == 0:
+                        continue
+
+                    dune_loc = int(matches[0])
+                    dune_loc_array[i,-1] = dune_loc
+                    # get the other indices and their elevations
+                    for n in range(2, dune_rows+1):
+                        col = dune_rows-n
+                        dune_loc -= 1  # previous row
+                        dune_loc_array[i,col] = dune_loc
+                        dune_elev = prof[dune_loc]
+                        dune_elev_array[i,col] = dune_elev
+
+            # 5) Dune height above berm, min 0.1 m
+            dune_h_m = dune_elev_array - (BERM_ELEV_NAVD_M - MHW_M)
+            dune_h_m[dune_h_m < 0] = 0.1
+            # dune_h_m = dune_elev - (BERM_ELEV_NAVD_M - MHW_M)  # both MHW-relative
+            # if dune_h_m < 0.0:
+            #     dune_h_m = 0.1
+            # # dune_m[i] = dune_h_m
+
+            # 6) Island interior starts immediately landward of the dune
+            start_island = int(np.max(dune_loc_array[i]) + 1)  # if there is more than one dune row, use the max from this column
             # start_interior_array.append(start_island)  # note this is filled left to right with ocean on top
             start_interior_array[0,i] = start_island
             use_elev = (
@@ -157,36 +186,17 @@ def process_domain_file(
                 else np.array([], dtype=float)
             )
 
-            # 6) Write interior into rows (top-down); truncate/pad to TOPO_ROWS
+
+            # 7) Write interior into rows (top-down); truncate/pad to TOPO_ROWS
+            # if "use_constant_interior" is set to True, the topo_m array gets over-ridden below
             if use_elev.size > 0:
                 rows_to_copy = min(TOPO_ROWS, use_elev.size)
                 topo_m[0:rows_to_copy, i] = use_elev[:rows_to_copy]
                 # remaining rows stay as sentinel
 
-            # 7) Dune height above berm, min 0.1 m
-            dune_h_m = dune_elev - (BERM_ELEV_NAVD_M - MHW_M)  # both MHW-relative
-            if dune_h_m < 0.0:
-                dune_h_m = 0.1
-            dune_m[i] = dune_h_m
 
-    if SHIFT_CELLS:
-        # shift interior columns based on dune locations
-        dune_loc_array = np.array(dune_loc_array)
-        min_dune_loc = np.nanmin(dune_loc_array)  # this is the dune position that is closest to the ocean
-        dune_shift = dune_loc_array - min_dune_loc
-        avg_interior_per_row = np.mean(topo_m, axis=1)  # we are going to fill in cells with the average value of the ROW (alongshore direction)
-        # add extra water cells to the end of the interior domain to make sure we dont lose elevation cells
-        n_rows_to_add = np.nanmax(dune_shift)
-        new_rows = np.ones([int(n_rows_to_add), np.shape(topo_m)[1]])*SENTINEL_WATER_M  # same number of cols as topo, new rows are just water
-        topo_m = np.vstack((topo_m, new_rows))
-        # add new cells to the top of the array, remove cells from the bottom (basically re-index)
-        for c in range(np.shape(topo_m)[1]-1):
-            current_col = topo_m[:,c]
-            shift = dune_shift[c]
-            if shift > 0 and not np.isnan(shift):
-                new_cells = avg_interior_per_row[0:int(shift)]
-                new_col = np.transpose(np.hstack((new_cells, current_col[0:-int(shift)])))
-                topo_m[:,c] = new_col
+    # is use_constant_interior is True, we start the interior domain at the same row across the alongshore rather than varying by dune location
+    # this helps keep the back-barrier aligned properly
     if use_const_interior:
         arr_ocean_top = np.rot90(arr)
         dune_loc_array = np.array(dune_loc_array)
@@ -198,6 +208,7 @@ def process_domain_file(
     # remove rows that are all water cells
     topo_m = remove_water_rows(topo_m, -3)
 
+    # convert to decameters (dune already in height above berm)
     topo_dm = topo_m * 0.1
     dune_dm = dune_m * 0.1
 
@@ -223,8 +234,10 @@ def process_domain_file(
 plt.rcParams["font.size"] = 14
 
 # --- PATHS --------------------------------------------------------------
-version = "final_v2_berm2pt0"  # save version to append to folder name
-year = 2014
+version = "final_v1_berm2pt0_2dunerows_auto"  # save version to append to folder name
+year = 2004
+# lexi update 11/16/2026: copied and renamed the 2004_domainscopy_GIS_shrubs_npys folder
+# for consistency with other years
 LOAD_PATH = r"C:\Users\agfig\model\final_domains\{0}_final_GIS_npys".format(year)
 TOPO_SAVE_PATH = r"C:\Users\agfig\model\final_domains\cascade_domains\domains_{0}_{1}".format(year, version)
 DUNE_SAVE_PATH = r"C:\Users\agfig\model\final_domains\cascade_domains\dunes_{0}_{1}".format(year, version)
@@ -235,26 +248,30 @@ os.makedirs(DUNE_SAVE_PATH, exist_ok=True)
 
 # --- CONSTANTS ----------------------------------------------------
 MHW_M = 0.421              # meters (NAVD88)
-BERM_ELEV_NAVD_M = 2.0    # meters (NAVD88)
-BEACH_START_THR_M = 0.5    # meters (MHW-relative), strict '>' comparison
-# DUNE_WINDOW_PX = 5         # pixels
+BERM_ELEV_NAVD_M = 2.0     # meters (NAVD88)
 SENTINEL_WATER_M = -3.0    # meters (MHW-relative)
 TOPO_ROWS = 200            # number of inland rows to write
 ALONG_COLS = 50            # number of alongshore profiles
 OCEAN_LOC = "bottom"       # "top", "bottom", "left", or "right"
-shift_interior = False     # add cells to the beginning of the interior domain to keep it aligned
 set_dune_row_start = False
 dune_row_start = 0
 
+# updates for choosing 2 dune rows
+# options for method
+# "auto" - after choosing the main dune cell, just select the rows immediately preceding it for the remained rows
+# "highest" - uses all the highest cells in the window (window has to be large enough or error will occur)
+# "mode" - uses the row indices that contain the highest number of dune cells
 
-# use_const_interior = True  # select a start row for the interior (most landward dune cell + 1)
+n_dunes_rows = 2
+multi_dunes_method = "auto"
 
+# -------------------------------------------------
 # dictionaries for dune locations and interior locations
 # dictionary will contain domain as key, dune or interior cells as values
-# dictionaries dont actually need to be initialized, but just for clarity, initialize them here
 dune_dict = {}
 interior_dict = {}
 
+# load the data and make the directories for saving
 load_dir = Path(LOAD_PATH)
 topo_dir = Path(TOPO_SAVE_PATH)
 dune_dir = Path(DUNE_SAVE_PATH)
@@ -269,10 +286,18 @@ names = sorted(
         ]
     )
 print(f"[info] Found {len(names)} domain file(s) in {load_dir}")
-topo_domain = []
+
+
+# --------------------------- METHODS FOR BREAKING UP THE DUNES AND INTERIOR ------------------------------
+# you can define different methods for different domains below
+# original: use a beach elevation to define where to start looking for dunes
+# BEACH_START_THR_M = 0.5    # meters (MHW-relative), strict '>' comparison
+# new options:
+# use_const_interior (True/False): define a row to start the interior rather than varying by dune location (selects the row after the most landward dune cell)
+# set_dune_row_start (True/False): instead of using beach elevation to look for dunes, specify a row in the domain (AFTER WATER CELLS HAVE BEEN REMOVED)
+# dune_row_start: domain row to use to start searching for dunes AFTER WATER CELLS HAVE BEEN REMOVED
 for name in names:
-    # use_const_interior = True
-    # DUNE_WINDOW_PX = 3
+
     # # ----- 2020 ---------------------------------------------------------------------------------------------
     # if "_23" in name or "_24" in name or "_25" in name:  # v5, original method, dune window 5
     #     use_const_interior = False  # select a start row for the interior (most landward dune cell + 1)
@@ -315,128 +340,133 @@ for name in names:
     #     DUNE_WINDOW_PX = 10
     #     set_dune_row_start = False
     #     dune_row_start = 0
-    # ----- 2014 ---------------------------------------------------------------------------------------------
-    if "_23" in name or "_24" in name or "_25" in name:  # v5, original method, dune window 5
-        use_const_interior = False  # select a start row for the interior (most landward dune cell + 1)
-        DUNE_WINDOW_PX = 5
-        set_dune_row_start = False
-        dune_row_start = 0
-    elif "_22" in name:
-        use_const_interior = False
-        DUNE_WINDOW_PX = 9
-        set_dune_row_start = True
-        dune_row_start = 18
-    elif "_3" in name:
-        use_const_interior = True  # select a start row for the interior (most landward dune cell + 1)
-        DUNE_WINDOW_PX = 3
-        set_dune_row_start = True
-        dune_row_start = 36
-    elif "_4" in name:
-        use_const_interior = True  # select a start row for the interior (most landward dune cell + 1)
-        DUNE_WINDOW_PX = 5
-        set_dune_row_start = True
-        dune_row_start = 18
-    elif "_6" in name or "_8" in name or "_9" in name or "_10" in name or "_17" in name or "_20" in name:
-        use_const_interior = True  # select a start row for the interior (most landward dune cell + 1)
-        DUNE_WINDOW_PX = 3
-        set_dune_row_start = False
-        dune_row_start = 0
-    elif "_12" in name:
-        use_const_interior = True  # select a start row for the interior (most landward dune cell + 1)
-        DUNE_WINDOW_PX = 4
-        set_dune_row_start = True
-        dune_row_start = 14
-    elif "_18" in name:
-        use_const_interior = True  # select a start row for the interior (most landward dune cell + 1)
-        DUNE_WINDOW_PX = 4
-        set_dune_row_start = False
-        dune_row_start = 0
-    else:  # v2
-        use_const_interior = True  # select a start row for the interior (most landward dune cell + 1)
-        DUNE_WINDOW_PX = 5
-        set_dune_row_start = False
-        dune_row_start = 0
-    # # ----- 2004 ---------------------------------------------------------------------------------------------
-    # if "_3" in name:
+    # # ----- 2014 ---------------------------------------------------------------------------------------------
+    # if "_23" in name or "_24" in name or "_25" in name:  # v5, original method, dune window 5
+    #     use_const_interior = False  # select a start row for the interior (most landward dune cell + 1)
+    #     DUNE_WINDOW_PX = 5
+    #     set_dune_row_start = False
+    #     dune_row_start = 0
+    # elif "_22" in name:
+    #     use_const_interior = False
+    #     DUNE_WINDOW_PX = 9
+    #     set_dune_row_start = True
+    #     dune_row_start = 18
+    # elif "_3" in name:
     #     use_const_interior = True  # select a start row for the interior (most landward dune cell + 1)
     #     DUNE_WINDOW_PX = 3
     #     set_dune_row_start = True
-    #     dune_row_start = 9
+    #     dune_row_start = 36
     # elif "_4" in name:
-    #     use_const_interior = True
+    #     use_const_interior = True  # select a start row for the interior (most landward dune cell + 1)
     #     DUNE_WINDOW_PX = 5
-    #     BEACH_START_THR_M = 0.5
+    #     set_dune_row_start = True
+    #     dune_row_start = 18
+    # elif "_6" in name or "_8" in name or "_9" in name or "_10" in name or "_17" in name or "_20" in name:
+    #     use_const_interior = True  # select a start row for the interior (most landward dune cell + 1)
+    #     DUNE_WINDOW_PX = 3
     #     set_dune_row_start = False
     #     dune_row_start = 0
-    # elif "_10" in name or "_11" in name:
-    #     use_const_interior = True
-    #     DUNE_WINDOW_PX = 2
-    #     BEACH_START_THR_M = 0.5
-    #     set_dune_row_start = True
-    #     dune_row_start = 5
     # elif "_12" in name:
-    #     use_const_interior = True
-    #     DUNE_WINDOW_PX = 10
-    #     BEACH_START_THR_M = 0.5
-    #     set_dune_row_start = False
-    #     dune_row_start = 0
-    # elif "_14" in name:  # decided not to use for simplicity
-    #     use_const_interior = True
-    #     DUNE_WINDOW_PX = 3
-    #     BEACH_START_THR_M = 0.5
-    #     set_dune_row_start = True
-    #     dune_row_start = 6
-    # elif "_18" in name:
-    #     use_const_interior = True
-    #     DUNE_WINDOW_PX = 2
-    #     set_dune_row_start = True
-    #     dune_row_start = 9
-    # elif "_19" in name:
-    #     use_const_interior = True
-    #     DUNE_WINDOW_PX = 2
-    #     set_dune_row_start = True
-    #     dune_row_start = 7
-    # elif "_20" in name:
-    #     use_const_interior = True
-    #     DUNE_WINDOW_PX = 3
-    #     set_dune_row_start = True
-    #     dune_row_start = 9
-    # elif "_21" in name:
-    #     use_const_interior = True
+    #     use_const_interior = True  # select a start row for the interior (most landward dune cell + 1)
     #     DUNE_WINDOW_PX = 4
     #     set_dune_row_start = True
-    #     dune_row_start = 8
-    # elif "_22" in name:  # v2
-    #     use_const_interior = False
-    #     # DUNE_WINDOW_PX = 3
-    #     DUNE_WINDOW_PX = 5
-    #     BEACH_START_THR_M = 1.24
-    #     set_dune_row_start = False
-    #     dune_row_start = 0
-    # elif "_23" in name:
-    #     use_const_interior = False
-    #     DUNE_WINDOW_PX = 2
-    #     BEACH_START_THR_M = 1.6
-    #     set_dune_row_start = False
-    #     dune_row_start = 0
-    # elif "_24" in name:
-    #     use_const_interior = False
-    #     DUNE_WINDOW_PX = 2  # v2 used 2, v3 used 5
-    #     BEACH_START_THR_M = 1.5  # v2 used 1.3, v3 used 1.0
-    #     set_dune_row_start = False
-    #     dune_row_start = 0
-    # elif "_25" in name:
-    #     use_const_interior = False
-    #     DUNE_WINDOW_PX = 3
-    #     BEACH_START_THR_M = 1.1
+    #     dune_row_start = 14
+    # elif "_18" in name:
+    #     use_const_interior = True  # select a start row for the interior (most landward dune cell + 1)
+    #     DUNE_WINDOW_PX = 4
     #     set_dune_row_start = False
     #     dune_row_start = 0
     # else:  # v2
-    #     use_const_interior = True
-    #     DUNE_WINDOW_PX = 3
-    #     BEACH_START_THR_M = 0.5
+    #     use_const_interior = True  # select a start row for the interior (most landward dune cell + 1)
+    #     DUNE_WINDOW_PX = 5
     #     set_dune_row_start = False
     #     dune_row_start = 0
+    # ----- 2004 ---------------------------------------------------------------------------------------------
+    if "_3" in name:
+        BEACH_START_THR_M = 0.5
+        use_const_interior = True  # select a start row for the interior (most landward dune cell + 1)
+        DUNE_WINDOW_PX = 3
+        set_dune_row_start = True
+        dune_row_start = 9
+    elif "_4" in name:
+        use_const_interior = True
+        DUNE_WINDOW_PX = 5
+        BEACH_START_THR_M = 0.5
+        set_dune_row_start = False
+        dune_row_start = 0
+    elif "_10" in name or "_11" in name:
+        use_const_interior = True
+        DUNE_WINDOW_PX = 2
+        BEACH_START_THR_M = 0.5
+        set_dune_row_start = True
+        dune_row_start = 5
+    elif "_12" in name:
+        use_const_interior = True
+        DUNE_WINDOW_PX = 10
+        BEACH_START_THR_M = 0.5
+        set_dune_row_start = False
+        dune_row_start = 0
+    elif "_14" in name:  # decided not to use for simplicity
+        use_const_interior = True
+        DUNE_WINDOW_PX = 3
+        BEACH_START_THR_M = 0.5
+        set_dune_row_start = True
+        dune_row_start = 6
+    elif "_18" in name:
+        BEACH_START_THR_M = 0.5
+        use_const_interior = True
+        DUNE_WINDOW_PX = 2
+        set_dune_row_start = True
+        dune_row_start = 9
+    elif "_19" in name:
+        BEACH_START_THR_M = 0.5
+        use_const_interior = True
+        DUNE_WINDOW_PX = 2
+        set_dune_row_start = True
+        dune_row_start = 7
+    elif "_20" in name:
+        BEACH_START_THR_M = 0.5
+        use_const_interior = True
+        DUNE_WINDOW_PX = 3
+        set_dune_row_start = True
+        dune_row_start = 9
+    elif "_21" in name:
+        BEACH_START_THR_M = 0.5
+        use_const_interior = True
+        DUNE_WINDOW_PX = 4
+        set_dune_row_start = True
+        dune_row_start = 8
+    elif "_22" in name:  # v2
+        use_const_interior = False
+        # DUNE_WINDOW_PX = 3
+        DUNE_WINDOW_PX = 5
+        BEACH_START_THR_M = 1.24
+        set_dune_row_start = False
+        dune_row_start = 0
+    elif "_23" in name:
+        use_const_interior = False
+        DUNE_WINDOW_PX = 2
+        BEACH_START_THR_M = 1.6
+        set_dune_row_start = False
+        dune_row_start = 0
+    elif "_24" in name:
+        use_const_interior = False
+        DUNE_WINDOW_PX = 2  # v2 used 2, v3 used 5
+        BEACH_START_THR_M = 1.5  # v2 used 1.3, v3 used 1.0
+        set_dune_row_start = False
+        dune_row_start = 0
+    elif "_25" in name:
+        use_const_interior = False
+        DUNE_WINDOW_PX = 3
+        BEACH_START_THR_M = 1.1
+        set_dune_row_start = False
+        dune_row_start = 0
+    else:  # v2
+        use_const_interior = True
+        DUNE_WINDOW_PX = 3
+        BEACH_START_THR_M = 0.5
+        set_dune_row_start = False
+        dune_row_start = 0
 
     topo_domain, dune_domain, dune_dict, interior_dict = process_domain_file(
         load_dir / name,
@@ -450,13 +480,14 @@ for name in names:
         TOPO_ROWS=TOPO_ROWS,
         ALONG_COLS=ALONG_COLS,
         OCEAN_LOC=OCEAN_LOC,
-        SHIFT_CELLS=shift_interior,
         use_const_interior=use_const_interior,
         year=year,
         dune_loc_dict=dune_dict,
         interior_loc_dict=interior_dict,
         set_dune_row_start=set_dune_row_start,
         dune_row_start=dune_row_start,
+        dune_rows=n_dunes_rows,
+        dunes_method=multi_dunes_method,
         )
 
 # save the dictionaries with dune and interior locations
