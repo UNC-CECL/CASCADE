@@ -56,7 +56,10 @@ def process_domain_file(
         set_dune_row_start=False,
         dune_row_start=5,
         dune_rows=1,
-        dunes_method="auto"
+        dunes_method="auto",
+        manual_dunes_ind = [],     # array of dune indices to change, needs to be same size as dune rows
+        manual_dunes_values = [],  # corresponding values for the dunes, must be same length as manual_dunes_ind
+        manual_dunes_shift = [],   # OR corresponding shift to apply to selected dunes. must also be same length as ind
         ):
     """Process a single domain elevation array and write topography and dune outputs."""
     arr = np.load(in_path).astype(float, copy=False)
@@ -220,6 +223,24 @@ def process_domain_file(
         dune_m[dune_m < 0] = 0.1
         dune_m = np.transpose(dune_m)
 
+    # if providing manual edits to the dunes, we want to apply them after all the other options in case we are just
+    # changing a few cells
+    if len(manual_dunes_ind) > 0:
+        # option 1, replace with set indices/values
+        if len(manual_dunes_values) > 0:
+            dune_loc_array[manual_dunes_ind] = manual_dunes_values
+        # option 2, shift based on already selected indices/values
+        elif len(manual_dunes_shift) > 0:
+            dune_loc_array[manual_dunes_ind] += manual_dunes_shift
+            # re-set the dune domain
+            arr_ocean_top = np.rot90(arr)  # arr is in m MHW
+            for d in range(dune_rows):
+                index = (dune_loc_array[:,d]).astype(int)
+                dune_elev_array[:,d] = arr_ocean_top[index, np.arange(0,len(index))]  # m MHW
+            dune_m = dune_elev_array - (BERM_ELEV_NAVD_M - MHW_M)  # meters above the berm
+            dune_m[dune_m < 0] = 0.1
+            # dune_m = np.transpose(dune_m)
+
 
     # is use_constant_interior is True, we start the interior domain at the same row across the alongshore rather than varying by dune location
     # this helps keep the back-barrier aligned properly
@@ -260,8 +281,8 @@ plt.rcParams["font.size"] = 14
 
 # --- PATHS --------------------------------------------------------------
 # version = "2dunerows_v3"  # save version to append to folder name
-version = "2dunerows_v3a"  # save version to append to folder name
-year = 2020
+version = "2dunerows_v4"  # save version to append to folder name
+year = 2004
 # lexi update 11/16/2026: copied and renamed the 2004_domainscopy_GIS_shrubs_npys folder
 # for consistency with other years
 LOAD_PATH = r"C:\Users\agfig\model\final_domains\{0}_final_GIS_npys".format(year)
@@ -287,9 +308,9 @@ dune_row_start = 0
 # "auto" - (v1) after choosing the main dune cell, just select the rows immediately preceding it for the remained rows
 # "mode-1" - (v3) uses the row indices that contain the highest number of dune cells (do not use if use_constant_interior is False)
     # only based on the single highest cells in window (equivalent to setting dune rows to 1, then finding the rows with the most dunes)
-# "mode-2" - (v1) finding the most common rows based on all dune rows (do not use if use_constant_interior is False)
+# "mode-2" - (v2) finding the most common rows based on all dune rows (do not use if use_constant_interior is False)
 n_dunes_rows = 2
-multi_dunes_method = "mode-1"
+multi_dunes_method = "mode-2"
 
 # -------------------------------------------------
 # dictionaries for dune locations and interior locations
@@ -313,6 +334,7 @@ names = sorted(
     )
 print(f"[info] Found {len(names)} domain file(s) in {load_dir}")
 
+names = ["domain_6.npy", "domain_17.npy"]
 
 # --------------------------- METHODS FOR BREAKING UP THE DUNES AND INTERIOR ------------------------------
 # you can define different methods for different domains below
@@ -498,7 +520,13 @@ for name in names:
             BEACH_START_THR_M = 0.5
             set_dune_row_start = False
             dune_row_start = 0
-
+        # manual edits
+        if "_6" in name:
+            manual_dunes_ind = np.arange(21,50,1)
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])  # we want to shift by 1, so this works
+        elif "_17" in name:
+            manual_dunes_ind = np.arange(25,50,1)
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])  # we want to shift by 1, so this works
     # create the domains
     topo_domain, dune_domain, dune_dict, interior_dict = process_domain_file(
         load_dir / name,
@@ -520,6 +548,8 @@ for name in names:
         dune_row_start=dune_row_start,
         dune_rows=n_dunes_rows,
         dunes_method=multi_dunes_method,
+        manual_dunes_ind=manual_dunes_ind,
+        manual_dunes_shift=manual_dunes_shift
         )
 
 # save the dictionaries with dune and interior locations
