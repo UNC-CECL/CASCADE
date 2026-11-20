@@ -136,37 +136,38 @@ def process_domain_file(
             if window.size == 0:
                 continue
 
-            # if we have multiple rows, find highest for all rows
-            if dune_rows==1 or dunes_method == "mode" and use_const_interior:  # v3 added: or dunes_method == "mode" and use_const_interior
+            # 4) determine the dune location(s)
+            # if we only have 1 dune row OR we are using mode with only 1 dune row, find the max in the window
+            if dune_rows==1 or (dunes_method == "mode-1" and use_const_interior):
                 dune_elev = float(np.max(window))
                 dune_elev_array[i] = dune_elev
 
-                # 4) Dune location = first index in ENTIRE profile equal to dune_elev
+                # Dune location = first index in ENTIRE profile equal to dune_elev
                 matches = np.where(prof == dune_elev)[0]
                 if matches.size == 0:
                     continue
 
                 dune_loc = int(matches[0])
                 dune_loc_array[i] = dune_loc
-            else:
-                if dunes_method == "auto" or dunes_method == "mode" and not use_const_interior:  # v3 added: and not use_const_interior
-                    dune_elev = float(np.max(window))
-                    dune_elev_array[i,-1] = dune_elev  # this is the cell closest to the land
 
-                    # 4) Dune location = first index in ENTIRE profile equal to dune_elev
-                    matches = np.where(prof == dune_elev)[0]
-                    if matches.size == 0:
-                        continue
+            # if we have multiple rows,
+            elif dunes_method == "auto" or dunes_method == "mode-2" or not use_const_interior:
+                dune_elev = float(np.max(window))
+                dune_elev_array[i,-1] = dune_elev  # this is the cell closest to the land
 
-                    dune_loc = int(matches[0])
-                    dune_loc_array[i,-1] = dune_loc
-                    # get the other indices and their elevations
-                    for n in range(2, dune_rows+1):
-                        col = dune_rows-n
-                        dune_loc -= 1  # previous row
-                        dune_loc_array[i,col] = dune_loc
-                        dune_elev = prof[dune_loc]
-                        dune_elev_array[i,col] = dune_elev
+                matches = np.where(prof == dune_elev)[0]
+                if matches.size == 0:
+                    continue
+
+                dune_loc = int(matches[0])
+                dune_loc_array[i,-1] = dune_loc
+                # get the other indices and their elevations
+                for n in range(2, dune_rows+1):
+                    col = dune_rows-n
+                    dune_loc -= 1  # previous row
+                    dune_loc_array[i,col] = dune_loc
+                    dune_elev = prof[dune_loc]
+                    dune_elev_array[i,col] = dune_elev
 
             # 5) Dune height above berm, min 0.1 m
             dune_m = dune_elev_array - (BERM_ELEV_NAVD_M - MHW_M)  # meters above the berm
@@ -192,7 +193,7 @@ def process_domain_file(
 
     # if using mode for dune methods, we need to assign all dune cells first, then choose the rows
     # (we override the current dune array)
-    if dunes_method == "mode" and use_const_interior:
+    if (dunes_method == "mode-1" or dunes_method == "mode-2") and use_const_interior:
         # find the rows with the most dune cells
         dune_loc_array_nonan = dune_loc_array[~np.isnan(dune_loc_array)]
         unique_values, counts = np.unique(dune_loc_array_nonan, return_counts=True)
@@ -258,7 +259,8 @@ def process_domain_file(
 plt.rcParams["font.size"] = 14
 
 # --- PATHS --------------------------------------------------------------
-version = "2dunerows_v3"  # save version to append to folder name
+# version = "2dunerows_v3"  # save version to append to folder name
+version = "2dunerows_v3a"  # save version to append to folder name
 year = 2020
 # lexi update 11/16/2026: copied and renamed the 2004_domainscopy_GIS_shrubs_npys folder
 # for consistency with other years
@@ -282,11 +284,12 @@ dune_row_start = 0
 
 # updates for choosing 2 dune rows
 # options for method
-# "auto" - after choosing the main dune cell, just select the rows immediately preceding it for the remained rows
-# "highest" - uses all the highest cells in the window (window has to be large enough or error will occur)
-# "mode" - uses the row indices that contain the highest number of dune cells (do not use if use_constant_interior is False)
+# "auto" - (v1) after choosing the main dune cell, just select the rows immediately preceding it for the remained rows
+# "mode-1" - (v3) uses the row indices that contain the highest number of dune cells (do not use if use_constant_interior is False)
+    # only based on the single highest cells in window (equivalent to setting dune rows to 1, then finding the rows with the most dunes)
+# "mode-2" - (v1) finding the most common rows based on all dune rows (do not use if use_constant_interior is False)
 n_dunes_rows = 2
-multi_dunes_method = "mode"
+multi_dunes_method = "mode-1"
 
 # -------------------------------------------------
 # dictionaries for dune locations and interior locations
