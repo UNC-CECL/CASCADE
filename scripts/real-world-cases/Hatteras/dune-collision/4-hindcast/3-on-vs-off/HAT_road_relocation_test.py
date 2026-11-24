@@ -270,6 +270,8 @@ SLOPE_TEXT = dict(
     out=P.OUT / "8-other-forcings" / "beach-slope-0p085")
 
 
+# The wave-climate sweeps live with the model inputs, one folder per storm beach slope (Hannah, 2026-11-23)
+WAVE_CLIMATE = Path(H.PROJECT_ROOT) / "data" / "wave-climate" / "slope-0p085"
 # Hs retuned on the 0.085 storms (HAT_dune_collision.py HS_SWEEP_0P085, 2026-11-23): No collision, road relocated +
 # 2001 ridge; one line per Hs, ROYGBIV-ordered, against the old approach (0.06 storms, Hs 3.0, black dashed)
 _B85 = "cal_step2_growth_noscrape_vdefault_reloc_ridge_b0p085"
@@ -286,7 +288,33 @@ HS_TEXT = dict(
               "Hatteras's measured beach slope 0.085 (long events trimmed to 200 h) with the model's wave height Hs "
               "2.0, 2.5, 3.0 or 3.5 m (solid), against the old approach, slope 0.06 and Hs 3.0 (black dashed)",
     rebuild_run=3, indep=True, island=True,
-    out=P.OUT / "8-other-forcings" / "beach-slope-0p085" / "hs-sweep")
+    out=WAVE_CLIMATE / "1-hs")
+
+
+# The wave climate one setting at a time on the 0.085 storms (HAT_dune_collision.py WAVE_OVERRIDES, 2026-11-23): No
+# collision, road relocated + ridge, Hs 3.0; each setting below and above its current value (lighter, darker), against
+# the current values on the same storms (purple) and the old approach (black dashed)
+WAVE_RUNS = (("cal_step2_growth_noscrape_vdefault_reloc_ridge", "Old: slope 0.06, current waves", "#252525", 1.6,
+              (0, (4, 2))),
+             (_B85, "0.085, current waves (Tp 7.5, asym 0.6, high 0.5)", "#6A3D9A", 2.0, "-"),
+             (_B85 + "_tp6p5", "0.085, period 6.5 s", "#F4A582", 1.6, "-"),
+             (_B85 + "_tp8p5", "0.085, period 8.5 s", "#D7301F", 1.6, "-"),
+             (_B85 + "_asym0p5", "0.085, asymmetry 0.5", "#A6DBA0", 1.6, "-"),
+             (_B85 + "_asym0p7", "0.085, asymmetry 0.7", "#1A9850", 1.6, "-"),
+             (_B85 + "_high0p3", "0.085, high-angle 0.3", "#92C5DE", 1.6, "-"),
+             (_B85 + "_high0p7", "0.085, high-angle 0.7", "#2166AC", 1.6, "-"))
+WAVE_TEXT = dict(
+    tag="wave_climate_one_at_a_time",
+    title="Shoreline position change, storms at slope 0.085, wave settings one at a time, 1996–2009",
+    runs_text="no collision module; NC-12 moved 20-80 m landward at GIS 9-14 in 1999 and a 20 m ridge raised just "
+              "seaward of it at the start of 2001, no prescribed lowering; storms at beach slope 0.085 (long events "
+              "trimmed to 200 h) and Hs 3.0 in every 0.085 run, with one wave setting moved from its current value "
+              "(period 7.5 s, asymmetry 0.6, high-angle fraction 0.5): period 6.5/8.5 s (red, light/dark), asymmetry "
+              "0.5/0.7 (green), high-angle fraction 0.3/0.7 (blue); purple, the current values on the 0.085 storms; "
+              "black dashed, the old approach (slope 0.06, current waves). The edgeBE end rates (GIS 1, 90) are those "
+              "solved at the current waves on the 0.06 storms: read the fit on GIS 6-84",
+    rebuild_run=1, indep=True, island=True,
+    out=WAVE_CLIMATE / "2-one-at-a-time")
 
 
 def shift_designs():
@@ -352,7 +380,7 @@ def now(runs=NOW_RUNS, text=NOW_TEXT):
     out, gis, ch = P.figure(
         1996, 2009, "HAT_dune_collision", [r[:4] + (r[4],) for r in NOW_RUNS],
         text["title"],
-        str((out_dir / f"{tag}_position_GIS8-15.png").relative_to(P.OUT)),
+        str(out_dir / f"{tag}_position_GIS8-15.png"),
         "no collision module, growth 0.02-0.04, groin 0.16, village dune lines migrating until first nourished, "
         "Rodanthe 40%, the road rebuilding dunes only where it is within 20 m behind them; " + text["runs_text"]
         + ". Zoomed to GIS 8-15; shaded: the relocated domains.",
@@ -362,7 +390,7 @@ def now(runs=NOW_RUNS, text=NOW_TEXT):
         out, *_ = P.figure(
             1996, 2009, "HAT_dune_collision", [r[:4] + (r[4],) for r in NOW_RUNS], text["title"].replace(
                 "north of Buxton", "island-wide"),
-            str((out_dir / f"{tag}_position_island.png").relative_to(P.OUT)),
+            str(out_dir / f"{tag}_position_island.png"),
             "no collision module, growth 0.02-0.04, groin 0.16, village dune lines migrating until first nourished, "
             "Rodanthe 40%, the road rebuilding dunes only where it is within 20 m behind them; " + text["runs_text"]
             + ".")
@@ -431,6 +459,8 @@ def main():
         return now()
     if sys.argv[1:] == ["flat"]:
         return now(FLAT_RUNS, FLAT_TEXT)
+    if sys.argv[1:] == ["waves"]:
+        return now(WAVE_RUNS, WAVE_TEXT)
     if sys.argv[1:] == ["hs"]:
         return now(HS_RUNS, HS_TEXT)
     if sys.argv[1:] == ["slope"]:
