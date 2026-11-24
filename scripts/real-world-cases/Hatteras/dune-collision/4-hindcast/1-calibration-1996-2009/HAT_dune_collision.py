@@ -821,6 +821,219 @@ for _alias, _hs in HS_SWEEP_0P085.items():
     RIDGE_ONLY[_alias] = RIDGE_ONLY[_base]
     SLOPE_0P085.add(_alias)
     HS_M[_alias] = _hs
+# The wave climate on the 0.085 storms, one setting at a time around the current values (2026-11-23, Hannah: staged;
+# the fit read on GIS 6-84, the edgeBE ends left as solved at the current waves): No collision, road relocated + 2001
+# ridge, Hs 3.0; WAVE_OVERRIDES sets HAT_<setting> for the run. Figures in data/wave-climate/slope-0p085/
+_B85 = "cal_step2_growth_noscrape_vdefault_reloc_ridge_b0p085"
+WAVE_OVERRIDES = {f"{_B85}_tp{str(_v).replace('.', 'p')}": {"WAVE_PERIOD_S": _v} for _v in (6.5, 8.5)}
+WAVE_OVERRIDES.update({f"{_B85}_asym{str(_v).replace('.', 'p')}": {"WAVE_ASYMMETRY": _v} for _v in (0.5, 0.7)})
+WAVE_OVERRIDES.update({f"{_B85}_high{str(_v).replace('.', 'p')}": {"WAVE_ANGLE_HIGH_FRACTION": _v}
+                       for _v in (0.3, 0.7)})
+for _alias in WAVE_OVERRIDES:
+    for _name, _obj in list(globals().items()):
+        if not _name.isupper() or _name in ("WAVE_OVERRIDES", "HS_SWEEP_0P085", "RIDGE_ONLY", "SLOPE_0P085",
+                                            "RELOCATION_1999", "DESIGN_GRID", "DESIGN_SWEEP", "_GRID_ALIAS"):
+            continue
+        if isinstance(_obj, dict) and _B85 in _obj and _alias not in _obj:
+            _obj[_alias] = _obj[_B85]
+        elif isinstance(_obj, tuple) and _B85 in _obj and _alias not in _obj:
+            globals()[_name] = _obj + (_alias,)
+    RELOCATION_1999[_alias] = RELOCATION_1999[_B85]
+    RIDGE_ONLY[_alias] = RIDGE_ONLY[_B85]
+    SLOPE_0P085.add(_alias)
+# The wave-climate sensitivity with the groin off (2026-11-23, Hannah: with the groin on, asymmetry 0.5/0.7 and
+# high-angle 0.3 stop on the groin module's tested range): every run groin-off, so they compare among themselves.
+# No collision, road relocated + 2001 ridge. <base>_nogroin (current waves) on the 0.085 storms and on the 0.06 storms
+# (the old approach); on 0.085 each wave setting moved one at a time (WAVE_SENS: axis -> values). Figures:
+# 3-on-vs-off/HAT_wave_climate_sensitivity.py, in data/wave-climate/slope-0p085/
+WAVE_SENS = {"HS": (2.0, 2.5, 3.5, 4.0), "WAVE_PERIOD_S": (6.5, 8.5, 9.5),
+             "WAVE_ASYMMETRY": (0.5, 0.55, 0.65, 0.7), "WAVE_ANGLE_HIGH_FRACTION": (0.3, 0.4, 0.6, 0.7)}
+WAVE_SENS_TOKEN = {"HS": "hs", "WAVE_PERIOD_S": "tp", "WAVE_ASYMMETRY": "asym", "WAVE_ANGLE_HIGH_FRACTION": "high"}
+NO_GROIN = set()
+
+
+def _register_like(alias, base):
+    """alias joins every table base is in (as the loops above do)."""
+    for _name, _obj in list(globals().items()):
+        if not _name.isupper() or _name in ("NO_GROIN", "WAVE_SENS", "WAVE_SENS_TOKEN", "WAVE_OVERRIDES",
+                                            "HS_SWEEP_0P085", "RIDGE_ONLY", "SLOPE_0P085", "RELOCATION_1999",
+                                            "DESIGN_GRID", "DESIGN_SWEEP", "_GRID_ALIAS"):
+            continue
+        if isinstance(_obj, dict) and base in _obj and alias not in _obj:
+            _obj[alias] = _obj[base]
+        elif isinstance(_obj, tuple) and base in _obj and alias not in _obj:
+            globals()[_name] = _obj + (alias,)
+    RELOCATION_1999[alias] = RELOCATION_1999[base]
+    RIDGE_ONLY[alias] = RIDGE_ONLY[base]
+    if base in SLOPE_0P085:
+        SLOPE_0P085.add(alias)
+    NO_GROIN.add(alias)
+
+
+WAVE_SENS_BASE = {0.085: f"{_B85}_nogroin", 0.06: "cal_step2_growth_noscrape_vdefault_reloc_ridge_nogroin"}
+_register_like(WAVE_SENS_BASE[0.085], _B85)
+_register_like(WAVE_SENS_BASE[0.06], "cal_step2_growth_noscrape_vdefault_reloc_ridge")
+WAVE_SENS_RUNS = {}                                    # (axis, value) -> variant, 0.085 storms
+for _axis, _vals in WAVE_SENS.items():
+    for _v in _vals:
+        _alias = f"{WAVE_SENS_BASE[0.085]}_{WAVE_SENS_TOKEN[_axis]}{str(_v).replace('.', 'p')}"
+        _register_like(_alias, _B85)
+        WAVE_OVERRIDES[_alias] = {_axis: _v}
+        WAVE_SENS_RUNS[(_axis, _v)] = _alias
+# The Hs x asymmetry grid on the 0.085 storms, groin off (2026-11-23, Hannah): Hs 3.0/3.5/4.0 x asymmetry
+# 0.55/0.6/0.65; five cells are WAVE_SENS runs, four are new. WAVE_GRID: (hs, asym) -> variant
+WAVE_GRID = {(3.0, 0.6): WAVE_SENS_BASE[0.085]}
+for _h in (3.0, 3.5, 4.0):
+    for _a in (0.55, 0.6, 0.65):
+        if (_h, _a) in WAVE_GRID:
+            continue
+        if _a == 0.6:
+            WAVE_GRID[(_h, _a)] = WAVE_SENS_RUNS[("HS", _h)]
+        elif _h == 3.0:
+            WAVE_GRID[(_h, _a)] = WAVE_SENS_RUNS[("WAVE_ASYMMETRY", _a)]
+        else:
+            _alias = (f"{WAVE_SENS_BASE[0.085]}_hs{str(_h).replace('.', 'p')}"
+                      f"_asym{str(_a).replace('.', 'p')}")
+            _register_like(_alias, _B85)
+            WAVE_OVERRIDES[_alias] = {"HS": _h, "WAVE_ASYMMETRY": _a}
+            WAVE_GRID[(_h, _a)] = _alias
+# The domain-toe test with the 1999 road relocation on (2026-11-23, Hannah): every run of the domain-toe summary
+# (TOEDOM, the six berm-toe designs, both No collision references) again with NC-12 moved landward at GIS 9-14 in 1999
+# and the dunes left as they are (no lowering, no ridge): <run>_reloc. Figures in 4-cs-and-toes/domain-toes/
+# road-relocated/
+TOEDOM_RELOC = {}
+for _base in (*TOEDOM.values(), *DESIGN_GRID.values()):
+    _alias = f"{_base}_reloc"
+    TOEDOM_RELOC[_base] = _alias
+    if _alias in RELOCATION_1999:                     # cal_step2_growth_noscrape_vdefault_reloc exists
+        continue
+    for _name, _obj in list(globals().items()):
+        if not _name.isupper() or _name in ("TOEDOM_RELOC", "RELOCATION_1999", "NO_GROIN", "WAVE_SENS",
+                                            "WAVE_SENS_TOKEN", "WAVE_OVERRIDES", "WAVE_GRID", "WAVE_SENS_RUNS",
+                                            "HS_SWEEP_0P085", "RIDGE_ONLY", "SLOPE_0P085", "DESIGN_GRID",
+                                            "DESIGN_SWEEP", "_GRID_ALIAS"):
+            continue
+        if isinstance(_obj, dict) and _base in _obj and _alias not in _obj:
+            _obj[_alias] = _obj[_base]
+        elif isinstance(_obj, tuple) and _base in _obj and _alias not in _obj:
+            globals()[_name] = _obj + (_alias,)
+    RELOCATION_1999[_alias] = _base
+# The No collision references rerun on the current code (2026-11-23, Hannah): the originals date from 2026-11-13
+# (and the relocated equal-rows one from 11-20), before later code changes, so the domain-toe summary's grey lines are
+# redrawn from these: <run>_rerun, settings identical to <run>
+NOCOLL_RERUN = {}
+for _base in ("cal_step2_growth_noscrape_vdefault", "cal_step2_growth_noscrape_maxmed_vdefault",
+              "cal_step2_growth_noscrape_vdefault_reloc"):
+    _alias = f"{_base}_rerun"
+    NOCOLL_RERUN[_base] = _alias
+    for _name, _obj in list(globals().items()):
+        if not _name.isupper() or _name in ("NOCOLL_RERUN", "TOEDOM_RELOC", "DESIGN_GRID", "DESIGN_SWEEP",
+                                            "_GRID_ALIAS", "WAVE_GRID", "WAVE_SENS_RUNS"):
+            continue
+        if isinstance(_obj, dict) and _base in _obj and _alias not in _obj:
+            _obj[_alias] = _obj[_base]
+        elif isinstance(_obj, tuple) and _base in _obj and _alias not in _obj:
+            globals()[_name] = _obj + (_alias,)
+        elif isinstance(_obj, set) and _base in _obj:
+            _obj.add(_alias)
+# The wave search on the 0.085 storms, groin off (2026-11-23, Hannah: the best wave combination, for review): Hs
+# 3.5-5.0 x asymmetry 0.6-0.7 x high-angle 0.5/0.6, period 7.5 s (no effect in the sweep). WAVE_SEARCH:
+# (hs, asym, high) -> variant; cells already run reuse those runs. Figures in data/wave-climate/slope-0p085/4-search/
+WAVE_SEARCH = {}
+for _h in (3.5, 4.0, 4.5, 5.0):
+    for _a in (0.6, 0.65, 0.7):
+        for _f in (0.5, 0.6):
+            if _f == 0.5 and (_h, _a) in WAVE_GRID:
+                WAVE_SEARCH[(_h, _a, _f)] = WAVE_GRID[(_h, _a)]
+                continue
+            if _f == 0.5 and _a == 0.7 and _h == 3.0:
+                continue
+            _alias = (f"{WAVE_SENS_BASE[0.085]}_hs{str(_h).replace('.', 'p')}_asym{str(_a).replace('.', 'p')}"
+                      f"_high{str(_f).replace('.', 'p')}")
+            _register_like(_alias, _B85)
+            WAVE_OVERRIDES[_alias] = {"HS": _h, "WAVE_ASYMMETRY": _a, "WAVE_ANGLE_HIGH_FRACTION": _f}
+            WAVE_SEARCH[(_h, _a, _f)] = _alias
+# The wave search checked with the collision module on (2026-11-23, Hannah): the two leading designs (Lower both rows
+# and Face retreat, equal rows, their current Cs) on the 0.085 storms, groin off, NC-12 relocated + 2001 ridge, at the
+# current waves and at any WAVE_SEARCH combination (the top three are run). WAVE_SEARCH_DESIGNS:
+# (design key, (hs, asym, high) or None for the current waves) -> variant
+WAVE_SEARCH_DESIGNS = {}
+for _key in ("lowerboth_equal", "faceretreat_equal"):
+    _base = f"{DESIGN_GRID[_key]}_reloc_ridge_b0p085"
+    _alias = f"{_base}_nogroin"
+    _register_like(_alias, _base)
+    WAVE_SEARCH_DESIGNS[(_key, None)] = _alias
+    for (_h, _a, _f) in WAVE_SEARCH:
+        _alias = (f"{_base}_nogroin_hs{str(_h).replace('.', 'p')}_asym{str(_a).replace('.', 'p')}"
+                  f"_high{str(_f).replace('.', 'p')}")
+        _register_like(_alias, _base)
+        WAVE_OVERRIDES[_alias] = {"HS": _h, "WAVE_ASYMMETRY": _a, "WAVE_ANGLE_HIGH_FRACTION": _f}
+        WAVE_SEARCH_DESIGNS[(_key, (_h, _a, _f))] = _alias
+# The wide wave sweep on the 0.085 storms, groin off (2026-11-23, Hannah: make sure no better combination is
+# missed): every combination of Hs 3.5-5.0, period 7.5-10.5 s, asymmetry 0.55-0.65 and high-angle 0.5-0.6, no
+# collision module, NC-12 relocated + 2001 ridge. WAVE_WIDE: (hs, period, asym, high) -> variant; combinations
+# already run (WAVE_SEARCH, WAVE_GRID, WAVE_SENS) reuse those runs. Scored on GIS 9-84. In
+# data/wave-climate/slope-0p085/5-wide/
+WAVE_WIDE = {}
+_existing = {(h, 7.5, a, f): v for (h, a, f), v in WAVE_SEARCH.items()}
+_existing.update({(h, 7.5, a, 0.5): v for (h, a), v in WAVE_GRID.items()})
+_existing.update({(3.0, p, 0.6, 0.5): v for (ax, p), v in WAVE_SENS_RUNS.items() if ax == "WAVE_PERIOD_S"})
+
+
+def _tok(x):
+    return str(x).replace(".", "p")
+
+
+for _h in (3.5, 4.0, 4.5, 5.0):
+    for _p in (7.5, 8.5, 9.5, 10.5):
+        for _a in (0.55, 0.6, 0.65):
+            for _f in (0.5, 0.55, 0.6):
+                _k = (_h, _p, _a, _f)
+                if _k in _existing:
+                    WAVE_WIDE[_k] = _existing[_k]
+                    continue
+                _alias = f"{WAVE_SENS_BASE[0.085]}_w_hs{_tok(_h)}_tp{_tok(_p)}_asym{_tok(_a)}_high{_tok(_f)}"
+                _register_like(_alias, _B85)
+                WAVE_OVERRIDES[_alias] = {"HS": _h, "WAVE_PERIOD_S": _p, "WAVE_ASYMMETRY": _a,
+                                          "WAVE_ANGLE_HIGH_FRACTION": _f}
+                WAVE_WIDE[_k] = _alias
+# The 1999 dune shift recorded as shoreline retreat (2026-11-24, Hannah, for Laura's question): as _reloc_shift14 (GIS
+# 9-14 dune line moved landward by the road's displacement after the 1999 storms, rebuilt at the 2004 crest), but the
+# shoreline and shoreface move landward with it instead of the moved width becoming beach (dune_shift as_retreat)
+SHIFT_AS_RETREAT = {"cal_step2_growth_noscrape_vdefault_reloc_shift14_retreat"}
+for _alias in SHIFT_AS_RETREAT:
+    _base = "cal_step2_growth_noscrape_vdefault_reloc_shift14"
+    for _name, _obj in list(globals().items()):
+        if not _name.isupper() or _name in ("SHIFT_AS_RETREAT", "DESIGN_GRID", "DESIGN_SWEEP", "_GRID_ALIAS"):
+            continue
+        if isinstance(_obj, dict) and _base in _obj and _alias not in _obj:
+            _obj[_alias] = _obj[_base]
+        elif isinstance(_obj, tuple) and _base in _obj and _alias not in _obj:
+            globals()[_name] = _obj + (_alias,)
+        elif isinstance(_obj, set) and _base in _obj:
+            _obj.add(_alias)
+# The shift recorded as retreat on every collision design (2026-11-24, Hannah): <design run>_reloc_shift14_retreat,
+# each design's own settings and Cs, 0.06 storms, groin on
+RETREAT_DESIGNS = {}
+for _key, _run in DESIGN_GRID.items():
+    if _key.startswith("nocollision"):
+        continue
+    _alias = f"{_run}_reloc_shift14_retreat"
+    RETREAT_DESIGNS[_key] = _alias
+    for _name, _obj in list(globals().items()):
+        if not _name.isupper() or _name in ("RETREAT_DESIGNS", "SHIFT_AS_RETREAT", "DUNE_SHIFT", "RELOCATION_1999",
+                                            "SHIFT_DESIGNS", "DESIGN_GRID", "DESIGN_SWEEP", "_GRID_ALIAS",
+                                            "TOEDOM_RELOC", "NOCOLL_RERUN"):
+            continue
+        if isinstance(_obj, dict) and _run in _obj and _alias not in _obj:
+            _obj[_alias] = _obj[_run]
+        elif isinstance(_obj, tuple) and _run in _obj and _alias not in _obj:
+            globals()[_name] = _obj + (_alias,)
+        elif isinstance(_obj, set) and _run in _obj:
+            _obj.add(_alias)
+    RELOCATION_1999[_alias] = _run
+    DUNE_SHIFT[_alias] = DUNE_SHIFT["cal_step2_growth_noscrape_vdefault_reloc_shift14"]
+    SHIFT_AS_RETREAT.add(_alias)
 # -----------------------------------------------------------------------------
 
 
@@ -1284,11 +1497,14 @@ def flatten_and_ridge(c, ridge, flatten=True):
     cls.update = update
 
 
-def dune_shift(c, gis_list, after_year=SHIFT_AFTER_YEAR, to_old_setback=False):
+def dune_shift(c, gis_list, after_year=SHIFT_AFTER_YEAR, to_old_setback=False, as_retreat=False):
     """DUNE_SHIFT: patch the model's yearly update to move the GIS dune lines landward after `after_year` and bank the
     removed width as beach, released to native dune migration once the shoreline has eroded it. N rows: the road's
     displacement / 10 m, or, with to_old_setback, as many as put the road back at its setback behind the dune after
-    the 1998 update (before the relocation). On the class (pickles)."""
+    the 1998 update (before the relocation). as_retreat (2026-11-24): record the shift as shoreline retreat instead
+    of banking it as beach: the shoreline and shoreface toe move landward by the removed rows (the back-barrier stays
+    where it is, x_b = x_s + interior width), the beach width and dune migration are left alone, and BRIE is told the
+    new positions. On the class (pickles)."""
     from site_layer.hatteras_site_config import HATTERAS_DOMAINS, HATTERAS_ROAD_EVENTS
     disp = next(e for e in HATTERAS_ROAD_EVENTS if getattr(e, "year", None) == SHIFT_AFTER_YEAR).displacement_m
     cls = type(c)
@@ -1330,6 +1546,17 @@ def dune_shift(c, gis_list, after_year=SHIFT_AFTER_YEAR, to_old_setback=False):
                 b.DomainTS[t] = b._InteriorDomain
                 setback = r._road_setback
                 r._road_setback = setback - n * 10
+                if as_retreat:
+                    x_s0 = b.x_s
+                    b.x_s = b.x_s + n
+                    b.x_s_TS[-1] = b.x_s
+                    b.x_t = b.x_t + n
+                    b.x_t_TS[-1] = b.x_t
+                    print("\n" + f"EXPERIMENT dune shift as retreat {year} GIS {g}: {n} interior rows removed, shoreline "
+                          f"and shoreface toe {n * 10} m landward (x_s {x_s0 * 10:.1f} -> {b.x_s * 10:.1f} m), dune crest "
+                          f"{old_crest:.2f} -> {SHIFT_CREST_M_NAVD88[g]:.2f} m NAVD88, road setback {setback:g} -> "
+                          f"{r._road_setback:g} m", flush=True)
+                    continue
                 w0 = float(r._beach_width[i])
                 set_width(self, pad, i, w0 + n * 10)
                 r._beach_width_threshold = w0
@@ -1340,6 +1567,11 @@ def dune_shift(c, gis_list, after_year=SHIFT_AFTER_YEAR, to_old_setback=False):
                       f"{gone_dune:.0f} m3/m old dune deleted), dune crest {old_crest:.2f} -> "
                       f"{SHIFT_CREST_M_NAVD88[g]:.2f} m NAVD88, road setback {setback:g} -> {r._road_setback:g} m, "
                       f"beach {w0:g} -> {w0 + n * 10:g} m", flush=True)
+            if as_retreat and self._alongshore_transport_module:
+                b3 = self.barrier3d
+                self._brie_coupler.update_brie_for_human_modifications(
+                    [x.x_t_TS[-1] for x in b3], [x.x_s_TS[-1] for x in b3], [x.x_b_TS[-1] for x in b3],
+                    [x.h_b_TS[-1] for x in b3], [x.s_sf_TS[-1] for x in b3])
         for pad, (g, w0) in list(banked.items()):
             if year <= after_year:
                 continue
@@ -1355,6 +1587,20 @@ def dune_shift(c, gis_list, after_year=SHIFT_AFTER_YEAR, to_old_setback=False):
                       f"migration resumed", flush=True)
 
     cls.update = update
+
+
+def _buxton_steps(c, variant):
+    """The prescribed Buxton steps (flattening, ridge, dune-line shift), for the No collision and the collision-module
+    builds alike (2026-11-24: the module build returned before these, so module runs never had them)."""
+    if variant in BUXTON_FLATTEN:
+        flatten_and_ridge(c, BUXTON_FLATTEN[variant])
+    if variant in RIDGE_ONLY:
+        flatten_and_ridge(c, True, flatten=False)
+    if variant in DUNE_SHIFT:
+        dune_shift(c, DUNE_SHIFT[variant], as_retreat=variant in SHIFT_AS_RETREAT)
+    if variant in FLAT_SHIFT:
+        flatten_and_ridge(c, False)
+        dune_shift(c, FLAT_SHIFT[variant], after_year=FLAT_SHIFT_AFTER_YEAR, to_old_setback=True)
 
 
 def _launch(variant):
@@ -1598,6 +1844,7 @@ def _launch(variant):
             village_filter(c)
             village_migrate(c)
             managers.update({g: dom.gis_to_pad(g) for g in on}, cascade=c)
+            _buxton_steps(c, variant)   # 2026-11-24: missing here before, so module runs never had these steps
             print(f"\nEXPERIMENT collision: dune_collision_module on GIS {on[0]}-{on[-1]}, Cs {cs:.1e}"
                   + (f", beach W0 {w0:g} m" if w0 else ""), flush=True)
             return c
@@ -1609,15 +1856,7 @@ def _launch(variant):
         rodanthe_40(c, dom)
         win8_road(c, dom)
         maxmed_back(c, dom)
-        if variant in BUXTON_FLATTEN:
-            flatten_and_ridge(c, BUXTON_FLATTEN[variant])
-        if variant in RIDGE_ONLY:
-            flatten_and_ridge(c, True, flatten=False)
-        if variant in DUNE_SHIFT:
-            dune_shift(c, DUNE_SHIFT[variant])
-        if variant in FLAT_SHIFT:
-            flatten_and_ridge(c, False)
-            dune_shift(c, FLAT_SHIFT[variant], after_year=FLAT_SHIFT_AFTER_YEAR, to_old_setback=True)
+        _buxton_steps(c, variant)
         if rule is None:
             return c
         cls = type(c)
@@ -1776,6 +2015,10 @@ def launch(variant):
         env["HAT_RELOCATIONS"] = "1"
     if variant in SLOPE_0P085:
         env["HAT_STORM_FILE"] = str(STORMS_0P085)
+    for _k, _v in WAVE_OVERRIDES.get(variant, {}).items():
+        env[f"HAT_{_k}"] = str(_v)
+    if variant in NO_GROIN:
+        env["HAT_GROIN_ENABLED"] = "0"
     if variant in WIN8_START:
         env["HAT_TOPO_VERSION_1996_START"] = WIN8_VERSION
     t0 = time.time()
