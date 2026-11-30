@@ -174,6 +174,35 @@ def process_domain_file(
                     dune_loc_array[i,col] = dune_loc
                     dune_elev = prof[dune_loc]
                     dune_elev_array[i,col] = dune_elev
+            elif dunes_method == "berm":
+                # after locating the first cell above the berm, decide the other dune cell
+                # if the cell behind it is higher, use that as the second cell
+                dune_elev = float(np.max(window))
+                matches = np.where(prof == dune_elev)[0]  # index of first cell above berm
+                if matches.size == 0:
+                    continue
+                dune_loc = int(matches[0])
+                # if the cell behind the first is higher, use that as the second dune cell
+                if prof[dune_loc+1] > prof[dune_loc]:
+                    dune_loc_array[i, 0] = dune_loc
+                    dune_elev_array[i, 0] = dune_elev  # the cell closest to the water will be the one right above the berm
+                    for n in range(1, dune_rows):  # the remaining dune cells will be chosen as the indices AFTER
+                        col = n
+                        dune_loc += 1  # next row
+                        dune_loc_array[i, col] = dune_loc
+                        dune_elev = prof[dune_loc]
+                        dune_elev_array[i, col] = dune_elev
+                # otherwise, use the cell in front of it
+                else:
+                    dune_loc_array[i, -1] = dune_loc
+                    dune_elev_array[i, -1] = dune_elev  # the cell farthest from the water will be the one right above the berm
+                    # get the other indices and their elevations
+                    for n in range(2, dune_rows+1):
+                        col = dune_rows-n
+                        dune_loc -= 1  # previous row
+                        dune_loc_array[i,col] = dune_loc
+                        dune_elev = prof[dune_loc]
+                        dune_elev_array[i,col] = dune_elev
 
             # if we are applying manual edits to non-constant interior cells, update them now so the interior cells are
             # chosen correctly
@@ -294,7 +323,7 @@ def process_domain_file(
 plt.rcParams["font.size"] = 14
 
 # --- PATHS --------------------------------------------------------------
-version = "2dunerows_v5"  # save version to append to folder name
+version = "2dunerows_v6"  # save version to append to folder name
 year = 2014
 # lexi update 11/16/2026: copied and renamed the 2004_domainscopy_GIS_shrubs_npys folder
 # for consistency with other years
@@ -502,7 +531,8 @@ for name in names:
         # corresponds to a lower row value (negative shift)
         manual_dunes_ind = []
         manual_dunes_shift = []
-        multi_dunes_method = "auto"
+        # multi_dunes_method = "auto"  # v5
+        multi_dunes_method = "berm"  # v6
         # if "_3" in name:
         #     # multi_dunes_method = "mode-2"
         #     # manual_dunes_ind = np.arange(35,50,1)
