@@ -7,6 +7,7 @@
 import os, copy
 from pathlib import Path
 import numpy as np
+from execnet import multi
 from matplotlib import pyplot as plt
 from scipy import stats
 import pickle
@@ -291,8 +292,8 @@ def process_domain_file(
 plt.rcParams["font.size"] = 14
 
 # --- PATHS --------------------------------------------------------------
-version = "2dunerows_v4"  # save version to append to folder name
-year = 2020
+version = "2dunerows_final"  # save version to append to folder name
+year = 2004
 # lexi update 11/16/2026: copied and renamed the 2004_domainscopy_GIS_shrubs_npys folder
 # for consistency with other years
 LOAD_PATH = r"C:\Users\agfig\model\final_domains\{0}_final_GIS_npys".format(year)
@@ -320,7 +321,7 @@ dune_row_start = 0
     # only based on the single highest cells in window (equivalent to setting dune rows to 1, then finding the rows with the most dunes)
 # "mode-2" - (v2) finding the most common rows based on all dune rows (do not use if use_constant_interior is False)
 n_dunes_rows = 2
-multi_dunes_method = "mode-2"
+# multi_dunes_method = "mode-2"
 
 # -------------------------------------------------
 # dictionaries for dune locations and interior locations
@@ -344,10 +345,10 @@ names = sorted(
     )
 print(f"[info] Found {len(names)} domain file(s) in {load_dir}")
 
-# names = ["domain_6.npy", "domain_17.npy", "domain_22.npy", "domain_23.npy", "domain_24.npy", "domain_25.npy"]  # 2004, v4
+# names = ["domain_4.npy", "domain_6.npy", "domain_12.npy", "domain_14.npy", "domain_17.npy", "domain_20.npy", "domain_22.npy", "domain_23.npy", "domain_24.npy", "domain_25.npy"]  # 2004, v4
 # names = ["domain_3.npy", "domain_6.npy", "domain_8.npy", "domain_12.npy", "domain_13.npy", "domain_14.npy", "domain_18.npy", "domain_20.npy", "domain_21.npy", "domain_22.npy", "domain_23.npy", "domain_24.npy"]  # 2014, v4
 # names = ["domain_20.npy",]  # 2014 v5
-names = ["domain_3.npy", "domain_14.npy", "domain_18.npy", "domain_20.npy", "domain_21.npy", "domain_22.npy", "domain_23.npy", "domain_24.npy", "domain_25.npy"]  # 2020, v4
+# names = ["domain_3.npy", "domain_14.npy", "domain_18.npy", "domain_20.npy", "domain_21.npy", "domain_22.npy", "domain_23.npy", "domain_24.npy", "domain_25.npy"]  # 2020, v4
 
 
 # --------------------------- METHODS FOR BREAKING UP THE DUNES AND INTERIOR ------------------------------
@@ -469,6 +470,9 @@ for name in names:
             manual_dunes_shift[39] = 0
             manual_dunes_shift[46] = 0
             manual_dunes_shift[47] = -2
+        else:
+            manual_dunes_ind = []
+            manual_dunes_shift = []
 
     # ----- 2014 ---------------------------------------------------------------------------------------------
     elif year == 2014:
@@ -575,6 +579,9 @@ for name in names:
             multi_dunes_method = "auto"
             manual_dunes_ind = np.array([8, 9, 10, 11, 19, 20, 21, 22, 25, 26, 35])
             manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+        else:
+            manual_dunes_ind = []
+            manual_dunes_shift = []
 
 
     # ----- 2004 ---------------------------------------------------------------------------------------------
@@ -664,22 +671,47 @@ for name in names:
             BEACH_START_THR_M = 0.5
             set_dune_row_start = False
             dune_row_start = 0
-        # manual edits
+        # manual edits and method for selecting second row
         # shifts are in reference to the row index values, so shifting "up" a row based on the figure
         # corresponds to a lower row value (negative shift)
-        if "_6" in name:
+        if "_4" in name:
+            multi_dunes_method = "auto"
+            manual_dunes_ind = np.array([ 0, 1, 3, 14, 16,17, 19,20,21])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])  # we want to shift by 1, so this works
+        elif "_6" in name:
             multi_dunes_method = "mode-2"
             manual_dunes_ind = np.arange(21,50,1)
             manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])  # we want to shift by 1, so this works
-        elif "_17" in name:
-            multi_dunes_method = "mode-2"
-            manual_dunes_ind = np.arange(25,50,1)
+        elif "_12" in name:
+            multi_dunes_method = "auto"
+            manual_dunes_ind = np.array([8,9,10,19,27])
             manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])  # we want to shift by 1, so this works
+        elif "_14" in name:
+            multi_dunes_method = "auto"
+            manual_dunes_ind = np.array([3,5,6,18,19,20,21,22,30,31])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+        elif "_17" in name:
+            # multi_dunes_method = "mode-2"
+            # manual_dunes_ind = np.arange(25,50,1)
+            # manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])  # we want to shift by 1, so this works
+            multi_dunes_method = "auto"
+            manual_dunes_ind = np.arange(0,50, 1)
+            manual_dunes_shift = np.zeros([len(manual_dunes_ind), n_dunes_rows])
+            # shift cells 10-18, 35-39 down 1
+            manual_dunes_shift[10:19, :] = 1
+            # manual_dunes_shift[35:40, :] = 1
+            # shift cells 40,42,43,44 up 1
+            manual_dunes_shift[40] = -2
+            manual_dunes_shift[42:45, :] = -1
+        elif "_20" in name:
+            multi_dunes_method = "mode-2"
+            manual_dunes_ind = np.arange(40,50,1)
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
         elif "_22" in name:
             multi_dunes_method = "mode-2"
-            manual_dunes_ind = np.array([0, 5, 12, 13, 18, 19, 20, 21, 46])
+            manual_dunes_ind = np.array([0, 5, 12, 13, 18, 46])
             manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
-            manual_dunes_shift[2:4,:] = 2
+            manual_dunes_shift[2:4, :] = 2
         elif "_23" in name:
             multi_dunes_method = "mode-2"
             manual_dunes_ind = np.array([20, 24, 30])
@@ -698,8 +730,22 @@ for name in names:
             manual_dunes_shift[5,:] = -1
         elif "_25" in name:
             multi_dunes_method = "mode-2"
-            manual_dunes_ind = np.array([17, 37])
+            manual_dunes_ind = np.array([0, 1, 17, 35, 37, 44, 45])
             manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+            manual_dunes_shift[0] = 2
+        else:
+            manual_dunes_ind = []
+            manual_dunes_shift = []
+            # v2
+            if "_5" in name or "_7" in name or "_13" in name or "_19" in name:
+                multi_dunes_method = "mode-2"
+            # v3
+            elif "_9" in name:
+                multi_dunes_method = "mode-1"
+            # v1 - domains 3, 8, 10, 11, 12?, 14?, 15, 18?, 21
+            else:
+                multi_dunes_method = "auto"
+
 
 
     # create the domains
