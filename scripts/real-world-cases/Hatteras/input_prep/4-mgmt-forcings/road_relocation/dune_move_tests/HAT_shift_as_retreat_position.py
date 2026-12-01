@@ -1,7 +1,7 @@
 """
 Position change if the 1999 dune shift were recorded as shoreline retreat (2026-11-24, for Laura's questions).
 
-    python scripts/real-world-cases/Hatteras/dune-collision/4-hindcast/3-on-vs-off/HAT_shift_as_retreat_position.py
+    python scripts/real-world-cases/Hatteras/input_prep/4-mgmt-forcings/road_relocation/dune_move_tests/HAT_shift_as_retreat_position.py
 
 The run cal_step2_growth_noscrape_vdefault_reloc_shift14 moved the dune line at GIS 9-14 landward by the road's 1999
 displacement and kept the shoreline in place (the moved width became beach). Recording the shift as shoreline retreat
@@ -19,7 +19,8 @@ Contact: hahenry@unc.edu
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+_HAT_DIR = next(p for p in Path(__file__).resolve().parents if (p / "hatteras_paths.py").exists())
+sys.path.insert(0, str(_HAT_DIR / "dune-collision" / "4-hindcast" / "3-on-vs-off"))  # collision helpers
 
 import numpy as np
 import HAT_wave_climate_sensitivity as WC

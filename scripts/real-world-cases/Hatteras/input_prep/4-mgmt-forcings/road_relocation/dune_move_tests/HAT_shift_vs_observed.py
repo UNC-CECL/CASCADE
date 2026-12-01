@@ -1,7 +1,7 @@
 """
 Why the 1999 dune shift cannot be booked as shoreline retreat (2026-11-24, for Laura's questions).
 
-    python scripts/real-world-cases/Hatteras/dune-collision/4-hindcast/3-on-vs-off/HAT_shift_vs_observed.py
+    python scripts/real-world-cases/Hatteras/input_prep/4-mgmt-forcings/road_relocation/dune_move_tests/HAT_shift_vs_observed.py
 
 Per relocated domain (GIS 9-14): the landward move of NC-12 in 1999 (HATTERAS_ROAD_EVENTS), which is the step the
 shoreline would take if the dune shift were recorded as shoreline retreat, against CoastSat's observed shoreline

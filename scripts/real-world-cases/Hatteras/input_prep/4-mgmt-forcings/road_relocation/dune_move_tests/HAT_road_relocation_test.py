@@ -4,7 +4,7 @@ landward, in place by March 2000 (NCDOT 2015); the site config's RelocationEvent
 measured 20-80 m (road_relocation_1978_2008.csv, rounded to whole cells). The runs leave it off. Does moving the road
 change the modelled dunes?
 
-    python scripts/real-world-cases/Hatteras/dune-collision/4-hindcast/3-on-vs-off/HAT_road_relocation_test.py
+    python scripts/real-world-cases/Hatteras/input_prep/4-mgmt-forcings/road_relocation/dune_move_tests/HAT_road_relocation_test.py
 
 Runs (HAT_dune_collision.py, 1996-2009): cal_step2_growth_noscrape (module off), cal_toeberm_cs1 and cal_toeberm_cs2
 (module on, toe at the berm), each with and without the relocation (the _reloc variants, HAT_RELOCATIONS=1); nothing
@@ -31,8 +31,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-_HERE = Path(__file__).resolve()
-sys.path.insert(0, str(_HERE.parent))
+_HAT_DIR = next(p for p in Path(__file__).resolve().parents if (p / "hatteras_paths.py").exists())
+sys.path.insert(0, str(_HAT_DIR / "dune-collision" / "4-hindcast" / "3-on-vs-off"))  # collision helpers
 import HAT_collision_on_off_position as P  # noqa: E402
 import HAT_collision_row_mode_sweep as R  # noqa: E402
 

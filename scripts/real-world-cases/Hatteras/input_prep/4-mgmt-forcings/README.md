@@ -7,7 +7,7 @@ as inputs the runner reads.
 beach_nourishment.py                 when and where the beach was nourished (figures)
 road_elevation/HAT_road_elevation.py the per-domain road elevation, one set for both starts
 road_offset/                         the road setback per domain: produce, audit, figures, compare (own README)
-road_relocation/                     how far the road moved between vintages (own README)
+road_relocation/                     how far the road moved between vintages (own README); dune_move_tests/ = 1999 Buxton dune options
 village_dune_cap/HAT_village_dune_cap.py  the village dune cap per village, from the lidar (a measurement; the runner reads one value)
 road_dune_rebuild/HAT_road_dune_rebuild.py  where the road manager may rebuild dunes: three gates (20 m, 150 m, 650 ft from the shoreline) against the lidar rebuilds (a measurement; the runner reads one value)
 road_dune_rebuild/NCDOT_road_dune_criteria.txt  what NCDOT's documents say about dune management (230 ft buffer, 25 ft dune offset; the 650 ft is a monitoring warning sign, not a maintenance rule)

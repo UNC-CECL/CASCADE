@@ -40,6 +40,7 @@ DROP_GIS = (10, 11, 12)                    # the lidar's 1998-99 drop: about -1.
 
 def drop_1999(v):
     """Domain-median crest change over the 1999 storm year (after 1998 -> after 1999) at DROP_GIS, m."""
+    sys.path.insert(0, str(_HERE.parents[3] / "input_prep" / "4-mgmt-forcings" / "road_relocation" / "dune_move_tests"))
     import HAT_road_relocation_test as T
     _, c, d = T._load(v)
     out = {}

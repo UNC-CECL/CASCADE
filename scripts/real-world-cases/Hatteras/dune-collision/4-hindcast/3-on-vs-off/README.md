@@ -10,13 +10,17 @@ testing-log section, script) is that folder's `README.md`. Each script names its
 | `2-model-steps/` | `HAT_collision_model_steps.py`, `HAT_collision_toe_cs_figures.py` |
 | `3-collision-design/` (one folder per design since 2026-11-13: `<erosion>/<start>/`, `0-all-designs/`, `_tests/`; names, folders, colours and runs in `collision_designs.py`) | `HAT_collision_on_off_position.py designs` (each design alone + all overlaid), `HAT_be_hotspot_zones.py` and `behot` / `behotsimple` (each design's `hotspot-erosion/`), `HAT_collision_row_mode_sweep.py`, `HAT_dune_rows_test.py`, `HAT_overwash_compare.py`, `HAT_collision_on_off_position.py maxmed / maxmedlat / win8` (`_tests/`) |
 | `4-cs-and-toes/` | `HAT_collision_cs_sweep.py` |
-| `5-road/` (`road-rule/`, `road-relocation-1999/`, `bulldoze-fix/`) | `HAT_road_rule_*.py`, `HAT_road_relocation_test.py` |
+| `5-road/` (`road-rule/`, `road-relocation-1999/`, `bulldoze-fix/`) | `HAT_road_rule_*.py`; `HAT_road_relocation_test.py` moved to `input_prep/4-mgmt-forcings/road_relocation/dune_move_tests/` (2026-12-01) |
 | `6-missed-drops/` (`1-zones/`) | `HAT_be_hotspot_zones.py zones`, `HAT_collision_on_off_position.py zonesonoff / zonescrest` |
 | `7-storm-examples/` | `HAT_collision_buxton_dennis.py`, `HAT_collision_isabel.py` |
 | `8-other-forcings/` | `HAT_collision_on_off_position.py` (other modes) |
 | `_superseded/` | Automorph-toe, before-road-fix and beach-factor figures; no script writes them any more (`HAT_collision_toe_cs_figures.py` still names the old all-toes and domain-toes figures there) |
 
 What was tested and found, with the figure names: `../TESTING_2026-11-09_to_11.md`.
+
+The 1999 Buxton road relocation and dune move tests (collision module off; log sections 23 and 28) moved on 2026-12-01 to
+`input_prep/4-mgmt-forcings/road_relocation/dune_move_tests/`. `HAT_shift_retreat_designs.py` (the shift on every
+collision design) stays here. Their figures stay where they were on D:.
 
 Presentation figures for the original design (2026-11-12, log section 20), `HAT_collision_on_off_position.py`:
 `zonesonoff` and `zonescrest` (position change, and with the crest offset heatmaps, each with a `_nozones` twin, in

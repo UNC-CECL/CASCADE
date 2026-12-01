@@ -1,7 +1,7 @@
 """
 Three ways to represent the 1999 dune move with the NC-12 relocation (2026-11-24, for Laura).
 
-    python scripts/real-world-cases/Hatteras/dune-collision/4-hindcast/3-on-vs-off/HAT_dune_move_tests.py
+    python scripts/real-world-cases/Hatteras/input_prep/4-mgmt-forcings/road_relocation/dune_move_tests/HAT_dune_move_tests.py
 
 (1) road relocated only, dunes left in place; (2) the GIS 9-14 dune line shifted landward by the road's displacement
 after the 1999 storms and recorded as shoreline retreat; (3) the old GIS 10-12 dunes lowered to their post-Dennis 1999
@@ -18,7 +18,8 @@ Contact: hahenry@unc.edu
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+_HAT_DIR = next(p for p in Path(__file__).resolve().parents if (p / "hatteras_paths.py").exists())
+sys.path.insert(0, str(_HAT_DIR / "dune-collision" / "4-hindcast" / "3-on-vs-off"))  # collision helpers
 
 import numpy as np
 import HAT_wave_climate_sensitivity as WC

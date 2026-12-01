@@ -609,3 +609,8 @@ disagree with it. White halo so it reads on any backdrop.
 ```
 
 </details>
+
+## dune_move_tests/
+
+The 1999 Buxton relocation dune options (road only / shift as retreat / lowered + ridge), moved from the collision
+folder 2026-12-01. See `dune_move_tests/README.md`.
