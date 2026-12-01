@@ -29,7 +29,7 @@ answer, so they sit beside the extractor whose output they read.
 | 4 | `HAT_hole_aerial_chips.py` | `aerial_1996_conflicts/sheet_*.png`, `aerial_review.csv` |
 | 5 | `HAT_hole_aerial_picker.py` | fills `aerial_review.csv`, interactively |
 | 6 | `HAT_test_hole_pond_or_dropout.py` again | re-decides with the review folded in |
-| 7 | `HAT_bridge_dropouts.py` | a NEW dune-topo version with the cleared cells filled |
+| 7 | `HAT_bridge_dropouts.py` | a NEW 1-dune-topo version with the cleared cells filled |
 
 **None of this is currently live.** Steps 3-7 have not been run against the
 `v1` any run now loads, and step 7 has not been run at all since 2026-08-27.
@@ -50,7 +50,7 @@ review and looked like the review had not saved.
 ## Everything lands in one place
 
 ```
-data/hatteras_init/1-barrier3d-domains/<product>/dune-topo/<version>/nodata-audit/
+data/hatteras_init/1-barrier3d-domains/<product>/1-dune-topo/<version>/nodata-audit/
 ```
 
 `audit_dir()` in each script is the only place that name is spelled. Nothing
@@ -176,7 +176,7 @@ original 99, at the same npy cells, and the 18 are profiles where the
 unsurveyed run ends in *measured water* with land somewhere further back. They
 are a looser count of "land hidden behind", not new holes. That agrees with the
 neighbour test below, which found them to be unsurveyed cells inside surveyed
-water. The dune-topo `v2` gives the same 99 and the same 18.
+water. The 1-dune-topo `v2` gives the same 99 and the same 18.
 
 16 of the 18 sit in domains 9-90, so the first pass's "none of which carries a
 road" exit line does not transfer on location and had to be re-established on
@@ -339,13 +339,13 @@ applies to `v2` as is.
 
 ### HAT_bridge_dropouts.py
 
-Fill the unsurveyed cells that three references agreed are survey dropouts, as a new dune-topo version.
+Fill the unsurveyed cells that three references agreed are survey dropouts, as a new 1-dune-topo version.
 
 From the script's original header:
 
 ```text
 Fill the unsurveyed cells that three references agreed are survey dropouts, and
-write the result as a NEW dune-topo version.
+write the result as a NEW 1-dune-topo version.
 
 WHAT IT CHANGES, AND WHAT IT REFUSES TO CHANGE
 Only the cells that HAT_test_hole_pond_or_dropout.py cleared as DROPOUT. Each
@@ -390,7 +390,7 @@ hat_topo_version.resolve_version puts the EXTRACTOR'S `VERSION` literal ABOVE
 the CURRENT file. Writing CURRENT alone is silently ineffective. So this script
 writes both, and says so:
 
-    dune-topo/CURRENT                        -> v2
+    1-dune-topo/CURRENT                        -> v2
     HAT_dune_topo_extractor.py  VERSION      -> "v2"
 
 THE CLOBBER RISK, STATED PLAINLY
@@ -399,13 +399,13 @@ these arrays with a fresh, UNBRIDGED extraction. That is recoverable in one
 command - this script reads v1 and rebuilds v2 - but it is silent, so
 BRIDGE_MANIFEST.txt in the run folder says it too.
 
-INPUT   dune-topo/<src>/topography, dunes
-        dune-topo/<src>/nodata-audit/hole_verdicts.csv
-        dune-topo/<src>/nodata-audit/bracketed_hole_cells.csv
+INPUT   1-dune-topo/<src>/topography, dunes
+        1-dune-topo/<src>/nodata-audit/hole_verdicts.csv
+        1-dune-topo/<src>/nodata-audit/bracketed_hole_cells.csv
 
-OUTPUT  dune-topo/<dst>/topography/domain_<N>_{topography,nodata,bridged}.npy
-        dune-topo/<dst>/dunes/domain_<N>_dune.npy      (copied unchanged)
-        dune-topo/<dst>/BRIDGE_MANIFEST.txt
+OUTPUT  1-dune-topo/<dst>/topography/domain_<N>_{topography,nodata,bridged}.npy
+        1-dune-topo/<dst>/dunes/domain_<N>_dune.npy      (copied unchanged)
+        1-dune-topo/<dst>/BRIDGE_MANIFEST.txt
 ```
 
 Notes that were in the code:
@@ -532,11 +532,11 @@ Frames overlap. The one chosen for a hole is the one giving the cleanest chip -
 these are scanned frames with a black surround baked into the raster, so bounds
 margin is not a guide. See pick_frame.
 
-INPUT   dune-topo/<version>/hole_verdicts.csv          which holes conflict
-        dune-topo/<version>/bracketed_hole_cells.csv   the cells to outline
+INPUT   1-dune-topo/<version>/hole_verdicts.csv          which holes conflict
+        1-dune-topo/<version>/bracketed_hole_cells.csv   the cells to outline
         D:\research\UNC\ch1_hatteras\gis_sources\aerial_imagery\1996\usgs_henderson\frames\*.tif
 
-OUTPUT  dune-topo/<version>/figures/aerial_1996_conflicts/
+OUTPUT  1-dune-topo/<version>/figures/aerial_1996_conflicts/
             sheet_D<a>-<b>.png        contact sheets, 12 chips each
             aerial_review.csv         one row per hole, blank verdict column
 ```
@@ -665,11 +665,11 @@ interactive loop. So chips are rendered once into figures/aerial_1996_conflicts
 reads those. Delete the folder to force a rebuild. The PNGs are covered by
 .gitignore's *.png rule, like every other figure here.
 
-INPUT   dune-topo/<version>/hole_verdicts.csv
-        dune-topo/<version>/bracketed_hole_cells.csv
+INPUT   1-dune-topo/<version>/hole_verdicts.csv
+        1-dune-topo/<version>/bracketed_hole_cells.csv
         the 1996 frames, via HAT_hole_aerial_chips
 
-OUTPUT  dune-topo/<version>/figures/aerial_1996_conflicts/aerial_review.csv
+OUTPUT  1-dune-topo/<version>/figures/aerial_1996_conflicts/aerial_review.csv
             the aerial_verdict column, filled in
 ```
 
@@ -878,14 +878,14 @@ Panel (b) counts both per domain, so nothing is missed at 45 km: a single
 unsurveyed cell is a third of a pixel wide in panel (a) and can be invisible
 there while still being a real bar below.
 
-INPUT   <product>/dune-topo/<version>/topography/domain_<N>_topography.npy  dam
-        <product>/dune-topo/<version>/topography/domain_<N>_nodata.npy     bool
-        <product>/dune-topo/<version>/dunes/domain_<N>_dune.npy            dam
+INPUT   <product>/1-dune-topo/<version>/topography/domain_<N>_topography.npy  dam
+        <product>/1-dune-topo/<version>/topography/domain_<N>_nodata.npy     bool
+        <product>/1-dune-topo/<version>/dunes/domain_<N>_dune.npy            dam
         2-brie-offset/<year>/Island_Dune_Offsets_*.csv            m
 
         Product and version resolve through scripts/site_layer/hat_topo_version.py.
 
-OUTPUT  <product>/dune-topo/<version>/HAT_dune_topo_island_nodata_<version>_<year>_padded.png
+OUTPUT  <product>/1-dune-topo/<version>/HAT_dune_topo_island_nodata_<version>_<year>_padded.png
         Written beside the elevation plan view it is meant to be compared with.
 ```
 
@@ -1028,14 +1028,14 @@ No dune cell in this product is unsurveyed: all 4500 carry a measured height.
 That is checked at run time, not assumed, and the count is printed.
 
 INPUT   <product>/npy-arrays/domain_<N>.npy                    m NAVD88
-        <product>/dune-topo/<version>/topography/domain_<N>_topography.npy   dam
-        <product>/dune-topo/<version>/topography/domain_<N>_nodata.npy      bool
-        <product>/dune-topo/<version>/dunes/domain_<N>_dune.npy             dam
+        <product>/1-dune-topo/<version>/topography/domain_<N>_topography.npy   dam
+        <product>/1-dune-topo/<version>/topography/domain_<N>_nodata.npy      bool
+        <product>/1-dune-topo/<version>/dunes/domain_<N>_dune.npy             dam
 
         Product and version resolve through scripts/site_layer/hat_topo_version.py.
         Do not hardcode either.
 
-OUTPUT  <product>/dune-topo/<version>/figures/HAT_topo_retained_<version>.png
+OUTPUT  <product>/1-dune-topo/<version>/figures/HAT_topo_retained_<version>.png
 ```
 
 Notes that were in the code:
@@ -1164,12 +1164,12 @@ current behaviour. The DEM changes only where there is affirmative evidence it
 is wrong. The cost of that choice is that the island stays too narrow wherever
 the test cannot resolve a hole - a known, stated, one-directional bias.
 
-INPUT   dune-topo/<version>/bracketed_hole_cells.csv   from HAT_plot_island_nodata
+INPUT   1-dune-topo/<version>/bracketed_hole_cells.csv   from HAT_plot_island_nodata
         <product>/npy-arrays/domain_<N>.npy            raw nodata, for shape
         D:\research\UNC\ch1_hatteras\gis_sources\elevation\dem\2014\noaa_2014_NCFMP_*\*.tif
 
-OUTPUT  dune-topo/<version>/hole_verdicts.csv          per hole, both votes
-        dune-topo/<version>/dropout_mask/domain_<N>.npy  bool, cleared cells only
+OUTPUT  1-dune-topo/<version>/hole_verdicts.csv          per hole, both votes
+        1-dune-topo/<version>/dropout_mask/domain_<N>.npy  bool, cleared cells only
 ```
 
 Notes that were in the code:

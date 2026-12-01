@@ -205,7 +205,7 @@ WIDTH_FROM_START = ("nocape_dynw_sw",)
 # Cs per variant, the hindcast's 1.24e-4 otherwise: 2.5e-4 the best island crest fit of the 1996-2009 sweep on
 # start-profile toes (HAT_dune_collision.py cal_g16_nocape_ts250)
 CS = {"nocape_toestart_cs250": 2.5e-4, "nocape_rd198_rl02": 1.64e-4, "nocape_rd198_cs145": 1.45e-4}
-TOE_SURVEYS = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / "2009-start" / "dune-toes"
+TOE_SURVEYS = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / "2009-start" / "3-dune-toes"
                / "survey_dune_toes.csv")
 TOE_MIN_M_NAVD88, TOE_BELOW_CREST_M, MHW_M_NAVD88 = 1.0, 0.5, 0.36   # as HAT_dune_toes.py and the hindcast setup
 # (name, first GIS, last GIS), as the calibration's zones

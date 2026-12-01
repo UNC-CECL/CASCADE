@@ -10,7 +10,7 @@ same years (PAIRS in HAT_dune_toes_vs_dunelines.py: 1997, 2004 and 2009 on the 1
 2020 lidar on the 2009 start), each cell's window is mapped to eastings through the start's straightened frame and
 the line's crossing of the cell's profile is tested against it: inside the window (within HALF_CELL_M of its
 edges), seaward of it or landward of it. The same for the start's fixed window and, where it exists, the
-follow-the-dune trial (survey-crests/trial-follow/). Geometry only: no lidar is read.
+follow-the-dune trial (2-survey-crests/_trials/trial-follow/). Geometry only: no lidar is read.
 
 Writes, in the workspace's dune-collision/1-observations/6-toes-vs-dunelines/supporting/:
 crest_windows_vs_dunelines.csv (per survey, cell and window) and crest_windows_vs_dunelines_summary.csv (per survey,
@@ -42,7 +42,7 @@ HOTSPOTS = (("hot GIS 9-13", 9, 13), ("hot GIS 22-25", 22, 25), ("hot GIS 51-55"
 
 
 def shifts(start, folder=""):
-    p = S.tv.product_dir(start) / "survey-crests" / folder / S.SHIFTS_FILE
+    p = S.tv.product_dir(start) / "2-survey-crests" / folder / S.SHIFTS_FILE
     if not p.exists():
         return None
     t = pd.read_csv(p)
@@ -58,7 +58,7 @@ def main():
         clips = S.product(prod).gapfill_1m
         grids = {g: S.clip_grid(clips / f"clip_domain_{g}_filled.tif") for g in T.GIS}
         line = V.duneline(vintage, grids[1][2].to_wkt())
-        modes = {"fixed": None, "retreat": shifts(start), "follow": shifts(start, "trial-follow")}
+        modes = {"fixed": None, "retreat": shifts(start), "follow": shifts(start, "_trials/trial-follow")}
         for g in T.GIS:
             shear, c0, i0, i1 = S.frame(start, g, windows)
             xx, yy = V.frame_coords(grids[g], shear, c0)

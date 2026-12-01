@@ -76,7 +76,7 @@ def main():
 
     title, module, variant, start = PERIOD
     run = R.read(module, variant)
-    beach = (pd.read_csv(tv.product_dir(start) / "dune-toes" / "dune_toe_cells.csv")
+    beach = (pd.read_csv(tv.product_dir(start) / "3-dune-toes" / "dune_toe_cells.csv")
              .groupby("gis").beach_to_crest_m.median())
     dom, land, step, n0, e_mid = geometry()
     x0, _, x1, _ = dom.total_bounds

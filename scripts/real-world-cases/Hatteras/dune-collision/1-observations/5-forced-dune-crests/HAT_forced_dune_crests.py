@@ -8,7 +8,7 @@ Does the missed erosion north of Buxton come from dunes that never came down aft
 
 Barrier3D lowers a dune cell only when Rhigh overtops it, so Dennis (Rhigh 3.65 m NAVD88) leaves the
 5-7 m modelled dunes at GIS 8-12 standing, while the 1999 post-Dennis lidar has them at 1.7-4.7 m.
-This overwrites the modelled crests with lidar survey crests (survey-crests/survey_dune_crests.csv) in
+This overwrites the modelled crests with lidar survey crests (2-survey-crests/survey_dune_crests.csv) in
 the survey's model state, in-process only, then lets the unchanged hindcast carry on to 2009: the 1998
 survey (pre-Dennis) into 1 Jan 1999, the 1999 survey (post-Dennis, before Floyd) into 1 Jan 2000.
 Each cell's two dune rows are scaled together so the higher one equals the survey crest; cells
@@ -62,7 +62,7 @@ FIG_DIR = PROJECT_ROOT / "dune-collision" / "1-observations" / "5-forced-dune-cr
 TABLE_DIR = FIG_DIR / "supporting"
 HINDCAST = _HAT_DIR / "hatteras_ms" / "HAT_hindcast.py"
 SURVEY_CRESTS = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / "1996-start"
-                 / "survey-crests" / "survey_dune_crests.csv")
+                 / "2-survey-crests" / "survey_dune_crests.csv")
 
 START, END, PRESET, SCENARIO = 1996, 2009, "edgeBE", "full_management"
 # Survey -> updates run before it is forced: the survey's model_state
@@ -445,7 +445,7 @@ def crests():
     record_caption(out, (
         f"Dune crest elevation (m NAVD88) per GIS domain, {CREST_GIS[0]}-{CREST_GIS[-1]}: the control "
         f"run's annual state (1 Jan; line the median over the domain's 50 cells, band the 25th-75th "
-        f"percentile) and each lidar survey's crests on the same cells (survey-crests/survey_dune_crests.csv; "
+        f"percentile) and each lidar survey's crests on the same cells (2-survey-crests/survey_dune_crests.csv; "
         f"dot the median, bar the 25th-75th percentile), at the middle of the months flown. Dotted: "
         f"Bonnie, Dennis and Isabel. 2001 is unclassified lidar, so buildings or vegetation can raise "
         f"its crests. Run {rd.name}, experiment {TAG}."))

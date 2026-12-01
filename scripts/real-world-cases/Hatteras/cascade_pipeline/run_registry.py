@@ -731,7 +731,7 @@ def scan_runs(raw_runs, current_versions=None):
 
     Args:
         raw_runs: The output/raw_runs root.
-        current_versions: {topo_product: CURRENT dune-topo version}, for the
+        current_versions: {topo_product: CURRENT 1-dune-topo version}, for the
             status column. None asks hat_topo_version.
 
     Returns:

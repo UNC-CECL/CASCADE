@@ -55,7 +55,7 @@ AUDIT_SUBDIR = "nodata-audit"
 # -----------------------------------------------------------------------------
 
 
-# <product>/dune-topo/<version>/nodata-audit/, created on demand
+# <product>/1-dune-topo/<version>/nodata-audit/, created on demand
 def audit_dir(topo_dir):
     d = topo_dir.parent / AUDIT_SUBDIR
     d.mkdir(parents=True, exist_ok=True)

@@ -40,7 +40,7 @@ from site_layer.hat_figure_style import C, INK_MUTED, apply_style, caption, figs
 # --- CONFIG ------------------------------------------------------------------
 GIS = 12
 HINDCAST = E._HAT_DIR / "hatteras_ms" / "HAT_hindcast.py"
-TOES = E.WORKSPACE / "data" / "hatteras_init" / "1-barrier3d-domains" / "1996-start" / "dune-toes" / "dune_toe_cells.csv"
+TOES = E.WORKSPACE / "data" / "hatteras_init" / "1-barrier3d-domains" / "1996-start" / "3-dune-toes" / "dune_toe_cells.csv"
 DATA = E.workspace_twin(E._HERE.parent) / "data"
 RUN_TAG = "2026-11-03-module-explained"
 FIRST_YEAR = 1996               # Barrier3D time t is calendar year FIRST_YEAR + t

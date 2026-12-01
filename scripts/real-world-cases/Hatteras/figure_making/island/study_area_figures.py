@@ -1579,7 +1579,7 @@ def fig_domain_schematic(gis=EXAMPLE_GIS):
 
     out = save(fig, fig_path("domain_schematic"), vector=True, dpi=300)
     record_caption(out[0],
-        f"How one domain is built (GIS {gis}, {TOPO_PRODUCT} dune-topo {ver}). (a) The cross-section the "
+        f"How one domain is built (GIS {gis}, {TOPO_PRODUCT} 1-dune-topo {ver}). (a) The cross-section the "
         "coupled model carries, ocean at the left, elevations in m above MHW: the BRIE shoreface of slope "
         f"D/L = {prm['DShoreface']:.1f} m / {prm['LShoreface']:.0f} m (only its top is drawn), the berm at "
         f"BermEl = {prm['BermEl']:.1f} m NAVD88 ({berm:.2f} m MHW), two dune rows carrying the extracted "

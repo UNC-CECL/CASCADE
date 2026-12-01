@@ -46,7 +46,7 @@ ROADS = DATA / "4-mgmt-forcing"
 PERIODS = {
     1996: dict(
         first_year=1997, last_year=2009,                       # the storm years
-        topography=DOMAINS / "1996-start" / "dune-topo" / "v3",
+        topography=DOMAINS / "1996-start" / "1-dune-topo" / "v3",
         island_offset=OFFSETS / "1996" / "shoreline" / "v4" / "Island_Shoreline_Offsets_1996_PADDED_120.csv",
         storms=STORMS / "1997_2009" / "1997_2009_storms_v3_240.npy",
         road_setback=ROADS / "road_offset" / "dunestart_offset" / "derived" / "1996" / "RoadSetback_1996_dunestart.csv",
@@ -55,7 +55,7 @@ PERIODS = {
     ),
     2009: dict(
         first_year=2010, last_year=2025,
-        topography=DOMAINS / "2009-start" / "dune-topo" / "v1",
+        topography=DOMAINS / "2009-start" / "1-dune-topo" / "v1",
         island_offset=OFFSETS / "2009" / "shoreline" / "v4" / "Island_Shoreline_Offsets_2009_PADDED_120.csv",
         storms=STORMS / "2010_2025" / "2010_2025_storms_v3_240.npy",
         road_setback=ROADS / "road_offset" / "dunestart_offset" / "derived" / "2009" / "RoadSetback_2009_dunestart.csv",

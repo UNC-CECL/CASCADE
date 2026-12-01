@@ -6,7 +6,7 @@ Which dune growth rate, down to none, best follows the surveyed dunes through 19
 
 Stage 1: rmin-rmax 0 (no growth), 0.01-0.03, 0.03-0.07, 0.05-0.15, 0.10-0.20 x
 Dmaxel 5.0 / 5.5 m NAVD88, plus the control (5.5 m, 0.55-0.95), 1996-2009 only.
-Each run is scored against the nine calibration surveys (1996-start/survey-crests:
+Each run is scored against the nine calibration surveys (1996-start/2-survey-crests:
 the 1997-2005 lidar grids and the 2009 lidar, on the 1996 dune windows), each at
 the model state its flight dates point to.
 

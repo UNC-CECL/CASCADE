@@ -104,7 +104,7 @@ def compare():
         clips = S.product(prod).gapfill_1m
         grids = {g: S.clip_grid(clips / f"clip_domain_{g}_filled.tif") for g in T.GIS}
         line = duneline(vintage, grids[1][2].to_wkt())
-        status = pd.read_csv(S.tv.product_dir(start) / "survey-crests" / "survey_dune_crests.csv")
+        status = pd.read_csv(S.tv.product_dir(start) / "2-survey-crests" / "survey_dune_crests.csv")
         status = status[status.survey.astype(str) == str(year)].set_index(["gis", "cell"]).status
         try:
             unit = "m" if kind == "mosaic" else S.unit_of(srcs, start, grids)[0]

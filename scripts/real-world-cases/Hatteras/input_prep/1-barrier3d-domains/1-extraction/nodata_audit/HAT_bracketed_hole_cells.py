@@ -3,7 +3,7 @@ The unsurveyed holes that stop FindWidths with measured land on both sides, cell
 
     python scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/HAT_bracketed_hole_cells.py
 
-Reads a dune-topo version's topography and nodata arrays, its picks and the
+Reads a 1-dune-topo version's topography and nodata arrays, its picks and the
 product's npy-arrays; writes bracketed_hole_cells.csv (interior row, npy cell,
 UTM centre per hole cell) to the version's nodata-audit/. Refuses if the saved
 arrays are not a plain extraction. Details: scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/README.md.
@@ -57,7 +57,7 @@ OUT_NAME = "bracketed_hole_cells.csv"
 # -----------------------------------------------------------------------------
 
 
-# <product>/dune-topo/<version>/nodata-audit/, created on demand
+# <product>/1-dune-topo/<version>/nodata-audit/, created on demand
 def audit_dir(topo_dir):
     d = topo_dir.parent / AUDIT_SUBDIR
     d.mkdir(parents=True, exist_ok=True)

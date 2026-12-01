@@ -22,7 +22,7 @@ largely cancels; volume is less affected by smoothing than a crest). Per GIS dom
 the cells both have. Scored over GIS 6-90, surveys after 1996, without Buxton's rebuilt-dune cells (GIS 9-14 in
 2004, 2005, 2009), as the crest scores are.
 
-"lidar" writes data/hatteras_init/1-barrier3d-domains/1996-start/survey-crests/survey_dune_volumes.csv;
+"lidar" writes data/hatteras_init/1-barrier3d-domains/1996-start/2-survey-crests/survey_dune_volumes.csv;
 "score" writes 3-collision-design/0-all-designs/supporting/three_tests_1996_2009.csv and prints the scorecard.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
@@ -66,7 +66,7 @@ def lidar():
         f"HAT_dune_search_windows_{tv.topo_dirs(START)[2]}.json").read_text(encoding="utf-8"))
     frames = {g: S.frame(START, g, windows) for g in range(1, 91)}
     grids = {g: S.clip_grid(S.product(prod).gapfill_1m / f"clip_domain_{g}_filled.tif") for g in range(1, 91)}
-    crest = pd.read_csv(tv.product_dir(START) / "survey-crests" / "survey_dune_crests.csv",
+    crest = pd.read_csv(tv.product_dir(START) / "2-survey-crests" / "survey_dune_crests.csv",
                         usecols=["survey", "gis", "cell", "status"])
     spike = set(map(tuple, crest[crest.status == "spike"][["survey", "gis", "cell"]].to_numpy()))
     berm = X.BERM_ELEV_NAVD_M - X.MHW_M                                  # m MHW
@@ -104,7 +104,7 @@ def lidar():
                 s.close()
         print(f"{year}: volume in {sum(np.isfinite(r['volume_m3_per_m']) for r in rows if r['survey'] == year)} cells",
               flush=True)
-    out = tv.product_dir(START) / "survey-crests" / VOLUMES
+    out = tv.product_dir(START) / "2-survey-crests" / VOLUMES
     pd.DataFrame(rows).round(2).to_csv(out, index=False)
     print(out)
 
@@ -129,8 +129,8 @@ def score():
     import collision_designs as CD
     from HAT_collision_on_off_position import REBUILT_HATCH as RB
     from site_layer import hat_topo_version as tv
-    lv = pd.read_csv(tv.product_dir(START) / "survey-crests" / VOLUMES)
-    st = pd.read_csv(tv.product_dir(START) / "survey-crests" / "survey_dune_crests.csv",
+    lv = pd.read_csv(tv.product_dir(START) / "2-survey-crests" / VOLUMES)
+    st = pd.read_csv(tv.product_dir(START) / "2-survey-crests" / "survey_dune_crests.csv",
                      usecols=["survey", "model_state"]).drop_duplicates("survey")
     state = {int(r.survey): pd.Timestamp(r.model_state).year for r in st.itertuples()}
     base = lv[lv.survey == min(state)].set_index(["gis", "cell"]).volume_m3_per_m
@@ -204,8 +204,8 @@ def halves():
     from site_layer import hat_topo_version as tv
     from cascade_pipeline.saved_runs import load_saved_cascade
     from site_layer.hatteras_site_config import HATTERAS_DOMAINS as DOM
-    lv = pd.read_csv(tv.product_dir(START) / "survey-crests" / VOLUMES).set_index(["survey", "gis", "cell"])
-    st = pd.read_csv(tv.product_dir(START) / "survey-crests" / "survey_dune_crests.csv",
+    lv = pd.read_csv(tv.product_dir(START) / "2-survey-crests" / VOLUMES).set_index(["survey", "gis", "cell"])
+    st = pd.read_csv(tv.product_dir(START) / "2-survey-crests" / "survey_dune_crests.csv",
                      usecols=["survey", "model_state"]).drop_duplicates("survey")
     end_state = pd.Timestamp(st[st.survey == 2009].model_state.iloc[0]).year
     obs = (lv.loc[2009][["seaward_half_m", "landward_half_m"]] - lv.loc[1996][["seaward_half_m", "landward_half_m"]])

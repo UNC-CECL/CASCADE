@@ -932,7 +932,7 @@ def setup_parameters(r):
 
     # Dune growth (Barrier3D logistic growth bounds). 0.01-0.03 since 2026-10-20, paired with
     # Dmax 10.5 m above the berm (Dmaxel 12.2 m, parameter file): on the 1996 start with the ALACE
-    # offset corrected (dune-topo v3) its mean, 0.02, reproduces the 2009 crest of the stable dunes
+    # offset corrected (1-dune-topo v3) its mean, 0.02, reproduces the 2009 crest of the stable dunes
     # (GIS 59-62, 20-22), and the range doubles the cell-to-cell spread of a fixed rate
     # (data/.../1996-start/dune-growth-rate/README.md); was 0.55-0.95
     # Per period since 2026-10-21 (Hannah): 2009-2025 takes 0.02-0.04, the rate that tracks the 2014-2019
@@ -1010,7 +1010,7 @@ def setup_parameters(r):
     r.DUNE_COLLISION_CS = r.RUN_CONFIG.dune_collision_cs
     r.DUNE_COLLISION_TOE_M = None
     if r.DUNE_COLLISION:
-        r.DUNE_TOE_FILE = product_dir(r.TOPO_PRODUCT) / "dune-toes" / "dune_toe_cells.csv"
+        r.DUNE_TOE_FILE = product_dir(r.TOPO_PRODUCT) / "3-dune-toes" / "dune_toe_cells.csv"
         if not r.DUNE_TOE_FILE.exists():
             raise FileNotFoundError(
                 f"dune collision is on but {r.DUNE_TOE_FILE} is missing: run "

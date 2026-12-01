@@ -261,7 +261,7 @@ never imports it, so importing it here creates no cycle.
 ```text
 renumber). What this script WRITES.
 Since 2026-09-04 it no longer decides what is
-READ: dune-topo/CURRENT outranks it in
+READ: 1-dune-topo/CURRENT outranks it in
 hat_topo_version.resolve_version. Do not point
 this at a version you did not mean to replace -
 a re-run overwrites its arrays.

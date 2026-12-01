@@ -61,7 +61,7 @@ def model_crests(start, variant):
 
 
 def surveys(start):
-    d = tv.product_dir(PERIODS[start][0]) / "survey-crests"
+    d = tv.product_dir(PERIODS[start][0]) / "2-survey-crests"
     t = pd.read_csv(d / "survey_dune_crests.csv")
     t["crest"] = t.crest_m_navd88.where(t.status != "beach_landward_of_window", BERM_NAVD88)
     kinds = pd.read_csv(d / "survey_sources.csv").set_index("survey").kind if (d / "survey_sources.csv").exists() else {}

@@ -277,7 +277,7 @@ def fig_section(year, lo, hi, ctx):
         f"DEM clip of every domain (the {ctx['product']} topography before its resample to 10 m), drawn "
         f"where it was cut, nothing moved, in m above MHW ({ctx['mhw']:.2f} m NAVD88), with the same BRIE "
         f"step (purple). (c) What the model reads: each domain's Barrier3D grid ({ctx['product']}, "
-        f"dune-topo {ctx['dune_version']}) built on the BRIE shoreline as Barrier3D builds it, the fixed "
+        f"1-dune-topo {ctx['dune_version']}) built on the BRIE shoreline as Barrier3D builds it, the fixed "
         f"{beach_m} m initial beach at berm height (int(BermEl / beta) cells, the same for every domain), "
         f"then the two dune rows (dune height + berm) and the extracted 10 m interior, landward up. "
         f"Where the step runs along the beach in (a) and (b), the domains and the BRIE offset stand where "

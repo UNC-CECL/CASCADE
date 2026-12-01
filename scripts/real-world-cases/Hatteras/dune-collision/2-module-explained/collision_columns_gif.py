@@ -4,8 +4,8 @@ Storms on one dune cell as the model holds it: 10 m columns, the dune's two rows
     python collision_columns_gif.py [--gis 12] [--cell 25]
         ->  figures/collision_9_columns.gif   (and its last frame, collision_9_columns.png)
 
-The cell's own Barrier3D inputs at the 1996 start (dune-topo v3: the dune height above the berm, both dune rows
-alike as Barrier3D starts them, and the first 15 interior rows), its domain's one toe (dune-toes,
+The cell's own Barrier3D inputs at the 1996 start (1-dune-topo v3: the dune height above the berm, both dune rows
+alike as Barrier3D starts them, and the first 15 interior rows), its domain's one toe (3-dune-toes,
 dune_toe_cells.csv), the berm (1.7 m NAVD88), and two storms of the 1997-2009 storm series: Dennis (the largest of
 1999) and Isabel (the largest of 2003). Each storm goes through the module's own functions at the hindcast's
 settings (Larson alone, Cs 1.9e-5, a 20 m dune): collision_cells, larson_volume, lower_dunes. The module acts once
@@ -68,10 +68,10 @@ def dam(z):
 
 
 def inputs(gis, cell):
-    v = tv.product_dir(START) / "dune-topo" / "v3"
+    v = tv.product_dir(START) / "1-dune-topo" / "v3"
     dune = float(np.load(v / "dunes" / f"domain_{gis}_dune.npy")[cell]) * 10.0       # m above the berm
     topo = np.load(v / "topography" / f"domain_{gis}_topography.npy")[:INTERIOR_ROWS, cell] * 10.0 + MHW
-    toe = float(pd.read_csv(tv.product_dir(START) / "dune-toes" / "dune_toe_cells.csv")
+    toe = float(pd.read_csv(tv.product_dir(START) / "3-dune-toes" / "dune_toe_cells.csv")
                 .groupby("gis").toe_m_navd88.first()[gis])
     s = pd.read_csv(STORMS, parse_dates=["StartTime"]).assign(r_m=lambda d: d.Rhigh * 10.0 + MHW)
     storms = []

@@ -65,7 +65,7 @@ IMAGERY_LABELS = {1993: "2 Sep", 1995: "18 Oct", 1996: "14 Oct", 1997: "12 Oct",
 ROAD_C, BOUNDARY_C = "#AE017E", "0.45"           # NC-12 (magenta), the domain boundaries (grey)
 TERRAIN_RANGE = (-1.0, 9.0)                     # m NAVD88, the terrain colour scale (blue below about 0)
 DIFF_MAX = 3.0                                  # m, the change colour scale
-SOURCES = S.tv.product_dir(START) / "survey-crests" / "survey_sources.csv"
+SOURCES = S.tv.product_dir(START) / "2-survey-crests" / "survey_sources.csv"
 TRANSECTS = WORKSPACE / "data" / "hatteras_init" / "2-brie-offset" / "transects" / "transects_100m.geojson"
 ROADS = {"1978": S.tv.MGMT_ROOT / "road_offset" / "raw_offset" / "1978",
          "2008": S.tv.MGMT_ROOT / "road_offset" / "raw_offset" / "2008"}

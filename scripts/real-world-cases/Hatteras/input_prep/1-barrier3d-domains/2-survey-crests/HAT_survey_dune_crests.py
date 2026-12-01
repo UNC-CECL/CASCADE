@@ -39,7 +39,7 @@ start's own crest for the first) and after (the next survey) is blanked with
 status "spike"; the value it had stays in crest_raw_m_navd88. 179 cells on the
 1996 start, mostly 1996 and 1998, up to 60 m; none on the 2009 start.
 
-Writes data/hatteras_init/1-barrier3d-domains/<start>/survey-crests/:
+Writes data/hatteras_init/1-barrier3d-domains/<start>/2-survey-crests/:
 survey_dune_crests.csv (one row per survey, domain and 10 m cell),
 survey_coverage.csv (per survey and domain, with cells_spike) and
 survey_sources.csv (per survey).
@@ -150,7 +150,7 @@ SURVEY_VERTICAL_OFFSET_M = {"1996-start": {1996: -0.24, 1997: -0.34, 1999: -0.32
 # along with the dune, survey by survey. A cell whose crest in the moved window is not on a dune (WINDOW_FLAGS) keeps
 # the previous position for the next survey. The shifts go to SHIFTS_FILE beside the crests, and the toe pickers read
 # them (window_shifts), so every script picks in the same windows. Interim (the same day, superseded): the 2009
-# survey on the 1996 start read in the 2009 start's windows. Before both: survey-crests/fixed-windows-until-2026-11-03/
+# survey on the 1996 start read in the 2009 start's windows. Before both: 2-survey-crests/_trials/fixed-windows-until-2026-11-03/
 SHIFTS_FILE = "survey_window_shifts.csv"
 # Not a dune: the crest is on the moved window's landward edge (still climbing: a back dune, the road, a house pad),
 # or it stands less than NO_PEAK_M above the lowest ground within PEAK_CELLS landward of it (flat: back-barrier,
@@ -162,7 +162,7 @@ PEAK_CELLS = 3
 # session found the first version never followed: the edge flag kept every retreating dune at its old position)
 FOLLOW_MAX_M = 60
 # How the survey windows move (--windows; shoreline_retreat adopted 2026-11-03, Hannah, after a trial of all four
-# against the 2009 start's own picks: survey-crests/trial-*/ in each start): "shoreline" moves each domain's start window by how far the observed
+# against the 2009 start's own picks: 2-survey-crests/_trials/trial-*/ in each start): "shoreline" moves each domain's start window by how far the observed
 # shoreline moved since the start (CoastSat, the mean within SHORELINE_HALF_WINDOW_DAYS of the start and of each
 # survey's mid-flight date; the median over the domain's transects), because Barrier3D's dune row sits a set distance
 # behind its shoreline and moves with it, so that is where the model's dune is (2026-11-03, Hannah, in place of the
@@ -278,7 +278,7 @@ _SHIFTS = {}
 
 def window_shifts(start):
     if start not in _SHIFTS:
-        t = pd.read_csv(tv.product_dir(start) / "survey-crests" / SHIFTS_FILE).sort_values(["survey", "gis", "cell"])
+        t = pd.read_csv(tv.product_dir(start) / "2-survey-crests" / SHIFTS_FILE).sort_values(["survey", "gis", "cell"])
         _SHIFTS[start] = {(int(s), int(g)): d.shift_cells.to_numpy(int) for (s, g), d in t.groupby(["survey", "gis"])}
     return _SHIFTS[start]
 
@@ -459,7 +459,7 @@ def main():
     ap.add_argument("--start", choices=list(STARTS), default="2009-start")
     ap.add_argument("--windows", choices=WINDOW_MODES, default="shoreline_retreat")
     ap.add_argument("--trial", action="store_true",
-                    help="write to survey-crests/trial-<windows>/, leaving the tables the pipeline reads alone")
+                    help="write to 2-survey-crests/_trials/trial-<windows>/, leaving the tables the pipeline reads alone")
     args = ap.parse_args()
     start, mode = args.start, args.windows
     prod, surveys = STARTS[start]
@@ -571,9 +571,9 @@ def main():
         n = sum(r["cells_with_crest"] for r in cover if r["survey"] == year)
         print(f"{year}: crest in {n} of 4500 cells ({n / 45:.0f}%)", flush=True)
     t, cover = drop_spikes(pd.DataFrame(rows), pd.DataFrame(cover), start_crests)
-    out = tv.product_dir(start) / "survey-crests"
+    out = tv.product_dir(start) / "2-survey-crests"
     if args.trial:
-        out = out / f"trial-{mode}"
+        out = tv.survey_crests_trial_dir(start, f"trial-{mode}")
     out.mkdir(parents=True, exist_ok=True)
     t.round(3).to_csv(out / "survey_dune_crests.csv", index=False)
     cover.to_csv(out / "survey_coverage.csv", index=False)

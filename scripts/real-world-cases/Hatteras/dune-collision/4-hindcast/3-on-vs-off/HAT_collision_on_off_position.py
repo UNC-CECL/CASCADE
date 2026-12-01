@@ -317,7 +317,7 @@ def widths():
               f"(GIS {gis[d.argmin()]}) to {d.max():+.1f} m (GIS {gis[d.argmax()]})")
 
 
-# The starting dunes from the hand-picked windows (dune-topo v3) against the earlier fixed search, 8 cells landward of
+# The starting dunes from the hand-picked windows (1-dune-topo v3) against the earlier fixed search, 8 cells landward of
 # each profile's beach start (v3_win8, HAT_dune_topo_win8.py), module off and on at Cs 2e-6, toe at the berm (2026-11-11)
 def win8():
     runs = (("cal_step2_growth_noscrape", "Module off, hand-picked dune windows (v3)", "#7f7f7f", 1.8),
@@ -329,7 +329,7 @@ def win8():
         "Shoreline position change, starting dunes from hand-picked windows vs an 8-cell search, 1996–2009",
         "3-collision-design/_tests/3-dune-search-window/search_window_hand_vs_8cell_position_1996_2009.png",
         "growth 0.02-0.04, groin 0.16, the road fix, no road rule, Rodanthe 40%, with the starting dunes and interior "
-        "from the 1996-start DEM picked two ways: the highest cell in each domain's hand-picked window (dune-topo v3, "
+        "from the 1996-start DEM picked two ways: the highest cell in each domain's hand-picked window (1-dune-topo v3, "
         "the default; solid) or the highest cell within 8 cells (80 m) of each profile's beach start, the earlier "
         "Benton-parity search (v3_win8; dashed), with the road setback raised by how far seaward the 8-cell dune "
         "sits so NC-12 stays in place; the dune collision module off (grey) and on (toe at the berm, Cs 2e-6).")

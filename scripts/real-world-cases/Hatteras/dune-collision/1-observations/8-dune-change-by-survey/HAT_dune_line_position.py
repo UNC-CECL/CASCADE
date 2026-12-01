@@ -85,7 +85,7 @@ def measure():
         print(f"{year} done", flush=True)
     t = pd.DataFrame(rows)
     # the crest script's screen (spikes, unsurveyed cells)
-    sc = pd.read_csv(S.tv.product_dir(START) / "survey-crests" / "survey_dune_crests.csv")[["survey", "gis", "cell",
+    sc = pd.read_csv(S.tv.product_dir(START) / "2-survey-crests" / "survey_dune_crests.csv")[["survey", "gis", "cell",
                                                                                               "status"]]
     t = t.merge(sc, on=["survey", "gis", "cell"], how="left")
     (OUT / "supporting").mkdir(parents=True, exist_ok=True)

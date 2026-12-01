@@ -9,7 +9,7 @@ crest, the toe HAT_dune_toes.py picks (the point furthest below that line) and t
 uses for that cell (the median over the surveys, dune_toe_cells.csv). Shows the clean case (Rodanthe)
 beside the two ways one profile's pick goes wrong: a berm and runnel puts the toe in the runnel (cape,
 Avon-Salvo), and a near-straight face puts it high on the face (Buxton-Avon); the survey median and the
-screens correct both. Reads <start>/dune-toes/dune_toe_cells.csv (run HAT_dune_toes.py --start first).
+screens correct both. Reads <start>/3-dune-toes/dune_toe_cells.csv (run HAT_dune_toes.py --start first).
 Draws output/figures/3-model-inputs/1-domains/dune_toes/dune_toes_four_sites.png.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
@@ -56,7 +56,7 @@ def main():
     import matplotlib.pyplot as plt
     fs.apply_style()
 
-    cells = pd.read_csv(T.S.tv.product_dir(START) / "dune-toes" / "dune_toe_cells.csv").set_index(["gis", "cell"])
+    cells = pd.read_csv(T.S.tv.product_dir(START) / "3-dune-toes" / "dune_toe_cells.csv").set_index(["gis", "cell"])
     profiles = start_profiles()
     mhw = T.MHW_NAVD88_M
     fig, axs = plt.subplots(2, 2, figsize=(12, 8.4))

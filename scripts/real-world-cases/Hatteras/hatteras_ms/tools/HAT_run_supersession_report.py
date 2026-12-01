@@ -39,24 +39,24 @@ _b3dsys.path.insert(0, str(next(_q for _q in _B3DP(__file__).resolve().parents
 from site_layer import hat_topo_version as _b3d  # noqa: E402
 DOMAIN_ROOT = _b3d.DOMAIN_ROOT
 REPORT = workspace_twin(RAW_RUNS) / "SUPERSEDED_CANDIDATES.md"
-# An arm component that names a dune-topo version, e.g
+# An arm component that names a 1-dune-topo version, e.g
 _VERSION_TOKEN = re.compile(r"v\d+")
 # -----------------------------------------------------------------------------
 
 
-# The dune-topo version each product's CURRENT marker names
+# The 1-dune-topo version each product's CURRENT marker names
 def current_versions() -> dict:
     out = {}
     for product in sorted(p.name for p in DOMAIN_ROOT.iterdir() if p.is_dir()):
-        marker = DOMAIN_ROOT / product / "dune-topo" / "CURRENT"
+        marker = DOMAIN_ROOT / product / "1-dune-topo" / "CURRENT"
         if marker.is_file():
             out[product] = marker.read_text(encoding="utf-8").strip()
     return out
 
 
-# The dune-topo versions a product has on disk
+# The 1-dune-topo versions a product has on disk
 def versions_on_disk(product: str) -> list:
-    root = DOMAIN_ROOT / product / "dune-topo"
+    root = DOMAIN_ROOT / product / "1-dune-topo"
     if not root.is_dir():
         return []
     return sorted(p.name for p in root.iterdir() if p.is_dir() and p.name.startswith("v"))
@@ -174,7 +174,7 @@ def main() -> None:
     # 1. Stale topography
     w("## 1. Built on a topography that is no longer CURRENT")
     w("")
-    w("The dune-topo version each product now points at:")
+    w("The 1-dune-topo version each product now points at:")
     w("")
     w("| product | CURRENT | versions on disk |")
     w("|---|---|---|")

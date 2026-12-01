@@ -38,9 +38,9 @@ Ported from dune-collision/4-hindcast/1-calibration-1996-2009/HAT_dune_collision
 per-domain fill in _launch), where the 1996-start values were calibrated; this
 script reproduces that experiment's dune_toes.csv for the 1996 start.
 
-Reads <start>/survey-crests/survey_dune_crests.csv (step 2) for the spike
-status. Writes data/hatteras_init/1-barrier3d-domains/<start>/dune-toes/, beside
-dune-topo/ and dune-growth-rate/ (the other dune inputs; survey-crests/ is what
+Reads <start>/2-survey-crests/survey_dune_crests.csv (step 2) for the spike
+status. Writes data/hatteras_init/1-barrier3d-domains/<start>/3-dune-toes/, beside
+1-dune-topo/ and dune-growth-rate/ (the other dune inputs; 2-survey-crests/ is what
 the model's dunes are scored against, so the inputs are kept out of it):
 survey_dune_toes.csv (one row per survey, domain and cell) and
 dune_toe_cells.csv (one row per domain and cell: the values the runner uses).
@@ -205,7 +205,7 @@ def survey_toes(start):
     t["beach_width_m"] = np.where(t.toe_to_crest_m.notna(), t.beach_to_crest_m - t.toe_to_crest_m,
                                   np.where(t.beach_to_crest_m < MIN_BEACH_CELLS * 10, 0.0, np.nan))
     # The crest script's spike screen: its status beside each survey cell, and its crest as a check
-    sc = pd.read_csv(tv.product_dir(start) / "survey-crests" / "survey_dune_crests.csv")[["survey", "gis", "cell", "status", "crest_m_navd88"]]
+    sc = pd.read_csv(tv.product_dir(start) / "2-survey-crests" / "survey_dune_crests.csv")[["survey", "gis", "cell", "status", "crest_m_navd88"]]
     sc["survey"] = sc.survey.astype(str)
     t["survey"] = t.survey.astype(str)
     t = t.merge(sc.rename(columns={"crest_m_navd88": "crest_script_m_navd88"}),
@@ -236,7 +236,7 @@ def cell_table(t, start):
     out["surveys_with_toe"] = good.groupby(["gis", "cell"]).size().reindex(full).fillna(0).astype(int)
     # The toe the runner reads: the domain mean over the surveys nearest the start (TOE_DOMAIN_SURVEYS)
     src, years = TOE_DOMAIN_SURVEYS[start]
-    n = t if src == start else pd.read_csv(S.tv.product_dir(src) / "dune-toes" / "survey_dune_toes.csv")
+    n = t if src == start else pd.read_csv(S.tv.product_dir(src) / "3-dune-toes" / "survey_dune_toes.csv")
     n = n[(n.survey.astype(str).isin([str(y) for y in years])) & (n.status == "ok")]
     n = n[(n.toe_m_navd88 > TOE_MIN_M_NAVD88) & (n.toe_m_navd88 < n.crest_m_navd88 - TOE_BELOW_CREST_M)]
     dm = n.groupby("gis").toe_m_navd88.mean()
@@ -247,7 +247,7 @@ def cell_table(t, start):
     # factor, not of the width: the factor is 0 beyond the limit, so a mean width over it switches the module off on
     # a domain whose dune is half behind a narrow beach. beach_width_m is the width that gives that factor,
     # BEACH_WIDTH_LIMIT_M (1 - factor), what the module reads; the per-cell medians kept as beach_width_cell_median_m
-    nw = t if src == start else pd.read_csv(S.tv.product_dir(src) / "dune-toes" / "survey_dune_toes.csv")
+    nw = t if src == start else pd.read_csv(S.tv.product_dir(src) / "3-dune-toes" / "survey_dune_toes.csv")
     nw = nw[(nw.survey.astype(str).isin([str(y) for y in years])) & (nw.status == "ok")]
     bf = np.clip(1 - nw.beach_width_m / BEACH_WIDTH_LIMIT_M, 0, None).groupby(nw.gis).mean()
     out = out.rename(columns={"beach_width_m": "beach_width_cell_median_m"})
@@ -272,7 +272,7 @@ def _start_colours():
 def _tables():
     out = {}
     for start in sorted(S.STARTS, key=lambda s: int(s[:4])):     # calibration start first
-        d = S.tv.product_dir(start) / "dune-toes"
+        d = S.tv.product_dir(start) / "3-dune-toes"
         if (d / "dune_toe_cells.csv").exists():
             out[start] = (pd.read_csv(d / "survey_dune_toes.csv"), pd.read_csv(d / "dune_toe_cells.csv"))
     if not out:
@@ -310,7 +310,7 @@ def figures(beach_width_limit_m=25.0):
         dom = cells.groupby("gis")[["toe_m_navd88", "beach_width_m"]].first().reindex(GIS)
         n, years = _domain_toe_inputs(start)        # only for the years; the crest is over every ok cell
         src = TOE_DOMAIN_SURVEYS[start][0]
-        a = pd.read_csv(S.tv.product_dir(src) / "dune-toes" / "survey_dune_toes.csv")
+        a = pd.read_csv(S.tv.product_dir(src) / "3-dune-toes" / "survey_dune_toes.csv")
         a = a[(a.survey.astype(str).isin([str(y) for y in years])) & (a.status == "ok")]
         crest = a.groupby("gis").crest_m_navd88.mean().reindex(GIS)
         for ax, values in zip(axes, (dom.toe_m_navd88, crest - dom.toe_m_navd88, dom.beach_width_m)):
@@ -399,7 +399,7 @@ def figures(beach_width_limit_m=25.0):
 # spike screen ok, toe above TOE_MIN_M_NAVD88 and TOE_BELOW_CREST_M under the crest
 def _domain_toe_inputs(start):
     src, years = TOE_DOMAIN_SURVEYS[start]
-    n = pd.read_csv(S.tv.product_dir(src) / "dune-toes" / "survey_dune_toes.csv")
+    n = pd.read_csv(S.tv.product_dir(src) / "3-dune-toes" / "survey_dune_toes.csv")
     n = n[(n.survey.astype(str).isin([str(y) for y in years])) & (n.status == "ok")]
     return n[(n.toe_m_navd88 > TOE_MIN_M_NAVD88) & (n.toe_m_navd88 < n.crest_m_navd88 - TOE_BELOW_CREST_M)], years
 
@@ -466,7 +466,7 @@ def dune_toe_crest_figure(start="1996-start"):
     toe = cells.groupby("gis").toe_m_navd88.first().reindex(GIS)
     # The crest: the mean over every spike-screened cell of the same surveys (not only the cells with a toe)
     src, years = TOE_DOMAIN_SURVEYS[start]
-    n = pd.read_csv(S.tv.product_dir(src) / "dune-toes" / "survey_dune_toes.csv")
+    n = pd.read_csv(S.tv.product_dir(src) / "3-dune-toes" / "survey_dune_toes.csv")
     n = n[(n.survey.astype(str).isin([str(y) for y in years])) & (n.status == "ok")]
     crest = n.groupby("gis").crest_m_navd88.mean().reindex(GIS)
     height = crest - toe
@@ -752,7 +752,7 @@ def main():
         return
     if not args.start:
         ap.error("--start is required unless --figures")
-    out = S.tv.product_dir(args.start) / "dune-toes"
+    out = S.tv.product_dir(args.start) / "3-dune-toes"
     if args.cells:
         t = pd.read_csv(out / "survey_dune_toes.csv")
         t["survey"] = t.survey.astype(str)

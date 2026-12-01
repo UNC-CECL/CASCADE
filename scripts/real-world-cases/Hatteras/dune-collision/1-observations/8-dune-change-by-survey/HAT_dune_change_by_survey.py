@@ -69,7 +69,7 @@ AERIAL_ROAD_C = L.ROAD_C           # NC-12 on the photographs: the same magenta 
 AERIAL_ROAD_LW = 0.9               # as on the lidar and change maps
 PLAN_AERIAL_FIRST_YEAR = 1996     # the north-up aerial maps start with the lidar (1996)
 THICK = (1998, 1999, 2004)       # the profiles drawn thicker: before and after Dennis, and after Isabel
-CREST_TABLE = (WORKSPACE / "data" / "hatteras_init" / "1-barrier3d-domains" / "1996-start" / "survey-crests"
+CREST_TABLE = (WORKSPACE / "data" / "hatteras_init" / "1-barrier3d-domains" / "1996-start" / "2-survey-crests"
                / "survey_dune_crests.csv")
 DATUM_NOTE = ("every survey on the 2009 lidar's datum (the model's vertical offsets, then each survey's remaining "
               "difference from 2009 on NC-12 removed; supporting/datum_check.csv)")

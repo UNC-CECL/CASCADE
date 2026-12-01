@@ -100,7 +100,7 @@ TAG = "2026-10-26-dune-collision"
 EXP_DIR = PROJECT_ROOT / "output" / "raw_runs" / "dune-storm-response" / TAG
 START = "1996-start"
 SURVEY_CRESTS = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / START
-                 / "survey-crests" / "survey_dune_crests.csv")
+                 / "2-survey-crests" / "survey_dune_crests.csv")
 STORM_SUMMARY = (PROJECT_ROOT / "data" / "hatteras_init" / "3-env-forcings" / "3-storms" / "hindcast_storms"
                  / "1997_2009" / "1997_2009_storms_v3_240_summary.csv")
 MHW_NAVD88_M = 0.36
@@ -492,13 +492,13 @@ REPORT_GIS = range(5, 21)
 # otherwise each its base variant, module off and on at the berm toe (2026-11-11, test): does moving the road change
 # the dunes? Each alias joins every table its base is in
 RELOCATION_1999 = {f"{_b}_reloc": _b for _b in ("cal_step2_growth_noscrape", "cal_toeberm_cs1", "cal_toeberm_cs2")}
-# The starting dunes from the earlier fixed search, 8 cells landward of each profile's beach start (dune-topo v3_win8,
+# The starting dunes from the earlier fixed search, 8 cells landward of each profile's beach start (1-dune-topo v3_win8,
 # input_prep/1-barrier3d-domains/1-extraction/HAT_dune_topo_win8.py), otherwise each its base variant (2026-11-11,
 # test); the road setback grows by how far seaward the 8-cell dune sits, so NC-12 stays where it is
 WIN8_START = {f"{_b}_win8": _b for _b in ("cal_step2_growth_noscrape", "cal_toeberm_cs2")}
 WIN8_VERSION = "v3_win8"
-WIN8_COMPARE = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / "1996-start" / "dune-topo"
-                / WIN8_VERSION / "start_crest_compare.csv")
+WIN8_COMPARE = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / "1996-start" / "1-dune-topo"
+                / "variants" / WIN8_VERSION / "start_crest_compare.csv")
 # A distinct back dune row (2026-11-11, test): the front (seaward) row v3's window maximum, the back row the median of
 # the same window (input_prep/1-barrier3d-domains/1-extraction/HAT_dune_topo_maxmed.py), set in DuneDomain[0, :, 1]
 # after the build; with the module on, collision erodes the front row only. cal_toeberm_cs2_front: v3's equal rows,
@@ -507,8 +507,8 @@ MAXMED_START = {f"{_b}_maxmed": _b for _b in ("cal_step2_growth_noscrape", "cal_
 # ... and with lateral erosion (the face retreats through the front row, then the back), around its best Cs on v3
 MAXMED_START.update({f"cal_toeberm_lat_cs{_c}_maxmed": f"cal_toeberm_lat_cs{_c}" for _c in (3, 10, 20)})
 FRONT_ONLY = {"cal_toeberm_cs2_front": "cal_toeberm_cs2"}
-MAXMED_BACK_DIR = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / "1996-start" / "dune-topo"
-                   / "v3_maxmed" / "dunes_back")
+MAXMED_BACK_DIR = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / "1996-start" / "1-dune-topo"
+                   / "variants" / "v3_maxmed" / "dunes_back")
 for _alias, _base in {**RELOCATION_1999, **WIN8_START, **MAXMED_START, **FRONT_ONLY}.items():
     for _name, _obj in list(globals().items()):
         if not _name.isupper() or _name in ("RELOCATION_1999", "WIN8_START", "MAXMED_START", "FRONT_ONLY"):

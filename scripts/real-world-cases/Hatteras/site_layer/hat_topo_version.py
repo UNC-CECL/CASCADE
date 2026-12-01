@@ -522,11 +522,51 @@ def product_dir(product: str) -> Path:
     return DOMAIN_ROOT / product
 
 
+# Folder names inside a product, numbered as the scripts in input_prep/1-barrier3d-domains/ that write them
+# (renamed 2026-12-01 from dune-topo/, survey-crests/, dune-toes/). Spell them only here.
+DUNE_TOPO_SUB = "1-dune-topo"
+VARIANTS_SUB = "variants"          # test builds (v3_maxmed, v3_win8, first_above_berm), not versions to run by default
+SURVEY_CRESTS_SUB = "2-survey-crests"
+TRIALS_SUB = "_trials"             # superseded or trial survey-crest tables
+DUNE_TOES_SUB = "3-dune-toes"
+DUNE_GROWTH_SUB = "dune-growth-rate"   # written by hatteras_ms/experiments/dunes, not by a 1-barrier3d-domains step
+
+
 def dune_topo_root(product: str) -> Path:
-    return product_dir(product) / "dune-topo"
+    return product_dir(product) / DUNE_TOPO_SUB
 
 
-# The extraction half of a product; dune-topo/ sits beside it at the product root
+def dune_topo_variant_dir(product: str, name: str) -> Path:
+    """A test build of a product's dune topography: 1-dune-topo/variants/<name>."""
+    return dune_topo_root(product) / VARIANTS_SUB / name
+
+
+def version_dir(product: str, name: str) -> Path:
+    """The folder of a dune-topo version, a variant name found under variants/."""
+    root = dune_topo_root(product)
+    if not (root / name).is_dir() and (root / VARIANTS_SUB / name).is_dir():
+        return root / VARIANTS_SUB / name
+    return root / name
+
+
+def survey_crests_dir(product: str) -> Path:
+    return product_dir(product) / SURVEY_CRESTS_SUB
+
+
+def survey_crests_trial_dir(product: str, name: str) -> Path:
+    """A trial or superseded survey-crest set, e.g. "trial-follow": 2-survey-crests/_trials/<name>."""
+    return survey_crests_dir(product) / TRIALS_SUB / name
+
+
+def dune_toes_dir(product: str) -> Path:
+    return product_dir(product) / DUNE_TOES_SUB
+
+
+def dune_growth_dir(product: str) -> Path:
+    return product_dir(product) / DUNE_GROWTH_SUB
+
+
+# The extraction half of a product; 1-dune-topo/ sits beside it at the product root
 EXTRACTION_SUB = "1-extraction"
 
 
@@ -612,7 +652,7 @@ def domain_arrays(product: str | None = None,
 def versions(product: str) -> list[str]:
     root = dune_topo_root(product)
     return sorted(p.name for p in root.iterdir()
-                  if p.is_dir()) if root.is_dir() else []
+                  if p.is_dir() and p.name != VARIANTS_SUB) if root.is_dir() else []
 
 
 def env_override_name(product: str) -> str:
@@ -698,7 +738,7 @@ def topo_dirs(product: str | None = None,
     """
     product = canonical_product(product or DEFAULT_PRODUCT)
     name = resolve_version(product, override)
-    run = dune_topo_root(product) / name
+    run = version_dir(product, name)
     topo, dune = run / "topography", run / "dunes"
 
     if not topo.is_dir():
