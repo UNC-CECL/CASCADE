@@ -278,6 +278,10 @@ def rerender(run_dir: Path, args, cs_cache: dict) -> dict:
             shoreline_m, run, resolve(run_dir, "figure_net_change", run_name),
             wave_climate=run.wave_climate, flip_sign=FLIP_SIGN_MODEL) is not None:
         result["figures"] += 1
+        plot_net_change_comparison(   # the unsmoothed twin (2026-12-01)
+            shoreline_m, run, resolve(run_dir, "figure_net_change_raw", run_name),
+            wave_climate=run.wave_climate, flip_sign=FLIP_SIGN_MODEL, unsmoothed=True)
+        result["figures"] += 1
 
     if args.position_change:
         # End minus start, in metres: compute_change_rate over a span of 1.

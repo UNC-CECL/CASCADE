@@ -60,8 +60,16 @@ def smooth_model(position_m, domains=HATTERAS_DOMAINS, lowess_config=LOWESS_CONF
     return out
 
 
+# Each GIS domain's median of its transects (the unsmoothed figure's observed line), as (gis, value)
+def _domain_median(cs):
+    d = np.asarray(cs["transect_domains"])
+    y = np.asarray(cs["transect_rates"], dtype=float)
+    gis = np.unique(d[np.isfinite(y)])
+    return gis.astype(float), np.array([np.nanmedian(y[d == g]) for g in gis])
+
+
 # Triangles at the edge for everything beyond +/-Y_HALF; returns the caption clause naming it
-def _mark_offaxis(ax, smoothed, raw, cs_series, domains=HATTERAS_DOMAINS):
+def _mark_offaxis(ax, smoothed, raw, cs_series, domains=HATTERAS_DOMAINS, all_transects=False):
     D, model_c = domains, HATTERAS_ANNOTATIONS.model_color
     gis = np.arange(D.first_gis_id, D.last_gis_id + 1)
     real = slice(D.start_real_index, D.end_real_index)
@@ -77,6 +85,8 @@ def _mark_offaxis(ax, smoothed, raw, cs_series, domains=HATTERAS_DOMAINS):
             named.append(("CoastSat LOWESS", mark_offaxis(ax, win["gis_x"], win["smoothed"], Y_HALF,
                                                           color="#6BAED6")))
         south = cs["transect_domains"] <= LOWESS_CONFIG.skip_southern_domains
+        if all_transects:
+            south = np.ones_like(south, dtype=bool)
         y = np.asarray(cs["transect_rates"])[south]
         x = cs["transect_along_coast"][south] / D.domain_spacing_m + D.first_gis_id
         out = np.isfinite(y) & (np.abs(y) > Y_HALF)
@@ -91,7 +101,7 @@ def _mark_offaxis(ax, smoothed, raw, cs_series, domains=HATTERAS_DOMAINS):
 
 
 def plot_net_change_comparison(shoreline_m, run, save_path, wave_climate=None,
-                               flip_sign=True, show=False):
+                               flip_sign=True, show=False, unsmoothed=False):
     """Draw the figure for one run; returns the path, or None when the window has no target.
 
     Args:
@@ -100,6 +110,9 @@ def plot_net_change_comparison(shoreline_m, run, save_path, wave_climate=None,
         save_path: Where the PNG goes (run_layout kind "figure_net_change").
         wave_climate: The run's wave settings as one line, for the caption.
         flip_sign: The runner's FLIP_SIGN_MODEL (x_s grows landward).
+        unsmoothed: The reference twin (2026-12-01, Hannah): no LOWESS on either side; the model per domain,
+            CoastSat as each domain's median of its transects over GIS 1-90, every transect as a dot
+            (run_layout kind "figure_net_change_raw").
     """
     window = (int(run.start_year), int(run.end_year))
     if not has_target(*window):
@@ -112,6 +125,14 @@ def plot_net_change_comparison(shoreline_m, run, save_path, wave_climate=None,
         rate_col="net_change_m")
     cs_series = build_coastsat_series([dataset], active_period_start=window[0],
                                       lowess_config=LOWESS_CONFIG, domains=HATTERAS_DOMAINS)
+    obs_median = None
+    if unsmoothed:
+        # The LOWESS line and its shading are blanked (NaN draws nothing); the domain median goes on below
+        for cs in cs_series:
+            if cs["active"]:
+                obs_median = _domain_median(cs)
+            for win in cs["windows"]:
+                win["smoothed"] = np.full(np.size(win["smoothed"]), np.nan)
     position_m = compute_change_rate(shoreline_m, span_years=1, flip_sign=flip_sign)
     domains = HATTERAS_DOMAINS.for_total(np.size(position_m))     # the run's own buffers
 
@@ -119,20 +140,32 @@ def plot_net_change_comparison(shoreline_m, run, save_path, wave_climate=None,
     role = WINDOW_ROLE.get(window, "").replace(" (held out)", "")
     config = dataclasses.replace(
         DEFAULT_RATE_COMPARISON, quantity="position", publication_text=True,
-        show_features=True, plot_domain_means=False, raw_lrr_southern_only=True,   # no thin unsmoothed lines (2026-10-20)
+        show_features=True, plot_domain_means=False, raw_lrr_southern_only=not unsmoothed,   # no thin unsmoothed lines (2026-10-20)
         smoothing_marker=False,   # read as a village line; the caption says where the LOWESS starts
-        observed_label="CoastSat (7-domain LOWESS)", model_label="CASCADE (7-domain LOWESS)",
-        title=f"Modelled and observed shoreline position change, {window[0]}–{window[1]}",
+        observed_label=("CoastSat (domain median, unsmoothed)" if unsmoothed else "CoastSat (7-domain LOWESS)"),
+        model_label=("CASCADE (per domain, unsmoothed)" if unsmoothed else "CASCADE (7-domain LOWESS)"),
+        title=(f"Modelled and observed shoreline position change, {window[0]}–{window[1]}"
+               + (", unsmoothed" if unsmoothed else "")),
         ylim=(-Y_HALF, Y_HALF),
         subtitle=run_subtitle(window, run.run_name))
     save_path = Path(save_path)
     save_path.parent.mkdir(parents=True, exist_ok=True)
-    smoothed = smooth_model(position_m)
+    smoothed = np.asarray(position_m, dtype=float) if unsmoothed else smooth_model(position_m)
     fig, ax = plot_annotated_rate_comparison(
         smoothed, cs_series, run, estimator=None, domains=domains,
         annotations=HATTERAS_ANNOTATIONS, lowess_config=LOWESS_CONFIG, config=config,
         save_path=str(save_path), show=show, change_rate_raw=None)
-    offaxis = _mark_offaxis(ax, smoothed, position_m, cs_series, domains)
+    offaxis = _mark_offaxis(ax, smoothed, position_m, cs_series, domains, all_transects=unsmoothed)
+    if obs_median is not None:
+        # Drawn as the LOWESS line is (colour, width, shading), but over GIS 1-90
+        blue = config.window_colors.get(max(LOWESS_CONFIG.window_domains), config.window_color_default)
+        mx, my = obs_median
+        ax.fill_between(mx, my, 0, where=(my < 0), alpha=0.14, color=blue, interpolate=True, lw=0)
+        ax.fill_between(mx, my, 0, where=(my >= 0), alpha=0.10, color=blue, interpolate=True, lw=0)
+        ax.plot(mx, my, color=blue, lw=config.window_styles[0][0], zorder=5)
+        named = mark_offaxis(ax, mx, my, Y_HALF, color=blue)
+        if named:
+            offaxis += " " + offaxis_clause([("CoastSat domain median", named)], Y_HALF)
     restyle(fig, ax, config.subtitle)
     fig.savefig(save_path, dpi=300, bbox_inches="tight", facecolor="white")
     plt.close("all")
@@ -148,13 +181,20 @@ def plot_net_change_comparison(shoreline_m, run, save_path, wave_climate=None,
         f"({role.lower() or 'model period'}), from GIS domain 1 (Cape Point) to 90 (Pea Island); "
         f"positive is seaward. Modelled (CASCADE, orange): the shoreline at the end of the "
         f"{years}-year run (1 Jan {window[0] + years}) minus the start, with {source_sink}, "
-        f"{groin} and {managed}; thick: smoothed with a 7-domain LOWESS north of domain 10 "
-        f"(unsmoothed south of it and at domain 90, the end value the source/sink solve matches). "
+        f"{groin} and {managed}; "
+        + ("per domain, not smoothed. " if unsmoothed else
+           "thick: smoothed with a 7-domain LOWESS north of domain 10 "
+           "(unsmoothed south of it and at domain 90, the end value the source/sink solve matches). ")
+        + 
         f"The start shoreline is the CoastSat mean over {s0} to {s1}. Observed (CoastSat, blue): "
         f"per transect, the mean shoreline position over {e0} to {e1} (centred on {c1}) minus "
-        f"the mean over {s0} to {s1} (centred on {c0}).{end_note} Line: the transect values smoothed with a 7-domain "
-        f"LOWESS north of domain 10; south of it the individual transects are shown as dots. "
-        f"Blue shading: the smoothed observed change against zero. Shaded bands: communities; "
+        f"the mean over {s0} to {s1} (centred on {c0}).{end_note} "
+        + ("Dots: every transect; line: each domain's median of its transects, not smoothed. "
+           "Blue shading: that median against zero. " if unsmoothed else
+           "Line: the transect values smoothed with a 7-domain "
+           "LOWESS north of domain 10; south of it the individual transects are shown as dots. "
+           "Blue shading: the smoothed observed change against zero. ")
+        + f"Shaded bands: communities; "
         f"dashed lines: village centres; hatched: shoal zones; dash-dot: piers; dotted: Buxton "
         f"groin. The y axis is fixed at ±{Y_HALF:g} m on every run so figures compare."
         + offaxis + (f" Wave climate: {wave_climate}." if wave_climate else "")

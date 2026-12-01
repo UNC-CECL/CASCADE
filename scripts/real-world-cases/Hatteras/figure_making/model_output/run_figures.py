@@ -162,6 +162,10 @@ def make_run_figures(run_dir, gifs=True, show=False, cs_series=None):
     plot_net_change_comparison(
         shoreline_m, run, write_path(run_dir, "figure_net_change", run_name),
         wave_climate=wave_climate, flip_sign=FLIP_SIGN_MODEL, show=show)
+    # Its unsmoothed twin, for reference (2026-12-01): no LOWESS on either side
+    plot_net_change_comparison(
+        shoreline_m, run, write_path(run_dir, "figure_net_change_raw", run_name),
+        wave_climate=wave_climate, flip_sign=FLIP_SIGN_MODEL, show=show, unsmoothed=True)
 
     # The modelled dune crests against every lidar survey in the window, ten domains a figure; needs the saved model
     plot_dune_crest_comparison(run_dir)
