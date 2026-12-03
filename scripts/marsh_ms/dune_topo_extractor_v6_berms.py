@@ -635,7 +635,7 @@ for name in names:
         dune_row_start = 0
         multi_dunes_method = "berm"  # v6
         use_const_interior = True
-        if "_3" in name or "_10" in name or "_12" in name or "_14" in name or "_22" in name or "_23" in name or "_24" in name or "_25" in name:
+        if "_3" in name or "_6" in name or "_10" in name or "_12" in name or "_14" in name or "_17" in name or "_22" in name or "_23" in name or "_24" in name or "_25" in name:
             use_const_interior = False  # use cell right after dunes as interior
         elif "_18" in name:
             set_dune_row_start = True
@@ -682,6 +682,9 @@ for name in names:
             manual_dunes_ind = np.array([13, 40])
             manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
             manual_dunes_shift[0] = -1
+        elif "_6" in name:
+            manual_dunes_ind = np.concatenate([np.arange(0,13,1), np.array([31])])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
         elif "_7" in name:
             manual_dunes_ind = np.array([36])
             manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows]) * -1
@@ -709,8 +712,10 @@ for name in names:
             manual_dunes_shift[14:, :] = 4
             manual_dunes_shift[35] = 3
         elif "_17" in name:
-            manual_dunes_ind = np.array([43])
-            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows]) * -1
+            manual_dunes_ind = np.concatenate([np.arange(0,15,1), np.array([19, 20, 41, 43])])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+            manual_dunes_shift[-4:-1] = -1
+            manual_dunes_shift[-1] = -2
         elif "_18" in name:
             manual_dunes_ind = np.concatenate([np.array([21]), np.arange(33,50,1)])
             manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows]) * 3
