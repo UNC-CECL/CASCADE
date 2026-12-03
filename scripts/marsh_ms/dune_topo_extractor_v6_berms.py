@@ -120,53 +120,101 @@ def process_domain_file(
         prof = np.flip(prof_lr)  # ocean is now on top
 
         # 1) First index where z > 0.5 m (MHW-relative) OR z > specified beach elevation
+        # and for masonboro, which has large dredge spoils at the back, we also need the
+        # dune cells to be within the first 50 rows
         idx = np.where(prof > BEACH_START_THR_M)[0]
-        if idx.size == 0 and set_dune_row_start is False:
-            # there are no cells above the beach threshold
-            dune_loc_array[i,:] = np.nan  # just make the dune cell nan
-        else:
-            # either use the beach width or set dune row to locate dunes
-            if set_dune_row_start:
-                # set the search window based on the input dune row
-                start_beach = dune_row_start
+        if set_dune_row_start:
+            idx = idx[idx>dune_row_start]  # limit to cells after the specified row
+            if idx.size == 0 or np.all(idx > 50):
+            # lower the elevation until a value is met but still past the dune row
+                beach_exceeds_all_cells = True
+                new_beach_elev = copy.deepcopy(BEACH_START_THR_M)
+                while beach_exceeds_all_cells:
+                    new_beach_elev -= 0.01   # lower by 0.01 m
+                    idx = np.where(prof > new_beach_elev)[0]
+                    idx = idx[idx > dune_row_start]
+                    if idx.size != 0 and not np.all(idx>50):
+                        beach_exceeds_all_cells = False
+        elif idx.size == 0 or np.all(idx > 50):
+            # lower the elevation until a value is met
+            beach_exceeds_all_cells = True
+            new_beach_elev = copy.deepcopy(BEACH_START_THR_M)
+            while beach_exceeds_all_cells:
+                new_beach_elev -= 0.01   # lower by 0.01 m
+                idx = np.where(prof > new_beach_elev)[0]
+                if idx.size != 0 and not np.all(idx>50):
+                    beach_exceeds_all_cells = False
+
+        start_beach = int(idx[0])
+
+        # 2) n-pixel window landward of that point OR specified dune window size
+        end_beach = min(start_beach + DUNE_WINDOW_PX, prof.size)
+        if end_beach <= start_beach:
+            continue
+
+        # 3) Dune elevation = max in the window
+        window = prof[start_beach:end_beach]
+        if window.size == 0:
+            continue
+
+        # 4) determine the dune location(s)
+        # if we only have 1 dune row OR we are using mode with only 1 dune row, find the max in the window
+        if dune_rows==1 or (dunes_method == "mode-1" and use_const_interior):
+            dune_elev = float(np.max(window))
+            dune_elev_array[i] = dune_elev
+
+            # Dune location = first index in ENTIRE profile equal to dune_elev
+            matches = np.where(prof == dune_elev)[0]
+            if matches.size == 0:
+                continue
+
+            dune_loc = int(matches[0])
+            dune_loc_array[i] = dune_loc
+
+        # if we have multiple rows,
+        elif dunes_method == "auto" or dunes_method == "mode-2":
+            dune_elev = float(np.max(window))
+            dune_elev_array[i,-1] = dune_elev  # this is the cell closest to the land
+
+            matches = np.where(prof == dune_elev)[0]
+            if matches.size == 0:
+                continue
+
+            dune_loc = int(matches[0])
+            dune_loc_array[i,-1] = dune_loc
+            # get the other indices and their elevations
+            for n in range(2, dune_rows+1):
+                col = dune_rows-n
+                dune_loc -= 1  # previous row
+                dune_loc_array[i,col] = dune_loc
+                dune_elev = prof[dune_loc]
+                dune_elev_array[i,col] = dune_elev
+        elif dunes_method == "berm":
+            # after locating the first cell above the berm, decide the other dune cell
+            # if the cell behind it is higher, use that as the second cell
+            dune_elev = float(np.max(window))
+            matches = np.where(prof == dune_elev)[0]  # index of first cell above berm
+            if matches.size == 0:
+                continue
+            dune_loc = int(matches[0])
+            # if the cell behind the first is higher, use that as the second dune cell
+            # OR if it is within 0.1 m of the first and taller than the cell in front of the first
+            dune_loc_behind = dune_loc + 1
+            dune_loc_front = dune_loc - 1
+            dif = abs(prof[dune_loc+1] - prof[dune_loc])
+            if prof[dune_loc+1] > prof[dune_loc] or (prof[dune_loc_behind] > prof[dune_loc_front] and dif <= 0.1):
+                dune_loc_array[i, 0] = dune_loc
+                dune_elev_array[i, 0] = dune_elev  # the cell closest to the water will be the one right above the berm
+                for n in range(1, dune_rows):  # the remaining dune cells will be chosen as the indices AFTER
+                    col = n
+                    dune_loc += 1  # next row
+                    dune_loc_array[i, col] = dune_loc
+                    dune_elev = prof[dune_loc]
+                    dune_elev_array[i, col] = dune_elev
+            # otherwise, use the cell in front of it
             else:
-                start_beach = int(idx[0])
-
-            # 2) n-pixel window landward of that point OR specified dune window size
-            end_beach = min(start_beach + DUNE_WINDOW_PX, prof.size)
-            if end_beach <= start_beach:
-                continue
-
-            # 3) Dune elevation = max in the window
-            window = prof[start_beach:end_beach]
-            if window.size == 0:
-                continue
-
-            # 4) determine the dune location(s)
-            # if we only have 1 dune row OR we are using mode with only 1 dune row, find the max in the window
-            if dune_rows==1 or (dunes_method == "mode-1" and use_const_interior):
-                dune_elev = float(np.max(window))
-                dune_elev_array[i] = dune_elev
-
-                # Dune location = first index in ENTIRE profile equal to dune_elev
-                matches = np.where(prof == dune_elev)[0]
-                if matches.size == 0:
-                    continue
-
-                dune_loc = int(matches[0])
-                dune_loc_array[i] = dune_loc
-
-            # if we have multiple rows,
-            elif dunes_method == "auto" or dunes_method == "mode-2" or not use_const_interior:
-                dune_elev = float(np.max(window))
-                dune_elev_array[i,-1] = dune_elev  # this is the cell closest to the land
-
-                matches = np.where(prof == dune_elev)[0]
-                if matches.size == 0:
-                    continue
-
-                dune_loc = int(matches[0])
-                dune_loc_array[i,-1] = dune_loc
+                dune_loc_array[i, -1] = dune_loc
+                dune_elev_array[i, -1] = dune_elev  # the cell farthest from the water will be the one right above the berm
                 # get the other indices and their elevations
                 for n in range(2, dune_rows+1):
                     col = dune_rows-n
@@ -174,68 +222,39 @@ def process_domain_file(
                     dune_loc_array[i,col] = dune_loc
                     dune_elev = prof[dune_loc]
                     dune_elev_array[i,col] = dune_elev
-            elif dunes_method == "berm":
-                # after locating the first cell above the berm, decide the other dune cell
-                # if the cell behind it is higher, use that as the second cell
-                dune_elev = float(np.max(window))
-                matches = np.where(prof == dune_elev)[0]  # index of first cell above berm
-                if matches.size == 0:
-                    continue
-                dune_loc = int(matches[0])
-                # if the cell behind the first is higher, use that as the second dune cell
-                if prof[dune_loc+1] > prof[dune_loc]:
-                    dune_loc_array[i, 0] = dune_loc
-                    dune_elev_array[i, 0] = dune_elev  # the cell closest to the water will be the one right above the berm
-                    for n in range(1, dune_rows):  # the remaining dune cells will be chosen as the indices AFTER
-                        col = n
-                        dune_loc += 1  # next row
-                        dune_loc_array[i, col] = dune_loc
-                        dune_elev = prof[dune_loc]
-                        dune_elev_array[i, col] = dune_elev
-                # otherwise, use the cell in front of it
-                else:
-                    dune_loc_array[i, -1] = dune_loc
-                    dune_elev_array[i, -1] = dune_elev  # the cell farthest from the water will be the one right above the berm
-                    # get the other indices and their elevations
-                    for n in range(2, dune_rows+1):
-                        col = dune_rows-n
-                        dune_loc -= 1  # previous row
-                        dune_loc_array[i,col] = dune_loc
-                        dune_elev = prof[dune_loc]
-                        dune_elev_array[i,col] = dune_elev
 
-            # if we are applying manual edits to non-constant interior cells, update them now so the interior cells are
-            # chosen correctly
-            if i in manual_dunes_ind and not use_const_interior:
-                # option 1, replace with set indices/values
-                if len(manual_dunes_values) > 0:
-                    dune_loc_array[i] = manual_dunes_values
-                # option 2, shift based on already selected indices/values
-                elif len(manual_dunes_shift) > 0:
-                    dune_loc_array[i] += manual_dunes_shift[np.where(i==manual_dunes_ind)[0][0]]
-                    dune_elev_array[i] = prof[dune_loc_array[i].astype(int)]
+        # if we are applying manual edits to non-constant interior cells, update them now so the interior cells are
+        # chosen correctly
+        if i in manual_dunes_ind and not use_const_interior:
+            # option 1, replace with set indices/values
+            if len(manual_dunes_values) > 0:
+                dune_loc_array[i] = manual_dunes_values
+            # option 2, shift based on already selected indices/values
+            elif len(manual_dunes_shift) > 0:
+                dune_loc_array[i] += manual_dunes_shift[np.where(i==manual_dunes_ind)[0][0]]
+                dune_elev_array[i] = prof[dune_loc_array[i].astype(int)]
 
-            # 5) Dune height above berm, min 0.1 m
-            dune_m = dune_elev_array - (BERM_ELEV_NAVD_M - MHW_M)  # meters above the berm
-            dune_m[dune_m < 0] = 0.1
+        # 5) Dune height above berm, min 0.1 m
+        dune_m = dune_elev_array - (BERM_ELEV_NAVD_M - MHW_M)  # meters above the berm
+        dune_m[dune_m < 0] = 0.1
 
-            # 6) Island interior starts immediately landward of the dune
-            start_island = int(np.max(dune_loc_array[i]) + 1)  # if there is more than one dune row, use the max from this column
-            # start_interior_array.append(start_island)  # note this is filled left to right with ocean on top
-            start_interior_array[0,i] = start_island
-            use_elev = (
-                prof[start_island:-1]
-                if start_island < (prof.size - 1)
-                else np.array([], dtype=float)
-            )
+        # 6) Island interior starts immediately landward of the dune
+        start_island = int(np.max(dune_loc_array[i]) + 1)  # if there is more than one dune row, use the max from this column
+        # start_interior_array.append(start_island)  # note this is filled left to right with ocean on top
+        start_interior_array[0,i] = start_island
+        use_elev = (
+            prof[start_island:-1]
+            if start_island < (prof.size - 1)
+            else np.array([], dtype=float)
+        )
 
 
-            # 7) Write interior into rows (top-down); truncate/pad to TOPO_ROWS
-            # if "use_constant_interior" is set to True, the topo_m array gets over-ridden below
-            if use_elev.size > 0:
-                rows_to_copy = min(TOPO_ROWS, use_elev.size)
-                topo_m[0:rows_to_copy, i] = use_elev[:rows_to_copy]
-                # remaining rows stay as sentinel
+        # 7) Write interior into rows (top-down); truncate/pad to TOPO_ROWS
+        # if "use_constant_interior" is set to True, the topo_m array gets over-ridden below
+        if use_elev.size > 0:
+            rows_to_copy = min(TOPO_ROWS, use_elev.size)
+            topo_m[0:rows_to_copy, i] = use_elev[:rows_to_copy]
+            # remaining rows stay as sentinel
 
     # if using mode for dune methods, we need to assign all dune cells first, then choose the rows
     # (we override the current dune array)
@@ -323,8 +342,8 @@ def process_domain_file(
 plt.rcParams["font.size"] = 14
 
 # --- PATHS --------------------------------------------------------------
-version = "2dunerows_v6"  # save version to append to folder name
-year = 2014
+version = "2dunerows_bv5"  # save version to append to folder name
+year = 2004
 # lexi update 11/16/2026: copied and renamed the 2004_domainscopy_GIS_shrubs_npys folder
 # for consistency with other years
 LOAD_PATH = r"C:\Users\agfig\model\final_domains\{0}_final_GIS_npys".format(year)
@@ -506,259 +525,246 @@ for name in names:
 
     # ----- 2014 ---------------------------------------------------------------------------------------------
     elif year == 2014:
-        # try a run where we only use berm elevation to choose the dune cells
-        BEACH_START_THR_M = 0.5
-        if "_23" in name or "_24" in name or "_25" in name:  # v5, original method, dune window 5
-            BEACH_START_THR_M = 0.5
-            use_const_interior = False  # select a start row for the interior (most landward dune cell + 1)
-            DUNE_WINDOW_PX = 5
-            set_dune_row_start = False
-            dune_row_start = 0
-        elif "_22" in name:
-            BEACH_START_THR_M = 0.5
-            use_const_interior = False
-            DUNE_WINDOW_PX = 9
+        # use berm elevation to choose the dune cells
+        BEACH_START_THR_M = BERM_ELEV_NAVD_M - MHW_M  # has to be m MHW relative
+        DUNE_WINDOW_PX = 1  # v6, v7 use 1. v8 uses 2
+        set_dune_row_start = False
+        dune_row_start = 0
+        multi_dunes_method = "berm"  # v6
+        use_const_interior = False
+        # if "_22" in name or "_23" in name or "_24" in name or "_25" in name:  # v5, original method, dune window 5
+        #     use_const_interior = False  # use cell right after dunes as interior
+        if "_5" in name or "_7" in name or "_15" in name or "_16" in name:
+            use_const_interior = True
+        elif "_4" in name:
             set_dune_row_start = True
             dune_row_start = 18
-        else:  # use the berm elevation and a search window of 1 cell to choose the dune cell
-            BEACH_START_THR_M = BERM_ELEV_NAVD_M - MHW_M  # has to be m MHW relative
-            use_const_interior = True  # select a start row for the interior (most landward dune cell + 1)
-            DUNE_WINDOW_PX = 1
-            set_dune_row_start = False
-            dune_row_start = 0
         # manual edits
         # shifts are in reference to the row index values, so shifting "up" a row based on the figure
         # corresponds to a lower row value (negative shift)
         manual_dunes_ind = []
         manual_dunes_shift = []
-        # multi_dunes_method = "auto"  # v5
-        multi_dunes_method = "berm"  # v6
-        # if "_3" in name:
-        #     # multi_dunes_method = "mode-2"
-        #     # manual_dunes_ind = np.arange(35,50,1)
-        #     # manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows]) * -1  # shift all up 1
-        #     multi_dunes_method = "auto"
-        #     manual_dunes_ind = np.arange(46,50,1)
-        #     manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])  * -2  # shift all up 1
-        # elif "_6" in name:
-        #     multi_dunes_method = "mode-2"
-        #     manual_dunes_ind = np.arange(16,50,1)
-        #     manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
-        # elif "_8" in name:
-        #     multi_dunes_method = "mode-2"
-        #     manual_dunes_ind = np.arange(0,14,1)
-        #     manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
-        # elif "_12" in name:
-        #     multi_dunes_method = "auto"
-        #     manual_dunes_ind = np.arange(36,39,1)
-        #     manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
-        # elif "_13" in name:
-        #     multi_dunes_method = "mode-2"
-        #     manual_dunes_ind = np.arange(0, 17, 1)
-        #     manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
-        # elif "_14" in name:
-        #     multi_dunes_method = "mode-1"
-        #     manual_dunes_ind = np.concatenate([np.arange(0,15,1), np.arange(45,50,1)])
-        #     manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
-        #     manual_dunes_shift[15:] = -1
-        # elif "_18" in name:
-        #     multi_dunes_method = "mode-1"
-        #     manual_dunes_ind = np.arange(24,50,1)
-        #     manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
-        # elif "_20" in name:
-        #     use_const_interior=False  # comment or set to True for v5
-        #     multi_dunes_method = "auto"
-        #     manual_dunes_ind = np.concatenate([np.arange(0, 17, 1), np.arange(19, 34, 1), np.arange(34, 40, 1)])
-        #     manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
-        # elif "_21" in name:
-        #     # use_const_interior=False  # comment or set to True for v5
-        #     multi_dunes_method = "auto"
-        #     manual_dunes_ind = np.array([0,29,37, 38, 40, 41, 42,49])
-        #     manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
-        # elif "_22" in name:
-        #     multi_dunes_method = "auto"
-        #     manual_dunes_ind = np.array([0,31,32])
-        #     manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
-        # elif "_23" in name:
-        #     multi_dunes_method = "auto"
-        #     manual_dunes_ind = np.arange(0,50,1)
-        #     manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
-        #     manual_dunes_shift[3:5, :] = 0
-        #     manual_dunes_shift[10:13, :] = 2
-        #     manual_dunes_shift[21:23, :] = 2
-        #     manual_dunes_shift[30:37, :] = 2
-        #     manual_dunes_shift[43:47, :] = 2
-        # elif "_24" in name:
-        #     multi_dunes_method = "auto"
-        #     manual_dunes_ind = np.array([8, 9, 10, 11, 19, 20, 21, 22, 25, 26, 35])
-        #     manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
-        # else:
-        #     manual_dunes_ind = []
-        #     manual_dunes_shift = []
-
+        if "_3" in name:
+            manual_dunes_ind = np.arange(0, 50, 1)
+            manual_dunes_shift = np.zeros([len(manual_dunes_ind), n_dunes_rows])
+            manual_dunes_shift[0:3, :] = 1
+            manual_dunes_shift[6:11, :] = 1
+            manual_dunes_shift[3:6, :] = 2
+            manual_dunes_shift[11:13, :] = 2
+            manual_dunes_shift[13:15, :] = 3
+            manual_dunes_shift[27] = -1
+            manual_dunes_shift[49] = -3
+        elif "_4" in name:
+            manual_dunes_ind = np.array([18, 27])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows]) * -1
+        elif "_5" in name:
+            DUNE_WINDOW_PX = 2
+        elif "_6" in name:
+            manual_dunes_ind = np.array([2, 32])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+            manual_dunes_shift[1] = -1
+        elif "_7" in name:
+            manual_dunes_ind = np.array([0, 3, 4, 5, 7, 8, 19, 25, 26, 30, 31, 32, 33, 34, 36, 38, 39, 42, 44, 46, 47, 48])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+        elif "_8" in name:
+            manual_dunes_ind = np.array([47])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows]) * -1
+        elif "_9" in name:
+            manual_dunes_ind = np.array([1, 2, 3, 31, 35, 40])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+            manual_dunes_shift[0:3, :] = -1
+        elif "_10" in name:
+            manual_dunes_ind = np.array([27, 45, 47, 48])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+        elif "_12" in name:
+            manual_dunes_ind = np.array([4, 30, 37])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+            manual_dunes_shift[1] = -1
+        elif "_13" in name:
+            manual_dunes_ind = np.array([8, 9, 40, 46])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+        elif "_14" in name:
+            manual_dunes_ind = np.array([6, 7, 8, 13, 33, 36, 46])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+            manual_dunes_shift[4:6, :] = -1
+        elif "_15" in name:
+            DUNE_WINDOW_PX = 2
+            manual_dunes_ind = np.array([0, 1, 13])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+            manual_dunes_shift[0] = -1
+        elif "_16" in name:
+            DUNE_WINDOW_PX = 2
+            manual_dunes_ind = np.array([14, 34, 35, 36, 37, 38, 39, 48, 49])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+        elif "_17" in name:
+            manual_dunes_ind = np.concatenate([np.array([1, 2, 7, 27]), np.arange(13, 26, 1)])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+        elif "_18" in name:
+            manual_dunes_ind = np.array([15, 23, 35, 41, 44, 46])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+            manual_dunes_shift[2] = -1
+        elif "_19" in name:
+            manual_dunes_ind = np.array([2, 3, 4, 20])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+        elif "_20" in name:
+            manual_dunes_ind = np.array([16, 19, 20, 45])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+        elif "_21" in name:
+            manual_dunes_ind = np.array([29, 40, 42, 49])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+        elif "_22" in name:
+            manual_dunes_ind = np.array([1, 2, 13, 25, 24, 31, 32, 48])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+            manual_dunes_shift[-1] = -1
+        elif "_23" in name:
+            manual_dunes_ind = np.array([26, 27, 28, 30, 29, 47])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows]) * -3
+            manual_dunes_shift[3] = 1
+            manual_dunes_shift[-2:] = -1
+        elif "_24" in name:
+            manual_dunes_ind = np.array([10, 11, 12, 13, 24, 26, 35, 46])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+            manual_dunes_shift[0:3] = -2
+            manual_dunes_shift[3] = -1
 
     # ----- 2004 ---------------------------------------------------------------------------------------------
     elif year == 2004:
-        if "_3" in name:
-            BEACH_START_THR_M = 0.5
-            use_const_interior = True  # select a start row for the interior (most landward dune cell + 1)
-            DUNE_WINDOW_PX = 3
-            set_dune_row_start = True
-            dune_row_start = 9
-        elif "_4" in name:
-            use_const_interior = True
-            DUNE_WINDOW_PX = 5
-            BEACH_START_THR_M = 0.5
-            set_dune_row_start = False
-            dune_row_start = 0
-        elif "_10" in name or "_11" in name:
-            use_const_interior = True
-            DUNE_WINDOW_PX = 2
-            BEACH_START_THR_M = 0.5
-            set_dune_row_start = True
-            dune_row_start = 5
-        elif "_12" in name:
-            use_const_interior = True
-            DUNE_WINDOW_PX = 10
-            BEACH_START_THR_M = 0.5
-            set_dune_row_start = False
-            dune_row_start = 0
-        elif "_14" in name:  # decided not to use for simplicity
-            use_const_interior = True
-            DUNE_WINDOW_PX = 3
-            BEACH_START_THR_M = 0.5
-            set_dune_row_start = True
-            dune_row_start = 6
+        BEACH_START_THR_M = BERM_ELEV_NAVD_M - MHW_M  # has to be m MHW relative
+        DUNE_WINDOW_PX = 1  # v6, v7 use 1. v8 uses 2
+        set_dune_row_start = False
+        dune_row_start = 0
+        multi_dunes_method = "berm"  # v6
+        use_const_interior = True
+        if "_3" in name or "_10" in name or "_12" in name or "_14" in name or "_22" in name or "_23" in name or "_24" in name or "_25" in name:
+            use_const_interior = False  # use cell right after dunes as interior
         elif "_18" in name:
-            BEACH_START_THR_M = 0.5
-            use_const_interior = True
-            DUNE_WINDOW_PX = 2
-            set_dune_row_start = True
-            dune_row_start = 9
-        elif "_19" in name:
-            BEACH_START_THR_M = 0.5
-            use_const_interior = True
-            DUNE_WINDOW_PX = 2
             set_dune_row_start = True
             dune_row_start = 7
+            use_const_interior = False
+        elif "_19" in name :
+            set_dune_row_start = True
+            dune_row_start = 6
+            DUNE_WINDOW_PX = 1
         elif "_20" in name:
-            BEACH_START_THR_M = 0.5
-            use_const_interior = True
-            DUNE_WINDOW_PX = 3
             set_dune_row_start = True
             dune_row_start = 9
+            use_const_interior = False
         elif "_21" in name:
-            BEACH_START_THR_M = 0.5
-            use_const_interior = True
-            DUNE_WINDOW_PX = 4
             set_dune_row_start = True
             dune_row_start = 8
-        elif "_22" in name:  # v2
-            use_const_interior = False
-            # DUNE_WINDOW_PX = 3
-            DUNE_WINDOW_PX = 5
-            BEACH_START_THR_M = 1.24
-            set_dune_row_start = False
-            dune_row_start = 0
-        elif "_23" in name:
-            use_const_interior = False
-            DUNE_WINDOW_PX = 2
-            BEACH_START_THR_M = 1.6
-            set_dune_row_start = False
-            dune_row_start = 0
-        elif "_24" in name:
-            use_const_interior = False
-            DUNE_WINDOW_PX = 2  # v2 used 2, v3 used 5
-            BEACH_START_THR_M = 1.5  # v2 used 1.3, v3 used 1.0
-            set_dune_row_start = False
-            dune_row_start = 0
-        elif "_25" in name:
-            use_const_interior = False
-            DUNE_WINDOW_PX = 3
-            BEACH_START_THR_M = 1.1
-            set_dune_row_start = False
-            dune_row_start = 0
-        else:  # v2
-            use_const_interior = True
-            DUNE_WINDOW_PX = 3
-            BEACH_START_THR_M = 0.5
-            set_dune_row_start = False
-            dune_row_start = 0
         # manual edits and method for selecting second row
-        # shifts are in reference to the row index values, so shifting "up" a row based on the figure
-        # corresponds to a lower row value (negative shift)
-        if "_4" in name:
-            multi_dunes_method = "auto"
-            manual_dunes_ind = np.array([ 0, 1, 3, 14, 16,17, 19,20,21])
-            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])  # we want to shift by 1, so this works
-        elif "_6" in name:
-            multi_dunes_method = "mode-2"
-            manual_dunes_ind = np.arange(21,50,1)
-            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])  # we want to shift by 1, so this works
-        elif "_12" in name:
-            multi_dunes_method = "auto"
-            manual_dunes_ind = np.array([8,9,10,19,27])
-            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])  # we want to shift by 1, so this works
-        elif "_14" in name:
-            multi_dunes_method = "auto"
-            manual_dunes_ind = np.array([3,5,6,18,19,20,21,22,30,31])
-            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
-        elif "_17" in name:
-            # multi_dunes_method = "mode-2"
-            # manual_dunes_ind = np.arange(25,50,1)
-            # manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])  # we want to shift by 1, so this works
-            multi_dunes_method = "auto"
-            manual_dunes_ind = np.arange(0,50, 1)
+        # shifts are in reference to the row index values, so shifting "up" a row based corresponds to a decrease in
+        # row index (negative shift) whereas shifting" down" a row corresponds to an increase in index value
+        # (positive shift)
+        manual_dunes_ind = []
+        manual_dunes_shift = []
+        if "_3" in name:
+            manual_dunes_ind = np.arange(0,50,1)
             manual_dunes_shift = np.zeros([len(manual_dunes_ind), n_dunes_rows])
-            # shift cells 10-18, 35-39 down 1
-            manual_dunes_shift[10:19, :] = 1
-            # manual_dunes_shift[35:40, :] = 1
-            # shift cells 40,42,43,44 up 1
-            manual_dunes_shift[40] = -2
-            manual_dunes_shift[42:45, :] = -1
+            # 0, 2, 5, 9, 11-28 down 1
+            # 19, 22, should be 0
+            # 28 down 2
+            # 39 up 1
+            # 45, 48, 49 up 3
+            manual_dunes_shift[0] = 1
+            manual_dunes_shift[1] = 2
+            manual_dunes_shift[2] = 1
+            manual_dunes_shift[5] = 1
+            manual_dunes_shift[9] = 1
+            manual_dunes_shift[11:29] = 1
+            manual_dunes_shift[19] = 0
+            manual_dunes_shift[22] = 0
+            manual_dunes_shift[28] = 2
+            manual_dunes_shift[39] = -1
+            manual_dunes_shift[45] = -3
+            manual_dunes_shift[48:50, :] = -3
+        elif "_5" in name:
+            manual_dunes_ind = np.array([13, 40])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+            manual_dunes_shift[0] = -1
+        elif "_7" in name:
+            manual_dunes_ind = np.array([36])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows]) * -1
+        elif "_8" in name:
+            manual_dunes_ind = np.array([1])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows]) * -1
+        elif "_10" in name:
+            manual_dunes_ind = np.array([9, 10, 44, 45])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows]) * -1
+        elif "_12" in name:
+            manual_dunes_ind = np.array([37, 38, 40, 41])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows]) * -1
+        elif "_14" in name:
+            manual_dunes_ind = np.array([2, 3, 4, 5, 19, 20, 21])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows]) * -1
+            manual_dunes_shift[2] = -2
+            manual_dunes_shift[3] = -3
+            manual_dunes_shift[4:, :] = 1
+        elif "_15" in name:
+            manual_dunes_ind = np.array([7, 9, 10, 11])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows]) * -1
+        elif "_16" in name:
+            manual_dunes_ind = np.arange(0,50,1)
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows]) * 3
+            manual_dunes_shift[14:, :] = 4
+            manual_dunes_shift[35] = 3
+        elif "_17" in name:
+            manual_dunes_ind = np.array([43])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows]) * -1
+        elif "_18" in name:
+            manual_dunes_ind = np.concatenate([np.array([21]), np.arange(33,50,1)])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows]) * 3
+            manual_dunes_shift[0] = -1
+        elif "_19" in name:
+            manual_dunes_ind = np.arange(0,50,1)
+            manual_dunes_shift = np.zeros([len(manual_dunes_ind), n_dunes_rows])
+            manual_dunes_shift[3:7, :] = -1
+            manual_dunes_shift[11:13, :] = -1
+            manual_dunes_shift[15:21, :] = -1
+            manual_dunes_shift[24] = -1
+            manual_dunes_shift[39:, :] = -1
+            manual_dunes_shift[8] = -4
+            manual_dunes_shift[9] = -3
+            manual_dunes_shift[10] = -2
         elif "_20" in name:
-            multi_dunes_method = "mode-2"
-            manual_dunes_ind = np.arange(40,50,1)
+            manual_dunes_ind = np.array([22, 32, 34, 36, 44, 47])
             manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+            manual_dunes_shift[-1] = -1
+        elif "_21" in name:
+            manual_dunes_ind = np.array([5, 6, 7])
+            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
+            manual_dunes_shift[0] = -7
+            manual_dunes_shift[1] = -4
+            manual_dunes_shift[2] = -2
         elif "_22" in name:
-            multi_dunes_method = "mode-2"
-            manual_dunes_ind = np.array([0, 5, 12, 13, 18, 46])
-            manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
-            manual_dunes_shift[2:4, :] = 2
+            manual_dunes_ind = np.arange(0,50,1)
+            manual_dunes_shift = np.zeros([len(manual_dunes_ind), n_dunes_rows])
+            manual_dunes_shift[2] = 1
+            manual_dunes_shift[5] = 1
+            manual_dunes_shift[12] = 1
+            manual_dunes_shift[8] = -1
+            manual_dunes_shift[16] = -1
+            manual_dunes_shift[10:12, :] = -2
+            manual_dunes_shift[15] = -2
+            manual_dunes_shift[49] = -2
+            manual_dunes_shift[13] = -11
+            manual_dunes_shift[14] = -7
         elif "_23" in name:
-            multi_dunes_method = "mode-2"
-            manual_dunes_ind = np.array([20, 24, 30])
+            manual_dunes_ind = np.array([12, 20, 24])
             manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
-            manual_dunes_shift[1:,:] = -1  # shift up when looking at figure (decrease row)
+            manual_dunes_shift[0] = 3
+            manual_dunes_shift[-1] = -1
         elif "_24" in name:
-            multi_dunes_method = "mode-2"
-            manual_dunes_ind = np.array([7, 8, 9, 13, 15, 36, 48])
-            # shift down 1 (positive): 7, 13, 15, 38
-            # shift up 1 (negative): 36
-            # shift up 2 (negative): 8
-            # shift up 3 (negative): 9
+            manual_dunes_ind = np.array([7, 8, 9, 13, 15, 29, 36, 41, 48])
             manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
-            manual_dunes_shift[1,:] = -2
-            manual_dunes_shift[2,:] = -3
-            manual_dunes_shift[5,:] = -1
+            manual_dunes_shift[1] = -4
+            manual_dunes_shift[2] = -4
+            manual_dunes_shift[-3] = -1
         elif "_25" in name:
-            multi_dunes_method = "mode-2"
-            manual_dunes_ind = np.array([0, 1, 17, 35, 37, 44, 45])
+            manual_dunes_ind = np.array([0, 17, 29, 35])
             manual_dunes_shift = np.ones([len(manual_dunes_ind), n_dunes_rows])
-            manual_dunes_shift[0] = 2
-        else:
-            manual_dunes_ind = []
-            manual_dunes_shift = []
-            # v2
-            if "_5" in name or "_7" in name or "_13" in name or "_19" in name:
-                multi_dunes_method = "mode-2"
-            # v3
-            elif "_9" in name:
-                multi_dunes_method = "mode-1"
-            # v1 - domains 3, 8, 10, 11, 12?, 14?, 15, 18?, 21
-            else:
-                multi_dunes_method = "auto"
-
+            manual_dunes_shift[2] = -1
+            manual_dunes_shift[3] = -1
 
 
     # create the domains
