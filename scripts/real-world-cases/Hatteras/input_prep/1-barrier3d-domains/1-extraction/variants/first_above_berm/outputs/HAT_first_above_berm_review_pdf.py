@@ -734,8 +734,10 @@ def draw_domain_page(pdf, plt, np, ed, runner, review, row, args, berm, cmap, no
             f"{row['cells']} excluded cell{'s' * (row['cells'] != 1)}"]
     if row["tags"]:
         bits.append("reason: " + ", ".join(row["tags"]).lower())
-    if row["note"]:
-        bits.append("note: " + row["note"])
+    if row["note"]:  # beside the title: a long note does not fit the footer line
+        import textwrap
+        fig.text(.13, .978, "\n".join(textwrap.wrap("Note: " + row["note"], 190)), fontsize=9.5, color="0.25",
+                 va="top", style="italic", linespacing=1.35)
     fig.text(.05, .036, "   ·   ".join(bits), fontsize=9.5, color=ed.INK)
     fig.text(.985, .054, f"Black dot: front dune crest (D1); red dot: back dune crest (D2); ring: hand-picked D1; "
              f"×: excluded cell; grey line: berm, {review.settings['BERM_ELEV_NAVD_M']:g} m NAVD88 "
@@ -759,16 +761,25 @@ def draw_table_pages(plt, ed, rows):
             "Note"]
     widths = [.05, .06, .07, .06, .2, .16, .4]
     right = {0, 2, 3}
-    per_page = 26
+    import textwrap
+    wrap = lambda s: textwrap.wrap(s, 88) or ["–"]  # long notes wrap inside their row
+    pages, page, used = [], [], 0
+    for r in listed:  # page breaks by lines, not rows
+        n = len(wrap(r["note"]))
+        if page and used + n > 30:
+            pages.append(page)
+            page, used = [], 0
+        page.append(r)
+        used += n
+    pages.append(page)
     figs = []
-    pages = range(0, max(len(listed), 1), per_page)
-    for k, page in enumerate(pages):
+    for k, chunk in enumerate(pages):
         fig, ax = plt.subplots(figsize=(17, 10.5))
         fig.subplots_adjust(left=.05, right=.95, top=.86, bottom=.08)
         ax.axis("off")
         body = [[str(r["n"]), "yes" if r["reviewed"] else "no", str(r["picks"] or "–"), str(r["cells"] or "–"),
-                 ed.ranges(r["flags"])[:60] or "–", ", ".join(r["tags"]).lower() or "–", r["note"][:95] or "–"]
-                for r in listed[page:page + per_page]] or [["–"] * 6 + ["nothing to list"]]
+                 ed.ranges(r["flags"])[:60] or "–", ", ".join(r["tags"]).lower() or "–", "\n".join(wrap(r["note"]))]
+                for r in chunk] or [["–"] * 6 + ["nothing to list"]]
         table = ax.table(cellText=body, colLabels=cols, loc="upper center", colWidths=widths)
         table.auto_set_font_size(False)
         table.set_fontsize(9)
@@ -783,6 +794,8 @@ def draw_table_pages(plt, ed, rows):
             if i == 0:
                 cell.get_text().set(fontweight="bold")
                 cell.set_height(cell.get_height() * 1.5)
+            else:
+                cell.set_height(cell.get_height() * (body[i - 1][6].count("\n") * .62 + 1))
         more = "" if k == 0 else " (continued)"
         fig.text(.05, .92, f"Table S1{more}.", fontsize=12, fontweight="bold")
         if k == 0:
@@ -815,7 +828,8 @@ DATA_TEXT = {
         "and NCDOT, 2015, R-4070B Buxton to Avon feasibility study, December 2015; ranges georeferenced onto the "
         "domains for this study."),
 }
-REVIEW_DONE = {("1996", "pass 2"): "2 December 2026 (export 20261202_001154_pass2)"}
+REVIEW_DONE = {("1996", "pass 2"): "2 December 2026 (export 20261202_001154_pass2) and updated on 3 December 2026 "
+                                   "for domains 35, 49, 50, 63-66 and 81 (export 20261203_172054_pass2_update)"}
 COLLEAGUE = "a method developed in the Coastal Environmental Change Lab"  # generic lab credit (Hannah, 2026-12-03)
 
 

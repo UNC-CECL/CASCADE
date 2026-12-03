@@ -134,7 +134,12 @@ Same as ours, unchanged: MHW 0.36 m NAVD88, water -3.0 m MHW, beach threshold 0.
 **Pass 2 (2026-12-02, current).** All 90 domains re-picked and reviewed (Line tool on most profiles), exported
 to `exports/20261202_001154_pass2/` and made into the version `1996-start/1-dune-topo/variants/fab_1996_pass2`.
 D1 median 1.30 m above the berm (pass 1: 0.39), D2 2.67 m (pass 1: 1.04); D1 moved a median 30 m landward of
-the rule's cell. Review PDF in `first_above_berm_review/outlier_review/first_above_berm/review_pdf/`. The model
+the rule's cell. Review PDF in `first_above_berm_review/outlier_review/first_above_berm/review_pdf/`.
+**Updated 2026-12-03** (same name, no new version): domains 35, 49, 50, 63-66 and 81 re-picked after reading the
+section pages (D1 a median 40-60 m seaward; 81 10 m), exported to `exports/20261203_172054_pass2_update/` and
+`fab_1996_pass2` rebuilt from it; the 2 December version is kept as `variants/_archive/fab_1996_pass2_20261202`. Only
+those eight domains' dunes, interior and road setback changed. Review notes reworded the same day (backups beside
+the live files: `*.pass2_before_redo_20261203.json`, `review_progress.before_note_rewrite_20261203.json`). The model
 runs on it (`_fab2`) are still to do.
 
 
