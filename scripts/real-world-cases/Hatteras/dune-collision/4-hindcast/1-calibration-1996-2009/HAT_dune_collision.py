@@ -516,9 +516,31 @@ MAXMED_START.update({f"cal_toeberm_lat_cs{_c}_maxmed": f"cal_toeberm_lat_cs{_c}"
 FRONT_ONLY = {"cal_toeberm_cs2_front": "cal_toeberm_cs2"}
 MAXMED_BACK_DIR = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / "1996-start" / "2-dune-topo"
                    / "variants" / "v3_maxmed" / "dunes_back")
-for _alias, _base in {**RELOCATION_1999, **WIN8_START, **MAXMED_START, **FRONT_ONLY}.items():
+# Roya's first-above-berm starting dunes (2026-12-01, test): front row D1 the first cell above the 1.7 m berm, back
+# row D2 the next cell landward, her interior behind them, hand reviewed in her editor
+# (input_prep/1-barrier3d-domains/2-dune-topo/variants/first_above_berm/, HAT_first_above_berm_to_version.py).
+# The run loads the version's topography and front row, sets the back row from dunes_back/ and NC-12's setback from
+# the version's road_setback.csv (measured in these arrays), otherwise each its base variant
+FAB_START = {f"{_b}_fab": _b for _b in ("cal_step2_growth_noscrape", "cal_toeberm_cs2")}
+# ... pass 2 of the hand review (2026-12-02): the same, from fab_1996_pass2
+FAB_START.update({f"{_b}_fab2": _b for _b in ("cal_step2_growth_noscrape", "cal_toeberm_cs2")})
+# ... and its v3 reference made on the same code the same day (2026-12-01), so the comparison is the start alone
+FAB_REF = {"cal_step2_growth_noscrape_v3ref": "cal_step2_growth_noscrape"}
+# ... and pass 2 as it was on 2026-12-02, before domains 35, 49, 50, 63-66 and 81 were re-picked (2026-12-03): the
+# archived copy, rerun on the same code as the updated _fab2 so the comparison is the re-picks alone
+FAB_START.update({f"{_b}_fab2dec02": _b for _b in ("cal_step2_growth_noscrape", "cal_toeberm_cs2")})
+FAB_VERSION = {_v: "fab_1996_pass2" if _v.endswith("_fab2") else "fab_1996_pass1" for _v in FAB_START}
+FAB_VERSION.update({_v: "_archive/fab_1996_pass2_20261202" for _v in FAB_START if _v.endswith("_fab2dec02")})
+# The module-off first-above-berm comparison is general start testing, not collision testing (Hannah, 2026-12-04):
+# its runs live in the experiments study below, not under EXP_DIR. The module-on _fab runs stay here.
+FAB_STUDY = "2026-12-02-dunes-first-above-berm-start"
+FAB_EXP_DIR = RAW_RUNS / "experiments" / FAB_STUDY
+FAB_TEST = {_v for _v in FAB_START if _v.startswith("cal_step2_growth_noscrape")} | set(FAB_REF)
+FAB_VARIANTS = PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / "1996-start" / "2-dune-topo" / "variants"
+for _alias, _base in {**RELOCATION_1999, **WIN8_START, **MAXMED_START, **FRONT_ONLY, **FAB_START, **FAB_REF}.items():
     for _name, _obj in list(globals().items()):
-        if not _name.isupper() or _name in ("RELOCATION_1999", "WIN8_START", "MAXMED_START", "FRONT_ONLY"):
+        if not _name.isupper() or _name in ("RELOCATION_1999", "WIN8_START", "MAXMED_START", "FRONT_ONLY", "FAB_START",
+                                            "FAB_REF"):
             continue
         if isinstance(_obj, dict) and _base in _obj:
             _obj[_alias] = _obj[_base]
@@ -1031,6 +1053,29 @@ for _key, _run in DESIGN_GRID.items():
         if not _name.isupper() or _name in ("RETREAT_DESIGNS", "SHIFT_AS_RETREAT", "DUNE_SHIFT", "RELOCATION_1999",
                                             "SHIFT_DESIGNS", "DESIGN_GRID", "DESIGN_SWEEP", "_GRID_ALIAS",
                                             "TOEDOM_RELOC", "NOCOLL_RERUN"):
+            continue
+        if isinstance(_obj, dict) and _run in _obj and _alias not in _obj:
+            _obj[_alias] = _obj[_run]
+        elif isinstance(_obj, tuple) and _run in _obj and _alias not in _obj:
+            globals()[_name] = _obj + (_alias,)
+        elif isinstance(_obj, set) and _run in _obj:
+            _obj.add(_alias)
+    RELOCATION_1999[_alias] = _run
+    DUNE_SHIFT[_alias] = DUNE_SHIFT["cal_step2_growth_noscrape_vdefault_reloc_shift14"]
+    SHIFT_AS_RETREAT.add(_alias)
+# The shift recorded as retreat over a range of Cs per design (2026-11-24, Hannah: Cs sensitivity for Laura's
+# figure): <sweep run>_reloc_shift14_retreat for Cs 1e-6, 5e-6 and 3e-5 beside each design's calibrated Cs
+RETREAT_SWEEP_CS = (1, 5, 30)
+RETREAT_SWEEP = {}                                 # (design key, N) -> run
+for (_key, _c), _run in list(DESIGN_SWEEP.items()):
+    if _c not in RETREAT_SWEEP_CS or _run in DESIGN_GRID.values():
+        continue
+    _alias = f"{_run}_reloc_shift14_retreat"
+    RETREAT_SWEEP[(_key, _c)] = _alias
+    for _name, _obj in list(globals().items()):
+        if not _name.isupper() or _name in ("RETREAT_SWEEP", "RETREAT_DESIGNS", "SHIFT_AS_RETREAT", "DUNE_SHIFT",
+                                            "RELOCATION_1999", "SHIFT_DESIGNS", "DESIGN_GRID", "DESIGN_SWEEP",
+                                            "_GRID_ALIAS", "TOEDOM_RELOC", "NOCOLL_RERUN"):
             continue
         if isinstance(_obj, dict) and _run in _obj and _alias not in _obj:
             _obj[_alias] = _obj[_run]
@@ -1779,6 +1824,37 @@ def _launch(variant):
             b._DuneDomain[0, :, 1] = np.load(MAXMED_BACK_DIR / f"domain_{g}_dune_back.npy")
         print(f"\nEXPERIMENT back dune row at the window median on GIS 1-90 ({MAXMED_BACK_DIR.parent.name})", flush=True)
 
+    # Roya's first-above-berm start (FAB_START): the back row D2 from the version's dunes_back/, after checking the
+    # front row is the version's dune file, and NC-12's setback from the version's road_setback.csv
+    def fab_start(c, dom):
+        if variant not in FAB_START:
+            return
+        from site_layer.hat_topo_version import topo_dirs
+        _, dune_dir, name = topo_dirs("1996-start")
+        version = FAB_VERSION[variant]
+        fab_dir = FAB_VARIANTS / version
+        if name != version:
+            raise SystemExit(f"FAB_START run loaded topo version {name!r}, not {version!r}")
+        for g in range(1, 91):
+            b = c.barrier3d[dom.gis_to_pad(g)]
+            front = np.load(Path(dune_dir) / f"domain_{g}_dune.npy")
+            if not np.allclose(b._DuneDomain[0, :, 0], front, atol=1e-9):
+                raise SystemExit(f"GIS {g}: DuneDomain row 0 is not {version}'s front row; the back row would be "
+                                 "misaligned")
+            b._DuneDomain[0, :, 1] = np.load(fab_dir / "dunes_back" / f"domain_{g}_dune_back.npy")
+        span, setback = np.loadtxt(fab_dir / "road_setback.csv", delimiter=",")
+        n = 0
+        for g, s in zip(span.astype(int), setback):
+            i = dom.gis_to_pad(g)
+            r = c.roadways[i]
+            if r is not None:
+                r._road_setback = float(s)
+                r._road_setback_TS[0] = float(s)
+                c._road_setback[i] = float(s)
+                n += 1
+        print(f"\nEXPERIMENT first-above-berm start ({version}): back row from dunes_back/ on GIS 1-90, road setback "
+              f"from its road_setback.csv on {n} road domains", flush=True)
+
     managers = {}
 
     def build_cascade(*a, **k):
@@ -1838,6 +1914,7 @@ def _launch(variant):
             rodanthe_40(c, dom)
             win8_road(c, dom)
             maxmed_back(c, dom)
+            fab_start(c, dom)
             # Per-village dune caps and Rodanthe's overwash-to-dune share, on the village managers (m above the berm)
             for name, (lo, hi) in VILLAGE_DOMAINS.items():
                 for g in range(lo, hi + 1):
@@ -1863,6 +1940,7 @@ def _launch(variant):
         rodanthe_40(c, dom)
         win8_road(c, dom)
         maxmed_back(c, dom)
+        fab_start(c, dom)
         _buxton_steps(c, variant)
         if rule is None:
             return c
@@ -1985,16 +2063,28 @@ def plot_collapse(variants, out_names=None):
 
 
 def run_dir(variant):
-    root = CONTROL_DIR if variant == "control" else EXP_DIR / "runs" / variant
-    base = root / f"{RUN_START}_{RUN_END}" / PRESET
-    # the newest run: run names changed on 2026-10-29, so a variant's folder can hold both
-    meta = sorted(base.glob("HAT_*/*_run_metadata.json"), key=lambda f: f.stat().st_mtime) if base.exists() else []
-    return meta[-1].parent if meta else None
+    if variant == "control":
+        roots = [CONTROL_DIR]
+    elif variant in FAB_TEST:
+        roots = [FAB_EXP_DIR / "runs" / variant]
+    else:
+        # this study's, else the newest archived collision study holding the variant
+        roots = [EXP_DIR / "runs" / variant] + sorted(ARCHIVE.glob(f"*-collision-*/runs/{variant}"), reverse=True)
+    for root in roots:
+        base = root / f"{RUN_START}_{RUN_END}" / PRESET
+        # the newest run: run names changed on 2026-10-29, so a variant's folder can hold both
+        meta = sorted(base.glob("HAT_*/*_run_metadata.json"), key=lambda f: f.stat().st_mtime) if base.exists() else []
+        if meta:
+            return meta[-1].parent
+    return None
 
 
 # One run in its own process, logged, with its launch record
 def launch(variant):
-    logs = EXP_DIR / "logs"
+    if variant not in FAB_TEST and TAG.startswith("YYYY"):
+        raise SystemExit(f"name the study these runs go in first: TAG = '<YYYY-MM-DD>-collision-<question>' "
+                         f"(now {TAG!r}); runs go in {RAW_RUNS / 'experiments'}")
+    logs = (FAB_EXP_DIR if variant in FAB_TEST else EXP_DIR) / "logs"
     logs.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ)
     env.update({"HAT_IGNORE_SETTINGS": "1", "HAT_START_YEAR": str(RUN_START),
@@ -2029,6 +2119,10 @@ def launch(variant):
         env["HAT_GROIN_ENABLED"] = "0"
     if variant in WIN8_START:
         env["HAT_TOPO_VERSION_1996_START"] = WIN8_VERSION
+    if variant in FAB_START:
+        env["HAT_TOPO_VERSION_1996_START"] = FAB_VERSION[variant]
+    if variant in FAB_TEST:
+        env.update({"HAT_RUN_KIND": "experiment", "HAT_RUN_TAG": f"{FAB_STUDY}/runs/{variant}"})
     t0 = time.time()
     with open(logs / f"{variant}.log", "w", encoding="utf-8") as fh:
         p = subprocess.run([sys.executable, str(_HERE), "_launch", variant],
