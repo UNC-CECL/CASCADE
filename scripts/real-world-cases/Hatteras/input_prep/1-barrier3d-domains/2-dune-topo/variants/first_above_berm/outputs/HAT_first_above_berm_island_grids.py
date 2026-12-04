@@ -9,7 +9,7 @@ datum, ocean down, the BRIE shoreline step in purple): (a) the 1 m DEM clips, no
 Barrier3D grid from 2-dune-topo v3 (one dune file in both rows); (c) the same from the first-above-berm version
 (front row from dunes/, back row from dunes_back/). Both grids built as Barrier3D builds them: the BRIE shoreline,
 the fixed beach at berm height, the two dune rows, the interior. Writes under the workspace's
-dune-collision/4-hindcast/3-collision-design/_tests/4-first-above-berm-start/.
+output/raw_runs/experiments/2026-12-02-dunes-first-above-berm-start/figures/1-starting-dunes/.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -40,7 +40,8 @@ from site_layer import hat_topo_version as tv  # noqa: E402
 from site_layer.hat_figure_style import (C, DOMAIN_AXIS_LABEL, _title, apply_style, caption,  # noqa: E402
                                          elevation_cmap, figsize, save)
 
-OUT = WORKSPACE / "dune-collision" / "4-hindcast" / "3-collision-design" / "_tests" / "4-first-above-berm-start"
+OUT = (WORKSPACE / "output" / "raw_runs" / "experiments" / "2026-12-02-dunes-first-above-berm-start"
+       / "figures" / "1-starting-dunes")
 
 
 def fab_grids(product, version, berm_m):

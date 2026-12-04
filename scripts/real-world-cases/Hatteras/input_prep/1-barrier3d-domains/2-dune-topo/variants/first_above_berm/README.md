@@ -157,3 +157,11 @@ pinned to fab_1996_pass1, the back row set from `dunes_back/` (`fab_start`), and
 the road sits a median 50 m further behind the dune line; less at GIS 84-86 (the 1996 road crosses her dune rows on
 some profiles) and 160-235 m more at GIS 33-35 and 65-67 (her D1 well seaward of v3's dune).
 
+
+## Hindcast tests (`hindcast_tests/`, 2026-12-04)
+
+Starting-dune testing, not collision testing: the module-off 1996-2009 runs on v3, pass 1 and pass 2 and their
+figures live in the experiments study `output/raw_runs/experiments/topography-and-domains/2026-12-02-first-above-berm-start/`
+(its README). `HAT_first_above_berm_position.py` (position change; moved out of `HAT_collision_on_off_position.py`),
+`HAT_first_above_berm_overwash_gif.py` and `HAT_first_above_berm_overwash_aerials.py` write there. The runs are still
+launched by `HAT_dune_collision.py` (its `FAB_TEST` variants), which now writes them to the study.

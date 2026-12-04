@@ -4,11 +4,12 @@ One page per domain: the starting island the model gets from v3 and from the fir
     python HAT_first_above_berm_start_atlas.py --start 1996-start --version fab_1996_pass1
 
 Each page: the two starts as Barrier3D builds them (front dune row, back dune row, then the interior; ocean at the
-top), in m above MHW on one colour scale, lined up on their landward ends (the islands end in the same place, so a
-dune line further seaward shows higher up); NC-12 drawn where the runs put it (the road setback behind the dune
+bottom, as in the review PDF), in m above MHW on one colour scale, lined up on their landward ends (the islands end in the same place, so a
+dune line further seaward shows lower down); NC-12 drawn where the runs put it (the road setback behind the dune
 rows: v3's RoadSetback_<year>_dunestart.csv, the version's road_setback.csv). Below, the dune rows' height above the
 berm along the 50 profiles for both starts. v3 has one dune file, copied into both rows. Writes
-<workspace>/dune-collision/4-hindcast/3-collision-design/_tests/4-first-above-berm-start/starting_island_<version>_vs_v3.pdf.
+<workspace>/output/raw_runs/experiments/2026-12-02-dunes-first-above-berm-start/figures/
+1-starting-dunes/starting_island_<version>_vs_v3.pdf.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -60,7 +61,8 @@ def main():
     sn = np.loadtxt(new / "road_setback.csv", delimiter=",")
     road3 = dict(zip(s3[0].astype(int), s3[1]))
     roadn = dict(zip(sn[0].astype(int), sn[1]))
-    out = (WORKSPACE / "dune-collision" / "4-hindcast" / "3-collision-design" / "_tests" / "4-first-above-berm-start"
+    out = ((WORKSPACE / "output" / "raw_runs" / "experiments" / "2026-12-02-dunes-first-above-berm-start"
+       / "figures" / "1-starting-dunes")
            / f"starting_island_{args.version}_vs_v3{OUT_SUFFIX}.pdf")
     out.parent.mkdir(parents=True, exist_ok=True)
     cmap = plt.get_cmap("terrain").copy()
@@ -86,8 +88,8 @@ def main():
                     ax.axhline(top + 2 + road[g] / DAM, color="black", lw=1.6, ls="--")
                 ax.set_title(label, fontsize=10, color=colour, fontweight="bold")
                 ax.set_xlabel("alongshore profile (10 m)")
-            axes[0].set_ylabel("cross-shore cell (10 m), ocean at top, landward ends lined up")
-            axes[0].set_ylim(n - 0.5, -0.5)
+            axes[0].set_ylabel("cross-shore cell (10 m), ocean at bottom, landward ends lined up")
+            axes[0].set_ylim(-0.5, n - 0.5)             # ocean at the bottom (2026-12-03), as in the review PDF
             fig.colorbar(im, ax=axes, shrink=0.8, label="m above MHW")
             hx = fig.add_subplot(gs[1, :])
             x = np.arange(50)
