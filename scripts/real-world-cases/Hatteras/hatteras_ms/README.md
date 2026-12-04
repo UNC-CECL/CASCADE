@@ -44,6 +44,24 @@ Each step plots what it built, so it can be checked before the next. (Was
 12. Initialize Cascade (single config, no sweep)
 13. Run the loop, then generate the position-over-time GIF from the saved shoreline_m
 
+## Which starting dunes the run uses (since 2026-12-04)
+
+The 1996 start's CURRENT dune-topo build is **`fab_manual`**
+(`data/hatteras_init/1-barrier3d-domains/1996-start/2-dune-topo/2-first-above-berm/fab_manual/`, the hand-reviewed
+first-above-berm dunes; Hannah, 2026-12-04). Every 1996-start run before that started from **`v3`**
+(`2-dune-topo/1-window-crest/v3/`), so a new run and an older one are not on the same starting dunes: compare
+them only after rerunning one of them on the other's start.
+
+- A run on `fab_manual` also loads the build's own back dune row (`dunes_back/`, DuneDomain row 1) and its NC-12
+  setback (`road_setback.csv`, measured in those arrays).
+- Dune collision is **off** on such a start, because it was calibrated on v3's crests and is paused until retested
+  (`hindcast/HAT_hindcast_setup.py`, `r.DUNE_COLLISION`). The run's name carries `nocollision`. Set
+  `HAT_DUNE_COLLISION=1` to run collision anyway; the collision runner
+  (`modules/dune-collision/4-hindcast/1-calibration-1996-2009/HAT_dune_collision.py`) does this for its
+  module-on runs.
+- To run on v3 again: `HAT_TOPO_VERSION_1996_START=v3`. The old build names (`fab_1996_pass1`, `fab_1996_pass2`)
+  still resolve, through `site_layer.hat_topo_version.version_dir`.
+
 ## Which Barrier3D the run uses
 
 Barrier3D is a separate repository, installed editable, so the branch checked out at `../Barrier3D` is the model. Every run records the branch and commit it imported (`run_registry.barrier3d_provenance`). None of the fixes below has been pushed upstream (Hannah, 2026-09-28).
