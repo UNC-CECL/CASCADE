@@ -1,5 +1,5 @@
 """
-The 1996 starting dune picks (fab_1996_pass2) drawn on every lidar survey of the 1996-2009 hindcast, one page per domain.
+The 1996 starting dune picks (fab_manual, was fab_1996_pass2) drawn on every lidar survey of the 1996-2009 hindcast, one page per domain.
 
     python HAT_first_above_berm_picks_on_surveys.py              # all 90 domains
     python HAT_first_above_berm_picks_on_surveys.py --gis 9 13   # a range
@@ -17,10 +17,9 @@ row D1 (black) and back row D2 (red), from the export's dune_source_rows.csv. m 
 scale, ocean at the bottom, grey where a survey has no data. Cropped across the shore to the dune zone (10 cells
 seaward of the most seaward D1 to 45 cells landward of the most landward D2), the same for every panel.
 
-Writes <editor workspace (2-dune-topo/2-first-above-berm/review, was variants/first_above_berm)>/
-first_above_berm_review/outlier_review/first_above_berm/picks_on_surveys/
-picks_on_surveys_fab_1996_pass2.pdf (or _gis<a>-<b>.pdf), the survey arrays cached in its
-supporting/.
+Writes picks_on_surveys_fab_manual.pdf (or _gis<a>-<b>.pdf) into the version's folder,
+2-dune-topo/2-first-above-berm/fab_manual; the survey arrays are cached in the editor workspace's
+first_above_berm_review/outlier_review/first_above_berm/picks_on_surveys/supporting/.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -46,16 +45,17 @@ _HAT = next(p for p in HERE.parents if (p / "site_layer").is_dir())
 sys.path.insert(0, str(_HAT))
 sys.path.insert(0, str(_HAT / "input_prep" / "1-barrier3d-domains" / "3-survey-crests"))
 import HAT_survey_dune_crests as S  # noqa: E402
-from site_layer.hat_topo_version import dune_topo_variant_dir  # noqa: E402
+from site_layer.hat_topo_version import dune_topo_variant_dir, version_dir  # noqa: E402
 
 START = "1996-start"
-VERSION = "fab_1996_pass2"
+VERSION = "fab_manual"                 # was fab_1996_pass2
 # The editor workspace, wherever it is (variants/first_above_berm or 2-first-above-berm/review since 2026-12-04)
 EXPORT = (dune_topo_variant_dir(START, "first_above_berm") / "first_above_berm_review" / "outlier_review"
           / "first_above_berm" / "exports" / "20261203_172054_pass2_update")
-# With the picks it shows, beside exports/ and review_pdf/ (Hannah, 2026-12-04)
-OUT_DIR = EXPORT.parent.parent / "picks_on_surveys"      # beside the picks' exports/ and review_pdf/
-CACHE = OUT_DIR / "supporting" / "survey_arrays_1996_start.npz"
+# The PDF goes in the version's own folder, beside the dunes it shows (Hannah, 2026-12-04); the survey cache stays
+# in the editor workspace
+OUT_DIR = version_dir(START, VERSION)
+CACHE = EXPORT.parent.parent / "picks_on_surveys" / "supporting" / "survey_arrays_1996_start.npz"
 MHW = S.X.MHW_M
 VMIN, VMAX = -3.0, 11.37          # the review PDF's terrain scale, m above MHW
 D1_C, D2_C = "black", "#e31a1c"

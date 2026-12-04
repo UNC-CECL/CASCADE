@@ -18,7 +18,8 @@ a methods and data page; 1996 sources are filled in (a 2009 start still gets [br
 terrain scale (a blue/YlGn scale was tried 2026-12-03 and reverted). Every page has a running footer and page number; PDF metadata is set.
 
 Reads the live review (exclusions.json, review_progress.json); changes nothing. Writes
-<review>/outlier_review/first_above_berm/review_pdf/first_above_berm_review_<year>_<time>.pdf.
+first_above_berm_review_<year>_<time>.pdf into the version's folder (2-dune-topo/2-first-above-berm/fab_manual for
+1996), or into <review>/outlier_review/first_above_berm/review_pdf/ for a partial PDF.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -962,9 +963,14 @@ def main():
                          note=entry.get("note", "")))
     gis = np.arange(1, n_dom + 1)
     title_tail = f" — {args.label}" if args.label else ""
-    out = review.marks_path.parent / "review_pdf" / f"first_above_berm_review_{args.start}_{datetime.now():%Y%m%d_%H%M}.pdf"
-    out = args.out or out
     args.version = args.version or f"fab_{args.start}_pass2"
+    # A whole PDF goes in the version's own folder, beside the dunes it shows (fab_manual for 1996; Hannah,
+    # 2026-12-04); a partial one (--domains, --summary-only) or a start with no such version goes to review_pdf/
+    from site_layer.hat_topo_version import version_dir
+    name = f"first_above_berm_review_{args.start}_{datetime.now():%Y%m%d_%H%M}.pdf"
+    vdir = version_dir(f"{args.start}-start", args.version)
+    whole = not (args.domains or args.summary_only)
+    out = args.out or (vdir / name if whole and vdir.is_dir() else review.marks_path.parent / "review_pdf" / name)
     global VILLAGE_TINT, WATER_C
     VILLAGE_TINT = VILLAGE_TINT if args.tint is None else args.tint
     WATER_C = args.water or WATER_C
