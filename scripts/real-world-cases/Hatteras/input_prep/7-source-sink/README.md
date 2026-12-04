@@ -14,8 +14,8 @@ copies under `data/hatteras_init/7-source-sink/` are exported FROM it by stage
 | stage | file | what it does |
 |---|---|---|
 | `1-prepare/` | `backfill_run_lrr.py` | Adds `lrr_m_yr` / `lrr_r2` to run rate CSVs written before the LRR estimator existed, recovering them exactly from each run's own `*_shoreline_matrix.npy`. A precondition, not a fit: stage 2 reads the LRR column and stops if a run lacks it. All 191 current runs already carry it — this is for a restored archive. |
+| | `be_zone_residuals.py` | **Zone rework, step 1 (2026-10-12), on the DEM-to-DEM periods.** The residual the edgeBE full-management run leaves against the net-change target, per domain, for calibration 1996-2009 and test 2009-2025, in metres and as m/yr over the run. Writes `zone_residuals_edgeBE.csv` (data `1-prepare/<pair>/`; in `2-calibrate/` until 2026-12-04) and, for the `1996_2009__2009_2025` pair, each figure twice, in `1-field/1-rate/` (m/yr) and `1-field/2-net-change/` (m from the starting shoreline): both periods, each period alone, and the overlap (where the two periods agree). Diagnostic: it chooses no zones and writes nothing to the config. |
 | `2-calibrate/` | `be_zone_candidates.py` | **Zone rework, step 2.** Candidate zones from the step 1 residuals for scenario A (shared) and B (per period). Writes `zone_candidates_edgeBE.csv` and `2-method/zone_candidates_edgeBE.png`. No physics yet. |
-| | `be_zone_residuals.py` | **Zone rework, step 1 (2026-10-12), on the DEM-to-DEM periods.** The residual the edgeBE full-management run leaves against the net-change target, per domain, for calibration 1996-2009 and test 2009-2025, in metres and as m/yr over the run. Writes `zone_residuals_edgeBE.csv` and, for the `1996_2009__2009_2025` pair, each figure twice, in `1-field/1-rate/` (m/yr) and `1-field/2-net-change/` (m from the starting shoreline): both periods, each period alone, and the overlap (where the two periods agree). Diagnostic: it chooses no zones and writes nothing to the config. |
 | | `be_zone_residual_fit.py` | The calibration. LOWESS-smooths the observed rate, differences it against the base-run LRR, identifies spatially coherent zones with a named mechanism, and writes `DOMAIN_BE_RATES*.txt` plus the metrics tables. |
 | | `be_apply_fit_to_config.py` | Writes those rates into `hatteras_site_config.py`, preserving the two locked ends and the zone labels that a bare paste would destroy. `--add` accumulates instead of replacing. |
 | | `be_edge_domain_solve.py` | The two locked end domains (GIS 1, 90), which are solved separately by Newton steps on a secant rather than fitted from a residual. Reads finished runs and prints the next probe; it does not run the model. |
@@ -54,7 +54,7 @@ The source/sink is being rebuilt step by step for the DEM-to-DEM periods, around
 
 | step | script | status |
 |---|---|---|
-| 1. residual per domain, both periods | `2-calibrate/be_zone_residuals.py` | done 2026-10-12 |
+| 1. residual per domain, both periods | `1-prepare/be_zone_residuals.py` | done 2026-10-12 |
 | 2. candidate zones: ±0.5 m/yr, at least 3 adjacent domains, one sign; GIS 1, 90 and 5-7 excluded | `2-calibrate/be_zone_candidates.py` | done 2026-10-12 |
 | 3. physical-sense screen: mechanism with independent evidence, not another module's job, plausible volume, width and shape, island-wide budget | | next |
 | 4. build scenario A (shared zones and rates) and B (per period); iterate magnitude only | | |

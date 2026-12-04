@@ -22,6 +22,7 @@ from hatteras_paths import WORKSPACE as PROJECT_ROOT  # noqa: E402
 INIT_ROOT = PROJECT_ROOT / "data" / "hatteras_init"
 
 BE_ROOT = INIT_ROOT / "7-source-sink"
+PREPARE_ROOT = BE_ROOT / "1-prepare"      # the residual the zones are picked from (since 2026-12-04)
 CALIBRATE_ROOT = BE_ROOT / "2-calibrate"
 FIGURES_ROOT = BE_ROOT / "3-figures"
 EXPORT_DIR = BE_ROOT / "4-export"
@@ -42,6 +43,11 @@ def pair_tag(p1_start, p1_end, p2_start, p2_end):
     return f"{p1_start}_{p1_end}__{p2_start}_{p2_end}"
 
 
+def prepare_dir(tag=DEFAULT_PAIR_TAG):
+    """Where one pair's step-1 residual table goes (1-prepare/<pair>/)."""
+    return PREPARE_ROOT / tag
+
+
 def calibrate_dir(tag=DEFAULT_PAIR_TAG):
     """Where one pair's fit writes its tables and convergence history."""
     return CALIBRATE_ROOT / tag
@@ -53,7 +59,7 @@ def figures_dir(tag=DEFAULT_PAIR_TAG):
 
 
 if __name__ == "__main__":
-    for name in ("BE_ROOT", "CALIBRATE_ROOT", "FIGURES_ROOT", "EXPORT_DIR",
+    for name in ("BE_ROOT", "PREPARE_ROOT", "CALIBRATE_ROOT", "FIGURES_ROOT", "EXPORT_DIR",
                  "ARCHIVE", "PREBE_DIR", "PASS0_BACKUP"):
         path = globals()[name]
         print(f"{'ok' if path.exists() else 'MISSING':8} {name:15} "

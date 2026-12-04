@@ -4,8 +4,8 @@ Step 2 of the source/sink zones: candidate zones from the step 1 residuals, befo
 
     python scripts/input_prep/7-source-sink/2-calibrate/be_zone_candidates.py
 
-Reads 2-calibrate/1996_2009__2009_2025/zone_residuals_edgeBE.csv (be_zone_residuals.py) and writes
-zone_candidates_edgeBE.csv beside it and 3-figures/1996_2009__2009_2025/2-method/
+Reads 1-prepare/1996_2009__2009_2025/zone_residuals_edgeBE.csv (1-prepare/be_zone_residuals.py) and writes
+zone_candidates_edgeBE.csv in 2-calibrate/1996_2009__2009_2025/ and 3-figures/1996_2009__2009_2025/2-method/
 zone_candidates_edgeBE.png.
 
 A candidate zone is a run of at least MIN_WIDTH adjacent domains whose residual is beyond
@@ -36,7 +36,7 @@ from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 
 _HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(_HERE))
+sys.path.insert(0, str(_HERE.parent / "1-prepare"))   # step 1 lives in 1-prepare/ since 2026-12-04
 import be_zone_residuals as step1  # noqa: E402
 from site_layer.hat_figure_style import (  # noqa: E402
     DOMAIN_AXIS_LABEL, INK_MUTED, _title, apply_style, figsize, open_frame, record_caption,

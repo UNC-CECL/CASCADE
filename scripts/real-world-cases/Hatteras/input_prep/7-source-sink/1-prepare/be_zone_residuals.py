@@ -2,9 +2,9 @@
 """
 Step 1 of the source/sink zones: what the full-management run leaves unexplained, per domain.
 
-    python scripts/input_prep/7-source-sink/2-calibrate/be_zone_residuals.py
+    python scripts/input_prep/7-source-sink/1-prepare/be_zone_residuals.py
 
-Writes data/hatteras_init/7-source-sink/2-calibrate/1996_2009__2009_2025/zone_residuals_edgeBE.csv
+Writes data/hatteras_init/7-source-sink/1-prepare/1996_2009__2009_2025/zone_residuals_edgeBE.csv
 and, in 3-figures/1996_2009__2009_2025/1-field/, each figure twice: 1-rate/ (m/yr, what the zones
 are picked on) and 2-net-change/ (metres from the starting shoreline, what the target is in).
 Per view: both periods (zone_residuals_<view>_edgeBE.png), each period alone (..._calibration_
@@ -52,7 +52,7 @@ from site_layer.hat_figure_style import (  # noqa: E402
     DOMAIN_AXIS_LABEL, INK_MUTED, _title, apply_style, figsize, open_frame, record_caption,
     save, structures, town_bands)
 from site_layer.hat_observed_rates import NET_CHANGE_WINDOWS, net_change_domain_csv  # noqa: E402
-from site_layer.hat_source_sink import calibrate_dir, figures_dir, pair_tag  # noqa: E402
+from site_layer.hat_source_sink import figures_dir, pair_tag, prepare_dir  # noqa: E402
 from site_layer.hatteras_site_config import (  # noqa: E402
     HATTERAS_ANNOTATIONS as A, HATTERAS_DOMAINS as D, HATTERAS_PERIODS, run_years)
 
@@ -69,7 +69,7 @@ WIDER_M_YR = 1.0                # a second reference line on the overlap figure 
 C_SOURCE, C_SINK = "#2166ac", "#b2182b"
 YLIM = (-5, 5)                  # m/yr; test GIS 2 is +4.52
 PAIR = pair_tag(1996, 2009, 2009, 2025)
-TABLE = calibrate_dir(PAIR) / "zone_residuals_edgeBE.csv"
+TABLE = prepare_dir(PAIR) / "zone_residuals_edgeBE.csv"
 FIELD = figures_dir(PAIR) / "1-field"
 # The two views of the same residual (2026-10-13): the rate the zones are picked on, and the
 # net position change from the starting shoreline that the target and its scores are in
