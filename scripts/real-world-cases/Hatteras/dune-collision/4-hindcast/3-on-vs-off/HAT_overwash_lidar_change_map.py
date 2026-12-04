@@ -32,7 +32,7 @@ import numpy as np
 
 _HERE = Path(__file__).resolve()
 _HAT = next(p for p in _HERE.parents if (p / "hatteras_paths.py").exists())
-for p in (_HAT, _HERE.parent, _HAT / "input_prep" / "1-barrier3d-domains" / "2-survey-crests",
+for p in (_HAT, _HERE.parent, _HAT / "input_prep" / "1-barrier3d-domains" / "3-survey-crests",
           _HAT / "input_prep" / "8-overwash-analysis" / "2-record",
           _HAT / "input_prep" / "8-overwash-analysis" / "1-observations"):
     sys.path.insert(0, str(p))

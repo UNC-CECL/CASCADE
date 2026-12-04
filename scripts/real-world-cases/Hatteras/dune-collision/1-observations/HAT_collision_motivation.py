@@ -50,7 +50,7 @@ CONTROL_NPZ = (COLLISION_DIR / "runs" / "cal_control_g16" / "1996_2009" / "edgeB
                / "HAT_1996-2009_managed_groin_edgeBE.npz")
 START = "1996-start"
 SURVEY_CRESTS = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / START
-                 / "2-survey-crests" / "survey_dune_crests.csv")
+                 / "3-survey-crests" / "survey_dune_crests.csv")
 MHW_NAVD88_M = 0.36
 FIRST_MODEL_YEAR = 1997          # DuneDomain row 0 is 1 Jan 1997
 # (a) the example cell: narrow beach, never overtopped by Dennis, about 2.5 m of crest lost; the 1999 survey
@@ -97,7 +97,7 @@ def cell_profiles(cells):
     import warnings
     import rasterio
     warnings.filterwarnings("ignore")
-    sys.path.insert(0, str(_HAT_DIR / "input_prep" / "1-barrier3d-domains" / "2-survey-crests"))
+    sys.path.insert(0, str(_HAT_DIR / "input_prep" / "1-barrier3d-domains" / "3-survey-crests"))
     import HAT_survey_dune_crests as S
     X = S.X
     prod, surveys = S.STARTS[START]

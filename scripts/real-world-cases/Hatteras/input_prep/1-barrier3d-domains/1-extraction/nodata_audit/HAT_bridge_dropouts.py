@@ -1,5 +1,5 @@
 """
-Fill the unsurveyed cells that three references agreed are survey dropouts, as a new 1-dune-topo version.
+Fill the unsurveyed cells that three references agreed are survey dropouts, as a new 2-dune-topo version.
 
     python scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/HAT_bridge_dropouts.py
 
@@ -39,7 +39,7 @@ SRC_VERSION = "v1"
 DST_VERSION = "v2"
 DAM_TO_M = 10.0
 SENTINEL_DAM = -0.3
-EXTRACTOR = (_HAT_DIR / "input_prep" / "1-barrier3d-domains" / "1-extraction"
+EXTRACTOR = (_HAT_DIR / "input_prep" / "1-barrier3d-domains" / "2-dune-topo"
              / "HAT_dune_topo_extractor.py")
 
 AUDIT_SUBDIR = "nodata-audit"
@@ -182,7 +182,7 @@ def main():
 
     # Manifest
     (dst_run / "BRIDGE_MANIFEST.txt").write_text(f"""\
-{TOPO_PRODUCT} 1-dune-topo {DST_VERSION}
+{TOPO_PRODUCT} 2-dune-topo {DST_VERSION}
 ================================================================
 NOT produced by HAT_dune_topo_extractor.py.
 
@@ -212,7 +212,7 @@ RE-RUNNING THE EXTRACTOR WILL DESTROY THIS
           HAT_bridge_dropouts.py
 
 TO REVERT
-  Set 1-dune-topo/CURRENT back to "{src_ver}" AND the extractor's VERSION to
+  Set 2-dune-topo/CURRENT back to "{src_ver}" AND the extractor's VERSION to
   "{src_ver}". Both, or the extractor literal silently wins.
 
 mean island width gained: """ + ", ".join(

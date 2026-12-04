@@ -41,7 +41,7 @@ physics:
 
 # --- dune collision ----------------------------------------------------------
 # Storms that reach a dune's toe but not its crest lower it (cascade/dune_collision.py).
-# Toes and beach widths: input_prep/1-barrier3d-domains/3-dune-toes. Off earns a
+# Toes and beach widths: input_prep/9-dune-toes. Off earns a
 # `nocollision` token in the run name.
 
 dune_collision:

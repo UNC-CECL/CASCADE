@@ -224,7 +224,7 @@ def main(argv=None):
         caption(fig, (
             f"GIS {lo}–{hi} of the {year} start island as the model builds it from each offset source, "
             f"one of {len(SECTIONS)} figures covering GIS 1–90. Every Barrier3D domain of the {year} start "
-            f"topography ({product}, 1-dune-topo {dune_version}) is drawn at its island offset: (a) with the "
+            f"topography ({product}, 2-dune-topo {dune_version}) is drawn at its island offset: (a) with the "
             f"dune-line build (duneline/{ver['duneline']}), (b) with the shoreline build "
             f"(shoreline/{ver['shoreline']}), on the same axes. The grids are identical in both panels; "
             f"only where each domain sits cross-shore changes. Each column of cells is one 500 m domain: "

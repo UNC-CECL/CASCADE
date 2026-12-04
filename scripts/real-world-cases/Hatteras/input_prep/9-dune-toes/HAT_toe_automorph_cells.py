@@ -15,7 +15,7 @@ Steps, each cell of GIS_RANGE:
 5. A cell with no toe takes the median of its domain's kept cells; a domain with fewer than MIN_KEPT kept cells keeps
    its hand-checked domain toe.
 
-Writes, in data/hatteras_init/9-dune-toes/1-transects-1996/1-toes/ (D:): automorph_cell_toes_1996.csv, with toe_m_navd88
+Writes, in data/hatteras_init/9-dune-toes/2-transects/1996-start/1-toes/ (D:): automorph_cell_toes_1996.csv, with toe_m_navd88
 (this cell's toe, filled) and toe_domain_median_m_navd88 (the median of the domain's kept cells). Read by the
 cal_automorph_cells_* variants of HAT_dune_collision.py.
 

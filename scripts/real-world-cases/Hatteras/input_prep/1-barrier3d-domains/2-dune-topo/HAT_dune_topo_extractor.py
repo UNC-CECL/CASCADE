@@ -1,13 +1,13 @@
 """
 Build each domain's Barrier3D dune and interior arrays from its DEM, with a hand-picked dune search window.
 
-    python scripts/input_prep/1-barrier3d-domains/1-extraction/HAT_dune_topo_extractor.py
+    python scripts/input_prep/1-barrier3d-domains/2-dune-topo/HAT_dune_topo_extractor.py
 
 MODE (in CONFIG) picks the pass: "pick" drags a dune search window per domain
 on the profile stack (NC-12 drawn for reference, saved after every domain),
 "run" extracts with the saved windows, "pick_and_run" does both. Writes the
 topography and dune arrays (dam), the picks JSON, a settings sheet, a manifest
-and QC figures to the product's 1-dune-topo/<version>/ folder.
+and QC figures to the product's 2-dune-topo/<version>/ folder.
 Details: scripts/input_prep/1-barrier3d-domains/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
@@ -86,7 +86,7 @@ from site_layer.hat_topo_version import (array_name, year_for_product,  # noqa: 
                               ROAD_LINE_VINTAGES)
 
 VERSION = "v3"             # 2026-10-20: v2's picks on the 1996-start DEM with the ALACE offset (-0.24 m)
-                           # corrected (v2: 2026-09-02 re-pick); what this writes: 1-dune-topo/CURRENT decides
+                           # corrected (v2: 2026-09-02 re-pick); what this writes: 2-dune-topo/CURRENT decides
                            # what is read
 
 # A label only, on two figures: no year in any filename since 2026-08-26
@@ -103,7 +103,7 @@ from site_layer.hat_topo_version import npy_dirs, product_dir  # noqa: E402
 PRODUCT_DIR = product_dir(TOPO_PRODUCT)
 LOAD_PATH = npy_dirs(TOPO_PRODUCT)[0]                            # the extraction half (2026-09-09)
 
-DUNE_TOPO_ROOT = PRODUCT_DIR / "1-dune-topo"
+DUNE_TOPO_ROOT = PRODUCT_DIR / "2-dune-topo"
 RUN_DIR = DUNE_TOPO_ROOT / RUN_NAME
 TOPO_SAVE_PATH = RUN_DIR / "topography"
 DUNE_SAVE_PATH = RUN_DIR / "dunes"

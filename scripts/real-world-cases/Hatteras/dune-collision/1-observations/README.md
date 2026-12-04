@@ -6,7 +6,7 @@ the storm series, by the measurement actions of
 
 | Action | What it measures | Writes (under `output/raw_runs/dune-storm-response/2026-10-26-dune-collision/`) |
 |---|---|---|
-| `toes` | the dune toe per survey and 10 m cell (now also `../../input_prep/1-barrier3d-domains/3-dune-toes/HAT_dune_toes.py`, which the runner reads) | `dune_toes.csv` |
+| `toes` | the dune toe per survey and 10 m cell (now also `../../input_prep/9-dune-toes/HAT_dune_toes.py`, which the runner reads) | `dune_toes.csv` |
 | `twl` | the hourly total water level the storm series is built from | `twl_hourly_1996_2009.csv` |
 | `calibrate` | crest change against Larson exposure on the cells never overtopped | `collision_calibration*.csv/png` |
 | `empirical` | crest loss over pre-storm crest against R_high/D_high and against beach width | `collision_empirical*.csv/png` |
@@ -76,7 +76,7 @@ Rodanthe village, 2009-2014 (2026-11-03): `7-rodanthe-dunes-2009-2014/` (figure 
 change (no rebuild after 2009; the model starts from the right dunes); the beach at GIS 79-81 is cut back 20-40 m
 in the post-Irene 2011 survey and partly back by 2014. It also showed that the 1996-start table had read the 2009
 lidar in the 1996 dune windows (crests at the berm at GIS 78-80): fixed the same day with SURVEY_WINDOWS_FROM in
-`input_prep/1-barrier3d-domains/2-survey-crests/HAT_survey_dune_crests.py`.
+`input_prep/1-barrier3d-domains/3-survey-crests/HAT_survey_dune_crests.py`.
 
 What they show (from the 2026-10-27/28 record, `../4-hindcast/1-calibration-1996-2009/README.md`):
 

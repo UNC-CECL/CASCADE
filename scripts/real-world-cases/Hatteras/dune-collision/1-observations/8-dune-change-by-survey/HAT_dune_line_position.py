@@ -35,8 +35,8 @@ import pandas as pd
 
 _HERE = Path(__file__).resolve()
 _HAT_DIR = next(p for p in _HERE.parents if (p / "hatteras_paths.py").exists())
-for _p in (_HAT_DIR, _HAT_DIR / "input_prep" / "1-barrier3d-domains" / "2-survey-crests",
-           _HAT_DIR / "input_prep" / "1-barrier3d-domains" / "3-dune-toes"):
+for _p in (_HAT_DIR, _HAT_DIR / "input_prep" / "1-barrier3d-domains" / "3-survey-crests",
+           _HAT_DIR / "input_prep" / "9-dune-toes"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 from hatteras_paths import WORKSPACE  # noqa: E402
@@ -85,7 +85,7 @@ def measure():
         print(f"{year} done", flush=True)
     t = pd.DataFrame(rows)
     # the crest script's screen (spikes, unsurveyed cells)
-    sc = pd.read_csv(S.tv.product_dir(START) / "2-survey-crests" / "survey_dune_crests.csv")[["survey", "gis", "cell",
+    sc = pd.read_csv(S.tv.product_dir(START) / "3-survey-crests" / "survey_dune_crests.csv")[["survey", "gis", "cell",
                                                                                               "status"]]
     t = t.merge(sc, on=["survey", "gis", "cell"], how="left")
     (OUT / "supporting").mkdir(parents=True, exist_ok=True)

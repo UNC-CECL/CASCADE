@@ -44,7 +44,7 @@ _HAT_DIR = next(p for p in Path(__file__).resolve().parents if (p / "hatteras_pa
 sys.path.insert(0, str(_HAT_DIR))
 sys.path.insert(0, str(_HAT_DIR / "input_prep" / "5-scr" / "lib"))
 sys.path.insert(0, str(_HAT_DIR / "input_prep" / "5-scr" / "1-observations" / "mean_shoreline"))
-sys.path.insert(0, str(_HAT_DIR / "input_prep" / "1-barrier3d-domains" / "2-survey-crests"))
+sys.path.insert(0, str(_HAT_DIR / "input_prep" / "1-barrier3d-domains" / "3-survey-crests"))
 import scr_paths  # noqa: E402,F401
 import HAT_survey_dune_crests as S  # noqa: E402
 from coastsat_lrr import filter_dates, load_timeseries  # noqa: E402

@@ -41,7 +41,7 @@ from cascade.dune_collision import DuneCollisionManager as M  # noqa: E402
 # --- CONFIG ------------------------------------------------------------------
 INIT = WORKSPACE / "data" / "hatteras_init"
 STORMS = INIT / "3-env-forcings" / "3-storms" / "hindcast_storms" / "1996_2025" / "1996_2025_storms_v3_240_summary.csv"
-TOES = {start: INIT / "1-barrier3d-domains" / start / "3-dune-toes" / "dune_toe_cells.csv"
+TOES = {start: INIT / "9-dune-toes" / "1-model-toes" / start / "dune_toe_cells.csv"
         for start in ("1996-start", "2009-start")}
 SPLIT_YEAR = 2009                 # storms up to this calendar year run from the 1996 start
 MHW = 0.36                        # m NAVD88

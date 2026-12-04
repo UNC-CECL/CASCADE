@@ -42,7 +42,7 @@ and the manual review (profileReview.m, automorphCorrections*.m).
 A toe needs the profile complete from MHW to the crest and a point below the line. Per domain, the median of the kept
 transects when at least 3.
 
-Writes, in data/hatteras_init/9-dune-toes/1-transects-1996/3-methods/2-automorph/ (D:):
+Writes, in data/hatteras_init/9-dune-toes/2-transects/1996-start/3-methods/2-automorph/ (D:):
 automorph_transects_1996.csv, automorph_domains_1996.csv and automorph_method_1996.png (the method figure).
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,

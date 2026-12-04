@@ -3,7 +3,7 @@ The unsurveyed holes that stop FindWidths with measured land on both sides, cell
 
     python scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/HAT_bracketed_hole_cells.py
 
-Reads a 1-dune-topo version's topography and nodata arrays, its picks and the
+Reads a 2-dune-topo version's topography and nodata arrays, its picks and the
 product's npy-arrays; writes bracketed_hole_cells.csv (interior row, npy cell,
 UTM centre per hole cell) to the version's nodata-audit/. Refuses if the saved
 arrays are not a plain extraction. Details: scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/README.md.
@@ -31,7 +31,7 @@ if str(_HAT_DIR) not in _hat_sys.path:
     _hat_sys.path.insert(0, str(_HAT_DIR))
 from hatteras_paths import WORKSPACE as REPO  # noqa: E402
 sys.path.insert(0, str(_HAT_DIR))
-sys.path.insert(0, str(_HAT_DIR / "input_prep" / "1-barrier3d-domains" / "1-extraction"))
+sys.path.insert(0, str(_HAT_DIR / "input_prep" / "1-barrier3d-domains" / "2-dune-topo"))
 import HAT_dune_topo_extractor as ex  # noqa: E402
 from site_layer import hat_topo_version as htv  # noqa: E402
 from site_layer.hat_elevation_products import product as elevation_product  # noqa: E402
@@ -57,7 +57,7 @@ OUT_NAME = "bracketed_hole_cells.csv"
 # -----------------------------------------------------------------------------
 
 
-# <product>/1-dune-topo/<version>/nodata-audit/, created on demand
+# <product>/2-dune-topo/<version>/nodata-audit/, created on demand
 def audit_dir(topo_dir):
     d = topo_dir.parent / AUDIT_SUBDIR
     d.mkdir(parents=True, exist_ok=True)

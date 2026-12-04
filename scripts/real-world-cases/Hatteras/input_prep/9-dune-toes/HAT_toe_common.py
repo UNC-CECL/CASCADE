@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 
 _HERE = Path(__file__).resolve()
-sys.path.insert(0, str(_HERE.parents[1] / "1-barrier3d-domains" / "3-dune-toes"))
+sys.path.insert(0, str(_HERE.parent))   # HAT_dune_toes.py sits here since 2026-12-04
 import HAT_dune_toes as T  # noqa: E402
 
 S = T.S
@@ -42,7 +42,7 @@ BEND_SHARE = 0.6                 # a second bend: a point at least this share as
 BEND_M = 1.0                     # ... whose toe would be at least this far from the one picked
 MIN_KEPT = 3                     # transects kept for a domain median
 EXAMPLE_GIS = 22
-OUT = S.REPO / "data" / "hatteras_init" / "9-dune-toes" / f"1-transects-{YEAR}"   # D:; subfolders by topic:
+OUT = S.REPO / "data" / "hatteras_init" / "9-dune-toes" / "2-transects" / f"{YEAR}-start"   # D:; subfolders by topic:
 TOES = OUT / "1-toes"                       # transect and domain toes, the viewer/picker JSON
 PICKS = OUT / "2-picks"                     # your crest picks and toe edits, the picker views
 METHODS = OUT / "3-methods"                 # one folder per method: its tables and its method figure

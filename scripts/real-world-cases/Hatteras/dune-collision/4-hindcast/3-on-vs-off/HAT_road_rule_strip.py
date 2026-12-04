@@ -78,7 +78,7 @@ def main(TRIGGER_M=150.0):
     module, start, label = PERIOD
     variant, out_name = RULES[TRIGGER_M]
     run = R.read(module, variant)
-    beach = (pd.read_csv(tv.product_dir(start) / "3-dune-toes" / "dune_toe_cells.csv")
+    beach = (pd.read_csv(tv.dune_toes_dir(start) / "dune_toe_cells.csv")
              .groupby("gis").beach_to_crest_m.median())
     g = np.arange(GIS_LO, GIS_HI + 1)
     t = pd.DataFrame(index=g)

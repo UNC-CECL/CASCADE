@@ -4,7 +4,7 @@ What the DEM's unsurveyed ground becomes in a CASCADE input domain, and what Bar
     python scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/HAT_plot_topo_retained.py
 
 Reads the product's npy-arrays; writes figures/HAT_topo_retained_<version>.png
-in the 1-dune-topo version. Details: scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/README.md.
+in the 2-dune-topo version. Details: scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -86,7 +86,7 @@ AUDIT_SUBDIR = "nodata-audit"
 # -----------------------------------------------------------------------------
 
 
-# <product>/1-dune-topo/<version>/nodata-audit/, created on demand
+# <product>/2-dune-topo/<version>/nodata-audit/, created on demand
 def audit_dir(topo_dir):
     d = topo_dir.parent / AUDIT_SUBDIR
     d.mkdir(parents=True, exist_ok=True)
@@ -331,7 +331,7 @@ def main():
 
     fig.text(0.070, 0.982,
              f"Unsurveyed ground in the CASCADE input domains: "
-             f"{TOPO_PRODUCT}, 1-dune-topo {version}",
+             f"{TOPO_PRODUCT}, 2-dune-topo {version}",
              fontsize=13, fontweight="bold", va="top", ha="left")
     fig.text(0.070, 0.958,
              "Barrier3D has no representation for \"unknown\", so every "

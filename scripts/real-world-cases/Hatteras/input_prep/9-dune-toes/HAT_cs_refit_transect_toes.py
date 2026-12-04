@@ -14,7 +14,7 @@ Toes (one per domain unless named):
     automorph          the 1996 Automorph toes you checked by hand (HAT_toe_automorph_final.py)
 Rules: no erosion, and Larson per storm alone (the module).
 
-Writes, in the workspace's data/hatteras_init/9-dune-toes/1-transects-1996/7-cs-refit/ (D:): cs_refit_1996.csv.
+Writes, in the workspace's data/hatteras_init/9-dune-toes/2-transects/1996-start/7-cs-refit/ (D:): cs_refit_1996.csv.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill

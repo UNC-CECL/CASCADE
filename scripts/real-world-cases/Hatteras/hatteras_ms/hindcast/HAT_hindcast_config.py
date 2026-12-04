@@ -149,7 +149,7 @@ _FIELDS: Tuple[Tuple[str, Tuple[str, ...], object, object], ...] = (
 
     # Collision-regime dune erosion (cascade/dune_collision.py), on since 2026-10-29: Larson et al. (2004)
     # per storm, alone since 2026-11-04 (the beach factor removed: git tag collision-with-beach-factor).
-    # Toes per cell come from input_prep/1-barrier3d-domains/3-dune-toes. Off earns a `nocollision` name token
+    # Toes per cell come from input_prep/9-dune-toes. Off earns a `nocollision` name token
     ("dune_collision",               ("dune_collision", "enabled"), _as_bool, True),
     ("dune_collision_cs",            ("dune_collision", "cs"),      _as_float, 1.9e-5),
 

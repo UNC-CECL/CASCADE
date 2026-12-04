@@ -28,7 +28,7 @@ Steps, each transect:
 7. The domain toe: the median of its kept transects, when at least MIN_KEPT; otherwise the mean of the nearest
    domains each side that have one (flagged "filled").
 
-Writes, in data/hatteras_init/9-dune-toes/1-transects-1996/ (D:): 1-toes/ transect_toes_1996.csv (one row per
+Writes, in data/hatteras_init/9-dune-toes/2-transects/1996-start/ (D:): 1-toes/ transect_toes_1996.csv (one row per
 transect) and domain_toes_1996.csv (one row per domain); 3-methods/1-line/ one figure per step for an example domain
 (the method figure), all steps as one lettered figure, the alongshore result, and with --overview the island map.
 
@@ -174,7 +174,7 @@ def run(write=True):
 
     # Check the windows land on the model's dune: the transect's highest point in the window against the 1996
     # crest of the same 10 m cell in survey_dune_crests.csv (10 m cells average the centre 2 x 2 m, so a little lower)
-    sc = pd.read_csv(S.tv.product_dir(START) / "2-survey-crests" / "survey_dune_crests.csv")
+    sc = pd.read_csv(S.tv.product_dir(START) / "3-survey-crests" / "survey_dune_crests.csv")
     sc = sc[(sc.survey == YEAR) & (sc.status == "ok")].set_index(["gis", "cell"]).crest_m_navd88
     t["model_cell_crest_m_navd88"] = [sc.get((g, c), np.nan) for g, c in zip(t.gis, t.cell)]
     dc = (t.window_crest_m_navd88 - t.model_cell_crest_m_navd88).dropna()

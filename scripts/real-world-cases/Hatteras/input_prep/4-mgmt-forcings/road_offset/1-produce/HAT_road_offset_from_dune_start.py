@@ -49,7 +49,7 @@ INIT_ROOT = PROJECT_ROOT / "data" / "hatteras_init"
 
 # --- CONFIG ------------------------------------------------------------------
 # There is now exactly ONE copy of HAT_dune_topo_extractor.py in the repo, and this is it
-EXTRACTOR = (PROJECT_ROOT / "scripts" / "input_prep" / "1-barrier3d-domains" / "1-extraction"
+EXTRACTOR = (PROJECT_ROOT / "scripts" / "input_prep" / "1-barrier3d-domains" / "2-dune-topo"
              / "HAT_dune_topo_extractor.py")
 
 from site_layer import hat_topo_version as _tv  # noqa: E402

@@ -42,7 +42,7 @@ def main():
     entries, tabs = {}, []
     for start, (_, ent, *_) in L.S.STARTS.items():
         entries.update(ent)
-        tabs.append(pd.read_csv(L.S.tv.product_dir(start) / "2-survey-crests" / "survey_sources.csv"))
+        tabs.append(pd.read_csv(L.S.tv.product_dir(start) / "3-survey-crests" / "survey_sources.csv"))
     src_tab = pd.concat(tabs).drop_duplicates("survey").set_index("survey")
 
     fig, axs = plt.subplots(1, 2, figsize=(S.FIG_W_DOUBLE, 3.2), sharey=True, layout="constrained")

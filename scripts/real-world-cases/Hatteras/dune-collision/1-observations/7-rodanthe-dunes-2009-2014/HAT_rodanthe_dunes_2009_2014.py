@@ -37,7 +37,7 @@ import geopandas as gpd
 
 _HAT_DIR = next(p for p in Path(__file__).resolve().parents if (p / "hatteras_paths.py").exists())
 sys.path.insert(0, str(_HAT_DIR))
-sys.path.insert(0, str(_HAT_DIR / "input_prep" / "1-barrier3d-domains" / "2-survey-crests"))
+sys.path.insert(0, str(_HAT_DIR / "input_prep" / "1-barrier3d-domains" / "3-survey-crests"))
 from hatteras_paths import WORKSPACE  # noqa: E402
 from site_layer.hat_gis_root import GIS_ROOT as _GIS_ROOT  # noqa: E402
 import HAT_survey_dune_crests as S  # noqa: E402

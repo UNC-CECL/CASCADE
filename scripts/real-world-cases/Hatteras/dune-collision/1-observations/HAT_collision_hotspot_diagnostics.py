@@ -67,7 +67,7 @@ START_C, END_C = "0.55", A.LIDAR_C
 
 
 def survey_module():
-    sys.path.insert(0, str(A._HAT_DIR / "input_prep" / "1-barrier3d-domains" / "2-survey-crests"))
+    sys.path.insert(0, str(A._HAT_DIR / "input_prep" / "1-barrier3d-domains" / "3-survey-crests"))
     import HAT_survey_dune_crests as S
     return S
 

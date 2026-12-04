@@ -17,7 +17,7 @@ so a toe score needs the sample. --all shows every transect. --fresh shows every
 earlier crests neither drawn nor used and nothing accepted without a look, saved to automorph_review_fresh_1996.json
 (--report needs --fresh too). A survey with no crest picks shows every transect:
 --year 2009 (the 2009 lidar on the 2009 start's dune windows, with the 2009 dune line and the 2008 aerial mosaic)
-has none, and saves to 1-transects-2009/2-picks/automorph_review_2009.json.
+has none, and saves to 2-transects/2009-start/2-picks/automorph_review_2009.json.
 
 Left click sets the crest (snaps to the highest point within 3 m, and the toe recalculates); shift + left click, or
 left click after t, sets the toe. Right click rejects the transect (in toe mode, only its toe); again to undo. Middle

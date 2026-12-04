@@ -50,7 +50,7 @@ SCENARIO = "full_management"
 # SOLVE_NAME keeps a second solve on one day apart (2026-10-12 evening: the calendar-year setup);
 # 2026-10-13 the dune settings (design height 3.94 m MHW, one island-wide Dmaxel 5.5 m NAVD88);
 # 2026-10-20 the v3_240 storms, beach slope 0.06, Dmaxel 12.2 m with growth 0.01-0.03, and the
-# 1996 start with the ALACE offset corrected (1-dune-topo v3); 2026-10-21 the 2009-2025 ends for that window's
+# 1996 start with the ALACE offset corrected (2-dune-topo v3); 2026-10-21 the 2009-2025 ends for that window's
 # own growth rate, 0.02-0.04 (runner DUNE_GROWTH_RATES; stopped after step 1 for the buffer fix), then both
 # windows for the quintic 30-buffer ring closure (hindcast.close_offset_ring) and Cape Point growth
 # 0.10-0.20 at GIS 1-5 (runner CAPE_GROWTH_RATE); the same day re-solved with the cape's own rate dropped

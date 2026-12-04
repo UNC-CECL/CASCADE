@@ -12,7 +12,7 @@ profile, not shore-normal.
 
 Writes to the workspace's dune-collision/1-observations/6-toes-vs-dunelines/: dune_toes_vs_dunelines.png, and
 supporting/dune_toes_vs_dunelines.csv (one row per survey cell) and supporting/dune_toes_vs_dunelines_summary.csv.
-The toe pick itself is the input step's (input_prep/1-barrier3d-domains/3-dune-toes/HAT_dune_toes.py).
+The toe pick itself is the input step's (input_prep/9-dune-toes/HAT_dune_toes.py).
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -29,7 +29,7 @@ import pandas as pd
 
 _HERE = Path(__file__).resolve()
 _HAT_DIR = next(_p for _p in _HERE.parents if (_p / "hatteras_paths.py").exists())
-for _path in (_HAT_DIR, _HAT_DIR / "input_prep" / "1-barrier3d-domains" / "3-dune-toes"):
+for _path in (_HAT_DIR, _HAT_DIR / "input_prep" / "9-dune-toes"):
     if str(_path) not in sys.path:
         sys.path.insert(0, str(_path))
 import HAT_dune_toes as T  # noqa: E402
@@ -104,7 +104,7 @@ def compare():
         clips = S.product(prod).gapfill_1m
         grids = {g: S.clip_grid(clips / f"clip_domain_{g}_filled.tif") for g in T.GIS}
         line = duneline(vintage, grids[1][2].to_wkt())
-        status = pd.read_csv(S.tv.product_dir(start) / "2-survey-crests" / "survey_dune_crests.csv")
+        status = pd.read_csv(S.tv.product_dir(start) / "3-survey-crests" / "survey_dune_crests.csv")
         status = status[status.survey.astype(str) == str(year)].set_index(["gis", "cell"]).status
         try:
             unit = "m" if kind == "mosaic" else S.unit_of(srcs, start, grids)[0]

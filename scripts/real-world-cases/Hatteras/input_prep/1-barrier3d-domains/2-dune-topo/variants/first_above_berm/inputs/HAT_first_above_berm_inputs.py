@@ -1,7 +1,7 @@
 """
 A start's domain arrays and NC-12 masks in the layout the first-above-berm editor reads (2026-11-30, test).
 
-    python scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/variants/first_above_berm/inputs/HAT_first_above_berm_inputs.py
+    python scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/2-dune-topo/variants/first_above_berm/inputs/HAT_first_above_berm_inputs.py
     python .../HAT_first_above_berm_inputs.py --start 2009-start
 
 The editor (interactive_first_above_berm.py, a colleague's, with run_first_above_berm.py beside it) expects
@@ -18,9 +18,9 @@ ROAD_LINE_FOR_YEAR gives the start: 1978 for 1996, 2008 for 2009) get the same t
 one file, road/nc12_<vintage>_masks.npz (keys domain_<N>), which hat_road_masks.py reads in place of her
 road GeoJSON and domain polygons.
 
-Writes <start>/1-dune-topo/variants/first_above_berm/elevation/ (+ SOURCE.json: the files read and their sha256)
+Writes <start>/2-dune-topo/variants/first_above_berm/elevation/ (+ SOURCE.json: the files read and their sha256)
 and road/ on D:. A rerun recomputes and checks each existing file is identical; it never overwrites.
-The editor's default review folder is 1-dune-topo/variants/first_above_berm/first_above_berm_review/.
+The editor's default review folder is 2-dune-topo/variants/first_above_berm/first_above_berm_review/.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill

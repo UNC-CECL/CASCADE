@@ -59,7 +59,7 @@ ROADS_ROOT = _tv.ROADS_ROOT
 GEOJSON_FMT = ROADS_ROOT / "raw_offset" / "{year}" / "nc12_{year}.geojson"
 OUT_PNG = ROADS_ROOT / "raster" / "HAT_road_geojson_on_2009_dem.png"
 
-EXTRACTOR = (_HAT_DIR / "input_prep" / "1-barrier3d-domains" / "1-extraction"
+EXTRACTOR = (_HAT_DIR / "input_prep" / "1-barrier3d-domains" / "2-dune-topo"
              / "HAT_dune_topo_extractor.py")
 PLACEMENT = (_HAT_DIR / "input_prep" / "4-mgmt-forcings"
              / "road_offset" / "1-produce" / "HAT_road_placement_on_domains.py")

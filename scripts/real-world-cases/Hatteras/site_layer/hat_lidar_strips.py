@@ -36,7 +36,7 @@ import numpy as np
 import pandas as pd
 
 _HAT_DIR = next(p for p in Path(__file__).resolve().parents if (p / "hatteras_paths.py").exists())
-for _p in (_HAT_DIR, _HAT_DIR / "input_prep" / "1-barrier3d-domains" / "2-survey-crests"):
+for _p in (_HAT_DIR, _HAT_DIR / "input_prep" / "1-barrier3d-domains" / "3-survey-crests"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 from hatteras_paths import WORKSPACE  # noqa: E402
@@ -65,7 +65,7 @@ IMAGERY_LABELS = {1993: "2 Sep", 1995: "18 Oct", 1996: "14 Oct", 1997: "12 Oct",
 ROAD_C, BOUNDARY_C = "#AE017E", "0.45"           # NC-12 (magenta), the domain boundaries (grey)
 TERRAIN_RANGE = (-1.0, 9.0)                     # m NAVD88, the terrain colour scale (blue below about 0)
 DIFF_MAX = 3.0                                  # m, the change colour scale
-SOURCES = S.tv.product_dir(START) / "2-survey-crests" / "survey_sources.csv"
+SOURCES = S.tv.product_dir(START) / "3-survey-crests" / "survey_sources.csv"
 TRANSECTS = WORKSPACE / "data" / "hatteras_init" / "2-brie-offset" / "transects" / "transects_100m.geojson"
 ROADS = {"1978": S.tv.MGMT_ROOT / "road_offset" / "raw_offset" / "1978",
          "2008": S.tv.MGMT_ROOT / "road_offset" / "raw_offset" / "2008"}

@@ -7,7 +7,7 @@ Compares the dune crests of the runs from the ceiling x growth grid (the
 winner, 5.0 m and r 0.25-0.45, and the control, 5.5 m and r 0.55-0.95, both
 with the groin on) against the surveys flown inside each window, taken on that
 start's dune windows by
-scripts/input_prep/1-barrier3d-domains/2-survey-crests/HAT_survey_dune_crests.py:
+scripts/input_prep/1-barrier3d-domains/3-survey-crests/HAT_survey_dune_crests.py:
 1996-2009 against the 1997-2005 lidar (coarse 3-9 m grids, drawn apart) and the
 2009 lidar; 2009-2025 against the 2014-2019 lidar.
 Each survey is set against the model state on the 1 January its metadata
@@ -61,7 +61,7 @@ def model_crests(start, variant):
 
 
 def surveys(start):
-    d = tv.product_dir(PERIODS[start][0]) / "2-survey-crests"
+    d = tv.product_dir(PERIODS[start][0]) / "3-survey-crests"
     t = pd.read_csv(d / "survey_dune_crests.csv")
     t["crest"] = t.crest_m_navd88.where(t.status != "beach_landward_of_window", BERM_NAVD88)
     kinds = pd.read_csv(d / "survey_sources.csv").set_index("survey").kind if (d / "survey_sources.csv").exists() else {}

@@ -1,9 +1,9 @@
 """
-Turn a first-above-berm export into a 1-dune-topo version the Hatteras runs can load.
+Turn a first-above-berm export into a 2-dune-topo version the Hatteras runs can load.
 
     python HAT_first_above_berm_to_version.py --start 1996-start --export <export folder> --name fab_1996_pass2
 
-Writes <start>/1-dune-topo/variants/<name>/ in v3's layout, so a run selects it with
+Writes <start>/2-dune-topo/variants/<name>/ in v3's layout, so a run selects it with
 HAT_TOPO_VERSION_1996_START=<name> (HAT_dune_collision.py: FAB_START variants):
 
     topography/domain_N_topography.npy   her interior, dam above MHW, ocean first (same frame as v3)
@@ -97,7 +97,7 @@ def main():
     (out / "README.md").write_text(
         f"# {args.name} (test, {datetime.now():%Y-%m-%d})\n\n"
         f"Roya's first-above-berm dunes for {args.start}, hand reviewed in her editor and exported to\n"
-        f"`{src}`.\nMade by `input_prep/1-barrier3d-domains/1-extraction/variants/first_above_berm/"
+        f"`{src}`.\nMade by `input_prep/1-barrier3d-domains/2-dune-topo/variants/first_above_berm/"
         f"{Path(__file__).name}`. Not CURRENT; runs select it with HAT_TOPO_VERSION_{args.start.upper().replace('-', '_')}"
         f"={args.name} (HAT_dune_collision.py FAB_START variants), which also load dunes_back/ and road_setback.csv.\n",
         encoding="utf-8")

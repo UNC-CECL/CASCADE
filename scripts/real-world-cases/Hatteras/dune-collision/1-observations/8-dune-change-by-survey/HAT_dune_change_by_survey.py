@@ -13,7 +13,7 @@ dune-collision/4-hindcast/TESTING_2026-11-09_to_11.md, section 4) and 9-hotspot-
 of the hotspot erosion test, sections 17-18). The surveys, the datum and the unrolled frame are in
 site_layer/hat_lidar_strips.py.
 
-The crest check: the survey crests (input_prep/1-barrier3d-domains/2-survey-crests/HAT_survey_dune_crests.py) are each
+The crest check: the survey crests (input_prep/1-barrier3d-domains/3-survey-crests/HAT_survey_dune_crests.py) are each
 profile's highest point inside the start's hand-picked dune window, shifted landward with the shore. If the dune moves
 landward out of that window, or a new one is built elsewhere, the pick lands on the old dune's remnant and reads low.
 Here, independently of the windows: for every alongshore line, the highest lidar point between NC-12 (+8 m) and the
@@ -69,7 +69,7 @@ AERIAL_ROAD_C = L.ROAD_C           # NC-12 on the photographs: the same magenta 
 AERIAL_ROAD_LW = 0.9               # as on the lidar and change maps
 PLAN_AERIAL_FIRST_YEAR = 1996     # the north-up aerial maps start with the lidar (1996)
 THICK = (1998, 1999, 2004)       # the profiles drawn thicker: before and after Dennis, and after Isabel
-CREST_TABLE = (WORKSPACE / "data" / "hatteras_init" / "1-barrier3d-domains" / "1996-start" / "2-survey-crests"
+CREST_TABLE = (WORKSPACE / "data" / "hatteras_init" / "1-barrier3d-domains" / "1996-start" / "3-survey-crests"
                / "survey_dune_crests.csv")
 DATUM_NOTE = ("every survey on the 2009 lidar's datum (the model's vertical offsets, then each survey's remaining "
               "difference from 2009 on NC-12 removed; supporting/datum_check.csv)")

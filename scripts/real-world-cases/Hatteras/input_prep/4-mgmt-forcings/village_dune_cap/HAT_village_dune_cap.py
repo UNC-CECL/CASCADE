@@ -12,7 +12,7 @@ its neighbours'. Per village: the 95th percentile of its spike-screened lidar cr
 from GIS 78, since GIS 77 still carries Waves-like dunes. A measurement only: the runner still reads the one
 config value.
 
-Reads data/hatteras_init/1-barrier3d-domains/<start>/2-survey-crests/survey_dune_crests.csv. Writes
+Reads data/hatteras_init/1-barrier3d-domains/<start>/3-survey-crests/survey_dune_crests.csv. Writes
 data/hatteras_init/4-mgmt-forcing/village_dune_cap/village_dune_caps.csv and draws
 output/figures/3-model-inputs/4-management/village_dune_cap/village_dune_caps.png.
 
@@ -38,7 +38,7 @@ import site_layer.hat_figure_style as fs  # noqa: E402
 
 # --- CONFIG ------------------------------------------------------------------
 START = "1996-start"
-SURVEY_CRESTS = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / START / "2-survey-crests"
+SURVEY_CRESTS = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / START / "3-survey-crests"
                  / "survey_dune_crests.csv")
 OUT_DIR = PROJECT_ROOT / "data" / "hatteras_init" / "4-mgmt-forcing" / "village_dune_cap"
 SURVEYS_EXCLUDED = (2001,)           # as for the island-wide 8.0 m

@@ -29,7 +29,7 @@ missed loss (dune growth or rebuilding too fast, a start mismatch) are not hotsp
 them too_high_other. Before 2026-11-03: the 4 runs with the largest mean offset over either period.
 
 Collision exposure: per cell and storm of the run's own storm series, the storm's peak runup (R_high, m NAVD88)
-above the cell's dune toe (the module's toe, 3-dune-toes/dune_toe_cells.csv) and below the model's crest at the
+above the cell's dune toe (the module's toe, 9-dune-toes/1-model-toes/<start>/dune_toe_cells.csv) and below the model's crest at the
 start of that storm's year (Sallenger's 2000 collision regime), counted over the run and averaged over the
 domain's cells: the storms the model saw reach its dunes and, with the module off, did nothing about.
 
@@ -137,7 +137,7 @@ def load(key):
     table = table[table.cells >= MIN_CELLS].copy()
     table["when"] = table.survey.map(surveys.groupby("survey").when.first())
     storms = dc.big_storms(PROJECT_ROOT / "data" / "hatteras_init" / meta["identity"]["storm_file"])
-    toes = pd.read_csv(tv.product_dir(p["start"]) / "3-dune-toes" / "dune_toe_cells.csv").set_index(["gis", "cell"])
+    toes = pd.read_csv(tv.dune_toes_dir(p["start"]) / "dune_toe_cells.csv").set_index(["gis", "cell"])
     ss = np.asarray(b0._StormSeries, float)
     return dict(key=key, label=p["label"], crests=crests, years=fmy + np.arange(crests.shape[0]), fmy=fmy,
                 start_year=start_year, surveys=surveys, table=table, storms=storms, toes=toes, mhw=mhw,

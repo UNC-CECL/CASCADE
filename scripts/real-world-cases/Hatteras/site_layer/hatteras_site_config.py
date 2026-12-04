@@ -487,7 +487,7 @@ HATTERAS_BE_EDGE_ONLY = {
     # seven steps, residuals 0.000 / -0.016 m (experiments/end-domain-boundaries-1996-2009/2026-10-13-ends-solved-on-dune-settings-1996_2009).
     # 2026-10-12 evening (calendar years): (+1.6727, +10.7761)
     # Re-solved 2026-10-20 for the v3_240 storms, beach slope 0.06, Dmaxel 12.2 m with growth 0.01-0.03 and the
-    # ALACE-corrected 1996 start (1-dune-topo v3), seven steps, residuals +0.03 / 0.00 m
+    # ALACE-corrected 1996 start (2-dune-topo v3), seven steps, residuals +0.03 / 0.00 m
     # (experiments/end-domain-boundaries-1996-2009/2026-10-20-ends-solved-on-corrected-start-1996_2009).
     # 2026-10-13 (dune settings): (+0.9769, +10.8017)
     # Re-solved 2026-10-21 for the quintic 30-buffer ring closure, Cape Point growth 0.10-0.20

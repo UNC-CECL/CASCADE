@@ -3,7 +3,7 @@ The island plan view reduced to one question: where is the unsurveyed ground in 
 
     python scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/HAT_plot_island_nodata.py
 
-Reads a 1-dune-topo version's topography arrays; writes the plan view beside the
+Reads a 2-dune-topo version's topography arrays; writes the plan view beside the
 elevation plan view it is compared with, plus zooms. Details: scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
@@ -81,7 +81,7 @@ AUDIT_SUBDIR = "nodata-audit"
 # -----------------------------------------------------------------------------
 
 
-# <product>/1-dune-topo/<version>/nodata-audit/, created on demand
+# <product>/2-dune-topo/<version>/nodata-audit/, created on demand
 def audit_dir(topo_dir):
     d = topo_dir.parent / AUDIT_SUBDIR
     d.mkdir(parents=True, exist_ok=True)
@@ -277,7 +277,7 @@ def main():
 
     fig.text(0.055, 0.982,
              f"Unsurveyed cells in the CASCADE input  |  {OFFSET_YEAR} offsets  "
-             f"|  {TOPO_PRODUCT} 1-dune-topo {version}, padded to "
+             f"|  {TOPO_PRODUCT} 2-dune-topo {version}, padded to "
              f"{ISLAND_PAD_ROWS} cells / "
              f"{ISLAND_PAD_ROWS * CELL_SIZE_M:.0f} m cross-shore",
              fontsize=13, fontweight="bold", va="top", ha="left")
@@ -399,7 +399,7 @@ def draw_zoom(canvas, domains, zi, off_cells, fw_rows, hidden_all, per_domain,
     fig.text(0.062, 0.982,
              f"Domains {domains[zi[0]]}-{domains[zi[-1]]}: where the unsurveyed "
              f"cells actually cost the model island  |  {TOPO_PRODUCT} "
-             f"1-dune-topo {version}",
+             f"2-dune-topo {version}",
              fontsize=13, fontweight="bold", va="top", ha="left")
     fig.text(0.062, 0.953,
              f"{n_tr} of {len(zi) * n_along} profiles here are truncated by an "

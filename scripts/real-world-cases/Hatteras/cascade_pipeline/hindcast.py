@@ -85,7 +85,7 @@ def build_domain_file_paths(geometry, product=None, override=None):
         geometry: DomainGeometry describing the padded domain array.
         product: topography product, e.g. "1984-start". None resolves the
             resolver's DEFAULT_PRODUCT.
-        override: pin a 1-dune-topo version instead of resolving it.
+        override: pin a 2-dune-topo version instead of resolving it.
 
     Returns:
         An (elevation_paths, dune_paths) tuple of string lists. Each list is

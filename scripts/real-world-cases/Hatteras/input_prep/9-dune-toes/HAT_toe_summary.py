@@ -4,7 +4,7 @@ one, with the villages marked.
 
     python scripts/real-world-cases/Hatteras/input_prep/9-dune-toes/HAT_toe_summary.py
 
-Reads (D:, 1-transects-1996/): 1-toes/domain_toes_1996.csv (HAT_toe_method_line.py, on your crest picks).
+Reads (D:, 2-transects/1996-start/): 1-toes/domain_toes_1996.csv (HAT_toe_method_line.py, on your crest picks).
 Writes 8-summary/toe_alongshore_1996.png (caption in supporting/CAPTIONS.md).
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,

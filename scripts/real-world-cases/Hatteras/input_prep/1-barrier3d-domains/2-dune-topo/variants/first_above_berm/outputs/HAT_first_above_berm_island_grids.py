@@ -6,7 +6,7 @@ The whole island as the model builds it, old dunes against new: brie_domains_vs_
 
 Three panels in brie_domains_vs_imagery.py's frame (northing along the island, metres landward of the offshore
 datum, ocean down, the BRIE shoreline step in purple): (a) the 1 m DEM clips, nothing moved; (b) each domain's
-Barrier3D grid from 1-dune-topo v3 (one dune file in both rows); (c) the same from the first-above-berm version
+Barrier3D grid from 2-dune-topo v3 (one dune file in both rows); (c) the same from the first-above-berm version
 (front row from dunes/, back row from dunes_back/). Both grids built as Barrier3D builds them: the BRIE shoreline,
 the fixed beach at berm height, the two dune rows, the interior. Writes under the workspace's
 dune-collision/4-hindcast/3-collision-design/_tests/4-first-above-berm-start/.
@@ -119,7 +119,7 @@ def figure(year, lo, hi, ctx, new, version):
         f"{scope}, in brie_domains_vs_imagery.py's frame: northing along the island (as GIS domain, south to "
         f"north) and metres landward of the offshore datum, ocean down; purple, the BRIE shoreline step the "
         f"run receives. (a) The {ctx['dem']} 1 m DEM clip of every domain, where it was cut, in m above MHW. "
-        f"(b) Each domain's Barrier3D grid from 1-dune-topo v3 (the dune file in both rows) and (c) from "
+        f"(b) Each domain's Barrier3D grid from 2-dune-topo v3 (the dune file in both rows) and (c) from "
         f"{version} (front row D1, back row D2, Roya's first cell above the 1.7 m NAVD88 berm, hand reviewed), "
         f"both built as Barrier3D builds them: the BRIE shoreline, the fixed {beach_m} m beach at berm height, "
         f"the two dune rows (height + berm), then the 10 m interior, landward up. Both grids start on the same "

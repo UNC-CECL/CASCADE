@@ -9,7 +9,7 @@ in the lower half of the rise (unconstrained, a kink on the dune face wins), no 
     python scripts/real-world-cases/Hatteras/input_prep/9-dune-toes/HAT_toe_method_curvature.py --check        # against the line method, three smoothings
     python scripts/real-world-cases/Hatteras/input_prep/9-dune-toes/HAT_toe_method_curvature.py --why          # why it fails on Hatteras, one profile
 
-Writes, in data/hatteras_init/9-dune-toes/1-transects-1996/3-methods/3-curvature/ (D:): stockdon_a-d.png and
+Writes, in data/hatteras_init/9-dune-toes/2-transects/1996-start/3-methods/3-curvature/ (D:): stockdon_a-d.png and
 stockdon_method_1996.png (the method figure), curvature_check_1996.csv (domains) and
 curvature_check_transects_1996.csv with curvature_check.png, curvature_why.png.
 

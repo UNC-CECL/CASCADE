@@ -20,7 +20,7 @@ review folder and never changes its inputs or v3.
 | `inputs/HAT_first_above_berm_inputs.py` | ours | your arrays and NC-12 masks into her layout |
 | `inputs/HAT_first_above_berm_aerials.py` | ours | aerial photo per domain on the editor grid (1996: USGS 1996 frames; 2009: NOAA 2008-03 mosaic) |
 | **`outputs/`** | | **from a finished review** |
-| `outputs/HAT_first_above_berm_to_version.py` | ours | an export -> a 1-dune-topo version the runs load (`variants/fab_1996_pass2`: topography, front row, `dunes_back/`, `road_setback.csv`) |
+| `outputs/HAT_first_above_berm_to_version.py` | ours | an export -> a 2-dune-topo version the runs load (`variants/fab_1996_pass2`: topography, front row, `dunes_back/`, `road_setback.csv`) |
 | `outputs/HAT_first_above_berm_review_pdf.py` | ours | the review as one PDF for a peer: island map, five 9 km sections, one page per domain, Table S1, methods and data sources |
 | `outputs/HAT_first_above_berm_start_atlas.py` | ours | one PDF page per domain: v3 and the new version's starting island side by side, the road, dune heights |
 | `outputs/HAT_first_above_berm_island_grids.py` | ours | island-grid figures of a version |
@@ -40,12 +40,12 @@ are wrong but complete (GIS 85 profile 10, the Rodanthe pier), which N cannot fi
 
 By hand:
 
-    # once per start: inputs to <start>/1-dune-topo/variants/first_above_berm/{elevation,road}/ on D:
+    # once per start: inputs to <start>/2-dune-topo/variants/first_above_berm/{elevation,road}/ on D:
     python inputs/HAT_first_above_berm_inputs.py --start 1996-start
 
     # the editor; HAT_FAB_START picks the start (PowerShell: $env:HAT_FAB_START = "2009-start")
     HAT_FAB_START=1996-start python editor/interactive_first_above_berm.py \
-        --source-directory D:/.../1996-start/1-dune-topo/variants/first_above_berm/elevation --dataset-year 1996 --browser
+        --source-directory D:/.../1996-start/2-dune-topo/variants/first_above_berm/elevation --dataset-year 1996 --browser
 
     # later sessions reopen the review: drop --source-directory
     # write a run without opening a window:
@@ -55,7 +55,7 @@ By hand:
     # then the version the runs load:
     python outputs/HAT_first_above_berm_to_version.py --start 1996-start --export <that folder> --name fab_1996_passN
 
-The review folder is `<start>/1-dune-topo/variants/first_above_berm/first_above_berm_review/`.
+The review folder is `<start>/2-dune-topo/variants/first_above_berm/first_above_berm_review/`.
 
 **Reviewing with a peer (2026-12-01).** Every panel has a letter (a-f) to point at, units, NAVD88 beside
 MHW, ocean/sound labels and 100 m scale bars; the title line says the domain, the start, whether it is
@@ -132,7 +132,7 @@ Same as ours, unchanged: MHW 0.36 m NAVD88, water -3.0 m MHW, beach threshold 0.
 ## Running it (1996)
 
 **Pass 2 (2026-12-02, current).** All 90 domains re-picked and reviewed (Line tool on most profiles), exported
-to `exports/20261202_001154_pass2/` and made into the version `1996-start/1-dune-topo/variants/fab_1996_pass2`.
+to `exports/20261202_001154_pass2/` and made into the version `1996-start/2-dune-topo/variants/fab_1996_pass2`.
 D1 median 1.30 m above the berm (pass 1: 0.39), D2 2.67 m (pass 1: 1.04); D1 moved a median 30 m landward of
 the rule's cell. Review PDF in `first_above_berm_review/outlier_review/first_above_berm/review_pdf/`.
 **Updated 2026-12-03** (same name, no new version): domains 35, 49, 50, 63-66 and 81 re-picked after reading the
@@ -150,7 +150,7 @@ it. The live review was cleared for pass 2, to be exported as `fab_1996_pass2`.
 
 The 1996 pass 1 review (90/90 reviewed, 83 exclusions in 42 domains, 56 hand picks) was exported to
 `first_above_berm_review/outlier_review/first_above_berm/exports/20261201_090919_027753/` and made into the version
-`1996-start/1-dune-topo/variants/fab_1996_pass1` with `HAT_first_above_berm_to_version.py`. `HAT_dune_collision.py` runs it
+`1996-start/2-dune-topo/variants/fab_1996_pass1` with `HAT_first_above_berm_to_version.py`. `HAT_dune_collision.py` runs it
 as `cal_step2_growth_noscrape_fab` (no collision) and `cal_toeberm_cs2_fab` (lower both rows): the topo version is
 pinned to fab_1996_pass1, the back row set from `dunes_back/` (`fab_start`), and NC-12's setback taken from the version's
 `road_setback.csv`, measured in these arrays (median road distance behind the dune rows; v3's road span). Against v3

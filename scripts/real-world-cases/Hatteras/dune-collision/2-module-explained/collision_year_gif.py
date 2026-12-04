@@ -38,8 +38,8 @@ from site_layer.hat_figure_style import (  # noqa: E402
 
 # --- CONFIG ------------------------------------------------------------------
 INIT = E.WORKSPACE / "data" / "hatteras_init" / "1-barrier3d-domains" / "1996-start"
-CRESTS = INIT / "2-survey-crests" / "survey_dune_crests.csv"
-TOES = INIT / "3-dune-toes" / "dune_toe_cells.csv"
+CRESTS = INIT / "3-survey-crests" / "survey_dune_crests.csv"
+TOES = INIT.parents[1] / "9-dune-toes" / "1-model-toes" / INIT.name / "dune_toe_cells.csv"
 YEAR = 1999
 GIS = (8, 15)                   # first and last domain drawn (Buxton and the road north of it)
 CELLS = 50                      # 10 m dune cells per domain

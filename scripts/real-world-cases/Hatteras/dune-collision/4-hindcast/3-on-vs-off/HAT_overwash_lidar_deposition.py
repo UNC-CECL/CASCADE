@@ -30,7 +30,7 @@ import pandas as pd
 
 _HERE = Path(__file__).resolve()
 _HAT = next(p for p in _HERE.parents if (p / "hatteras_paths.py").exists())
-for p in (_HAT, _HERE.parent, _HAT / "input_prep" / "1-barrier3d-domains" / "2-survey-crests"):
+for p in (_HAT, _HERE.parent, _HAT / "input_prep" / "1-barrier3d-domains" / "3-survey-crests"):
     sys.path.insert(0, str(p))
 import collision_designs as CD  # noqa: E402
 import HAT_collision_row_mode_sweep as R  # noqa: E402

@@ -35,7 +35,7 @@ if str(_HAT_DIR) not in _hat_sys.path:
     _hat_sys.path.insert(0, str(_HAT_DIR))
 from hatteras_paths import WORKSPACE as REPO  # noqa: E402
 sys.path.insert(0, str(_HAT_DIR))
-sys.path.insert(0, str(_HAT_DIR / "input_prep" / "1-barrier3d-domains" / "1-extraction"))
+sys.path.insert(0, str(_HAT_DIR / "input_prep" / "1-barrier3d-domains" / "2-dune-topo"))
 import HAT_dune_topo_extractor as ex  # noqa: E402
 from site_layer import hat_topo_version as tv  # noqa: E402
 from site_layer.hat_figure_style import (  # noqa: E402
@@ -159,7 +159,7 @@ def fig_extraction(gis, product):
     out = save(fig, OUT / f"domain_extraction_gis{gis}.png", vector=False)
     plt.close(fig)
     record_caption(out[0],
-        f"How one domain's Barrier3D arrays are made: GIS {gis}, the {product} product, 1-dune-topo {ver}, drawn "
+        f"How one domain's Barrier3D arrays are made: GIS {gis}, the {product} product, 2-dune-topo {ver}, drawn "
         "by the extractor's own functions (HAT_dune_topo_extractor.py) on its saved window pick, and checked "
         "to reproduce the saved arrays exactly. Ocean at the right throughout. (a) The 10 m DEM tile, 50 "
         "profiles by 500 m, in m above MHW (NAVD88 - 0.36 m); purple points are each profile's beach start, "

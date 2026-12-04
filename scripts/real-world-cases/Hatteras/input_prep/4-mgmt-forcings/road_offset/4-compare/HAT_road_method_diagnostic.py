@@ -125,7 +125,7 @@ CAPTION_TMPL = (
     "documents that elevation was never the problem. {elev}. "
     "CAVEAT, and it has grown: the two passes read two different pick files, so "
     "a little of FRAME is really window choice. Since the 2026-09-03 re-pick "
-    "the production arm reads the current 1-dune-topo version while the control "
+    "the production arm reads the current 2-dune-topo version while the control "
     "arm still reads control-picks/HAT_dune_search_windows_1984-start_v1.json "
     "from 2026-08-27, so the two arms are now two VINTAGES as well as two "
     "frames, and panel (b)'s split carries that difference inside FRAME. "

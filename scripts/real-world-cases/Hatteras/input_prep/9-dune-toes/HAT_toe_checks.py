@@ -6,7 +6,7 @@ highest point, or the front dune within 120 m), and how much the foredune dip th
     python scripts/real-world-cases/Hatteras/input_prep/9-dune-toes/HAT_toe_checks.py --crest-choice [--gis 22]
     python scripts/real-world-cases/Hatteras/input_prep/9-dune-toes/HAT_toe_checks.py --dip
 
-Writes, in data/hatteras_init/9-dune-toes/1-transects-1996/4-checks/ (D:): crest-choice/ (an example transect and
+Writes, in data/hatteras_init/9-dune-toes/2-transects/1996-start/4-checks/ (D:): crest-choice/ (an example transect and
 the domain toes with each crest) and dip/ (dip_sensitivity_1996.csv and its figure).
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,

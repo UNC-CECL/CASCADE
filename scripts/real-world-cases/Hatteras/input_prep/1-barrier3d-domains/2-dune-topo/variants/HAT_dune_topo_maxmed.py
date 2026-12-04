@@ -4,10 +4,10 @@ profile's hand-picked dune window; the landward (back) row becomes the median el
 window (clipped to the profile's beach start, as find_dunes clips it), so the dune is no longer two equal rows at the
 crest height. Windows, interior and road are v3's.
 
-    python scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/HAT_dune_topo_maxmed.py
+    python scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/2-dune-topo/variants/HAT_dune_topo_maxmed.py
 
 Barrier3D copies a 50-value dune file into both rows (DuneParamMultipleRows unset), so the back row is not written as
-a dune file: it goes to dune-topo/v3_maxmed/dunes_back/domain_<N>_dune_back.npy (50 values, dam above the berm, in
+a dune file: it goes to 2-dune-topo/v3_maxmed/dunes_back/domain_<N>_dune_back.npy (50 values, dam above the berm, in
 the order of v3's dune files, floored at v3's minimum dune height) and HAT_dune_collision.py (MAXMED_START) puts it in
 DuneDomain[0, :, 1] after the model is built, checking that row 0 matches v3's file first. Also writes
 v3_maxmed/back_row_compare.csv: each domain's median front and back row and window width.
@@ -29,13 +29,13 @@ import numpy as np
 import pandas as pd
 
 _HERE = Path(__file__).resolve()
-_spec = importlib.util.spec_from_file_location("hat_extractor", _HERE.parent / "HAT_dune_topo_extractor.py")
+_spec = importlib.util.spec_from_file_location("hat_extractor", _HERE.parents[1] / "HAT_dune_topo_extractor.py")
 X = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(X)
 
 # --- CONFIG ------------------------------------------------------------------
 VERSION = "v3_maxmed"
-OUT_DIR = X.DUNE_TOPO_ROOT / VERSION
+OUT_DIR = X.DUNE_TOPO_ROOT / "variants" / VERSION
 V3_DUNES = X.DUNE_TOPO_ROOT / "v3" / "dunes"
 # -----------------------------------------------------------------------------
 
@@ -86,8 +86,8 @@ def main():
     (OUT_DIR / "README.md").write_text(
         "# v3_maxmed (test, 2026-11-11)\n\nv3's dunes with a distinct back row: the front (seaward) row v3's window "
         "maximum, the back row the median of the same window's cells, in `dunes_back/` (50 values, dam above the "
-        "berm). Made by `input_prep/1-barrier3d-domains/1-extraction/HAT_dune_topo_maxmed.py`; HAT_dune_collision.py "
-        "(MAXMED_START) sets DuneDomain[0, :, 1] from it after the build. Not a dune-topo version: runs keep v3's "
+        "berm). Made by `input_prep/1-barrier3d-domains/2-dune-topo/variants/HAT_dune_topo_maxmed.py`; HAT_dune_collision.py "
+        "(MAXMED_START) sets DuneDomain[0, :, 1] from it after the build. Not a 2-dune-topo version: runs keep v3's "
         "files.\n", encoding="utf-8")
     pd.set_option("display.width", 160)
     print(t.round(2).describe().to_string())

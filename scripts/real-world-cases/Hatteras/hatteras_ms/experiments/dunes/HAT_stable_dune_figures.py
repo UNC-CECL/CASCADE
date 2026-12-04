@@ -66,7 +66,7 @@ _HAT_DIR = next(p for p in _HERE.parents  if (p / "hatteras_paths.py").exists())
 if str(_HAT_DIR) not in _hat_sys.path:
     _hat_sys.path.insert(0, str(_HAT_DIR))
 from hatteras_paths import WORKSPACE as _REPO  # noqa: E402
-sys.path.insert(0, str(_HAT_DIR / "input_prep" / "1-barrier3d-domains" / "2-survey-crests"))
+sys.path.insert(0, str(_HAT_DIR / "input_prep" / "1-barrier3d-domains" / "3-survey-crests"))
 import HAT_stable_dune_growth_rate as R  # noqa: E402  (points the launcher at the stable-dune study)
 import HAT_survey_dune_crests as S  # noqa: E402
 import HAT_dune_crest_vs_surveys as V  # noqa: E402
@@ -141,7 +141,7 @@ def shade_stable(ax):
 
 # --- data ----------------------------------------------------------------------------
 def survey_table():
-    t = pd.read_csv(tv.product_dir("1996-start") / "2-survey-crests" / "survey_dune_crests.csv")
+    t = pd.read_csv(tv.product_dir("1996-start") / "3-survey-crests" / "survey_dune_crests.csv")
     return t[t.status == "ok"]
 
 
@@ -149,7 +149,7 @@ def survey_table():
 def cell_crests():
     t = survey_table()
     w = t.pivot_table(index=["gis", "cell"], columns="survey", values="crest_m_navd88").dropna()
-    edge = pd.read_csv(tv.product_dir("1996-start") / "2-survey-crests" / "survey_dune_crests.csv") \
+    edge = pd.read_csv(tv.product_dir("1996-start") / "3-survey-crests" / "survey_dune_crests.csv") \
         .groupby(["gis", "cell"]).at_landward_edge.any()
     return w[~edge.reindex(w.index).fillna(True)]
 

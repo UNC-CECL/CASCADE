@@ -41,13 +41,13 @@ STAMP_NAME = "BUILT_ON.txt"
 # -----------------------------------------------------------------------------
 
 
-# The CURRENT 1-dune-topo version of each product
+# The CURRENT 2-dune-topo version of each product
 def current_versions() -> dict:
     out = {}
     if not DOMAIN_ROOT.is_dir():
         return out
     for product in sorted(p.name for p in DOMAIN_ROOT.iterdir() if p.is_dir()):
-        marker = DOMAIN_ROOT / product / "1-dune-topo" / "CURRENT"
+        marker = DOMAIN_ROOT / product / "2-dune-topo" / "CURRENT"
         if marker.is_file():
             out[product] = marker.read_text(encoding="utf-8").strip()
     return out

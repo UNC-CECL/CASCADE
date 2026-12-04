@@ -5,7 +5,7 @@ Each method's script writes its own toes; this one reads them.
 
     python scripts/real-world-cases/Hatteras/input_prep/9-dune-toes/HAT_toe_methods_compare.py
 
-Reads (D:, 1-transects-1996/): 1-toes/transect_toes_1996.csv (HAT_toe_method_line.py),
+Reads (D:, 2-transects/1996-start/): 1-toes/transect_toes_1996.csv (HAT_toe_method_line.py),
 3-methods/2-automorph/automorph_transects_1996.csv (HAT_toe_method_automorph.py),
 3-methods/3-curvature/curvature_check_transects_1996.csv (HAT_toe_method_curvature.py --check; the 5 m, lower-half
 toe) and 3-methods/4-pybeach/pybeach_transects_1996.csv (HAT_toe_method_pybeach.py, its own environment). Per domain

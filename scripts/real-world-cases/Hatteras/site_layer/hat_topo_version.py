@@ -490,7 +490,7 @@ def year_for_product(product: str, strict: bool = True):
 
 # The extractor with ALONGSHORE_FLIP = True (the other copies are unflipped)
 from hatteras_paths import HATTERAS_DIR  # noqa: E402  (scripts live in the clone, not the workspace)
-EXTRACTOR = (HATTERAS_DIR / "input_prep" / "1-barrier3d-domains" / "1-extraction"
+EXTRACTOR = (HATTERAS_DIR / "input_prep" / "1-barrier3d-domains" / "2-dune-topo"
              / "HAT_dune_topo_extractor.py")
 
 
@@ -524,11 +524,10 @@ def product_dir(product: str) -> Path:
 
 # Folder names inside a product, numbered as the scripts in input_prep/1-barrier3d-domains/ that write them
 # (renamed 2026-12-01 from dune-topo/, survey-crests/, dune-toes/). Spell them only here.
-DUNE_TOPO_SUB = "1-dune-topo"
+DUNE_TOPO_SUB = "2-dune-topo"
 VARIANTS_SUB = "variants"          # test builds (v3_maxmed, v3_win8, first_above_berm), not versions to run by default
-SURVEY_CRESTS_SUB = "2-survey-crests"
+SURVEY_CRESTS_SUB = "3-survey-crests"
 TRIALS_SUB = "_trials"             # superseded or trial survey-crest tables
-DUNE_TOES_SUB = "3-dune-toes"
 DUNE_GROWTH_SUB = "dune-growth-rate"   # written by hatteras_ms/experiments/dunes, not by a 1-barrier3d-domains step
 
 
@@ -537,7 +536,7 @@ def dune_topo_root(product: str) -> Path:
 
 
 def dune_topo_variant_dir(product: str, name: str) -> Path:
-    """A test build of a product's dune topography: 1-dune-topo/variants/<name>."""
+    """A test build of a product's dune topography: 2-dune-topo/variants/<name>."""
     return dune_topo_root(product) / VARIANTS_SUB / name
 
 
@@ -554,19 +553,23 @@ def survey_crests_dir(product: str) -> Path:
 
 
 def survey_crests_trial_dir(product: str, name: str) -> Path:
-    """A trial or superseded survey-crest set, e.g. "trial-follow": 2-survey-crests/_trials/<name>."""
+    """A trial or superseded survey-crest set, e.g. "trial-follow": 3-survey-crests/_trials/<name>."""
     return survey_crests_dir(product) / TRIALS_SUB / name
 
 
+DUNE_TOES_ROOT = INIT_ROOT / "9-dune-toes" / "1-model-toes"   # moved 2026-12-04 from <product>/4-dune-toes/
+
+
 def dune_toes_dir(product: str) -> Path:
-    return product_dir(product) / DUNE_TOES_SUB
+    """The dune toes the runs read for a product: 9-dune-toes/1-model-toes/<product>."""
+    return DUNE_TOES_ROOT / product_dir(product).name
 
 
 def dune_growth_dir(product: str) -> Path:
     return product_dir(product) / DUNE_GROWTH_SUB
 
 
-# The extraction half of a product; 1-dune-topo/ sits beside it at the product root
+# The extraction half of a product; 2-dune-topo/ sits beside it at the product root
 EXTRACTION_SUB = "1-extraction"
 
 

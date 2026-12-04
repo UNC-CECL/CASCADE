@@ -4,9 +4,9 @@ the berm, ocean on the right, over one idealized lidar dune profile and its sear
 
     python scripts/real-world-cases/Hatteras/dune-collision/4-hindcast/3-on-vs-off/HAT_dune_start_schematic.py
 
-- Equal rows (green): both rows the window's maximum (1-dune-topo v3)
+- Equal rows (green): both rows the window's maximum (2-dune-topo v3)
 - Low back row (purple): front row the window's maximum, back row the window's median
-  (input_prep/1-barrier3d-domains/1-extraction/HAT_dune_topo_maxmed.py; HAT_dune_collision.py MAXMED_START)
+  (input_prep/1-barrier3d-domains/2-dune-topo/variants/HAT_dune_topo_maxmed.py; HAT_dune_collision.py MAXMED_START)
 Writes dune_start_schematic.png in 3-collision-design/0-all-designs/ (collision_designs.py).
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,

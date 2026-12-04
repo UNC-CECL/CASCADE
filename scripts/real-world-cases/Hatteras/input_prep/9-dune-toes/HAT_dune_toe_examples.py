@@ -1,7 +1,7 @@
 """
 How the dune toe is picked, on four real profiles: the cape, Buxton-Avon, the Avon-Salvo road and Rodanthe.
 
-    python scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/3-dune-toes/HAT_dune_toe_examples.py
+    python scripts/real-world-cases/Hatteras/input_prep/9-dune-toes/HAT_dune_toe_examples.py
 
 For one cell of each site (the cell nearest its domain's median beach width), on the start's own arrays:
 the profile, the beach start (first cell above the beach threshold), the straight line from it to the
@@ -9,7 +9,7 @@ crest, the toe HAT_dune_toes.py picks (the point furthest below that line) and t
 uses for that cell (the median over the surveys, dune_toe_cells.csv). Shows the clean case (Rodanthe)
 beside the two ways one profile's pick goes wrong: a berm and runnel puts the toe in the runnel (cape,
 Avon-Salvo), and a near-straight face puts it high on the face (Buxton-Avon); the survey median and the
-screens correct both. Reads <start>/3-dune-toes/dune_toe_cells.csv (run HAT_dune_toes.py --start first).
+screens correct both. Reads 9-dune-toes/1-model-toes/<start>/dune_toe_cells.csv (run HAT_dune_toes.py --start first).
 Draws output/figures/3-model-inputs/1-domains/dune_toes/dune_toes_four_sites.png.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
@@ -27,7 +27,7 @@ import pandas as pd
 
 _HERE = Path(__file__).resolve()
 _HAT_DIR = next(_p for _p in _HERE.parents if (_p / "hatteras_paths.py").exists())
-for _path in (_HAT_DIR, _HERE.parent, _HERE.parents[1] / "2-survey-crests"):
+for _path in (_HAT_DIR, _HERE.parent, _HAT_DIR / "input_prep" / "1-barrier3d-domains" / "3-survey-crests"):
     if str(_path) not in sys.path:
         sys.path.insert(0, str(_path))
 import HAT_dune_toes as T  # noqa: E402
@@ -56,7 +56,7 @@ def main():
     import matplotlib.pyplot as plt
     fs.apply_style()
 
-    cells = pd.read_csv(T.S.tv.product_dir(START) / "3-dune-toes" / "dune_toe_cells.csv").set_index(["gis", "cell"])
+    cells = pd.read_csv(T.S.tv.dune_toes_dir(START) / "dune_toe_cells.csv").set_index(["gis", "cell"])
     profiles = start_profiles()
     mhw = T.MHW_NAVD88_M
     fig, axs = plt.subplots(2, 2, figsize=(12, 8.4))

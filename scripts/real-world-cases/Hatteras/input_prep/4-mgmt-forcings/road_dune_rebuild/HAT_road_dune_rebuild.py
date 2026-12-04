@@ -21,7 +21,7 @@ post-Irene lidar read the same way (dune-storm-response/2026-10-29-collision-tes
 post_irene_2011_crests.csv). A measurement only: the runner still reads the one road_dune_rebuild_trigger_m.
 
 Reads the road setbacks (4-mgmt-forcing/road_offset, RoadSetback_<year>_dunestart.csv), the beach widths
-(1-barrier3d-domains/<start>/3-dune-toes/dune_toe_cells.csv) and the survey crests. Writes
+(9-dune-toes/1-model-toes/<start>/dune_toe_cells.csv) and the survey crests. Writes
 data/hatteras_init/4-mgmt-forcing/road_dune_rebuild/road_dune_rebuild_gates.csv (per domain and start: setback,
 beach width, the three gates, rebuild allowed under each) and observed_dune_rebuilds.csv, and draws
 output/figures/3-model-inputs/4-management/road_dune_rebuild/road_dune_rebuild_rules.png.
@@ -83,7 +83,7 @@ def main():
     rows = []
     for y in STARTS:
         sb = setbacks(y)
-        w = pd.read_csv(DOMAINS / f"{y}-start" / "3-dune-toes" / "dune_toe_cells.csv").groupby("gis").beach_width_m.median()
+        w = pd.read_csv(INIT / "9-dune-toes" / "1-model-toes" / f"{y}-start" / "dune_toe_cells.csv").groupby("gis").beach_width_m.median()
         for g in range(1, 91):
             s, bw = sb.get(g, np.nan), w.get(g, np.nan)
             shore = max(SHORE_GATE_M - bw, 0.0) if np.isfinite(bw) else np.nan
@@ -97,7 +97,7 @@ def main():
     # Rebuilds in the lidar
     frames = []
     for y in STARTS:
-        t = pd.read_csv(DOMAINS / f"{y}-start" / "2-survey-crests" / "survey_dune_crests.csv")
+        t = pd.read_csv(DOMAINS / f"{y}-start" / "3-survey-crests" / "survey_dune_crests.csv")
         t = t[(t.status == "ok") & ~t.survey.astype(int).isin(SURVEYS_EXCLUDED)]
         frames.append(t[["survey", "gis", "crest_m_navd88"]].assign(survey=t.survey.astype(int)))
     if POST_IRENE.exists():

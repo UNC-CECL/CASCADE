@@ -27,7 +27,7 @@ Two steps, in two environments:
 
 Reads 1-toes/viewer_data_1996.json (HAT_toe_pickers.py --viewer-data): each transect's profile from 40 m seaward to
 150 m landward of its shoreline (1 m, m NAVD88) and its crest. Writes, in
-data/hatteras_init/9-dune-toes/1-transects-1996/3-methods/4-pybeach/ (D:): pybeach_transects_1996.csv,
+data/hatteras_init/9-dune-toes/2-transects/1996-start/3-methods/4-pybeach/ (D:): pybeach_transects_1996.csv,
 pybeach_domains_1996.csv, pybeach_examples_1996.npz (the working of each method on the example transects) and
 pybeach_method_1996.png (the method figure).
 
@@ -51,7 +51,7 @@ import pandas as pd
 
 # --- CONFIG ------------------------------------------------------------------
 # As HAT_toe_common (not imported here: pybeach's environment has none of the project's packages)
-OUT = Path(r"D:\research\UNC\ch1_hatteras\model_runs\data\hatteras_init\9-dune-toes\1-transects-1996")
+OUT = Path(r"D:\research\UNC\ch1_hatteras\model_runs\data\hatteras_init\9-dune-toes\2-transects\1996-start")
 VIEWER = OUT / "1-toes" / "viewer_data_1996.json"
 DEST = OUT / "3-methods" / "4-pybeach"
 BERM_M = 1.7                      # as HAT_toe_common.BERM_M

@@ -5,9 +5,9 @@ the Benton-parity extractor did (CASCADE PeaIsland branch, scripts/dune_topo_ext
 instead of v3's hand-picked window per domain. Everything else is HAT_dune_topo_extractor.py's: the same DEM
 profiles, straightening, berm, minimum dune height and interior built behind each profile's own dune.
 
-    python scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/HAT_dune_topo_win8.py
+    python scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/2-dune-topo/variants/HAT_dune_topo_win8.py
 
-Writes dune-topo/v3_win8/ beside v3 in the 1996-start product (D:). CURRENT stays v3; a run picks this set with
+Writes 2-dune-topo/v3_win8/ beside v3 in the 1996-start product (D:). CURRENT stays v3; a run picks this set with
 HAT_TOPO_VERSION_1996_START=v3_win8 (HAT_dune_collision.py WIN8_START). Also writes v3_win8/start_crest_compare.csv:
 each domain's median starting crest, hand window against 8 cells, and road_setback_add_m, how far seaward of v3's
 the 8-cell dune sits (median over profiles), which the runs add to the road setback so NC-12 stays in place.
@@ -29,14 +29,14 @@ import numpy as np
 import pandas as pd
 
 _HERE = Path(__file__).resolve()
-_spec = importlib.util.spec_from_file_location("hat_extractor", _HERE.parent / "HAT_dune_topo_extractor.py")
+_spec = importlib.util.spec_from_file_location("hat_extractor", _HERE.parents[1] / "HAT_dune_topo_extractor.py")
 X = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(X)
 
 # --- CONFIG ------------------------------------------------------------------
 WINDOW_PX = 8                                        # Benton-parity DUNE_WINDOW_PX
 VERSION = "v3_win8"
-OUT_DIR = X.DUNE_TOPO_ROOT / VERSION
+OUT_DIR = X.DUNE_TOPO_ROOT / "variants" / VERSION
 # -----------------------------------------------------------------------------
 
 
@@ -88,7 +88,7 @@ def main():
     (OUT_DIR / "README.md").write_text(
         "# v3_win8 (test, 2026-11-11)\n\nv3's profiles with the earlier fixed dune search: the highest cell within 8 "
         "cells (80 m) of each profile's beach start, not v3's hand-picked windows. Made by "
-        "`input_prep/1-barrier3d-domains/1-extraction/HAT_dune_topo_win8.py`. Not CURRENT; runs select it with "
+        "`input_prep/1-barrier3d-domains/2-dune-topo/variants/HAT_dune_topo_win8.py`. Not CURRENT; runs select it with "
         "HAT_TOPO_VERSION_1996_START=v3_win8.\n", encoding="utf-8")
     print(t.round(2).to_string(index=False))
     print(f"wrote {OUT_DIR}")

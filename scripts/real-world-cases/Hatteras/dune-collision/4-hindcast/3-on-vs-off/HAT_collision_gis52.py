@@ -275,7 +275,7 @@ def profiles(simple=False):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     _hat = next(p for p in _HERE.parents if (p / "hatteras_paths.py").exists())
-    sys.path.insert(0, str(_hat / "input_prep" / "1-barrier3d-domains" / "2-survey-crests"))
+    sys.path.insert(0, str(_hat / "input_prep" / "1-barrier3d-domains" / "3-survey-crests"))
     import HAT_survey_dune_crests as SC
     import json
     from site_layer import hat_figure_style as S
@@ -370,7 +370,7 @@ def imagery_beach():
     from matplotlib.lines import Line2D
     import json
     _hat = next(p for p in _HERE.parents if (p / "hatteras_paths.py").exists())
-    sys.path.insert(0, str(_hat / "input_prep" / "1-barrier3d-domains" / "2-survey-crests"))
+    sys.path.insert(0, str(_hat / "input_prep" / "1-barrier3d-domains" / "3-survey-crests"))
     import HAT_survey_dune_crests as SC
     from site_layer import hat_figure_style as S
     from site_layer.hat_aerial_imagery import Imagery

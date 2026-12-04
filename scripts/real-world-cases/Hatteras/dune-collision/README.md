@@ -57,7 +57,7 @@ dunes. Barrier3D's own overwash lowering is untouched. Switched on in `../hatter
 (`dune_collision`): Larson alone, Cs 1.9e-5, since 2026-11-04. Before that the volume was also scaled by
 max(0, 1 - W / W0) for the beach in front of the dune (the beach factor): Cs 1.02e-4 with W0 25 m on the dry beach
 (2026-11-03), and Cs 1.24e-4 with W0 45 m on the width to the crest. The beach factor was removed from the module on
-2026-11-04; the last version with it is git tag `collision-with-beach-factor`. Toes from `../input_prep/1-barrier3d-domains/3-dune-toes/`, one per
+2026-11-04; the last version with it is git tag `collision-with-beach-factor`. Toes from `../input_prep/9-dune-toes/`, one per
 domain since 2026-11-04 (below).
 
 ## Settings (2026-11-04, frozen)

@@ -100,7 +100,7 @@ TAG = "2026-10-26-dune-collision"
 EXP_DIR = PROJECT_ROOT / "output" / "raw_runs" / "dune-storm-response" / TAG
 START = "1996-start"
 SURVEY_CRESTS = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / START
-                 / "2-survey-crests" / "survey_dune_crests.csv")
+                 / "3-survey-crests" / "survey_dune_crests.csv")
 STORM_SUMMARY = (PROJECT_ROOT / "data" / "hatteras_init" / "3-env-forcings" / "3-storms" / "hindcast_storms"
                  / "1997_2009" / "1997_2009_storms_v3_240_summary.csv")
 MHW_NAVD88_M = 0.36
@@ -326,7 +326,7 @@ for _v, _cs in (("cal_step3_module_la_cs50", 5e-5), ("cal_step3_module_la_cs100"
 # 100 m transects of the 1996 lidar, front dune inside the model window, no lower than the berm; 2026-11-05), at
 # the offline refit's Cs (8e-6), 1e-5 and the current 1.9e-5; and the current toes at 8e-6 to set against them. As
 # cal_step3_module_la: Larson alone, dune growth 0.02-0.04, no road rule, Rodanthe 40%
-TRANSECT_TOES_FILE = (PROJECT_ROOT / "data" / "hatteras_init" / "9-dune-toes" / "1-transects-1996" / "1-toes"
+TRANSECT_TOES_FILE = (PROJECT_ROOT / "data" / "hatteras_init" / "9-dune-toes" / "2-transects" / "1996-start" / "1-toes"
                       / "domain_toes_1996.csv")
 TRANSECT_TOES = ("cal_transect_cs8", "cal_transect_cs10", "cal_transect_cs19")
 for _v, _cs in (("cal_transect_cs8", 8e-6), ("cal_transect_cs10", 1e-5), ("cal_transect_cs19", 1.9e-5),
@@ -492,22 +492,22 @@ REPORT_GIS = range(5, 21)
 # otherwise each its base variant, module off and on at the berm toe (2026-11-11, test): does moving the road change
 # the dunes? Each alias joins every table its base is in
 RELOCATION_1999 = {f"{_b}_reloc": _b for _b in ("cal_step2_growth_noscrape", "cal_toeberm_cs1", "cal_toeberm_cs2")}
-# The starting dunes from the earlier fixed search, 8 cells landward of each profile's beach start (1-dune-topo v3_win8,
-# input_prep/1-barrier3d-domains/1-extraction/HAT_dune_topo_win8.py), otherwise each its base variant (2026-11-11,
+# The starting dunes from the earlier fixed search, 8 cells landward of each profile's beach start (2-dune-topo v3_win8,
+# input_prep/1-barrier3d-domains/2-dune-topo/variants/HAT_dune_topo_win8.py), otherwise each its base variant (2026-11-11,
 # test); the road setback grows by how far seaward the 8-cell dune sits, so NC-12 stays where it is
 WIN8_START = {f"{_b}_win8": _b for _b in ("cal_step2_growth_noscrape", "cal_toeberm_cs2")}
 WIN8_VERSION = "v3_win8"
-WIN8_COMPARE = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / "1996-start" / "1-dune-topo"
+WIN8_COMPARE = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / "1996-start" / "2-dune-topo"
                 / "variants" / WIN8_VERSION / "start_crest_compare.csv")
 # A distinct back dune row (2026-11-11, test): the front (seaward) row v3's window maximum, the back row the median of
-# the same window (input_prep/1-barrier3d-domains/1-extraction/HAT_dune_topo_maxmed.py), set in DuneDomain[0, :, 1]
+# the same window (input_prep/1-barrier3d-domains/2-dune-topo/variants/HAT_dune_topo_maxmed.py), set in DuneDomain[0, :, 1]
 # after the build; with the module on, collision erodes the front row only. cal_toeberm_cs2_front: v3's equal rows,
 # front-row erosion, to separate the two changes
 MAXMED_START = {f"{_b}_maxmed": _b for _b in ("cal_step2_growth_noscrape", "cal_toeberm_cs2")}
 # ... and with lateral erosion (the face retreats through the front row, then the back), around its best Cs on v3
 MAXMED_START.update({f"cal_toeberm_lat_cs{_c}_maxmed": f"cal_toeberm_lat_cs{_c}" for _c in (3, 10, 20)})
 FRONT_ONLY = {"cal_toeberm_cs2_front": "cal_toeberm_cs2"}
-MAXMED_BACK_DIR = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / "1996-start" / "1-dune-topo"
+MAXMED_BACK_DIR = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / "1996-start" / "2-dune-topo"
                    / "variants" / "v3_maxmed" / "dunes_back")
 for _alias, _base in {**RELOCATION_1999, **WIN8_START, **MAXMED_START, **FRONT_ONLY}.items():
     for _name, _obj in list(globals().items()):
@@ -1040,11 +1040,11 @@ for _key, _run in DESIGN_GRID.items():
 # Toes
 
 # Beach start, crest and toe per profile (m MHW, ocean first): the input step's picker
-# (input_prep/1-barrier3d-domains/3-dune-toes/HAT_dune_toes.py), so the calibration and the runner read one rule.
+# (input_prep/9-dune-toes/HAT_dune_toes.py), so the calibration and the runner read one rule.
 # Until 2026-11-03 this was a copy of it, with the chord to the highest crest (deepest dip); since, the chord runs
 # to the first dune (FOREDUNE_DROP_M there)
 def crest_and_toe(z, i0, i1, X):
-    p = str(_HAT_DIR / "input_prep" / "1-barrier3d-domains" / "3-dune-toes")
+    p = str(_HAT_DIR / "input_prep" / "9-dune-toes")
     if p not in sys.path:
         sys.path.insert(0, p)
     import HAT_dune_toes
@@ -1052,7 +1052,7 @@ def crest_and_toe(z, i0, i1, X):
 
 
 def toes():
-    sys.path.insert(0, str(_HAT_DIR / "input_prep" / "1-barrier3d-domains" / "2-survey-crests"))
+    sys.path.insert(0, str(_HAT_DIR / "input_prep" / "1-barrier3d-domains" / "3-survey-crests"))
     import HAT_survey_dune_crests as S
     import json
     import rasterio

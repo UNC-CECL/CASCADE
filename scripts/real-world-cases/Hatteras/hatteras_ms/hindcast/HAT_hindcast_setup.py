@@ -78,7 +78,7 @@ from site_layer.hatteras_site_config import (
 from site_layer.hat_topo_version import RUN_OFFSET_SOURCE  # noqa: E402
 from cascade_pipeline.domains import DEFAULT_DOMAINS  # the surveyed reach, GIS 1-90
 # Which extraction: resolved by topo_dirs(); an old one only by override, e.g. topo_dirs("2009-start", override="v3")
-from site_layer.hat_topo_version import product_dir, topo_dirs
+from site_layer.hat_topo_version import dune_toes_dir, product_dir, topo_dirs
 from site_layer.hat_topo_version import BUFFER_DIR as _BUFFER_DIR
 # Where the rate fits live is hat_observed_rates' to say
 from site_layer.hat_observed_rates import COASTSAT_LRR_ROOT as COASTSAT_BASE_DIR
@@ -932,7 +932,7 @@ def setup_parameters(r):
 
     # Dune growth (Barrier3D logistic growth bounds). 0.01-0.03 since 2026-10-20, paired with
     # Dmax 10.5 m above the berm (Dmaxel 12.2 m, parameter file): on the 1996 start with the ALACE
-    # offset corrected (1-dune-topo v3) its mean, 0.02, reproduces the 2009 crest of the stable dunes
+    # offset corrected (2-dune-topo v3) its mean, 0.02, reproduces the 2009 crest of the stable dunes
     # (GIS 59-62, 20-22), and the range doubles the cell-to-cell spread of a fixed rate
     # (data/.../1996-start/dune-growth-rate/README.md); was 0.55-0.95
     # Per period since 2026-10-21 (Hannah): 2009-2025 takes 0.02-0.04, the rate that tracks the 2014-2019
@@ -1006,15 +1006,15 @@ def setup_parameters(r):
     r.SEA_LEVEL_CONSTANT = True
 
     # Dune collision: each padded domain's toe (m MHW) per dune cell, from the start's own surveys
-    # (input_prep/1-barrier3d-domains/3-dune-toes); the buffers left out (None)
+    # (input_prep/9-dune-toes); the buffers left out (None)
     r.DUNE_COLLISION_CS = r.RUN_CONFIG.dune_collision_cs
     r.DUNE_COLLISION_TOE_M = None
     if r.DUNE_COLLISION:
-        r.DUNE_TOE_FILE = product_dir(r.TOPO_PRODUCT) / "3-dune-toes" / "dune_toe_cells.csv"
+        r.DUNE_TOE_FILE = dune_toes_dir(r.TOPO_PRODUCT) / "dune_toe_cells.csv"
         if not r.DUNE_TOE_FILE.exists():
             raise FileNotFoundError(
                 f"dune collision is on but {r.DUNE_TOE_FILE} is missing: run "
-                f"input_prep/1-barrier3d-domains/3-dune-toes/HAT_dune_toes.py --start {r.TOPO_PRODUCT}")
+                f"input_prep/9-dune-toes/HAT_dune_toes.py --start {r.TOPO_PRODUCT}")
         _cells = pd.read_csv(r.DUNE_TOE_FILE).sort_values(["gis", "cell"])
         r.DUNE_COLLISION_TOE_M = [None] * HATTERAS_DOMAINS.total_domains
         for _gis, _d in _cells.groupby("gis"):

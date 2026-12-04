@@ -115,7 +115,7 @@ def crest_picks(year, gis):
 
 # Crest per cell and survey, 2009-2019, checked against the survey-crest table; and the rows cut by the window
 def cell_crests(gis):
-    t = pd.read_csv(tv.product_dir(START) / "2-survey-crests" / "survey_dune_crests.csv")
+    t = pd.read_csv(tv.product_dir(START) / "3-survey-crests" / "survey_dune_crests.csv")
     t = t[t.gis == gis]
     w = t.pivot_table(index="cell", columns="survey", values="crest_m_navd88")
     for year in w.columns:                    # this script's cut must be the table's

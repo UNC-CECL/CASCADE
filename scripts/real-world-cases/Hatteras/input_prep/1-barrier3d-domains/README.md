@@ -19,11 +19,33 @@ conversion happens here and nowhere downstream.
 
 ## The stage
 
+Code and data use the same four step numbers (since 2026-12-04; before that the
+data had `1-dune-topo/`, `2-survey-crests/`, `3-dune-toes/` and the extractor sat
+in `1-extraction/`; the toes left for `9-dune-toes/` the same day):
+
 ```
-1-extraction/                      DEM -> the domain arrays
-    HAT_dune_topo_extractor.py     the whole chain: pick -> extract -> figures
-    nodata_audit/                  the dropout bridge
+1-extraction/                      the extractor's inputs and their audit (data: npy-arrays, picks, aerial-review)
+    nodata_audit/                  the dropout bridge and the 1996 aerial review of no-data holes
+2-dune-topo/                       DEM -> the domain arrays (data: 2-dune-topo/<version>/)
+    HAT_dune_topo_extractor.py     the whole chain: pick -> extract -> figures (v3, CURRENT);
+                                   its pick pass writes the windows to the data's 1-extraction/picks/
+    variants/                      test dune searches on the extractor's profiles, each to its own
+                                   2-dune-topo/variants/<name>/; CURRENT stays v3
+        HAT_dune_topo_win8.py      dune = highest cell within 8 cells of the beach start -> v3_win8
+        HAT_dune_topo_maxmed.py    back row = median of the hand window -> v3_maxmed/dunes_back
+        first_above_berm/          a colleague's editor: dune = first cell above the berm + next cell,
+                                   raw profiles, hand corrections (its own README; test, 2026-11-30)
+3-survey-crests/
+    HAT_survey_dune_crests.py      crests from each lidar survey in a start's window, on its dune windows
 ```
+
+The dune toes (the collision module's input, `HAT_dune_toes.py`) were step 4 here until 2026-12-04;
+they moved with all the other toe work to `input_prep/9-dune-toes/` (data:
+`9-dune-toes/1-model-toes/<start>/`).
+
+Variants load the extractor by path (`parents[1]`) and reuse its profiles,
+straightening, berm and interior; put a new extraction method there in the same
+form. The extractor itself must stay where it is (see below).
 
 Until 2026-10-19 a second half, `2-domain-reconstruction-1984/`, rebuilt the
 1984 domains from the 1996-based DEM (v2 -> v3, six steps). It went with the
@@ -95,8 +117,8 @@ Neither runs against the current tree - their paths (`hatteras_init/dunes/`,
 reorganisation and no longer exist. To read one:
 
 ```
-git log --diff-filter=D --oneline -- scripts/input_prep/1-barrier3d-domains/1-extraction/superseded_20260909/<file>
-git show <commit>^:scripts/input_prep/1-barrier3d-domains/1-extraction/superseded_20260909/<file>
+git log --diff-filter=D --oneline -- scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/superseded_20260909/<file>
+git show <commit>^:scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/superseded_20260909/<file>
 ```
 
 ## What was removed 2026-08-26, and why
@@ -118,7 +140,7 @@ is its original header and any notes that were in its code, kept word for
 word when the scripts were brought in line with `scripts/STYLE.md`
 (2026-09-30).
 
-### 1-extraction/HAT_dune_topo_extractor.py
+### 2-dune-topo/HAT_dune_topo_extractor.py
 
 Build each domain's Barrier3D dune and interior arrays from its DEM, with a hand-picked dune search window.
 
@@ -261,7 +283,7 @@ never imports it, so importing it here creates no cycle.
 ```text
 renumber). What this script WRITES.
 Since 2026-09-04 it no longer decides what is
-READ: 1-dune-topo/CURRENT outranks it in
+READ: 2-dune-topo/CURRENT outranks it in
 hat_topo_version.resolve_version. Do not point
 this at a version you did not mean to replace -
 a re-run overwrites its arrays.

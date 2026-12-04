@@ -1,11 +1,28 @@
-# 9-dune-toes — one dune toe per domain from the 100 m transects
+# 9-dune-toes — the dune toe: the toes the model reads, and the methods behind them
 
-Prototype (2026-11-05), for review with Laura: a simpler toe than `1-barrier3d-domains/3-dune-toes/HAT_dune_toes.py`
+Everything about the dune toe, code and data together (since 2026-12-04, when the model's toes moved here from
+`1-barrier3d-domains/4-dune-toes/`). Data on D: in the workspace's `data/hatteras_init/9-dune-toes/`, whose README maps
+every folder:
+
+```
+0-previous-methods/<start>/   retired versions of the model's toe tables
+1-model-toes/<start>/         dune_toe_cells.csv, survey_dune_toes.csv: what the runs read   <- HAT_dune_toes.py
+2-transects/<start>/          the transect toe and the published methods                      <- HAT_toe_*.py
+```
+
+## 1-model-toes: the toes the runs read
+
+| Script | Writes |
+|---|---|
+| `HAT_dune_toes.py --start <start> [--cells] [--figures]` | toes and beach widths per 10 m dune cell, one toe per domain: the dune-collision inputs (`1-model-toes/<start>/`); paths via `site_layer.hat_topo_version.dune_toes_dir` |
+| `HAT_dune_toe_examples.py` | how the toe is picked, on four real profiles |
+
+## 2-transects: one toe per domain from the 100 m transects
+
+Prototype (2026-11-05), for review with Laura: a simpler toe than `HAT_dune_toes.py`
 (10 m model cells, 1996 and 1997 surveys averaged), from the survey the model starts from alone, set against the
 published toe methods. Not used by the model yet; the calibration variants `cal_transect_*`
-(`dune-collision/4-hindcast/1-calibration-1996-2009/`) read `1-toes/domain_toes_1996.csv`.
-
-Outputs go to the workspace's `data/hatteras_init/9-dune-toes/` (D:), whose README maps every folder.
+(`dune-collision/4-hindcast/1-calibration-1996-2009/`) read `2-transects/1996-start/1-toes/domain_toes_1996.csv`.
 
 ## One script per method
 
@@ -14,7 +31,7 @@ Every method runs on the same profiles (the 1996 lidar every 1 m along the 100 m
 reference, each step and any choice the paper leaves open, and each draws a figure explaining its method on the same
 two transects: 119 (GIS 22, a single foredune) and 326 (GIS 63, a dune field).
 
-| Script | Method (reference) | Writes (D:, `1-transects-1996/`) |
+| Script | Method (reference) | Writes (D:, `2-transects/1996-start/`) |
 |---|---|---|
 | `HAT_toe_method_line.py [--gis 22] [--overview]` | Ours: the front dune inside the model's dune search window (or your crest), the point furthest below the shoreline-to-crest line, no lower than the berm (1.7 m), the median of 5 transects | `1-toes/` (the toes), `3-methods/1-line/` (`step1`-`step7`, the method figure) |
 | `HAT_toe_method_automorph.py` | Automorph (Itzkin, Moore, Ruggiero & Hacker 2020), ported from his MATLAB (`automorph_matlab/`, a CECL tool, added with his permission): the code as sent, with what the paper adds (35° building check, 3 m crest floor), and adapted for Hatteras (your reviewed crests, only real dunes move the toe, 12 m cap and toe screen) | `3-methods/2-automorph/` |
@@ -57,7 +74,7 @@ order, `compare` last.
 
 ## Other scripts
 
-| Script | Writes (in `1-transects-1996/`) |
+| Script | Writes (in `2-transects/1996-start/`) |
 |---|---|
 | `HAT_crest_picks_paper.py [--gis N] [--gis 66 --wide 250]` | `5-crest-pick-figures/`: the final crest per transect, one figure per domain |
 | `HAT_domain_imagery_duneline.py [--gis 85]` | `6-imagery/`: a domain on the 1996 aerial photo with the traced dune line |

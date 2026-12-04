@@ -7,7 +7,7 @@ A run's modelled dune crests against every lidar survey flown in its window, dom
     from cascade_pipeline.plotting.dune_crest_comparison import plot_dune_crest_comparison
 
 Reads the run's saved model (<run>.npz) and its start's survey crests
-(<start>-start/2-survey-crests/survey_dune_crests.csv, from HAT_survey_dune_crests.py). Each survey
+(<start>-start/3-survey-crests/survey_dune_crests.csv, from HAT_survey_dune_crests.py). Each survey
 is set against the model state of the 1 January its model_state names. Writes, into the run folder:
 figures/dune_crests/dune_crests_gis<a>_<b>.png, one per ten domains (the domain's median crest and
 its 25th-75th percentile, model line and band, survey dot and bar); figures/dune_crests/
@@ -81,7 +81,7 @@ POSITION_HALF_M = 70
 
 # The start's survey crests, with each survey dated at the middle of the months flown (decimal year)
 def survey_table(start_year, berm_navd88):
-    t = pd.read_csv(tv.product_dir(f"{start_year}-start") / "2-survey-crests" / "survey_dune_crests.csv")
+    t = pd.read_csv(tv.product_dir(f"{start_year}-start") / "3-survey-crests" / "survey_dune_crests.csv")
     t = t[~t.status.isin(DROPPED)].copy()
     t["crest"] = t.crest_m_navd88.where(t.status != NO_DUNE, berm_navd88)
     t = t.dropna(subset=["crest"])

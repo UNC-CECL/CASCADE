@@ -11,7 +11,7 @@ Steps:
 3. The domain toe: the median of the kept transects, when at least MIN_KEPT; otherwise the mean of the nearest domains
    each side that have one (source "filled"), as HAT_toe_method_line.py.
 
-Writes, in data/hatteras_init/9-dune-toes/1-transects-1996/1-toes/ (D:): automorph_transect_toes_1996.csv and
+Writes, in data/hatteras_init/9-dune-toes/2-transects/1996-start/1-toes/ (D:): automorph_transect_toes_1996.csv and
 automorph_domain_toes_1996.csv (same gis and toe_m_navd88 columns as domain_toes_1996.csv, with that table's toe and
 the current toe beside it). Not read by the model yet.
 
