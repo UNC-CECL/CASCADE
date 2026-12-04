@@ -928,7 +928,7 @@ def main():
     # Create subfolders
     DIR_T       = os.path.join(OUTPUT_DIR, "1-transect-based")
     DIR_D       = os.path.join(OUTPUT_DIR, "2-domain-averaged")
-    DIR_C       = os.path.join(OUTPUT_DIR, "3-cascade-inputs")
+    DIR_C       = os.path.join(OUTPUT_DIR, "3-smoothed-rates")   # 3-cascade-inputs until 2026-12-04: no run reads it
     DIR_COMPARE = os.path.join(OUTPUT_DIR, "4-method-comparison")
     for d in [DIR_T, DIR_D, DIR_C, DIR_COMPARE]:
         os.makedirs(d, exist_ok=True)
@@ -1011,7 +1011,7 @@ def main():
             km, os.path.join(DIR_COMPARE, fname))
 
     # 03: CASCADE inputs (transect-based)
-    print("\n[3] Exporting CASCADE inputs → 3-cascade-inputs/")
+    print("\n[3] Exporting the smoothed rates → 3-smoothed-rates/")
 
     parts = []
     for df, lbl in [(td1, TAG_1), (td2, TAG_2)]:
@@ -1042,7 +1042,7 @@ def main():
     print("Done!  Output structure:")
     print(f"  1-transect-based/   — transect-smoothed figures")
     print(f"  2-domain-averaged/  — domain-averaged figures")
-    print(f"  3-cascade-inputs/   — CASCADE-ready CSV + transect tables")
+    print(f"  3-smoothed-rates/   — smoothed-rate CSV + transect tables")
     print("=" * 65)
 
 

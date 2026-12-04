@@ -59,7 +59,7 @@ The one that settled the method. Runs **both** smoothers on every call:
 Runs on the two hindcast windows, 1996-2009 and 2009-2025 (`PERIOD_1`, `PERIOD_2`;
 1984-2004 and 2004-2024 until 2026-12-04). Writes to
 `data/hatteras_init/6-scr-smooth/method_comparison/` in four numbered subfolders:
-`1-transect-based`, `2-domain-averaged`, `3-cascade-inputs`, `4-method-comparison`
+`1-transect-based`, `2-domain-averaged`, `3-smoothed-rates`, `4-method-comparison`
 (`01_transect_based` etc. until 2026-12-04). Two of its figures, the window comparison and
 transect vs domain, are also drawn into `output/figures/3-model-inputs/6-scr-smooth/` by
 `figure_making/pipeline/6-scr-smooth/smoothing_choice_figures.py`.
@@ -103,7 +103,7 @@ This script never showed the -6.21 m/yr excursion the DSAS one did. The guard
 is applied for consistency with what the model is actually scored against, not
 because the artifact appeared.
 
-Note the folder name `3-cascade-inputs` overstates it: nothing reads that CSV.
+`3-smoothed-rates` was `3-cascade-inputs` until 2026-12-04, renamed because nothing reads that CSV.
 It is smoothed at this script's primary window (7 domains), the same window the
 hindcast scores against (`site_layer/hat_scoring.py`, `SMOOTH_DOMAINS = 7`). Its `cs_lrr_smooth_*` columns are
 blank across domains 1-10 like everything else; the raw columns are complete.

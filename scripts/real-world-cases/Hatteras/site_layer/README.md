@@ -1284,7 +1284,8 @@ Archived, but still read, so still resolved.
 here too because its outputs are read outside their producers (2026-09-18,
 when the two folders lost their HAT_*_output names).
 method_comparison/   transect-based against domain-averaged smoothing;
-03_cascade_inputs/ is read by the overwash work
+3-smoothed-rates/ (was 03_cascade_inputs/, read by the
+                     retired overwash-vs-footprint check)
 dsas_vs_coastsat/    the two rate sources, both smoothed, on the
 retired 1978-1997 / 1997-2019 windows
 ```
