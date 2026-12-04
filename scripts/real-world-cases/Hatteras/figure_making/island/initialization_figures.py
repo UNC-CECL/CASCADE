@@ -35,7 +35,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from matplotlib.colors import ListedColormap, LinearSegmentedColormap, Normalize
+from matplotlib.colors import ListedColormap, Normalize
 
 from cascade_pipeline.domains import DomainGeometry
 from cascade_pipeline.plotting import init_planview
@@ -233,15 +233,11 @@ WATER_TERRAIN = "#333399"        # plt.cm.terrain(0.0)
 
 SCHEME_WATER = {"terrain": WATER_TERRAIN}
 
-# Land, low to high: green, yellow, orange, red, purple. Replaced matplotlib's terrain land (green-yellow-brown-
-# white) on 2026-12-04: Hannah's colours run ROYGBIV, never brown
-LAND_RAMP = ("#41ab5d", "#d9ef8b", "#fee08b", "#fdae61", "#d73027", "#762a83")
-
 # Lines over water take the water's contrast colour in each scheme
 SCHEME_MARK = {"terrain": "white"}
 
 SCHEME_NOTE = {
-    "terrain": ("on a continuous green-yellow-orange-red-purple ramp over the land range 0-"
+    "terrain": ("on a continuous terrain ramp over the land range 0-"
                 f"{ELEV_MAX_M:g} m MHW, with water (below 0 m) a single deeper "
                 "blue"),
 }
@@ -251,7 +247,8 @@ SCHEME_NOTE = {
 def scheme_colours(scheme):
     water = SCHEME_WATER[scheme]
     if scheme == "terrain":
-        cmap = LinearSegmentedColormap.from_list("hat_land_no_brown", LAND_RAMP, N=256)
+        land = plt.cm.terrain(np.linspace(SEA_LEVEL_POS, 1.0, 256))
+        cmap = ListedColormap(land, name="hat_terrain_land")
         cmap.set_bad(water)
         return cmap, Normalize(vmin=SEA_LEVEL, vmax=ELEV_MAX_M), [0, 1, 2, 3, 4], water
     raise ValueError(f"unknown scheme {scheme!r}; expected one of {SCHEMES}")
