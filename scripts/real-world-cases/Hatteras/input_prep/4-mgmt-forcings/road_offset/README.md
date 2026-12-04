@@ -97,7 +97,7 @@ domain is an unmanaged barrier wearing a road label for the whole hindcast.
 `road_offset_pipeline.py` (wrote `RoadSetback_<year>.csv`) and
 `HAT_old_method_figures.py` (its figures and audit). They were last committed
 under `1-produce/superseded_20260911/` with a WHY.md; their output stays in
-`data/hatteras_init/4-mgmt-forcing/road_offset/archive/superseded_20260911/`,
+`data/hatteras_init/4-mgmt-forcings/road_offset/archive/superseded_20260911/`,
 which live scripts still read. To recover a script:
 
 ```
@@ -281,7 +281,7 @@ functions across.
 
 **2026-09-15 — two axes, two integers; measured/ and derived/.** Hannah's
 call, after an interview on how the forcings should be organised by start
-year. Three things changed in `data/.../4-mgmt-forcing/`, and no number moved:
+year. Three things changed in `data/.../4-mgmt-forcings/`, and no number moved:
 
 * **The lines and masks are filed by their TRUE vintage.** `raw_offset/1984/`
   → `raw_offset/1978/` (`nc12_1978.*`), `raw_offset/2004/` →
@@ -307,7 +307,7 @@ year. Three things changed in `data/.../4-mgmt-forcing/`, and no number moved:
   formatted `dunestart_offset/{year}` now goes through the helper or spells
   `measured/` explicitly (the figure and compare scripts only ever loop over
   the two measured years).
-* **The organising rule is written down**, in `data/.../4-mgmt-forcing/README.md`:
+* **The organising rule is written down**, in `data/.../4-mgmt-forcings/README.md`:
   state at year zero (the setback) is per start year; history (relocation
   events, nourishment projects) is one timeline the run window selects from;
   elevation has no year. 1996 stays derived -- no 1997 NC-12 line is planned.
@@ -321,7 +321,7 @@ as the data README warns, so from 09-11 to 09-18 the producer's
 wrote; the setbacks themselves never read it. All four now resolve the folder,
 at `road_offset/archive/superseded_20260911/`, through
 `hat_topo_version.LEGACY_SETBACK_ROOT`, as every script now resolves every
-4-mgmt-forcing path.
+4-mgmt-forcings path.
 
 **2026-08-28 (same day) — the data folder made self-describing.** Seven things
 in `data/.../road_offset/` were not intentional. All are fixed; the folder now
@@ -632,7 +632,7 @@ OUTPUT LAYOUT
 Everything for one road vintage lands in ONE folder, so comparing vintages
 means comparing two directories:
 
-  data\hatteras_init\4-mgmt-forcing\roads\raster\1978\
+  data\hatteras_init\4-mgmt-forcings\roads\raster\1978\
       RUN_MANIFEST.txt                        every setting that made this folder
       masks\
           domain_9_road_1978.npy              <- the setback scripts read these
@@ -2908,7 +2908,7 @@ The 1978 and 2008 NC-12 geojsons (the 1984 and 2004 periods' roads) drawn on the
 the whole modelled island. A reference sheet: find a GIS domain on the real
 island, and see where each road line actually runs across it.
 
-  data/hatteras_init/4-mgmt-forcing/road_offset/raster/
+  data/hatteras_init/4-mgmt-forcings/road_offset/raster/
       HAT_road_geojson_on_2009_dem.png
 
 WHY THIS IS A MAP AND NOT A DOMAIN-FRAME FIGURE

@@ -16,7 +16,7 @@ python HAT_road_relocation_distance.py
 HAT_RELOC_FROM=1978 HAT_RELOC_TO=2008 python HAT_road_relocation_distance.py
 ```
 
-Writes to `data/hatteras_init/4-mgmt-forcing/road_relocation/<from>_<to>/`:
+Writes to `data/hatteras_init/4-mgmt-forcings/road_relocation/<from>_<to>/`:
 a per-domain CSV, the sample points as GeoJSON, and three figures (below).
 `<from>` and `<to>` are LINE vintages -- the lines on disk are the 1978 and
 2008 exports, filed under those years since 2026-09-15, so the folder is

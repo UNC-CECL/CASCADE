@@ -6,7 +6,7 @@ The management of NC-12 and the beach as a timeline, domain against year: the ru
 
 Events come from hatteras_site_config, period ends from HATTERAS_PERIODS;
 writes timeline_1996_2024.png and timeline_1984_2024.png to
-output/figures/3-model-inputs/4-management/. Details: scripts/figure_making/management/README.md.
+output/figures/3-model-inputs/4-mgmt-forcings/. Details: scripts/figure_making/management/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -44,7 +44,7 @@ if str(_HAT_DIR) not in _hat_sys.path:
 from hatteras_paths import WORKSPACE as _PATH_REPO  # noqa: E402
 from site_layer import hat_figure_style as _hs  # noqa: E402
 # --- CONFIG ------------------------------------------------------------------
-OUT = _hs.figure_dir("inputs", "4-management")
+OUT = _hs.figure_dir("inputs", "4-mgmt-forcings")
 
 # The period starts in use; ends come from HATTERAS_PERIODS
 PERIOD_STARTS = (1996, 2009)

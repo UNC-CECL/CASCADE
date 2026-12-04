@@ -51,8 +51,8 @@ FIGURE_SUBJECTS = {
     # projector versions sit in a talk/ folder inside each topic folder (since 2026-11-15), not a tree of their own
 }
 # the model-input steps under 3-model-inputs/, numbered as data/hatteras_init/
-INPUT_STEPS = ("0-elevation", "1-domains", "2-brie-offset", "3-forcing",
-               "4-management", "5-observed-target", "6-scr-smooth", "7-source-sink")
+INPUT_STEPS = ("0-elevation", "1-barrier3d-domains", "2-brie-offset", "3-env-forcings",
+               "4-mgmt-forcings", "5-scr", "6-scr-smooth", "7-source-sink", "9-dune-toes")
 
 
 def figure_dir(subject: str, *parts: str) -> Path:

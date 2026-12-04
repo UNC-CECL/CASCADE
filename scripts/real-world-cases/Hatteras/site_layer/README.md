@@ -1697,7 +1697,7 @@ from a year, and ask product_for_year() rather than indexing directly.
 WHICH NC-12 LINE A PERIOD'S ROAD IS MEASURED FROM. The single definition
 (2026-09-15).
 
-The two digitised centrelines under 4-mgmt-forcing/road_offset/raw_offset/
+The two digitised centrelines under 4-mgmt-forcings/road_offset/raw_offset/
 were exported off 1978 and 2008 imagery. Until 2026-09-15 their folders, the
 rasterised masks under raster/, and the relocation measurement under
 road_relocation/ were all named 1984 and 2004 -- the period starts they stand
@@ -1729,7 +1729,7 @@ which two were copies.
 ```
 
 ```text
-THE REST OF 4-mgmt-forcing (2026-09-18). About thirty scripts typed these
+THE REST OF 4-mgmt-forcings (2026-09-18). About thirty scripts typed these
 themselves, and four still spelled old_method_offset/, which became a dated
 superseded folder on 09-11 -- so they failed soft, comparing against nothing.
 The layout is the one settled on 2026-09-15; this only names it once.
@@ -2292,7 +2292,7 @@ imported here so a reader of this config sees the pairing by name.
 ```
 
 ```text
-The other 4-mgmt-forcing paths this file names (road elevation, the
+The other 4-mgmt-forcings paths this file names (road elevation, the
 relocation measurement) come from the same module since 2026-09-18.
 ```
 

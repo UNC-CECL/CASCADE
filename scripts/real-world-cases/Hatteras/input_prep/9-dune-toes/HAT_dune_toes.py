@@ -45,7 +45,7 @@ the model's dunes are scored against, so the inputs are kept out of it):
 survey_dune_toes.csv (one row per survey, domain and cell) and
 dune_toe_cells.csv (one row per domain and cell: the values the runner uses).
 --figures draws, from the saved tables of every start, into
-output/figures/3-model-inputs/1-domains/dune_toes/: dune_toes_alongshore.png
+output/figures/3-model-inputs/9-dune-toes/: dune_toes_alongshore.png
 (toe, crest above toe and beach width per domain), dune_toes_survey_spread.png
 (each survey's toe against the fixed value) and dune_toes_method.png (how a toe is
 read off one profile, made one per domain and used by the module, on one typical cell, EXAMPLE).
@@ -295,7 +295,7 @@ def figures(beach_width_limit_m=25.0):
     fs.apply_style()
     colours = _start_colours()
     tables = _tables()
-    out_dir = fs.figure_dir("inputs", "1-domains", "dune_toes")
+    out_dir = fs.figure_dir("inputs", "9-dune-toes")
     span = " and ".join(f"{s} ({', '.join(str(y) for y in S.STARTS[s][1] if y not in TOE_SURVEYS_EXCLUDED[s])})"
                         for s in tables)
 
@@ -417,7 +417,7 @@ def domain_toe_figure(starts=("1996-start",)):
     fs.apply_style()
     colours = {"1996-start": fs.C_1997, "2009-start": fs.C["ADDED"]}
     tables = {s: v for s, v in _tables().items() if s in starts}
-    out_dir = fs.figure_dir("inputs", "1-domains", "dune_toes")
+    out_dir = fs.figure_dir("inputs", "9-dune-toes")
     fig, ax = plt.subplots(figsize=fs.figsize("double", height=2.8), layout="constrained")
     ax.axhline(BERM_M_NAVD88, color=fs.INK_MUTED, lw=1.0, ls="--", zorder=2)
     handles, spans = [], []
@@ -502,7 +502,7 @@ def dune_toe_crest_figure(start="1996-start"):
                        Line2D([], [], color=c_toe, lw=1.8, label="dune toe"),
                        Line2D([], [], color=fs.INK_MUTED, lw=1.0, ls="--", label=f"berm ({BERM_M_NAVD88:g} m)")],
               loc="upper right", bbox_to_anchor=(1.0, 0.93), ncol=4, fontsize=8, frameon=False)
-    png = fs.figure_dir("inputs", "1-domains", "dune_toes") / f"dune_toe_vs_crest_{start[:4]}.png"
+    png = fs.figure_dir("inputs", "9-dune-toes") / f"dune_toe_vs_crest_{start[:4]}.png"
     fs.save(fig, png, close=True)
     fs.record_caption(png, (
         f"Dune toe and crest per GIS domain, {start[:4]} start ({yrs} lidar). Toe (blue): the one toe the collision "
@@ -652,7 +652,7 @@ def method_figure():
     fs.open_frame(ax_d)
     fs._title(ax_d, 3, "One toe per domain, along the island")
 
-    png = fs.figure_dir("inputs", "1-domains", "dune_toes") / "dune_toes_method.png"
+    png = fs.figure_dir("inputs", "9-dune-toes") / "dune_toes_method.png"
     fs.save(fig, png, close=True)
     d.assign(kept=ok).round(3).to_csv(png.parent / "supporting" / "dune_toes_method_domain.csv", index=False)
     fs.record_caption(png, (
@@ -712,7 +712,7 @@ def transect_figure():
     ax.set_xlabel("Distance landward of the beach start (m)")
     ax.set_ylabel("Elevation (m NAVD88)")
     fs.open_frame(ax)
-    png = fs.figure_dir("inputs", "1-domains", "dune_toes") / "dune_toe_transect.png"
+    png = fs.figure_dir("inputs", "9-dune-toes") / "dune_toe_transect.png"
     fs.save(fig, png, close=True)
     fs.record_caption(png, (
         f"The dune toe on one lidar transect across GIS {g} (cell {cell}, {survey} survey). The toe (red) is the "

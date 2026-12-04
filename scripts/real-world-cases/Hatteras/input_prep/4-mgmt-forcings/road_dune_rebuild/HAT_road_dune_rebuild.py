@@ -20,11 +20,11 @@ Surveys: the 1996- and 2009-start survey crests (1998 and 2001 left out, as for 
 post-Irene lidar read the same way (dune-storm-response/2026-10-29-collision-test-2009-2025, tables/
 post_irene_2011_crests.csv). A measurement only: the runner still reads the one road_dune_rebuild_trigger_m.
 
-Reads the road setbacks (4-mgmt-forcing/road_offset, RoadSetback_<year>_dunestart.csv), the beach widths
+Reads the road setbacks (4-mgmt-forcings/road_offset, RoadSetback_<year>_dunestart.csv), the beach widths
 (9-dune-toes/1-model-toes/<start>/dune_toe_cells.csv) and the survey crests. Writes
-data/hatteras_init/4-mgmt-forcing/road_dune_rebuild/road_dune_rebuild_gates.csv (per domain and start: setback,
+data/hatteras_init/4-mgmt-forcings/road_dune_rebuild/road_dune_rebuild_gates.csv (per domain and start: setback,
 beach width, the three gates, rebuild allowed under each) and observed_dune_rebuilds.csv, and draws
-output/figures/3-model-inputs/4-management/road_dune_rebuild/road_dune_rebuild_rules.png.
+output/figures/3-model-inputs/4-mgmt-forcings/road_dune_rebuild/road_dune_rebuild_rules.png.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -52,7 +52,7 @@ INIT = PROJECT_ROOT / "data" / "hatteras_init"
 DOMAINS = INIT / "1-barrier3d-domains"
 POST_IRENE = (PROJECT_ROOT / "output" / "raw_runs" / "dune-storm-response" / "2026-10-29-collision-test-2009-2025"
               / "tables" / "post_irene_2011_crests.csv")
-OUT_DIR = INIT / "4-mgmt-forcing" / "road_dune_rebuild"
+OUT_DIR = INIT / "4-mgmt-forcings" / "road_dune_rebuild"
 STARTS = (1996, 2009)
 SURVEYS_EXCLUDED = (1998, 2001)
 VILLAGES = {"Buxton": (7, 8), "Avon": (21, 31), "Salvo": (68, 71), "Waves": (72, 76), "Rodanthe": (77, 83)}
@@ -182,7 +182,7 @@ def main():
                f"Trigger measured (median before, {reb.crest_before_m_navd88.median():.2f} m)",
                f"Design height ({DESIGN_M_NAVD88:.2f} m)"], loc="upper right", fontsize=7, frameon=False, ncol=2)
 
-    out = fs.figure_dir("inputs", "4-management", "road_dune_rebuild") / "road_dune_rebuild_rules.png"
+    out = fs.figure_dir("inputs", "4-mgmt-forcings", "road_dune_rebuild") / "road_dune_rebuild_rules.png"
     fs.save(fig, out, dpi=300, facecolor="white")
     fs.record_caption(out, (
         "The road's dune rebuild rule. (a) NC 12's distance behind the dune per domain (GIS 1 at Cape Point, 90 at "

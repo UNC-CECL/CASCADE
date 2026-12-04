@@ -25,7 +25,7 @@ from cascade_pipeline.roadway import (
 # hat_topo_version owns the data root and the year -> input pairings (topography, road line, setback file)
 from site_layer.hat_topo_version import (INIT_ROOT, ROAD_LINE_FOR_YEAR,  # noqa: F401
                               YEAR_PRODUCT, road_setback_relpath)
-# The other 4-mgmt-forcing paths (road elevation, relocation) come from hat_topo_version too
+# The other 4-mgmt-forcings paths (road elevation, relocation) come from hat_topo_version too
 from site_layer import hat_topo_version as _tv_mgmt  # noqa: E402
 # The storm series, from 3-env-forcings (2026-09-18).
 from site_layer import hat_env_forcings as _env  # noqa: E402
@@ -712,7 +712,7 @@ HATTERAS_COMMUNITY_ZONES = (
 # number. A reference, not a model input: no run reads it. Georeferenced from NCDOT's own maps: the overview map's
 # symbol, trimmed where the text or a detailed map ends the hot spot sooner (Buxton's south end at the Cape Hatteras
 # Motel; Rodanthe at the pavement removed for the Jug Handle Bridge). Sources, figures and reasoning in
-# data/hatteras_init/4-mgmt-forcing/ncdot_hotspots/ (input_prep/4-mgmt-forcings/ncdot_hotspots/HAT_ncdot_hotspots.py);
+# data/hatteras_init/4-mgmt-forcings/ncdot_hotspots/ (input_prep/4-mgmt-forcings/ncdot_hotspots/HAT_ncdot_hotspots.py);
 # the eros_hot / hotspot fields of HAT_domains.json carry the same ranges (2026-11-13). Not the model's own erosion
 # zones (BE_HOTSPOT, collision hotspots), which come from CoastSat and the runs.
 HATTERAS_NCDOT_HOTSPOTS = {
@@ -877,7 +877,7 @@ HATTERAS_NOURISHMENT_PROJECTS = (
         # Placed 2017-06-21 to 2018-02-27 (~46% by Nov 2017); fired in the start year. Same 2.9 mi as 2022
         # GIS 6-16 since 2026-10-04: southernmost groin ~200 m into GIS 6, Haulover Day Use Area ~150 m into GIS 16
         # Observed sand from the GIS 6 end moved south past the groin to GIS 4-5 within ~1 yr; the model keeps it at
-        # GIS 6. Kept as reported, the mismatch reported (2026-10-05; 4-mgmt-forcing/README.md)
+        # GIS 6. Kept as reported, the mismatch reported (2026-10-05; 4-mgmt-forcings/README.md)
         gis_domains=tuple(range(6, 17)),
         volume_cubic_yards=2_600_000,
         note="Haulover Day Use Area to the lighthouse groin, 2.9 mi; Outer Banks Voice 2018-03-01",

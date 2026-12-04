@@ -10,7 +10,7 @@ uses for that cell (the median over the surveys, dune_toe_cells.csv). Shows the 
 beside the two ways one profile's pick goes wrong: a berm and runnel puts the toe in the runnel (cape,
 Avon-Salvo), and a near-straight face puts it high on the face (Buxton-Avon); the survey median and the
 screens correct both. Reads 9-dune-toes/1-model-toes/<start>/dune_toe_cells.csv (run HAT_dune_toes.py --start first).
-Draws output/figures/3-model-inputs/1-domains/dune_toes/dune_toes_four_sites.png.
+Draws output/figures/3-model-inputs/9-dune-toes/dune_toes_four_sites.png.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -97,7 +97,7 @@ def main():
     fig.tight_layout()
 
     # Write the figure and its caption
-    out = fs.figure_dir("inputs", "1-domains", "dune_toes") / "dune_toes_four_sites.png"
+    out = fs.figure_dir("inputs", "9-dune-toes") / "dune_toes_four_sites.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=200, facecolor="white")
     fs.record_caption(out, (

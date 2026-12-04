@@ -10,7 +10,7 @@ writes to `output/figures/3-model-inputs/<step>/`. All are redrawn by
 1-barrier3d-domains/domain_extraction_figures.py  how one domain's arrays are cut from the DEM
 2-brie-offset/offset_build_figures.py             how the BRIE offset is built from the dune line
 2-brie-offset/brie_domains_vs_imagery.py          imagery, 1 m clips and Barrier3D grids, the run's BRIE shoreline on all three
-3-storms/storm_construction_figures.py            how the storm series is built (reproduced, checked)
+3-env-forcings/storm_construction_figures.py            how the storm series is built (reproduced, checked)
 4-mgmt-forcings/road_setback_figures.py           how the NC-12 setback is measured
 5-scr/observed_target_figures.py                  how the observed shoreline target is built
 6-scr-smooth/smoothing_choice_figures.py         why the target is LOWESS on transects at a 7-domain window
@@ -78,7 +78,7 @@ using the extractor's own functions on its own saved picks.
 
     python scripts/figure_making/pipeline/1-barrier3d-domains/domain_extraction_figures.py [--gis 45] [--product 2004-start]
 
-Writes output/figures/3-model-inputs/1-domains/domain_extraction_gis<N>.png.
+Writes output/figures/3-model-inputs/1-barrier3d-domains/domain_extraction_gis<N>.png.
 
 WHAT IT CALLS
     HAT_dune_topo_extractor.load_profiles (orient, MHW, clamp, beach start,
@@ -140,7 +140,7 @@ from DUNE_LINE_FOR_YEAR, the build from offset_version (env > CURRENT > the
 only v<n>). The ocean is on the right in the plan panels (easting across).
 ```
 
-### 3-storms/storm_construction_figures.py
+### 3-env-forcings/storm_construction_figures.py
 
 How the model's storm series is built: the generator's rule reproduced, checked, and drawn.
 
@@ -151,9 +151,9 @@ How the storm series the model reads is built, drawn from the same records by
 the same rules as the generator
 (scripts/input_prep/3-env-forcings/3-storms/historical_storm_creation_v3_HAT.py).
 
-    python scripts/figure_making/pipeline/3-storms/storm_construction_figures.py
+    python scripts/figure_making/pipeline/3-env-forcings/storm_construction_figures.py
 
-Writes to output/figures/3-model-inputs/3-forcing/:
+Writes to output/figures/3-model-inputs/3-env-forcings/:
 
     storm_construction_steps.png   the chain on a worked stretch (Edouard and
                                    Fran, late August - early September 1996):
@@ -235,7 +235,7 @@ what the 1996 and 2010 runs are handed along the reach.
 
     python scripts/figure_making/pipeline/4-mgmt-forcings/road_setback_figures.py
 
-Writes output/figures/3-model-inputs/4-management/:
+Writes output/figures/3-model-inputs/4-mgmt-forcings/:
     road_setback_measurement.png   one domain: raw grid + rasterised road,
                                    the straightened profiles, the per-profile
                                    setbacks and the domain value
@@ -278,7 +278,7 @@ built from CoastSat, for the two current windows (1996-2010, 2010-2024).
 
     python scripts/figure_making/pipeline/5-scr/observed_target_figures.py
 
-Writes output/figures/3-model-inputs/5-observed-target/observed_target_<window>.png.
+Writes output/figures/3-model-inputs/5-scr/observed_target_<window>.png.
 
 THE STEPS DRAWN (the producers' own functions, not re-implemented)
     1. One transect's CoastSat shoreline positions (chainage, + seaward) in the

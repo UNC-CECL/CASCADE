@@ -62,7 +62,7 @@ and imported by nobody, which is correct for them.
 ## 2. A survey is named for its year; a window for its span
 
 ```
-4-mgmt-forcing/road_offset/dunestart_offset/derived/1996/      a survey: one moment
+4-mgmt-forcings/road_offset/dunestart_offset/derived/1996/      a survey: one moment
 3-env-forcings/3-storms/hindcast_storms/1996_2010/     a window: an interval
 ```
 

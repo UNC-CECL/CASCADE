@@ -2,7 +2,7 @@
 
 The management the hindcast applies, drawn from `hatteras_site_config`: a
 table of the rules and a timeline of every event. Output goes to
-`output/figures/3-model-inputs/4-management/`.
+`output/figures/3-model-inputs/4-mgmt-forcings/`.
 
 ```
 management_rules_table_figure.py  the rules as a table (manuscript and slide versions)

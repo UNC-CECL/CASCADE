@@ -79,9 +79,9 @@ SUBJECT = {
     "domain_grid": ("site", "domain-geometry"),
     "domain_schematic": ("site", "domain-geometry"),
     "reach_elevation": ("site", "domain-geometry"),
-    "forcing_timeline_1984": ("inputs", "3-forcing"),
-    "forcing_timeline_1996": ("inputs", "3-forcing"),
-    "management_footprint": ("inputs", "4-management"),
+    "forcing_timeline_1984": ("inputs", "3-env-forcings"),
+    "forcing_timeline_1996": ("inputs", "3-env-forcings"),
+    "management_footprint": ("inputs", "4-mgmt-forcings"),
     "observed_rates": ("observations", "shoreline"),
     "dune_lines": ("observations", "duneline"),
 }
@@ -466,7 +466,7 @@ def framework_handles():
 
 
 # NCDOT's NC 12 hot spots (hatteras_site_config.HATTERAS_NCDOT_HOTSPOTS): a dashed outline around each range's boxes,
-# orange, as in the reference figures of data/hatteras_init/4-mgmt-forcing/ncdot_hotspots/ (red is the groins)
+# orange, as in the reference figures of data/hatteras_init/4-mgmt-forcings/ncdot_hotspots/ (red is the groins)
 HOTSPOT_C = "#e66101"
 HOTSPOT_LS = (0, (4, 2))
 
@@ -785,7 +785,7 @@ def fig_domain_framework(dom, outline, roads, frame, vector, inset=True, aerial=
         "UTM-aligned boxes are level), numbered every tenth; "
         + ("" if aerial else "the community domains (steel blue; Buxton 7–8, Avon 21–31, Salvo–Waves–Rodanthe "
            "68–83), where NC-12 is a maintained street network rather than a relocatable road; ")
-        + "NC-12 as digitised on 2008 imagery" + (" (yellow)" if aerial else "") + "; the NCDOT NC 12 hot spots (orange dashed; NCDOT 2021: Buxton 8–14, Avon 28–35, Rodanthe S-Curves 84–88; data/hatteras_init/4-mgmt-forcing/ncdot_hotspots); the Buxton groin field (red, white-edged bar "
+        + "NC-12 as digitised on 2008 imagery" + (" (yellow)" if aerial else "") + "; the NCDOT NC 12 hot spots (orange dashed; NCDOT 2021: Buxton 8–14, Avon 28–35, Rodanthe S-Curves 84–88; data/hatteras_init/4-mgmt-forcings/ncdot_hotspots); the Buxton groin field (red, white-edged bar "
         f"drawn offshore). (The {N_BUFFER} buffer domains beyond each end are not drawn.)"
         + (" (b) The box marks Hatteras Island on the North Carolina coast; the white lines are the 2° "
            "graticule (80°, 78° and 76° W; 34° and 36° N); Natural Earth 10 m coastline and state "
@@ -933,7 +933,7 @@ def fig_domain_framework_vertical(dom, outline, roads, vector, panel_in=6.5, aer
         + ("" if aerial else "The community domains (steel blue; Buxton 7–8, Avon 21–31, Salvo–Waves–Rodanthe "
            "68–83) are where NC-12 is a maintained street network rather than a relocatable road; ")
         + "NC-12 as digitised on 2008 imagery; "
-        + "the NCDOT NC 12 hot spots (orange dashed; NCDOT 2021: Buxton 8–14, Avon 28–35, Rodanthe S-Curves 84–88; data/hatteras_init/4-mgmt-forcing/ncdot_hotspots)"
+        + "the NCDOT NC 12 hot spots (orange dashed; NCDOT 2021: Buxton 8–14, Avon 28–35, Rodanthe S-Curves 84–88; data/hatteras_init/4-mgmt-forcings/ncdot_hotspots)"
         + (" (yellow). " if aerial else ". ") +
         f"(The {N_BUFFER} buffer domains beyond each end, which pad the alongshore transport solve, "
         "are not drawn.) The Buxton groin field is the red, white-edged bar drawn offshore. Coordinates are "
@@ -1002,7 +1002,7 @@ def fig_site_overview(dom, outline, roads, frame, vector):
         "and 76° W; 34° and 36° N). (c) The same "
         "frame on the island outline, the community domains (steel blue; Buxton 7–8, Avon 21–31, "
         "Salvo–Waves–Rodanthe 68–83) where NC-12 is a maintained street network rather than a relocatable "
-        "road; the NCDOT NC 12 hot spots (orange dashed; NCDOT 2021: Buxton 8–14, Avon 28–35, Rodanthe S-Curves 84–88; data/hatteras_init/4-mgmt-forcing/ncdot_hotspots); UTM 18N northing along the frame, easting up it. The 15 buffer domains beyond "
+        "road; the NCDOT NC 12 hot spots (orange dashed; NCDOT 2021: Buxton 8–14, Avon 28–35, Rodanthe S-Curves 84–88; data/hatteras_init/4-mgmt-forcings/ncdot_hotspots); UTM 18N northing along the frame, easting up it. The 15 buffer domains beyond "
         "each end are not drawn.")
     plt.close(fig)
     return out[0]

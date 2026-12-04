@@ -9,7 +9,7 @@ percentiles, median, mean, maximum, SD) and of the 500 m domain medians, minima
 and maxima; the share of cells under the design height and the Dmaxel ceiling;
 a markdown summary; and a figure of the two distributions. Written beside the
 arrays in data/hatteras_init/1-barrier3d-domains/figures/dune_crest_statistics/
-and the figure also in output/figures/3-model-inputs/1-domains/.
+and the figure also in output/figures/3-model-inputs/1-barrier3d-domains/.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -38,7 +38,7 @@ from site_layer.hat_figure_style import (  # noqa: E402
     apply_style, INK, INK_MUTED, GRID_C, figsize, figure_dir, save, record_caption, support_dir,
     _letter_inside, open_frame,
 )
-OUT = figure_dir("inputs", "1-domains", "dune_crest_statistics")
+OUT = figure_dir("inputs", "1-barrier3d-domains", "dune_crest_statistics")
 DATA_OUT = tv.DOMAIN_FIGURES_DIR / "dune_crest_statistics"
 NAME = "dune_crest_statistics_1996_2009"
 PERCENTILES = (10, 25, 50, 75, 90, 99)

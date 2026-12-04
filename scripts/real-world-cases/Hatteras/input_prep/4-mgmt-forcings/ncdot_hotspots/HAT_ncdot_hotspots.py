@@ -21,8 +21,8 @@ georeference_fits.csv. The 2015 Buxton-to-Avon feasibility study (R-4070B, Figur
 cross-check: it places the Avon end of its one Buxton-Avon hot-spot project in south Avon (Nino Road, GIS ~26),
 south of the 2021 oval; the README discusses it.
 
-Reads the two PDFs in data/hatteras_init/4-mgmt-forcing/ncdot_hotspots/sources/, the domain boxes, the island
-outline and the 2008 NC-12 line. Writes, in data/hatteras_init/4-mgmt-forcing/ncdot_hotspots/:
+Reads the two PDFs in data/hatteras_init/4-mgmt-forcings/ncdot_hotspots/sources/, the domain boxes, the island
+outline and the 2008 NC-12 line. Writes, in data/hatteras_init/4-mgmt-forcings/ncdot_hotspots/:
     ncdot_hotspot_ranges.csv         the three ranges, the oval spans, the evidence
     ncdot_hotspots_georef.geojson    every georeferenced feature, UTM 18N
     georeference_fits.csv            scale, rotation and residual of each map's fit
@@ -56,7 +56,7 @@ from site_layer.hatteras_site_config import HATTERAS_NCDOT_HOTSPOTS  # noqa: E40
 
 # --- CONFIG ------------------------------------------------------------------
 CRS = "EPSG:26918"
-OUT_DIR = PROJECT_ROOT / "data" / "hatteras_init" / "4-mgmt-forcing" / "ncdot_hotspots"
+OUT_DIR = PROJECT_ROOT / "data" / "hatteras_init" / "4-mgmt-forcings" / "ncdot_hotspots"
 SRC = OUT_DIR / "sources"
 PDF_2021 = SRC / "NCDOT_2021_NC12_Hot_Spots.pdf"
 PDF_2015 = SRC / "NCDOT_2015_R-4070B_Buxton_to_Avon_feasibility_study.pdf"

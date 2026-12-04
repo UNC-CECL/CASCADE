@@ -4,7 +4,7 @@ How the NC-12 road setback is measured on one domain, and what the 1996 and 2009
     python scripts/figure_making/pipeline/4-mgmt-forcings/road_setback_figures.py
 
 Reads the measured setbacks and the road mask through hat_topo_version;
-writes to output/figures/3-model-inputs/4-management/. Details: scripts/figure_making/pipeline/README.md.
+writes to output/figures/3-model-inputs/4-mgmt-forcings/. Details: scripts/figure_making/pipeline/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -39,7 +39,7 @@ from site_layer.hat_figure_style import (  # noqa: E402
     apply_style, C, C_1984, C_1997, INK, INK_MUTED, CELL_M, DOMAIN_AXIS_LABEL, figsize, figure_dir,
     save, record_caption, _title, open_frame, town_bands,
 )
-OUT = figure_dir("inputs", "4-management")
+OUT = figure_dir("inputs", "4-mgmt-forcings")
 EXAMPLE_GIS = 31
 EXAMPLE_YEAR = 2004          # the measurement the 2009 run reads unchanged
 PRODUCT = {1984: "1996-start", 2004: "2009-start"}

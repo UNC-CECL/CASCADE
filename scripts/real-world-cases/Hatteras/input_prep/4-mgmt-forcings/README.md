@@ -30,7 +30,7 @@ From the script's original header:
 
 ```text
 When and where the beach was nourished: figures for
-data/hatteras_init/4-mgmt-forcing/nourishment/.
+data/hatteras_init/4-mgmt-forcings/nourishment/.
 
 THE QUESTION
     The hindcast fires the projects in HATTERAS_NOURISHMENT_PROJECTS
@@ -53,7 +53,7 @@ TWO SOURCES, DRAWN TOGETHER, NEVER MERGED
     The figures draw the model extent as the fill and the record's flags as
     a darker inner bar, so a difference is visible rather than reconciled.
 
-OUTPUTS   data/hatteras_init/4-mgmt-forcing/nourishment/
+OUTPUTS   data/hatteras_init/4-mgmt-forcings/nourishment/
     nourishment_when_where.png/.pdf       year x domain event chart
     nourishment_volume_alongshore.png/.pdf m^3/m per domain, as delivered
     nourishment_domain_map.png/.pdf       the filled domains on the island
@@ -209,7 +209,7 @@ TWO THINGS THIS FILE DOES NOT CORRECT
    that is the alignment sampled. In 1984 the road was physically elsewhere in
    those domains. Flagged, not adjusted.
 
-OUTPUTS  (data/hatteras_init/4-mgmt-forcing/road_elevation/)
+OUTPUTS  (data/hatteras_init/4-mgmt-forcings/road_elevation/)
   RoadElevation.csv          2-row CASCADE file (IDs, m MHW-relative)
   RoadElevation_domains.csv  per-domain stats, both datums, flags
   RoadElevation_audit.md     the tracking document

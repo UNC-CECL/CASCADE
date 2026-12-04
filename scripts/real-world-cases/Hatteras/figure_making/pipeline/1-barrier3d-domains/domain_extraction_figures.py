@@ -5,7 +5,7 @@ How one domain's Barrier3D arrays are cut from the 10 m DEM, step by step, with 
 
 Uses HAT_dune_topo_extractor and the product's saved picks; stops if the
 result differs from the saved arrays. Writes
-output/figures/3-model-inputs/1-domains/domain_extraction_gis<N>.png. Details: scripts/figure_making/pipeline/README.md.
+output/figures/3-model-inputs/1-barrier3d-domains/domain_extraction_gis<N>.png. Details: scripts/figure_making/pipeline/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -42,7 +42,7 @@ from site_layer.hat_figure_style import (  # noqa: E402
     apply_style, C, C_1984, C_1997, INK, INK_MUTED, CELL_M, figsize, figure_dir, save,
     record_caption, _title, open_frame, elevation_cmap,
 )
-OUT = figure_dir("inputs", "1-domains")
+OUT = figure_dir("inputs", "1-barrier3d-domains")
 PROFILES = (8, 25, 42)          # alongshore profiles drawn in panel (c)
 # -----------------------------------------------------------------------------
 

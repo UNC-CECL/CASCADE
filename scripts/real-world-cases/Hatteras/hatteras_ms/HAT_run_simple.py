@@ -41,7 +41,7 @@ DATA = WORKSPACE / "data" / "hatteras_init"
 DOMAINS = DATA / "1-barrier3d-domains"
 OFFSETS = DATA / "2-brie-offset"
 STORMS = DATA / "3-env-forcings" / "3-storms" / "hindcast_storms"
-ROADS = DATA / "4-mgmt-forcing"
+ROADS = DATA / "4-mgmt-forcings"
 
 PERIODS = {
     1996: dict(

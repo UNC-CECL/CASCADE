@@ -50,7 +50,7 @@ Every script, by folder:
 | base DEM | `elevation\dem\2009\noaa_usace2009_nc_dem_Job1076020\2009_full.tif` - 1 m, EPSG:3725 + NAVD88 (m) |
 | fill source | `elevation\dem\2014\noaa_2014_NOAA_Post_Sandy_DEM_Job1076021\2014_full.tif` - 1 m, EPSG:6347 + NAVD88 (m), reprojected on read |
 | domains | `D:\research\UNC\ch1_hatteras\gis_sources\domains.geojson` - 90 boxes, 2000 x 500 m |
-| NC-12 lines | `4-mgmt-forcing/road_offset/raw_offset/{1984,2004}/nc12_*.geojson` - EPSG:2264 (NC State Plane, US survey FEET), reprojected and clipped on load |
+| NC-12 lines | `4-mgmt-forcings/road_offset/raw_offset/{1984,2004}/nc12_*.geojson` - EPSG:2264 (NC State Plane, US survey FEET), reprojected and clipped on load |
 
 ## The chain, in order
 
@@ -659,7 +659,7 @@ INPUTS
     D:/research/UNC/ch1_hatteras/gis_sources/.../2014_full.tif                gap fill, 1 m, EPSG:6347
     D:/research/UNC/ch1_hatteras/gis_sources/elevation/dem/1996/noaa_1996_FallEC_J1441002/*.tif   override, 3 m, EPSG:6347
     D:/research/UNC/ch1_hatteras/gis_sources/domains.geojson                  90 boxes, 2000 x 500 m
-    4-mgmt-forcing/.../1978/nc12_1978.geojson        EPSG:2264, US survey FEET
+    4-mgmt-forcings/.../1978/nc12_1978.geojson        EPSG:2264, US survey FEET
 
 OUTPUTS (data/hatteras_init/0-elevation/2009-2014-1996/1-gapfill-1m/)
     clip_domain_<N>_filled.tif   the mosaic, m NAVD88

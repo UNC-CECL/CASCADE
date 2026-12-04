@@ -4,7 +4,7 @@ How the observed shoreline target is built: CoastSat series, per-transect LRR, d
     python scripts/figure_making/pipeline/5-scr/observed_target_figures.py
 
 Reads the CoastSat time series and LRR products through hat_observed_rates;
-writes to output/figures/3-model-inputs/5-observed-target/. Details: scripts/figure_making/pipeline/README.md.
+writes to output/figures/3-model-inputs/5-scr/. Details: scripts/figure_making/pipeline/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -44,7 +44,7 @@ from cascade_pipeline.coastsat_lowess import (  # noqa: E402
 )
 from cascade_pipeline.domains import DEFAULT_DOMAINS  # noqa: E402
 from coastsat_lrr import load_timeseries, filter_dates, compute_lrr  # noqa: E402
-OUT = figure_dir("inputs", "5-observed-target")
+OUT = figure_dir("inputs", "5-scr")
 WINDOWS = ((1996, 2010), (2010, 2024))
 EXAMPLE_GIS = 45
 ZOOM = (38, 52)

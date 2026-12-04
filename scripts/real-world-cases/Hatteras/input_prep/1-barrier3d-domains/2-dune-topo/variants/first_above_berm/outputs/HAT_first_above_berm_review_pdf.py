@@ -808,7 +808,7 @@ def draw_table_pages(plt, ed, rows):
 
 # Sources for the methods page, by start, as recorded on D: (checked 2026-12-03): gis_sources/DATA_CITATIONS.md,
 # gis_sources/elevation/README.md, gis_sources/aerial_imagery/1996/README.md, hatteras_init/0-elevation/
-# 2009-2014-1996/README.md, 4-mgmt-forcing/road_offset/raw_offset/1978/PROVENANCE.md, 4-mgmt-forcing/ncdot_hotspots/
+# 2009-2014-1996/README.md, 4-mgmt-forcings/road_offset/raw_offset/1978/PROVENANCE.md, 4-mgmt-forcings/ncdot_hotspots/
 # README.md. A start not listed keeps [bracket] placeholders.
 DATA_TEXT = {
     "1996": (

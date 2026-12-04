@@ -13,8 +13,8 @@ from GIS 78, since GIS 77 still carries Waves-like dunes. A measurement only: th
 config value.
 
 Reads data/hatteras_init/1-barrier3d-domains/<start>/3-survey-crests/survey_dune_crests.csv. Writes
-data/hatteras_init/4-mgmt-forcing/village_dune_cap/village_dune_caps.csv and draws
-output/figures/3-model-inputs/4-management/village_dune_cap/village_dune_caps.png.
+data/hatteras_init/4-mgmt-forcings/village_dune_cap/village_dune_caps.csv and draws
+output/figures/3-model-inputs/4-mgmt-forcings/village_dune_cap/village_dune_caps.png.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -40,7 +40,7 @@ import site_layer.hat_figure_style as fs  # noqa: E402
 START = "1996-start"
 SURVEY_CRESTS = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / START / "3-survey-crests"
                  / "survey_dune_crests.csv")
-OUT_DIR = PROJECT_ROOT / "data" / "hatteras_init" / "4-mgmt-forcing" / "village_dune_cap"
+OUT_DIR = PROJECT_ROOT / "data" / "hatteras_init" / "4-mgmt-forcings" / "village_dune_cap"
 SURVEYS_EXCLUDED = (2001,)           # as for the island-wide 8.0 m
 CAP_QUANTILE = 0.95                  # the cap: a ceiling the tallest real dunes reach
 ISLAND_CAP_M = 8.0                   # the current island-wide cap, m NAVD88
@@ -132,7 +132,7 @@ def main():
     fig.legend(handles, labels, loc="outside lower center", ncol=3, frameon=False, fontsize=8)
 
     # Write the figure (PNG, and a PDF under supporting/) and its caption
-    out = fs.figure_dir("inputs", "4-management", "village_dune_cap") / "village_dune_caps.png"
+    out = fs.figure_dir("inputs", "4-mgmt-forcings", "village_dune_cap") / "village_dune_caps.png"
     fs.save(fig, out, dpi=300, facecolor="white")
     fs.record_caption(out, (
         "Village dune caps measured from the lidar. (a) Dune crest elevation along the island (GIS 1 at Cape "

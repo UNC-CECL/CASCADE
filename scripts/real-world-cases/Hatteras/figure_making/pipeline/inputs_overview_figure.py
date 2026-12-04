@@ -62,7 +62,7 @@ OUT = figure_dir("inputs")
 FIGURE_NAMES = {1996: "inputs_overview_1996_2010.png", 2010: "inputs_overview_2010_2024.png"}
 # The earlier period red, the later blue (house vintage pair)
 PERIOD_COLOUR = {1996: C_1984, 2010: C_1997}
-# Where each period's setback file comes from (4-management/road_setback_inputs)
+# Where each period's setback file comes from (4-mgmt-forcings/road_setback_inputs)
 SETBACK_SOURCE = {
     1996: "the 1984 measurement (the 1978-digitised line on the 1996-start extraction) with the 1989 "
           "Pea Island relocation applied",
@@ -398,18 +398,18 @@ def fig_overview(start):
         f"(a) The island at t=0: every domain's elevation array from the {product} {topo_version} extraction, "
         f"{init.SCHEME_NOTE[ELEVATION_SCHEME]}; detrended, each domain on its own frame origin, "
         "seaward at the bottom, cross-shore exaggerated against alongshore, domains in GIS order south to north "
-        "with each one's 50 cells in the same direction (1-domains/initial_island/). "
+        "with each one's 50 cells in the same direction (1-barrier3d-domains/initial_island/). "
         f"(b) The BRIE shoreline offset each domain starts at, metres landward of the most seaward domain "
         f"(offset build {island_offset_version(start)}, from the {tv.dune_line_for_year(start)} dune line; the "
         "15 buffer domains each end are not drawn; 2-brie-offset/). "
         f"(c) The NC-12 setback, metres landward of interior row 0: {SETBACK_SOURCE[start]} "
-        f"(4-management/road_setback_inputs). Against it, the management the window fires: "
+        f"(4-mgmt-forcings/road_setback_inputs). Against it, the management the window fires: "
         f"{'; '.join(events)}; grey along the axis, the community zones where the beach/dune manager runs "
         f"({zones}).{no_fill} "
         f"(d) The target the run is scored against: CoastSat linear regression rates {start}–{end}, a "
         f"{TARGET_WINDOW}-domain LOWESS averaged to domains for GIS {skip + 1}–90 (circles) and the raw domain "
         f"means for GIS 1–{skip} (purple squares and line), joined into the one series the runner scores "
-        "(5-observed-target/). "
+        "(5-scr/). "
         f"(e) The source/sink rates the edgeBE arm carries, GIS 1 {ends[0]:+.4f} and GIS 90 {ends[1]:+.4f} m/yr, "
         "solved so the ends match the target; every other domain is 0, and the zeroBE arm carries none "
         "(7-source-sink/be_end_solve). "
@@ -428,7 +428,7 @@ def fig_overview(start):
            + " lies above it, drawn as a triangle at the top edge. ")
         + "(g) Monthly (grey) and annual (black) mean sea level at Duck (NOAA 8651370) and the rate the model is "
         f"given, {rate:.3f} m/yr, the {fit.slope_mm_yr:.2f} ± {fit.ci95_mm_yr:.2f} mm/yr fit over the window "
-        "rounded to 0.001, drawn through the fit's mid-window level (3-forcing/forcing_timeline_1996). "
+        "rounded to 0.001, drawn through the fit's mid-window level (3-env-forcings/forcing_timeline_1996). "
         "(h) The scalar settings: the wave climate (option A, adopted 2026-09-27), the sea-level rate, where a "
         "relocated road is placed, and the domain layout. The Buxton groin is a separate on/off arm of every "
         "scenario and is not drawn. "

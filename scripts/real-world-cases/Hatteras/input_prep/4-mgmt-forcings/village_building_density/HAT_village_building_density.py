@@ -17,8 +17,8 @@ Footprints: Microsoft US Building Footprints v2 (ODbL; machine-learned from Bing
 gis_sources/buildings/ms_usbuildings_v2/, clipped here to the island once (hatteras_buildings.geojson). Not the
 Dare County tax parcels: they carry owners' names.
 
-Writes data/hatteras_init/4-mgmt-forcing/village_building_density/building_density_by_domain.csv and
-building_density_by_village.csv, and output/figures/3-model-inputs/4-management/village_building_density/
+Writes data/hatteras_init/4-mgmt-forcings/village_building_density/building_density_by_domain.csv and
+building_density_by_village.csv, and output/figures/3-model-inputs/4-mgmt-forcings/village_building_density/
 village_building_density.png (PDF and caption under supporting/).
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
@@ -54,8 +54,8 @@ MHW_NAVD88_M = 0.36
 OCEANFRONT_M = 250        # the band landward of the shoreline where village overwash lands
 FRONT_ROW_M = 100         # a building reaching this close to the shoreline is in the oceanfront row
 VILLAGES = {"Buxton": (7, 8), "Avon": (21, 31), "Salvo": (68, 71), "Waves": (72, 76), "Rodanthe": (77, 83)}
-OUT_DIR = PROJECT_ROOT / "data" / "hatteras_init" / "4-mgmt-forcing" / "village_building_density"
-FIG_DIR = PROJECT_ROOT / "output" / "figures" / "3-model-inputs" / "4-management" / "village_building_density"
+OUT_DIR = PROJECT_ROOT / "data" / "hatteras_init" / "4-mgmt-forcings" / "village_building_density"
+FIG_DIR = PROJECT_ROOT / "output" / "figures" / "3-model-inputs" / "4-mgmt-forcings" / "village_building_density"
 # Roads (2026-11-03): where overwash is cleared, NC-12 by NCDOT and the village streets by the county and owners, and
 # much of it put back on the beach - the model's village rule (the share returned to the shoreface), where the
 # buildings are what blocks and traps it. NCDOT's route inventory (gis_sources/roads/NCRoutes.gdb) by RouteClass,

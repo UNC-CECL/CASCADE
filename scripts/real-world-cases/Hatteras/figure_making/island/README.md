@@ -8,7 +8,7 @@ study_area_figures.py           the generic site figures: study area, domain fra
                                 one domain, forcing timelines, dune lines (1-site/,
                                 2-observations/, 3-model-inputs/)
 initialization_figures.py       the t=0 elevation surface, per start year and treatment
-                                (3-model-inputs/1-domains/initial_island/)
+                                (3-model-inputs/1-barrier3d-domains/initial_island/)
 ```
 
 What not to trust: `study_area_figures.py` fetches satellite tiles unless run
@@ -41,7 +41,7 @@ YEARS, showing the t=0 elevation surface every domain is initialised from.
 
     python scripts/figure_making/island/initialization_figures.py
 
-Writes to output/figures/3-model-inputs/1-domains/initial_island/<year>/<scheme>/ (ORGANIZATION.md
+Writes to output/figures/3-model-inputs/1-barrier3d-domains/initial_island/<year>/<scheme>/ (ORGANIZATION.md
 rule 1), PNG at the top of the scheme folder and PDF + CAPTIONS.md under its
 supporting/, through the house `save()`. Three figures per folder:
 
@@ -415,7 +415,7 @@ both schemes take the identical path to water; only the shade differs.
 **`year_dir()`**
 
 ```text
-`output/figures/3-model-inputs/1-domains/initial_island/<year>/<scheme>/`. `save()` creates it,
+`output/figures/3-model-inputs/1-barrier3d-domains/initial_island/<year>/<scheme>/`. `save()` creates it,
 and the `supporting/` inside it, so nothing here makes a directory.
 ```
 

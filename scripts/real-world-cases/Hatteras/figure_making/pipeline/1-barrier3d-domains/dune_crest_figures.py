@@ -9,7 +9,7 @@ band for their spread and the lowest cell, against the design height, the Dmaxel
 ceiling and Isabel's run-up. One figure per band, each in its own subfolder of
 dune_crest_heights/, written twice: beside the arrays in
 data/hatteras_init/1-barrier3d-domains/figures/ and published in
-output/figures/3-model-inputs/1-domains/.
+output/figures/3-model-inputs/1-barrier3d-domains/.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -48,7 +48,7 @@ from site_layer.hat_figure_style import (  # noqa: E402
     apply_style, C, C_1984, C_1997, C_1984_FILL, C_1997_FILL, INK, INK_MUTED,
     DOMAIN_AXIS_LABEL, figsize, figure_dir, save, record_caption, _title, town_bands,
 )
-OUT = figure_dir("inputs", "1-domains", "dune_crest_heights")
+OUT = figure_dir("inputs", "1-barrier3d-domains", "dune_crest_heights")
 # The same figures beside the arrays; shared by both products, so not under either one
 DATA_OUT = tv.DOMAIN_FIGURES_DIR / "dune_crest_heights"
 PARAMS = REPO / "data" / "hatteras_init" / "Hatteras-CASCADE-parameters.yaml"

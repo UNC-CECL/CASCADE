@@ -346,7 +346,7 @@ INPUTS
     hat_map_layers.DOMAIN_BOXES                     the domain boxes (EPSG:3725)
     hat_map_layers.NC_COAST                         the coastline, NC 1:80k clipped
     (both in the repository since 2026-09-18; they were read off D:/Hatteras_GIS)
-    data/hatteras_init/4-mgmt-forcing/road_offset/raw_offset/2008/nc12_2008.geojson
+    data/hatteras_init/4-mgmt-forcings/road_offset/raw_offset/2008/nc12_2008.geojson
     data/hatteras_init/8-overwash-analysis/1-observations/Hatteras_Overwash_Data.xlsx
     via overwash_data.py
 

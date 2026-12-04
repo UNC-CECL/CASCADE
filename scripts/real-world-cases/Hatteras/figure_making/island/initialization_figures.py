@@ -5,7 +5,7 @@ The island as the model starts it: the t=0 elevation surface of every domain, on
 
 Detrended and absolute-placement maps on the terrain elevation ramp;
 topography and offsets resolved per start year. Writes to
-output/figures/3-model-inputs/1-domains/initial_island/<year>/<scheme>/. Details: scripts/figure_making/island/README.md.
+output/figures/3-model-inputs/1-barrier3d-domains/initial_island/<year>/<scheme>/. Details: scripts/figure_making/island/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -52,7 +52,7 @@ from hatteras_paths import WORKSPACE as _HAT_WORKSPACE  # noqa: E402
 PROJECT_BASE_DIR   = str(_HAT_WORKSPACE)
 HATTERAS_DATA_BASE = os.path.join(PROJECT_BASE_DIR, 'data', 'hatteras_init')
 from site_layer.hat_figure_style import figure_dir as _figure_dir  # noqa: E402
-OUTPUT_DIR         = str(_figure_dir("inputs", "1-domains", "initial_island"))   # rule 1
+OUTPUT_DIR         = str(_figure_dir("inputs", "1-barrier3d-domains", "initial_island"))   # rule 1
 
 # Orientation years: every hindcast period start
 YEARS = (1984, 1996, 2004, 2009)

@@ -13,7 +13,7 @@ Reads (nothing is re-measured):
     nc12_1978.geojson (the road to 1999 at Buxton), nc12_2008.geojson (from 2000)
     the 2008 NOAA aerial mosaic (hat_lidar_strips.imagery), under the Buxton map; cached in supporting/
 
-Writes to data/hatteras_init/4-mgmt-forcing/road_relocation/1996_2009_calibration/:
+Writes to data/hatteras_init/4-mgmt-forcings/road_relocation/1996_2009_calibration/:
     road_relocation_1996_2009.png              (a) island overview, (b) Buxton map, (c) the move per domain
     road_relocation_1996_2009_overview.png     (a) alone
     road_relocation_1996_2009_buxton.png       (b) alone

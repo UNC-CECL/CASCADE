@@ -6,7 +6,7 @@ The management rules the hindcast applies, as a table: a manuscript version and 
 
 Rows are built from hatteras_site_config (nourishment projects, road-rule
 exceptions); writes rules_table.png and rules_table_slide.png to
-output/figures/3-model-inputs/4-management/. Details: scripts/figure_making/management/README.md.
+output/figures/3-model-inputs/4-mgmt-forcings/. Details: scripts/figure_making/management/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -43,7 +43,7 @@ if str(_HAT_DIR) not in _hat_sys.path:
 from hatteras_paths import WORKSPACE as _PATH_REPO  # noqa: E402
 from site_layer import hat_figure_style as _hs  # noqa: E402
 # --- CONFIG ------------------------------------------------------------------
-OUT_DIR = _hs.figure_dir("inputs", "4-management")
+OUT_DIR = _hs.figure_dir("inputs", "4-mgmt-forcings")
 
 Y0, Y1 = 1984, 2024          # the modelled span, as the timeline figure draws it
 EN = "\u2013"                # en dash: ranges only

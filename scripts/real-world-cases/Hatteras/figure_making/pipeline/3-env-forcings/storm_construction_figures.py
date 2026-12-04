@@ -1,11 +1,11 @@
 """
 How the model's storm series is built: the generator's rule reproduced, checked, and drawn.
 
-    python scripts/figure_making/pipeline/3-storms/storm_construction_figures.py
+    python scripts/figure_making/pipeline/3-env-forcings/storm_construction_figures.py
 
 Rebuilds the events from the Duck water level and WIS waves and stops unless
 they equal the committed v3_split12_trim24 summaries; writes to
-output/figures/3-model-inputs/3-forcing/. Details: scripts/figure_making/pipeline/README.md.
+output/figures/3-model-inputs/3-env-forcings/. Details: scripts/figure_making/pipeline/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -40,7 +40,7 @@ from site_layer.hat_figure_style import (  # noqa: E402
     apply_style, C, C_1997, INK, INK_MUTED, figsize, figure_dir, save, record_caption,
     _title, open_frame,
 )
-OUT = figure_dir("inputs", "3-forcing")
+OUT = figure_dir("inputs", "3-env-forcings")
 # The generator's inputs, as in the series in use
 BEACH_SLOPE = 0.06
 BERM_NAVD = 1.7

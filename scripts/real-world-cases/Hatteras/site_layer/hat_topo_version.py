@@ -84,10 +84,10 @@ ROAD_SETBACK_KIND = {
     2009: "derived",
 }
 
-MGMT_ROOT = INIT_ROOT / "4-mgmt-forcing"
+MGMT_ROOT = INIT_ROOT / "4-mgmt-forcings"
 ROADS_ROOT = MGMT_ROOT / "road_offset"
 
-# The rest of 4-mgmt-forcing
+# The rest of 4-mgmt-forcings
 ROAD_LINE_ROOT = ROADS_ROOT / "raw_offset"            # <vintage>/nc12_<vintage>.geojson
 # Today's NC-12 (NCDOT inventory), for the dune-line position figures; no hindcast reads it
 ROAD_LINE_CURRENT = ROAD_LINE_ROOT / "current" / "nc12_current.geojson"

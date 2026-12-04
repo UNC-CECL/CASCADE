@@ -164,7 +164,7 @@ the same one.
 
 ```text
 NOURISHMENT, as the hindcast receives it (hatteras_site_config
-.HATTERAS_NOURISHMENT_PROJECTS, drawn in 4-mgmt-forcing/nourishment/). Held
+.HATTERAS_NOURISHMENT_PROJECTS, drawn in 4-mgmt-forcings/nourishment/). Held
 here so the index can be split by it; `coastsat_position_attribution.py` does the test.
 ```
 

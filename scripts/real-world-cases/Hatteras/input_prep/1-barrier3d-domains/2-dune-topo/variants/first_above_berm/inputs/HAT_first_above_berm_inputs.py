@@ -13,7 +13,7 @@ so column j is raw row 49 - j and her outputs line up profile for profile with v
 files (and the 500 m blocks join end to end). Nothing else changes: raw frame (not straightened, as in her
 method), no-data left at -10.0 m (her editor clips everything to its own water level), values as stored.
 
-The NC-12 masks the extractor draws (4-mgmt-forcing/road_offset/raster/<vintage>/masks/, the vintage
+The NC-12 masks the extractor draws (4-mgmt-forcings/road_offset/raster/<vintage>/masks/, the vintage
 ROAD_LINE_FOR_YEAR gives the start: 1978 for 1996, 2008 for 2009) get the same turn and flip and go into
 one file, road/nc12_<vintage>_masks.npz (keys domain_<N>), which hat_road_masks.py reads in place of her
 road GeoJSON and domain polygons.
