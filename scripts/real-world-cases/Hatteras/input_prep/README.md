@@ -50,9 +50,9 @@ HAT_units_datum_check.py   a cross-stage check: are the inputs in the units and
 `git log --diff-filter=D --oneline -- scripts/input_prep/superseded_20260902`
 and `git show <commit>^:<path>`.
 
-Note the plural: the code folder is `4-mgmt-forcings`, the data folder is
-`4-mgmt-forcing`. That is a spelling accident, not a distinction; it is left
-alone because too many paths spell it.
+Code, data and figure folders all use the stage names (`4-mgmt-forcings`, plural, everywhere since
+2026-12-04; the data folder was `4-mgmt-forcing` before, and the figure folders under
+`output/figures/3-model-inputs/` were `1-domains`, `3-forcing`, `4-management` and `5-observed-target`).
 
 `5-scr/` mirrors its data tree (`1-observations/ .. 4-comparisons/`) since
 2026-09-22. It had kept producer folders (`CoastSat/`, `duneline_endpoint/`,

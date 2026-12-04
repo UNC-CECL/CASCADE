@@ -158,9 +158,8 @@ cascade_pipeline/      the library: post-run analysis and figures.
 input_prep/            builds the model's inputs. Stage folders 0-7 mirror
                        data/hatteras_init/ (in the workspace) one-for-one, so a script sits
                        under the same number as the product it writes.
-                       (8-overwash-analysis/ has no data counterpart, and
-                       note the folder here is 4-mgmt-forcing*s*, plural,
-                       against the singular one in data/.)
+                       (the figure folders in output/figures/3-model-inputs/
+                       use the same stage names since 2026-12-04.)
 
 hatteras_ms/           the manuscript runs. HAT_hindcast.py runs one; its
                        setup steps are in hindcast/HAT_hindcast_setup.py and its figures
