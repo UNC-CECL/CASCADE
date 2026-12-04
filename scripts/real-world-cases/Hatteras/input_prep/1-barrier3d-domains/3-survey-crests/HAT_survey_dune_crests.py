@@ -390,7 +390,7 @@ def check_start(start, frames, with_index=False):
         h = e - (X.BERM_ELEV_NAVD_M - X.MHW_M)
         h[np.isfinite(h) & (h < 0)] = X.MIN_DUNE_H_M
         h[~np.isfinite(h)] = X.MIN_DUNE_H_M
-        ref = np.load(tv.topo_dirs(start)[1] / tv.array_name("dune", g)).ravel()[:50] * 10
+        ref = np.load(tv.topo_dirs(start, override=tv.window_picks_version(start))[1] / tv.array_name("dune", g)).ravel()[:50] * 10
         worst = max(worst, float(np.abs(h[:50] - ref).max()))
     if worst > 1e-3:
         raise SystemExit(f"{start} check failed: max |difference| from the dune files {worst:.4f} m")
@@ -464,7 +464,7 @@ def main():
     start, mode = args.start, args.windows
     prod, surveys = STARTS[start]
     windows = json.loads(tv.picks_dir(start).joinpath(
-        f"HAT_dune_search_windows_{tv.topo_dirs(start)[2]}.json").read_text(encoding="utf-8"))
+        f"HAT_dune_search_windows_{tv.window_picks_version(start)}.json").read_text(encoding="utf-8"))
     frames = {g: frame(start, g, windows) for g in range(1, 91)}
     start_crests, start_loc = check_start(start, frames, with_index=True)
     # Where each cell's dune was last found (cell index on the start's straightened profile); the start's own crest

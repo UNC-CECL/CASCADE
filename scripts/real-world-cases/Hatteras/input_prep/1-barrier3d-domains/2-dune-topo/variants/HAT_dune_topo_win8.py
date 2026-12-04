@@ -36,7 +36,7 @@ _spec.loader.exec_module(X)
 # --- CONFIG ------------------------------------------------------------------
 WINDOW_PX = 8                                        # Benton-parity DUNE_WINDOW_PX
 VERSION = "v3_win8"
-OUT_DIR = X.DUNE_TOPO_ROOT / "variants" / VERSION
+OUT_DIR = X.DUNE_TOPO_ROOT / "1-window-crest" / VERSION   # method folders since 2026-12-04
 # -----------------------------------------------------------------------------
 
 

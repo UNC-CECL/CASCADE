@@ -141,6 +141,12 @@ def setup_topography(r):
     # Taken from what topo_dirs() returned, never re-joined from parts
     r.DUNE_TOPO_DIR = _TOPO_DIR.parent
     r.BUFFER_DIR = _BUFFER_DIR
+    # A first-above-berm start (2026-12-04) carries its own back dune row (dunes_back/, set into DuneDomain row 1
+    # after the build; the dune file fills both rows) and NC-12's setback measured in its own arrays
+    # (road_setback.csv, used in place of the period's file)
+    r.DUNE_BACK_DIR = r.DUNE_TOPO_DIR / "dunes_back" if (r.DUNE_TOPO_DIR / "dunes_back").is_dir() else None
+    r.VERSION_ROAD_SETBACK = (r.DUNE_TOPO_DIR / "road_setback.csv"
+                              if (r.DUNE_TOPO_DIR / "road_setback.csv").is_file() else None)
 
     os.chdir(PROJECT_BASE_DIR)
     # Runs are filed per period (OUTPUT_BASE_DIR, section 3)
@@ -259,6 +265,12 @@ def setup_scenario(r):
         r.RELOCATION_SETBACK_M, _field_default("relocation_setback_m"))
     # Dune collision is on by default (2026-10-29); a run without it is named for it, so it never takes the matrix name
     r.DUNE_COLLISION = r.RUN_CONFIG.dune_collision
+    # ... but off on a first-above-berm start (one with its own back row) unless HAT_DUNE_COLLISION=1 asks for it:
+    # collision was calibrated on v3's crests and is paused on these dunes until retested (Hannah, 2026-12-04)
+    if r.DUNE_COLLISION and r.DUNE_BACK_DIR is not None and os.environ.get("HAT_DUNE_COLLISION", "").strip() != "1":
+        r.DUNE_COLLISION = False
+        print(f"dune collision        off: {r.TOPO_DUNE_VERSION} is a first-above-berm start (not yet retested "
+              "with collision); set HAT_DUNE_COLLISION=1 to run it anyway")
     r.COLLISION_TOKEN = None if r.DUNE_COLLISION else "nocollision"
 
     print("\n" + _describe_run_config())
@@ -321,6 +333,9 @@ def setup_scenario(r):
     if os.environ.get("HAT_STORM_FILE", "").strip():
         r.STORM_FILE = Path(os.environ["HAT_STORM_FILE"].strip())
     r.ROAD_SETBACK_FILE = r.HATTERAS_DATA_BASE / r.PERIOD["road_setback_file"]
+    if r.VERSION_ROAD_SETBACK is not None:      # measured in the start's own arrays (setup_topography)
+        r.ROAD_SETBACK_FILE = r.VERSION_ROAD_SETBACK
+        print(f"road setback          from {r.TOPO_DUNE_VERSION}'s own road_setback.csv")
 
     # Resolve the combinations that cannot both be true
 

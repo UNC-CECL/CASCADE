@@ -34,7 +34,7 @@ _HAT = next(p for p in HERE.parents if (p / "site_layer").is_dir())
 sys.path.insert(0, str(_HAT))
 sys.path.insert(0, str(HERE))
 from hatteras_paths import WORKSPACE  # noqa: E402
-from site_layer.hat_topo_version import dune_topo_root, dune_topo_variant_dir, road_setback_file  # noqa: E402
+from site_layer.hat_topo_version import version_dir, dune_topo_root, dune_topo_variant_dir, road_setback_file  # noqa: E402
 
 DAM = 10.0
 GAIN_C, LOSS_C = "0.25", "#2166ac"  # hatching: land the new start adds (dark grey), leaves out (blue)
@@ -63,7 +63,7 @@ def main():
     berm_navd = review.settings["BERM_ELEV_NAVD_M"]
     berm = berm_navd - runner.MHW_M
     product = f"{args.start}-start"
-    v3_dir, new_dir = dune_topo_root(product) / "v3", dune_topo_variant_dir(product, args.version)
+    v3_dir, new_dir = version_dir(product, "v3"), dune_topo_variant_dir(product, args.version)
     s3 = np.loadtxt(road_setback_file(args.start), delimiter=",")
     sn = np.loadtxt(new_dir / "road_setback.csv", delimiter=",")
     road3, roadn = dict(zip(s3[0].astype(int), s3[1])), dict(zip(sn[0].astype(int), sn[1]))

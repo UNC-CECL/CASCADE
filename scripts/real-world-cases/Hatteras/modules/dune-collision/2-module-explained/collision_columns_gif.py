@@ -68,7 +68,7 @@ def dam(z):
 
 
 def inputs(gis, cell):
-    v = tv.product_dir(START) / "2-dune-topo" / "v3"
+    v = tv.version_dir(START, "v3")
     dune = float(np.load(v / "dunes" / f"domain_{gis}_dune.npy")[cell]) * 10.0       # m above the berm
     topo = np.load(v / "topography" / f"domain_{gis}_topography.npy")[:INTERIOR_ROWS, cell] * 10.0 + MHW
     toe = float(pd.read_csv(tv.dune_toes_dir(START) / "dune_toe_cells.csv")

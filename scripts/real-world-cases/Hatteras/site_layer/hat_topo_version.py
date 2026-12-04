@@ -535,17 +535,58 @@ def dune_topo_root(product: str) -> Path:
     return product_dir(product) / DUNE_TOPO_SUB
 
 
+# Dune-topo builds grouped by how the dunes were picked (Hannah, 2026-12-04): the tallest cell in a hand-picked
+# window (v1-v3 and their tests), or the first cell above the 1.7 m berm, hand reviewed (Roya's editor). A version
+# is still named by its folder name alone; it is looked for at the top of 2-dune-topo/, in a method folder, then in
+# the old variants/ folder.
+METHOD_DIRS = ("1-window-crest", "2-first-above-berm")
+METHOD_FOR_NEW = {"fab_": "2-first-above-berm"}    # where a new build with this name prefix is written
+# Names used before 2026-12-04, kept so run metadata, logs and run variants still resolve
+VERSION_ALIASES = {"fab_1996_pass1": "fab_automatic", "fab_1996_pass2": "fab_manual",
+                   "_archive/fab_1996_pass2_20261202": "_archive/fab_manual_20261202",
+                   "first_above_berm": "review"}
+
+
+def _find_build(product: str, name: str) -> Path | None:
+    root = dune_topo_root(product)
+    for n in dict.fromkeys((VERSION_ALIASES.get(name, name), name)):    # the new name first, then as given
+        for base in (root, *(root / m for m in METHOD_DIRS), root / VARIANTS_SUB):
+            if (base / n).is_dir():
+                return base / n
+    return None
+
+
 def dune_topo_variant_dir(product: str, name: str) -> Path:
-    """A test build of a product's dune topography: 2-dune-topo/variants/<name>."""
-    return dune_topo_root(product) / VARIANTS_SUB / name
+    """A test build of a product's dune topography (or the first-above-berm editor workspace, "first_above_berm"):
+    where it is now; a build not made yet goes to its method folder (2-first-above-berm/ for fab_*), else variants/."""
+    found = _find_build(product, name)
+    if found is not None:
+        return found
+    root = dune_topo_root(product)
+    name = VERSION_ALIASES.get(name, name)
+    method = next((m for p, m in METHOD_FOR_NEW.items() if name.startswith(p)), None)
+    return root / method / name if method and (root / method).is_dir() else root / VARIANTS_SUB / name
 
 
 def version_dir(product: str, name: str) -> Path:
-    """The folder of a dune-topo version, a variant name found under variants/."""
-    root = dune_topo_root(product)
-    if not (root / name).is_dir() and (root / VARIANTS_SUB / name).is_dir():
-        return root / VARIANTS_SUB / name
-    return root / name
+    """The folder of a dune-topo version: top level, a method folder, or variants/ (old names via VERSION_ALIASES)."""
+    found = _find_build(product, name)
+    return found if found is not None else dune_topo_root(product) / VERSION_ALIASES.get(name, name)
+
+
+# The window-crest version whose dune search windows a crest-based step reads when CURRENT has none (a
+# first-above-berm build has no HAT_dune_search_windows_<version>.json): the version it replaced (2026-12-04)
+WINDOW_VERSION_FALLBACK = {"1996-start": "v3"}
+
+
+def window_picks_version(product: str) -> str:
+    """The version named in HAT_dune_search_windows_<version>.json for this product: CURRENT if it has a windows
+    file, else WINDOW_VERSION_FALLBACK (v3 for the 1996 start, whose CURRENT is fab_manual since 2026-12-04)."""
+    product = canonical_product(product)
+    v = resolve_version(product, None)
+    if (picks_dir(product) / f"HAT_dune_search_windows_{v}.json").is_file():
+        return v
+    return WINDOW_VERSION_FALLBACK.get(product, v)
 
 
 def survey_crests_dir(product: str) -> Path:
@@ -653,9 +694,18 @@ def domain_arrays(product: str | None = None,
 
 
 def versions(product: str) -> list[str]:
+    """The runnable builds: top-level folders and those inside the method folders (not variants/, _archive/ or the
+    editor workspace)."""
     root = dune_topo_root(product)
-    return sorted(p.name for p in root.iterdir()
-                  if p.is_dir() and p.name != VARIANTS_SUB) if root.is_dir() else []
+    if not root.is_dir():
+        return []
+    skip = {VARIANTS_SUB, *METHOD_DIRS}
+    out = [p.name for p in root.iterdir() if p.is_dir() and p.name not in skip and not p.name.startswith("_")]
+    for m in METHOD_DIRS:
+        if (root / m).is_dir():
+            out += [p.name for p in (root / m).iterdir()
+                    if p.is_dir() and not p.name.startswith("_") and p.name != "review"]
+    return sorted(out)
 
 
 def env_override_name(product: str) -> str:

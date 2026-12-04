@@ -32,7 +32,7 @@ HERE = Path(__file__).resolve().parent
 _HAT = next(p for p in HERE.parents if (p / "site_layer").is_dir())
 sys.path.insert(0, str(_HAT))
 from hatteras_paths import WORKSPACE  # noqa: E402
-from site_layer.hat_topo_version import (dune_topo_root, dune_topo_variant_dir, road_setback_file,  # noqa: E402
+from site_layer.hat_topo_version import (version_dir, dune_topo_root, dune_topo_variant_dir, road_setback_file,  # noqa: E402
                                          year_for_product)
 
 BERM_MHW_M = 1.7 - 0.36          # dune heights are stored above the berm
@@ -55,7 +55,7 @@ def main():
     args = ap.parse_args()
 
     year = year_for_product(args.start)
-    v3 = dune_topo_root(args.start) / "v3"
+    v3 = version_dir(args.start, "v3")
     new = dune_topo_variant_dir(args.start, args.version)
     s3 = np.loadtxt(road_setback_file(year), delimiter=",")
     sn = np.loadtxt(new / "road_setback.csv", delimiter=",")

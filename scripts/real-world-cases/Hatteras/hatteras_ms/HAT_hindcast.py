@@ -165,6 +165,18 @@ r.cascade = build_cascade(
     dune_collision_cs=r.DUNE_COLLISION_CS,
 )
 
+# A first-above-berm start's back dune row (dunes_back/, HAT_hindcast_setup.setup_topography): the dune file filled
+# both rows, so row 1 is set here on GIS 1-90, after checking row 0 is the version's front row
+if r.DUNE_BACK_DIR is not None:
+    import numpy as np
+    for _g in range(1, 91):
+        _b = r.cascade.barrier3d[HATTERAS_DOMAINS.gis_to_pad(_g)]
+        _front = np.load(Path(r.DUNE_FILE_PATHS[HATTERAS_DOMAINS.gis_to_pad(_g)]))
+        if not np.allclose(_b._DuneDomain[0, :, 0], _front, atol=1e-9):
+            raise SystemExit(f"GIS {_g}: DuneDomain row 0 is not {r.TOPO_DUNE_VERSION}'s front row")
+        _b._DuneDomain[0, :, 1] = np.load(r.DUNE_BACK_DIR / f"domain_{_g}_dune_back.npy")
+    print(f"back dune row         from {r.TOPO_DUNE_VERSION}'s dunes_back/ on GIS 1-90")
+
 pre_run_diagnostics(r)      # a few read-outs of the built model, printed before it runs
 
 

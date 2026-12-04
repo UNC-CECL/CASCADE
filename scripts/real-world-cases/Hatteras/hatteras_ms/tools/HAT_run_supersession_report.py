@@ -59,7 +59,10 @@ def versions_on_disk(product: str) -> list:
     root = DOMAIN_ROOT / product / "2-dune-topo"
     if not root.is_dir():
         return []
-    return sorted(p.name for p in root.iterdir() if p.is_dir() and p.name.startswith("v"))
+    # top level and the method folders (1-window-crest/, 2-first-above-berm/, since 2026-12-04)
+    dirs = [p for p in root.iterdir() if p.is_dir()]
+    dirs += [q for p in dirs if p.name[:1].isdigit() for q in p.iterdir() if q.is_dir()]
+    return sorted(p.name for p in dirs if p.name.startswith("v"))
 
 
 # The version this run SHOULD be on, which is not always CURRENT

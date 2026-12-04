@@ -46,7 +46,7 @@ ROADS = DATA / "4-mgmt-forcings"
 PERIODS = {
     1996: dict(
         first_year=1997, last_year=2009,                       # the storm years
-        topography=DOMAINS / "1996-start" / "2-dune-topo" / "v3",
+        topography=DOMAINS / "1996-start" / "2-dune-topo" / "1-window-crest" / "v3",   # method folders since 2026-12-04
         island_offset=OFFSETS / "1996" / "shoreline" / "v4" / "Island_Shoreline_Offsets_1996_PADDED_120.csv",
         storms=STORMS / "1997_2009" / "1997_2009_storms_v3_240.npy",
         road_setback=ROADS / "road_offset" / "dunestart_offset" / "derived" / "1996" / "RoadSetback_1996_dunestart.csv",

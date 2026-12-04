@@ -157,7 +157,7 @@ def domain_profiles(start, domains=GIS):
     tv = S.tv
     prod, surveys = S.STARTS[start]
     windows = json.loads(tv.picks_dir(start).joinpath(
-        f"HAT_dune_search_windows_{tv.topo_dirs(start)[2]}.json").read_text(encoding="utf-8"))
+        f"HAT_dune_search_windows_{tv.window_picks_version(start)}.json").read_text(encoding="utf-8"))
     frames = {g: S.frame(start, g, windows) for g in domains}
     clips = S.product(prod).gapfill_1m
     # Every domain's grid: a raster's unit is read off the whole reach

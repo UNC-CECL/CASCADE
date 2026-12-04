@@ -35,8 +35,8 @@ _spec.loader.exec_module(X)
 
 # --- CONFIG ------------------------------------------------------------------
 VERSION = "v3_maxmed"
-OUT_DIR = X.DUNE_TOPO_ROOT / "variants" / VERSION
-V3_DUNES = X.DUNE_TOPO_ROOT / "v3" / "dunes"
+OUT_DIR = X.DUNE_TOPO_ROOT / "1-window-crest" / VERSION   # method folders since 2026-12-04
+V3_DUNES = X.DUNE_TOPO_ROOT / "1-window-crest" / "v3" / "dunes"
 # -----------------------------------------------------------------------------
 
 
