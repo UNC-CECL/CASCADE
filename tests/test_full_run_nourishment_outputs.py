@@ -58,7 +58,8 @@ def real_domain_to_index(domain: int) -> int:
 
 def load_saved_cascade(path: Path):
     if not path.is_file():
-        pytest.fail(f"Saved comparison run does not exist: {path}")
+        # Skip, not fail: the saved Pea Island runs are made outside the suite and are not on every machine
+        pytest.skip(f"saved comparison run not found (make it first to run this test): {path}")
     with np.load(path, allow_pickle=True) as archive:
         return archive["cascade"].item()
 

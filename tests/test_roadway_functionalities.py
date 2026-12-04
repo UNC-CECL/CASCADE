@@ -12,6 +12,13 @@ from test_full_barrier3d_roadway_nourishment_relocation import (
     prepare_inputs,
 )
 
+
+def _initial_beach_width(width, time_step_count):
+    """The beach-width list the managers take since 2026-10-15 (Roya, 95951913): the initial width in year 0,
+    blank after, as RoadwayManager built it from initial_beach_width before."""
+    return [width] + [np.nan] * (time_step_count - 1)
+
+
 def relocation_test_barrier(average_width_m=100.0, dune_migration_m=0.0):
     """Create the minimum Barrier3D state needed for a manager update."""
 
@@ -52,6 +59,7 @@ def test_default_20_m_setback_trigger_permits_rebuilding_below_trigger():
         initial_dune_design_elevation=3.0,
         initial_dune_minimum_elevation=2.2,
         time_step_count=4,
+        beach_width=_initial_beach_width(30, 4),
     )
     barrier = relocation_test_barrier()
     barrier.DuneDomain[1, :, :] = 0.0
@@ -75,7 +83,8 @@ def test_setback_rebuild_rule_uses_advisor_specified_greater_than_condition():
             initial_dune_design_elevation=3.0,
             initial_dune_minimum_elevation=2.2,
             time_step_count=4,
-            road_setback_trigger=20.0,
+            dune_mgmt_road_setback_trigger=20.0,
+            beach_width=_initial_beach_width(30, 4),
         )
         barrier = relocation_test_barrier()
         barrier.DuneDomain[1, :, :] = 0.0
@@ -97,7 +106,8 @@ def test_setback_rebuild_rule_stops_after_relocation_above_20_m():
         initial_dune_design_elevation=3.0,
         initial_dune_minimum_elevation=2.2,
         time_step_count=4,
-        road_setback_trigger=20.0,
+        dune_mgmt_road_setback_trigger=20.0,
+        beach_width=_initial_beach_width(30, 4),
     )
     barrier = relocation_test_barrier()
     barrier.DuneDomain[1:, :, :] = 0.0

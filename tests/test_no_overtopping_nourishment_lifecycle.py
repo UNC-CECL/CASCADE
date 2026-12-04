@@ -35,6 +35,12 @@ from cascade.beach_dune_manager import BeachDuneManager  # noqa: E402
 from cascade.roadway_manager import RoadwayManager  # noqa: E402
 
 
+def _initial_beach_width(width, time_step_count):
+    """The beach-width list the managers take since 2026-10-15 (Roya, 95951913): the initial width in year 0,
+    blank after, as RoadwayManager built it from initial_beach_width before."""
+    return [width] + [np.nan] * (time_step_count - 1)
+
+
 WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
 OUTPUT_DIR = (
     WORKSPACE_ROOT
@@ -137,7 +143,7 @@ def new_managers(time_step_count):
     beach_manager = BeachDuneManager(
         nourishment_interval=None,
         nourishment_volume=NOURISHMENT_VOLUME_M3_PER_M,
-        initial_beach_width=30.0,
+        beach_width=_initial_beach_width(30.0, time_step_count),
         time_step_count=time_step_count,
     )
     beach_manager.overwash_removal = False
@@ -150,7 +156,7 @@ def new_managers(time_step_count):
         initial_dune_minimum_elevation=1.0,
         nourishment_interval=None,
         nourishment_volume=NOURISHMENT_VOLUME_M3_PER_M,
-        initial_beach_width=30.0,
+        beach_width=_initial_beach_width(30.0, time_step_count),
         time_step_count=time_step_count,
     )
     return beach_manager, roadway_manager

@@ -131,7 +131,7 @@ def test_actual_barrier3d_rebuilding_is_permitted_below_20_m_setback(tmp_path):
     parameters = {
         **CASCADE_PARAMETERS,
         "road_setback": 10,
-        "road_setback_trigger": 20.0,
+        "dune_mgmt_road_setback_trigger": 20.0,
     }
     cascade = Cascade(
         str(tmp_path),

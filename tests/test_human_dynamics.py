@@ -24,6 +24,13 @@ from cascade.roadway_manager import (
     shoreface_nourishment as roadway_shoreface_nourishment,
 )
 
+
+def _initial_beach_width(width, time_step_count):
+    """The beach-width list the managers take since 2026-10-15 (Roya, 95951913): the initial width in year 0,
+    blank after, as RoadwayManager built it from initial_beach_width before."""
+    return [width] + [np.nan] * (time_step_count - 1)
+
+
 NT = 180
 
 
@@ -62,7 +69,7 @@ def relocation_test_barrier(average_width_m=100.0, dune_migration_m=0.0):
 
 
 def test_relocation_diagnostic_series_start_false():
-    roadway = RoadwayManager(time_step_count=4)
+    roadway = RoadwayManager(time_step_count=4, beach_width=_initial_beach_width(30, 4))
 
     assert not roadway.triggered_relocation_TS.any()
     assert not roadway.relocation_incomplete_TS.any()
@@ -75,6 +82,7 @@ def test_natural_relocation_sets_only_triggered_series():
         road_width=10,
         road_setback=5,
         time_step_count=4,
+        beach_width=_initial_beach_width(30, 4),
     )
     barrier = relocation_test_barrier(dune_migration_m=-10.0)
 
@@ -92,6 +100,7 @@ def test_historical_request_sets_requested_and_forced_after_success():
         road_width=10,
         road_setback=5,
         time_step_count=4,
+        beach_width=_initial_beach_width(30, 4),
     )
     barrier = relocation_test_barrier()
     roadway.request_forced_relocation(30.0)
@@ -112,6 +121,7 @@ def test_historical_request_is_incomplete_when_original_width_check_fails():
         road_width=10,
         road_setback=5,
         time_step_count=4,
+        beach_width=_initial_beach_width(30, 4),
     )
     barrier = relocation_test_barrier(average_width_m=40.0)
     roadway.request_historical_relocation(30.0)
@@ -131,6 +141,7 @@ def test_historical_request_is_incomplete_when_destination_grade_fails():
         road_width=10,
         road_setback=5,
         time_step_count=4,
+        beach_width=_initial_beach_width(30, 4),
     )
     barrier = relocation_test_barrier()
     barrier.InteriorDomain[3, :] = 0.0
@@ -233,7 +244,7 @@ def test_roadway_no_nourishment_preserves_original_dune_migration():
         road_width=10,
         road_setback=5,
         time_step_count=4,
-        initial_beach_width=30.0,
+        beach_width=_initial_beach_width(30.0, 4),
     )
     barrier = relocation_test_barrier()
 
@@ -253,7 +264,7 @@ def test_roadway_manual_nourishment_matches_beach_dune_manager_formula():
         road_setback=5,
         time_step_count=4,
         nourishment_volume=volume,
-        initial_beach_width=30.0,
+        beach_width=_initial_beach_width(30.0, 4),
     )
     barrier = relocation_test_barrier()
     pre_nourishment_x_s = barrier.x_s
@@ -290,7 +301,7 @@ def test_roadway_automatic_nourishment_uses_configured_interval():
         time_step_count=4,
         nourishment_interval=2,
         nourishment_volume=100.0,
-        initial_beach_width=30.0,
+        beach_width=_initial_beach_width(30.0, 4),
     )
     barrier = relocation_test_barrier()
 
@@ -313,7 +324,7 @@ def test_roadway_beach_width_control_starts_after_nourishment():
         road_setback=5,
         time_step_count=4,
         nourishment_volume=100.0,
-        initial_beach_width=30.0,
+        beach_width=_initial_beach_width(30.0, 4),
     )
     barrier = relocation_test_barrier()
     roadway.update(

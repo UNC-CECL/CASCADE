@@ -23,6 +23,13 @@ import matplotlib.pyplot as plt  # noqa: E402
 from cascade.beach_dune_manager import BeachDuneManager
 from cascade.roadway_manager import RoadwayManager
 
+
+def _initial_beach_width(width, time_step_count):
+    """The beach-width list the managers take since 2026-10-15 (Roya, 95951913): the initial width in year 0,
+    blank after, as RoadwayManager built it from initial_beach_width before."""
+    return [width] + [np.nan] * (time_step_count - 1)
+
+
 DOMAIN_LENGTH_M = 500.0
 WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
 CONTROLLED_TEST_OUTPUT = (
@@ -132,7 +139,7 @@ def test_historical_nourishment_event_matches_beach_dune_manager(
     beach_manager = BeachDuneManager(
         nourishment_interval=None,
         nourishment_volume=nourishment_volume_m3_per_m,
-        initial_beach_width=30.0,
+        beach_width=_initial_beach_width(30.0, 4),
         time_step_count=4,
     )
     # Disable BeachDuneManager processes that are not part of nourishment.
@@ -143,7 +150,7 @@ def test_historical_nourishment_event_matches_beach_dune_manager(
         road_setback=5.0,
         nourishment_interval=None,
         nourishment_volume=nourishment_volume_m3_per_m,
-        initial_beach_width=30.0,
+        beach_width=_initial_beach_width(30.0, 4),
         time_step_count=4,
     )
 
@@ -204,7 +211,7 @@ def run_controlled_nourishment_comparison(total_volume_m3):
     beach_manager = BeachDuneManager(
         nourishment_interval=None,
         nourishment_volume=nourishment_volume_m3_per_m,
-        initial_beach_width=30.0,
+        beach_width=_initial_beach_width(30.0, 4),
         time_step_count=4,
     )
     beach_manager.overwash_removal = False
@@ -213,7 +220,7 @@ def run_controlled_nourishment_comparison(total_volume_m3):
         road_setback=5.0,
         nourishment_interval=None,
         nourishment_volume=nourishment_volume_m3_per_m,
-        initial_beach_width=30.0,
+        beach_width=_initial_beach_width(30.0, 4),
         time_step_count=4,
     )
 
