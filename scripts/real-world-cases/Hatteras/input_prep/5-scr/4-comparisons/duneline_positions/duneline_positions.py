@@ -1,5 +1,5 @@
 """
-Where the dune line sat across the island in 1997, 2009 and 2023, the lines for model years 1996, 2009 and 2024.
+Where the dune line sat across the island in 1997, 2009 and 2023, the lines for model years 1996, 2009 and 2025.
 
     python scripts/input_prep/5-scr/4-comparisons/duneline_positions/duneline_positions.py
     python scripts/input_prep/5-scr/4-comparisons/duneline_positions/duneline_positions.py --no-imagery
@@ -368,7 +368,7 @@ def overview_figure(dom, outline, lines):
     _year_legend(fig, roads=False)
     caption(fig, (
         "Where the digitized dune line sat along Hatteras Island in 1997, 2009 and "
-        "2023, the lines that stand for the model years 1996, 2009 and 2024, "
+        "2023, the lines that stand for the model years 1996, 2009 and 2025, "
         "north-up in three segments at one common scale: (a) Cape Point to Avon, "
         "GIS 1–30; (b) Avon to the Tri-Village, GIS 31–60; (c) the Tri-Village to "
         "GIS 90. Light grey 1997, slate 2009, black 2023, over the island outline "
@@ -516,7 +516,7 @@ def _zoom_caption(what, imagery, sheet=False):
     head = "" if sheet else f"The dune line at {what}, in 1997, 2009 and 2023. "
     return (head + "Solid lines: the digitized dune lines, light grey 1997, slate "
             "2009 and black 2023 (standing in for the model years 1996, 2009 and "
-            "2024), edged for contrast. White dashed lines: the NC-12 centreline, "
+            "2025), edged for contrast. White dashed lines: the NC-12 centreline, "
             "dotted for the 1978 alignment (used for 1997), short dashes for 2008 "
             "(used for 2009) and long dashes for today's NCDOT alignment (2023). "
             "Thin white boxes are the 500 m model domains. "
@@ -557,7 +557,7 @@ def context_figure(table, value, ylabel, stem, what, how):
                       for v in YEAR_C)
     caption(fig, (f"{what} by GIS domain (1 at Cape Point, 90 at Pea Island) in "
                   "1997, 2009 and 2023, the dune lines that stand for the model years "
-                  f"1996, 2009 and 2024: {how} Each line is the domain mean. Island "
+                  f"1996, 2009 and 2025: {how} Each line is the domain mean. Island "
                   f"means: {means}. Village spans are shaded; the solid hairline is "
                   "the Buxton groin and the dotted hairlines are the Avon and "
                   "Rodanthe piers."))

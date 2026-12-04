@@ -5,7 +5,7 @@ Every input a hindcast period reads, on one page: the island, its offset, the ro
 
 Reads each input through the same resolvers the runner uses (HATTERAS_PERIODS, hat_topo_version,
 HAT_hindcast_config defaults); writes output/figures/3-model-inputs/inputs_overview_<start>_<end>.png
-for the 1996 and 2010 periods. Details: scripts/figure_making/pipeline/README.md.
+for the 1996 and 2009 periods (1996-2009 calibration, 2009-2025 test). Details: scripts/figure_making/pipeline/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -59,22 +59,22 @@ sys.path.insert(0, str(_HAT_DIR / "input_prep" / "3-env-forcings" / "3-storms"))
 import storm_figures as sf  # noqa: E402
 OUT = figure_dir("inputs")
 # Literal names, so figure_index.py finds this script as their producer
-FIGURE_NAMES = {1996: "inputs_overview_1996_2010.png", 2010: "inputs_overview_2010_2024.png"}
+FIGURE_NAMES = {1996: "inputs_overview_1996_2009.png", 2009: "inputs_overview_2009_2025.png"}   # 1996_2010/2010_2024 until 2026-12-04
 # The earlier period red, the later blue (house vintage pair)
-PERIOD_COLOUR = {1996: C_1984, 2010: C_1997}
+PERIOD_COLOUR = {1996: C_1984, 2009: C_1997}
 # Where each period's setback file comes from (4-mgmt-forcings/road_setback_inputs)
 SETBACK_SOURCE = {
     1996: "the 1984 measurement (the 1978-digitised line on the 1996-start extraction) with the 1989 "
           "Pea Island relocation applied",
-    2010: "the 2004 measurement (the 2008-digitised line on the 2009-start extraction), unchanged because "
-          "no relocation falls between 2004 and 2010",
+    2009: "the 2004 measurement (the 2008-digitised line on the 2009-start extraction), unchanged because "
+          "no relocation falls between 2004 and 2009",
 }
 TARGET_WINDOW = 7          # LOWESS width in domains, as the runner scores
 # Hannah, 2026-10-01: the terrain ramp of the initial-island figures, not the classes
 ELEVATION_SCHEME = "terrain"
 # Hannah, 2026-10-01: name the major hurricanes, not the highest events by month
 HURRICANES_NAMED = 6
-# Hannah, 2026-10-01: Isabel (5.2 m) stretched the 1996-2010 axis; above the cap it is drawn at the edge
+# Hannah, 2026-10-01: Isabel (5.2 m) stretched the 1996-2010 (now 1996-2009) axis; above the cap it is drawn at the edge
 STORM_AXIS_CAP_M = {1996: 4.0}
 GIS = np.arange(1, 91)
 XLIM = (0.5, 90.5)

@@ -45,7 +45,7 @@ from cascade_pipeline.coastsat_lowess import (  # noqa: E402
 from cascade_pipeline.domains import DEFAULT_DOMAINS  # noqa: E402
 from coastsat_lrr import load_timeseries, filter_dates, compute_lrr  # noqa: E402
 OUT = figure_dir("inputs", "5-scr")
-WINDOWS = ((1996, 2010), (2010, 2024))
+WINDOWS = ((1996, 2009), (2009, 2025))   # the hindcast windows; 1996-2010/2010-2024 until 2026-12-04
 EXAMPLE_GIS = 45
 ZOOM = (38, 52)
 TARGET_WINDOW = 7   # 10 until 2026-09-28, with the runner

@@ -1150,20 +1150,26 @@ STORM_ROOT = _env.HINDCAST_STORMS
 RSLR_RECORD = _env.RSLR_RECORD_FILE
 RSLR_FITS = _env.RSLR_RATES_CSV
 WINDOW_COLOUR = {(1984, 2004): C_1984, (2004, 2024): C_1997,
-                 (1996, 2010): "#ef8a62", (2010, 2024): "#67a9cf"}
+                 (1996, 2009): "#ef8a62", (2009, 2025): "#67a9cf"}
 
 # The two hindcast chains, one figure each (README)
 CHAINS = {
     "forcing_timeline_1984": {"windows": [(1984, 2004), (2004, 2024)], "years": (1983, 2025)},
-    "forcing_timeline_1996": {"windows": [(1996, 2010), (2010, 2024)], "years": (1995, 2025)},
+    # the hindcast windows since 2026-10 (calibration, test); drawn 1996-2010/2010-2024 until 2026-12-04
+    "forcing_timeline_1996": {"windows": [(1996, 2009), (2009, 2025)], "years": (1995, 2026),
+                              "storm_files": [(1997, 2009), (2010, 2025)]},
 }
 
 
 # One row per storm, 1984-2023, with its calendar year
-def storm_record():
+def storm_record(files=None):
     import pandas as pd
-    # the series the hindcast runs on (hat_env_forcings.DEFAULT_STORM_VARIANT)
+    # the series the hindcast runs on (hat_env_forcings.DEFAULT_STORM_VARIANT); `files` names a chain's own
     from site_layer import hat_env_forcings as _envf
+    if files:
+        s = pd.concat([pd.read_csv(_envf.storm_summary_file(*w)) for w in files], ignore_index=True)
+        s["Rhigh_m"] = s["Rhigh"] * 10.0
+        return s
     a = pd.read_csv(_envf.storm_summary_file(1984, 2004))
     b = pd.read_csv(_envf.storm_summary_file(2004, 2024))
     s = pd.concat([a[a.calendar_year < 2004], b], ignore_index=True)
@@ -1200,7 +1206,7 @@ def windows_bar(ax, windows):
 def fig_forcing_timeline(name):
     chain = CHAINS[name]
     windows, years = chain["windows"], chain["years"]
-    s = storm_record()
+    s = storm_record(chain.get("storm_files"))
     sl = sea_level_record()
     import pandas as pd
     fits = pd.read_csv(RSLR_FITS)
@@ -1326,7 +1332,8 @@ def fig_forcing_timeline(name):
         f"The forcing record over the {windows[0][0]} chain, {span[0]}–{span[1]}. "
         f"(a) The two hindcast windows, {w}; they tile at {windows[0][1]}, and an end year is a "
         "boundary, not a simulated year. (b) Storms per calendar year in the hindcast storm series "
-        "(3-env-forcings/3-storms/hindcast_storms, v3, 72 h separation), and (c) the largest storm "
+        f"(3-env-forcings/3-storms/hindcast_storms, {_env.DEFAULT_STORM_VARIANT}: storm hours grouped at under 24 h, "
+        "events kept whole), and (c) the largest storm "
         "runup R_high of each year, m above MHW. (d) Monthly mean sea level at the Duck gauge "
         "(NOAA 8651370, seasonal cycle removed; grey monthly, black annual mean) with the linear "
         "trend fitted over each window, in the window's colour; the model rounds these to "
@@ -1341,7 +1348,7 @@ def fig_forcing_timeline(name):
 def fig_observed_rates():
     import pandas as pd
     from site_layer import hat_observed_rates as obs
-    pairs = (((1984, 2004), (2004, 2024)), ((1996, 2010), (2010, 2024)))
+    pairs = (((1984, 2004), (2004, 2024)), ((1996, 2009), (2009, 2025)))   # (b) 1996-2010/2010-2024 until 2026-12-04
     fig = plt.figure(figsize=figsize("double", height=3.9))
     ax_a = fig.add_axes([0.085, 0.55, 0.895, 0.385])
     ax_b = fig.add_axes([0.085, 0.105, 0.895, 0.385])
@@ -1372,7 +1379,7 @@ def fig_observed_rates():
         "Observed shoreline change, the calibration target. Linear regression rate of the CoastSat "
         "shoreline (m/yr, negative landward) per domain, the mean over the domain's transects with a "
         "band of one standard deviation across them, for (a) the two matrix periods 1984–2004 and "
-        "2004–2024 and (b) the two overlapping windows 1996–2010 and 2010–2024. The earlier window of "
+        "2004–2024 and (b) the two hindcast windows, calibration 1996–2009 and test 2009–2025. The earlier window of "
         "each pair is red, the later blue. Village bands, the Buxton groin (solid) and the piers "
         "(dotted) as in every alongshore figure; GIS 1 is Cape Point, 90 the southern end of Pea Island.")
     plt.close(fig)

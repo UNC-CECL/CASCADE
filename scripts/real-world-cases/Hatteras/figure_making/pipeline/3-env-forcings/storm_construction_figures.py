@@ -1,4 +1,8 @@
 """
+RETIRED 2026-12-04: draws the v3_split12_trim24 series (1996-2010/2010-2024), not the hindcast's
+v3_240 (1997-2009/2010-2025); its figures are in output/figures/_archive/2026-12-04-old-windows/.
+The current storm figures come from input_prep/3-env-forcings/3-storms/storm_figures.py.
+
 How the model's storm series is built: the generator's rule reproduced, checked, and drawn.
 
     python scripts/figure_making/pipeline/3-env-forcings/storm_construction_figures.py

@@ -105,7 +105,8 @@ TRUE_SCALE_SUBDIR = "true_scale"
 # Padded BRIE dune-offset CSV for one year, at the version the run reads
 def dune_offset_file(year):
     from site_layer.hat_topo_version import offset_file
-    path = offset_file(year, "padded", TOTAL_DOMAINS)
+    from site_layer.hatteras_site_config import HATTERAS_OFFSET_SOURCE   # the source the run reads, not offset_file's default
+    path = offset_file(year, "padded", TOTAL_DOMAINS, source=HATTERAS_OFFSET_SOURCE)
     if not path.is_file():
         raise FileNotFoundError(f"no padded offset file for {year}: {path}")
     return str(path)

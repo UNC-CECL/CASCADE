@@ -35,7 +35,7 @@ sys.path.insert(0, str(_HAT_DIR))
 from site_layer import hat_env_forcings as env  # noqa: E402
 from site_layer.hat_figure_style import (C, C_1984, C_1997, SMOOTH_RAMP,  # noqa: E402
                                          INK, INK_MUTED, apply_style, caption, figsize,
-                                         open_frame, save, support_dir, _title)
+                                         open_frame, save, support_dir, _title, figure_dir)
 
 # --- CONFIG ------------------------------------------------------------------
 MHW_NAVD88 = 0.36          # generator's MHW: 0 m MHW = 0.36 m NAVD88
@@ -47,6 +47,7 @@ RUN_STARTS = (1996, 2009)                  # the HATTERAS_PERIODS run each windo
 PERIOD_COLOURS = (C_1984, C_1997)          # calibration red, test blue (house pair)
 TAG = "_".join(f"{a}_{b}" for a, b in PERIODS)
 OUT_DIR = env.HINDCAST_STORMS.parent / "figures" / TAG   # figures/ holds one folder per window pair
+PUBLISH = figure_dir("inputs", "3-env-forcings")   # the adopted series is also drawn into output/figures (2026-12-04)
 # Duck and WIS through 2025; hat_env_forcings' defaults end 2024-12-31
 DUCK_FILE = env.WATER_LEVEL_DIR / "8651370_DUCK_19840101_20251231_NAVD.csv"
 WIS_FILE = env.WIS_FILE.parent / "ST63228_19840101_20251231_export_plus_archive.csv"
@@ -477,9 +478,11 @@ def main():
     apply_style()
     forcing = load_forcing()
     df = classify(load_record(args.variant, forcing), forcing)
-    labelled = fig_record(df, args.variant, args.out_dir)
-    fig_characteristics(df, args.variant, args.out_dir)
-    fig_duration_histogram(df, args.variant, args.out_dir)
+    publish = args.variant == env.DEFAULT_STORM_VARIANT and args.out_dir == OUT_DIR
+    for d in [args.out_dir] + ([PUBLISH] if publish else []):
+        labelled = fig_record(df, args.variant, d)
+        fig_characteristics(df, args.variant, d)
+        fig_duration_histogram(df, args.variant, d)
     labelled.to_csv(support_dir(args.out_dir) / f"storm_record_{TAG}_labelled_events.csv", index=False)
     types = df[["peak", "calendar_year", "rhigh_m", "raw_hours", "wave_dir", "type",
                 "tc_name", "tc_status", "tc_km"]].copy()

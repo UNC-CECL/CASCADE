@@ -54,7 +54,7 @@ HALVES = [(1996, 2010), (2010, 2024)]
 WINDOWS = [WHOLE] + HALVES
 N_DOMAINS = 90
 # The chain figure of endpoint_net_change/ since 2026-09-19
-STEM = "coastsat_endpoint_vs_duneline_1996_2010_2024_stacked"
+STEM = "coastsat_endpoint_vs_duneline_1997_2009_2023_stacked"   # named by the dune-line surveys; _1996_2010_2024_ until 2026-12-04
 
 C_SHORE = C_1997          # "#2166ac", the CoastSat blue of coastsat_vs_duneline
 C_DUNE = C_1984           # "#b2182b", its dune red
@@ -138,7 +138,7 @@ def caption_text(summ, half, fills):
         "Net change in shoreline and dune-line position by GIS domain (1 at Cape "
         "Point, 90 at Pea Island), seaward positive, in metres: (a) 1997–2023, "
         "(b) 1997–2009, (c) 2009–2023, the digitized dune lines standing in for "
-        "the model years 1996, 2010 and 2024. Blue: the CoastSat shoreline, the "
+        "the model years 1996, 2009 and 2025. Blue: the CoastSat shoreline, the "
         "mean satellite position within six months of each dune-line image date "
         "(1997-10-12, 2009-05-30, and 2023-07-01, assumed; the 2023 flight date "
         "is not known), end minus start, averaged over the ~10 CoastSat transects "
