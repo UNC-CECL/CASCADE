@@ -114,12 +114,14 @@ def _cs_tex(c):
     return rf"{m}$\times$10$^{{{e}}}$"
 
 
-def summary_positions(reloc=False):
+def summary_positions(reloc=False, berm=False):
     """The summary figure (2026-11-23, Hannah: one readable, publication-style figure): rows = how the collision
     module erodes the dune, columns = the starting dunes; panel letters (a)-(f), shared axis labels, each design in
     its own colours (domain toes light to dark with Cs, the berm toe at its current Cs dashed), No collision grey,
     CoastSat; one legend. reloc: the road-relocated runs. Writes domain_toes_position_summary_1996_2009.png (and
-    .pdf) in OUT (or OUT/road-relocated)."""
+    .pdf) in OUT (or OUT/road-relocated). berm (2026-11-24, Hannah: the same figure on the berm toe): the berm-toe Cs
+    sweep (DESIGN_SWEEP, Cs 1-30 x 1e-6, toe 1.7 m NAVD88) in place of the domain toes, into
+    4-cs-and-toes/berm-toe/ (no road-relocated sweep exists)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -129,7 +131,8 @@ def summary_positions(reloc=False):
     from site_layer import hat_figure_style as S
     S.apply_style()
     rl = (lambda v: H.TOEDOM_RELOC.get(v, v)) if reloc else (lambda v: v)
-    out_dir = OUT / "road-relocated" if reloc else OUT
+    out_dir = OUT.parent / "berm-toe" if berm else (OUT / "road-relocated" if reloc else OUT)
+    cs_list = H.DESIGN_SWEEP_CS if berm else H.TOEDOM_CS
     gis = np.arange(1, 91)
     gx, gy, tx, ty, _ = WC.coastsat()
     erosions = (("lowerboth", "Lower both rows"), ("lowerfront", "Lower front row"), ("faceretreat", "Face retreat"))
@@ -154,8 +157,8 @@ def summary_positions(reloc=False):
             y = WC.change(H.NOCOLL_RERUN.get(rl(ref.run), rl(ref.run)))   # No collision on today's code
             if y is not None:
                 ax.plot(gis, y, color="#A6A6A6", lw=1.0, zorder=4)
-            for cs_, col in zip(H.TOEDOM_CS, W.ramp(d.erosion, len(H.TOEDOM_CS))):
-                y = WC.change(rl(H.TOEDOM[(k, cs_)]))
+            for cs_, col in zip(cs_list, W.ramp(d.erosion, len(cs_list))):
+                y = WC.change(H.DESIGN_SWEEP[(k, cs_)] if berm else rl(H.TOEDOM[(k, cs_)]))
                 if y is not None:
                     ax.plot(gis, y, color=col, lw=1.2, zorder=6)
             letter = "abcdef"[r * 2 + c]
@@ -180,16 +183,30 @@ def summary_positions(reloc=False):
                Line2D([], [], color="#9ECAE1", marker="o", ls="none", ms=3, label="Observed transects (GIS 1–10)"),
                Line2D([], [], color="#A6A6A6", lw=1.0, label="No collision module"),
                Line2D([], [], color="#C0602A", lw=1.2,
-                      label=r"Domain-averaged toes, $C_s$ = " + _cs_tex(H.TOEDOM_CS[0]) + " to "
-                            + _cs_tex(H.TOEDOM_CS[-1]) + " (light to dark)")]
+                      label=("Berm toe (1.7 m NAVD88)" if berm else "Domain-averaged toes") + r", $C_s$ = "
+                            + _cs_tex(cs_list[0]) + " to " + _cs_tex(cs_list[-1]) + " (light to dark)")]
     if reloc:
         handles.append(Patch(color="#AE017E", alpha=0.18, lw=0, label="NC-12 relocated, 1999 (GIS 9–14)"))
     fig.legend(handles=handles, loc="outside lower center", ncol=3, frameon=False, fontsize=8,
                handlelength=2.6, columnspacing=1.6)
-    fig.suptitle("Shoreline response to domain-averaged dune toes" + (" with NC-12 relocated" if reloc else ""),
+    fig.suptitle("Shoreline response to " + ("the berm as the dune toe" if berm else "domain-averaged dune toes")
+                 + (" with NC-12 relocated" if reloc else ""),
                  fontsize=11, fontweight="bold", color=ink, x=0.5)
-    out = out_dir / "domain_toes_position_summary_1996_2009.png"
+    out = out_dir / (("berm_toe" if berm else "domain_toes") + "_position_summary_1996_2009.png")
     S.save(fig, out, close=True)
+    if berm:
+        S.record_caption(out, (
+            "Shoreline position change, 1996-2009, modelled with the dune-collision module and observed by CoastSat. "
+            "Rows: how the module erodes the dune (lower both dune rows; lower the front row only; retreat the dune "
+            "face). Columns: the starting dunes (both rows at the window maximum; a lower back row at the window "
+            "median). In each panel, the design with the berm (1.7 m NAVD88) as the dune toe everywhere at Cs "
+            f"{', '.join(W.cs_label(c) for c in cs_list)} (the design's colour, light to dark; runs "
+            "grid_<design>_cs<N>_vdefault, 2026-11-13); the model without the collision module on the same starting "
+            "dunes (grey); and CoastSat net change smoothed over 7 domains (dark blue), with its transects south of "
+            "GIS 11. All runs: village dune migration, 20 m road rebuild trigger, Buxton groin, storms at beach slope "
+            "0.06. Companion to the domain-toe summary (testing log sections 22 and 24)."))
+        print(f"wrote {out}")
+        return
     S.record_caption(out, (
         "Shoreline position change, 1996-2009, modelled with the dune-collision module and observed by CoastSat. Rows: "
         "how the module erodes the dune (lower both dune rows; lower the front row only; retreat the dune face). "
@@ -228,7 +245,9 @@ def main():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["summary"]:
+    if sys.argv[1:] == ["berm"]:
+        summary_positions(berm=True)
+    elif sys.argv[1:] == ["summary"]:
         summary_positions()
         summary_positions(reloc=True)
     elif sys.argv[1:] == ["reloc"]:                   # the road-relocated set: per design, then the summary

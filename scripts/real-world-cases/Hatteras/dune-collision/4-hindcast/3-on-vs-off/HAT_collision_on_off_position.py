@@ -61,7 +61,7 @@ Y_HALF_M = 100.0
 
 # One position-change figure: runs = ((variant, label, colour, width), ...), the first drawn by the run figure's call
 def figure(start, end, module, runs, title, out_name, caption, height_scale=1.0, legend_runs=None, post=None,
-           legend_rows=None):
+           legend_rows=None, smooth=True, transects=True):
     import importlib
     import matplotlib
     matplotlib.use("Agg")
@@ -78,20 +78,24 @@ def figure(start, end, module, runs, title, out_name, caption, height_scale=1.0,
     from site_layer.hat_observed_rates import NET_CHANGE_WINDOWS, WINDOW_ROLE, net_change_dir
     from site_layer.hatteras_site_config import HATTERAS_ANNOTATIONS, HATTERAS_DOMAINS
 
+    # smooth=False: no LOWESS anywhere, the model per domain and CoastSat as per-domain transect means (the
+    # pipeline's southern splice stretched over the whole island)
+    lowess_cfg = LOWESS_CONFIG if smooth else dataclasses.replace(LOWESS_CONFIG,
+                                                                  skip_southern_domains=HATTERAS_DOMAINS.last_gis_id)
     m = importlib.import_module(module)
     changes = {}
     for v, *_ in runs:
         rd = m.run_dir(v)
         if rd is None:
             raise SystemExit(f"missing run {v} ({module})")
-        changes[v] = (rd, smooth_model(compute_change_rate(np.load(resolve(rd, "matrix", rd.name)), span_years=1,
-                                                           flip_sign=True)))
+        change = compute_change_rate(np.load(resolve(rd, "matrix", rd.name)), span_years=1, flip_sign=True)
+        changes[v] = (rd, smooth_model(change) if smooth else np.asarray(change, dtype=float))
     tag = f"{start}_{end}"
     cs = build_coastsat_series(
         [CoastSatDataset(label=f"CoastSat net change ({start}–{end})", period_start=start,
                          csv_path=str(net_change_dir(start, end) / f"transect_net_change_{tag}.csv"),
                          rate_col="net_change_m")],
-        active_period_start=start, lowess_config=LOWESS_CONFIG, domains=HATTERAS_DOMAINS)
+        active_period_start=start, lowess_config=lowess_cfg, domains=HATTERAS_DOMAINS)
     # each run: (variant, label, colour, line width[, line style])
     runs = [tuple(r) + (("-",) if len(r) == 4 else ()) for r in runs]
     base, base_label, base_color, base_lw, base_ls = runs[0]
@@ -103,26 +107,43 @@ def figure(start, end, module, runs, title, out_name, caption, height_scale=1.0,
     config = dataclasses.replace(
         DEFAULT_RATE_COMPARISON, quantity="position", publication_text=True, show_features=True,
         plot_domain_means=False, raw_lrr_southern_only=True, smoothing_marker=False,
-        observed_label="CoastSat (7-domain LOWESS)", model_label=base_label, title=title,
+        observed_label="CoastSat (7-domain LOWESS)" if smooth else "CoastSat (domain means, unsmoothed)",
+        model_label=base_label, title=title,
         ylim=(-Y_HALF_M, Y_HALF_M), subtitle=subtitle)
     run = RunInfo(run_name=base_dir.name, run_dir=str(base_dir), start_year=start, end_year=end, Hs=3.0,
                   flip_sign_model=True)
     fig, ax = plot_annotated_rate_comparison(
         base_change, cs, run, estimator=None, domains=HATTERAS_DOMAINS,
         annotations=dataclasses.replace(HATTERAS_ANNOTATIONS, model_color=base_color),
-        lowess_config=LOWESS_CONFIG, config=config)
+        lowess_config=lowess_cfg, config=config)
     for line in ax.get_lines():
         if line.get_label() == base_label:
             line.set_linewidth(base_lw)
             line.set_linestyle(base_ls)
             line.set_zorder(5)
+    if not smooth:  # the pipeline draws only transect dots when nothing is smoothed: add the per-domain mean line
+        import pandas as pd
+        obs_label = "CoastSat (domain means, unsmoothed)"
+        obs = next((ln for ln in fig.legends[-1].legend_handles if ln.get_label() == obs_label), None)
+        t = pd.read_csv(net_change_dir(start, end) / f"transect_net_change_{tag}.csv")
+        means = t.groupby("domain_number").net_change_m.mean().reindex(gis)
+        ax.plot(gis, means.to_numpy(), color=obs.get_color() if obs is not None else "#6BAED6", lw=1.8, zorder=4)
     named = [(base_label, mark_offaxis(ax, gis, base_change[real], Y_HALF_M, color=base_color))]
     for v, label, color, lw, ls in runs[1:]:
         ch = changes[v][1]
         ax.plot(gis, ch[real], color=color, lw=lw, ls=ls, zorder=6)
         named.append((label, mark_offaxis(ax, gis, ch[real], Y_HALF_M, color=color)))
     old = fig.legends.pop()
-    entries = [(h, t.get_text()) for h, t in zip(old.legend_handles, old.get_texts()) if t.get_text() != base_label]
+    entries = [(h, t.get_text()) for h, t in zip(old.legend_handles, old.get_texts()) if t.get_text() != base_label
+               and (transects or t.get_text() != "Individual transects")]
+    if not transects:  # transects=False: the CoastSat transect dots off
+        from matplotlib.collections import PathCollection
+        from matplotlib.colors import to_rgba
+        raw = to_rgba(config.raw_color)[:3]
+        for coll in list(ax.collections):
+            fc = coll.get_facecolor()
+            if isinstance(coll, PathCollection) and len(fc) and tuple(np.round(fc[0][:3], 3)) == tuple(np.round(raw, 3)):
+                coll.remove()
     # legend_runs: every run of a slide build-up; the ones not drawn yet keep their space but are invisible, so every
     # level of the build-up has the same legend and figure size
     shown = {r[0] for r in runs}
@@ -149,10 +170,14 @@ def figure(start, end, module, runs, title, out_name, caption, height_scale=1.0,
     (s0, s1), (e0, e1) = NET_CHANGE_WINDOWS[(start, end)]
     record_caption(out, (
         f"Shoreline position change, {start}–{end}, whole island; positive is seaward. Modelled (CASCADE): the "
-        f"shoreline at the end of each run minus the start, smoothed with a 7-domain LOWESS north of domain 10, "
+        f"shoreline at the end of each run minus the start, "
+        f"{'smoothed with a 7-domain LOWESS north of domain 10' if smooth else 'per domain, not smoothed'}, "
         f"for the full-management edgeBE run with the groin, {caption} Observed (CoastSat, blue): per transect, the "
-        f"mean position over {e0} to {e1} minus the mean over {s0} to {s1}, smoothed with a 7-domain LOWESS north "
-        f"of domain 10; dots south of it. The y axis is fixed at ±{Y_HALF_M:g} m."
+        f"mean position over {e0} to {e1} minus the mean over {s0} to {s1}, "
+        + ("smoothed with a 7-domain LOWESS north of domain 10; dots south of it." if smooth else
+           "the line the mean of each domain's transects, not smoothed"
+           + ("; dots the individual transects." if transects else "."))
+        + f" The y axis is fixed at ±{Y_HALF_M:g} m."
         + offaxis_clause([(k, n) for k, n in named if n], Y_HALF_M)))
     return out, gis, {v: c[1][real] for v, c in changes.items()}
 
