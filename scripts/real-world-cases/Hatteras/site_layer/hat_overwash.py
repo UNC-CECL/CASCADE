@@ -34,20 +34,21 @@ WHERE = RECORD / "1-where"
 # Which images showed it, per domain (image x domain grids, island + image columns)
 WHEN = RECORD / "2-when"
 
-VS_FOOTPRINT = OVERWASH_ROOT / "3-vs-footprint"
+# Retired with the 1984 start (script deleted 2026-10-19); its record moved to _archive/ on 2026-12-04
+VS_FOOTPRINT = OVERWASH_ROOT / "_archive" / "3-vs-footprint-1984"
 VS_FOOTPRINT_TABLES = VS_FOOTPRINT / "tables"
 
-VS_MODEL = OVERWASH_ROOT / "4-vs-model"
+VS_MODEL = OVERWASH_ROOT / "3-vs-model"   # 4-vs-model until 2026-12-04
 VS_MODEL_TABLES = VS_MODEL / "tables"
 
-ARCHIVE = OVERWASH_ROOT / "archive"
+ARCHIVE = OVERWASH_ROOT / "_archive"
 
 # The label each figure's CAPTIONS.md entry carries, in the order entries are sorted
 CAPTION_FOLDERS = {
     "where": "2-record/1-where",
     "when": "2-record/2-when",
-    "vs-footprint": "3-vs-footprint",
-    "vs-model": "4-vs-model",
+    "vs-footprint": "_archive/3-vs-footprint-1984",
+    "vs-model": "3-vs-model",
 }
 
 

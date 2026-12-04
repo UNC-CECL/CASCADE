@@ -68,13 +68,13 @@ STEPS = [
     ("5-results", "hindcast zeroBE", [S + "figure_making/model_output/hindcast_final_figure_lowess.py", "--preset", "zeroBE"]),
     ("5-results", "scenario grid", [S + "figure_making/model_output/scenario_grid.py"]),
     # Overwash against the imagery across the matrix runs, both windows; written to
-    # data/hatteras_init/8-overwash-analysis/4-vs-model/, not output/figures/
+    # data/hatteras_init/8-overwash-analysis/3-vs-model/, not output/figures/
     ("5-results", "overwash vs observed, managed",
-     [S + "input_prep/8-overwash-analysis/4-vs-model/overwash_vs_model.py"]),
+     [S + "input_prep/8-overwash-analysis/3-vs-model/overwash_vs_model.py"]),
     ("5-results", "overwash vs observed, natural 1996",
-     [S + "input_prep/8-overwash-analysis/4-vs-model/overwash_vs_model.py", "--arm", "natural", "--window", "1996"]),
-    ("5-results", "overwash timeline", [S + "input_prep/8-overwash-analysis/4-vs-model/overwash_timeline.py"]),
-    ("5-results", "storms vs overwash", [S + "input_prep/8-overwash-analysis/4-vs-model/storms_vs_overwash.py"]),
+     [S + "input_prep/8-overwash-analysis/3-vs-model/overwash_vs_model.py", "--arm", "natural", "--window", "1996"]),
+    ("5-results", "overwash timeline", [S + "input_prep/8-overwash-analysis/3-vs-model/overwash_timeline.py"]),
+    ("5-results", "storms vs overwash", [S + "input_prep/8-overwash-analysis/3-vs-model/storms_vs_overwash.py"]),
     ("talk", "site maps, projector set", [S + "figure_making/island/study_area_figures.py", "--talk"]),
     ("style", "style sheet", [S + "site_layer/hat_figure_style.py"]),
 ]

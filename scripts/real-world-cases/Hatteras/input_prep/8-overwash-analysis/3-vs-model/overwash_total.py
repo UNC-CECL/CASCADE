@@ -1,7 +1,7 @@
 """
 How much overwash one run made over its whole model period, where and when.
 
-    python scripts/input_prep/8-overwash-analysis/4-vs-model/overwash_total.py --run-dir output/raw_runs/.../HAT_...
+    python scripts/input_prep/8-overwash-analysis/3-vs-model/overwash_total.py --run-dir output/raw_runs/.../HAT_...
 
 Draws figures/overwash_total.png and tables/overwash_total.csv in each run folder, as the
 runner does at the end of every run (run_figure, from run_figures.py). The overwash is the

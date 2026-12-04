@@ -1,9 +1,9 @@
 """
 Does the model overwash where and when the imagery shows washover?
 
-    python scripts/input_prep/8-overwash-analysis/4-vs-model/overwash_vs_model.py
-    python scripts/input_prep/8-overwash-analysis/4-vs-model/overwash_vs_model.py --arm natural --window 1996
-    python scripts/input_prep/8-overwash-analysis/4-vs-model/overwash_vs_model.py --run-dir output/raw_runs/.../HAT_...
+    python scripts/input_prep/8-overwash-analysis/3-vs-model/overwash_vs_model.py
+    python scripts/input_prep/8-overwash-analysis/3-vs-model/overwash_vs_model.py --arm natural --window 1996
+    python scripts/input_prep/8-overwash-analysis/3-vs-model/overwash_vs_model.py --run-dir output/raw_runs/.../HAT_...
 
 The tables always hold both runs and both windows; the figures default to the managed
 run in both windows (--arm, --window pick others; the natural figure gets a _natural suffix).
@@ -233,7 +233,7 @@ def town_rows(ax):
                 fontsize=6.5, color=INK_MUTED)
 
 
-# One matrix arm's figure in 4-vs-model (headline threshold)
+# One matrix arm's figure in 3-vs-model (headline threshold)
 def figure(df, window, geom, arm="managed"):
     d = df[(df.window == label(window)) & (df.arm == arm) & (df.threshold == HEADLINE_THR)]
     suffix = "" if arm == "managed" else f"_{arm}"

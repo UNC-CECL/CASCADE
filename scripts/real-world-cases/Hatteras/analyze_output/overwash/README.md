@@ -15,7 +15,7 @@ model.
 1984-2004 calibBE run. The run-vs-imagery comparison for the current managed
 runs (1996-2010 and 2010-2024, each image against the storms since the
 previous one) is
-`scripts/input_prep/8-overwash-analysis/4-vs-model/overwash_vs_model.py`.
+`scripts/input_prep/8-overwash-analysis/3-vs-model/overwash_vs_model.py`.
 The observed record itself, and its own figures, live in
 `scripts/input_prep/8-overwash-analysis/`.
 

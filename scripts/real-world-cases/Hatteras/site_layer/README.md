@@ -1461,7 +1461,7 @@ overwash_observations.csv  storms_by_image.csv
 heatmaps/  map/
 3-vs-footprint/           the record against the 1984 footprint:
 figures here, their tables in tables/
-4-vs-model/               the record against modelled overwash in
+3-vs-model/               the record against modelled overwash in
 the hindcast runs (2026-09-27): figures
 here, tables in tables/
 ```

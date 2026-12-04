@@ -175,7 +175,7 @@ def make_run_figures(run_dir, gifs=True, show=False, cs_series=None):
     if qow is None:
         print("  overwash vs observed  skipped: the run saved no overwash array")
     else:
-        sys.path.insert(0, str(_HAT_DIR / "input_prep" / "8-overwash-analysis" / "4-vs-model"))
+        sys.path.insert(0, str(_HAT_DIR / "input_prep" / "8-overwash-analysis" / "3-vs-model"))
         try:
             from overwash_vs_model import run_figure
             run_figure(qow, run_dir, run_name, start_year,

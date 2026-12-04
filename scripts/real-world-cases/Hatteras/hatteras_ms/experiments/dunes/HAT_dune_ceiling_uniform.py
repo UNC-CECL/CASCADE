@@ -37,7 +37,7 @@ if str(_HAT_DIR) not in _hat_sys.path:
 from hatteras_paths import WORKSPACE as PROJECT_ROOT  # noqa: E402
 from cascade_pipeline.saved_runs import load_saved_cascade  # noqa: E402
 sys.path.insert(0, str(_HAT_DIR))
-sys.path.insert(0, str(_HAT_DIR / "input_prep" / "8-overwash-analysis" / "4-vs-model"))
+sys.path.insert(0, str(_HAT_DIR / "input_prep" / "8-overwash-analysis" / "3-vs-model"))
 
 # --- CONFIG ------------------------------------------------------------------
 TAG = "dunes/2026-10-13-dune-ceiling-uniform"

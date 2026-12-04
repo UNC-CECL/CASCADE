@@ -9,14 +9,18 @@ there).
 Split into steps 2026-09-22 to match the data tree, which was already
 `1-observations/ 2-record/ 3-vs-footprint/` while the code sat flat.
 
+**2026-12-04:** `3-vs-footprint/` (the overwash against the 1984 footprint; script deleted 2026-10-19 with
+the 1984 start) is retired: its outputs are in the data's `_archive/3-vs-footprint-1984/`, and
+`4-vs-model/` became `3-vs-model/` in code and data. The script's notes below are kept for the record;
+recover it with `git show fe452b83^:scripts/input_prep/8-overwash-analysis/3-vs-footprint/overwash_vs_footprint.py`.
+
 | file | what it does |
 |---|---|
 | `1-observations/overwash_data.py` | Reads the workbook (observation matrix, storm reference sheet) and decides, from dates, which image first shows each storm. No plotting. Imported by all three of the others, which is why it sits in the step it builds rather than in a folder of its own. |
 | `2-record/overwash_heatmap_multiperiod.py` | The image grid (one row per image, one column per domain) with the storms beside it, over the full model window `1996_2025` by default, into `2-record/2-when/`, plus the two tables and `CAPTIONS.md`. Name `1997_2009` or `2010_2025` to draw one window. |
-| `2-record/overwash_map_periods.py` | The island beside one column per image, calibration and test side by side, into `2-record/2-when/`; `--each` adds one figure per window. Its `draw_island` and `load_geometry` are shared with the other maps and `4-vs-model/`. |
+| `2-record/overwash_map_periods.py` | The island beside one column per image, calibration and test side by side, into `2-record/2-when/`; `--each` adds one figure per window. Its `draw_island` and `load_geometry` are shared with the other maps and `3-vs-model/`. |
 | `2-record/overwash_record_heatmap.py` | Where overwash recurs (`2-record/1-where/`): domain boxes shaded by images with overwash over the full model window, 1996-2025, per-domain bars and three true-scale hotspot zooms. |
 | `2-record/overwash_gis_heatmap.py` | The same layout from the washover-fan outlines (`overwash_events` in the ArcGIS project's `Default.gdb`, OneDrive, 1984-2004): 10 m cells shaded by years overwashed. The layer has only a year; its other fields are empty. Imports the drawing code from `overwash_record_heatmap.py`. |
-| `3-vs-footprint/overwash_vs_footprint.py` | Sets the overwash seen between the two dune-line frames (Aug 1985 to Oct 1997, nine images) against the rows the 1984 reconstruction adds and removes, per domain; contingency, lists, flags and three figures (alongshore, summary, three-panel island map). Reads the footprint, the road relocation table and the shoreline rates as inputs. |
 
 `superseded_20260910/`, the May 2026 single-period script whose paths were
 dead, was deleted on 2026-10-01; recover it with
@@ -33,7 +37,6 @@ python 2-record/overwash_map_periods.py                         # image columns,
 python 2-record/overwash_map_periods.py --each                  # plus one per window, on request
 python 2-record/overwash_record_heatmap.py                      # where, 1996-2025 images
 python 2-record/overwash_gis_heatmap.py                         # where, fan outlines 1984-2004
-python 3-vs-footprint/overwash_vs_footprint.py                  # vs the 1984 footprint
 ```
 
 Each script replaces only its own entries in `CAPTIONS.md` (`upsert_caption`
@@ -450,7 +453,7 @@ The shade scale is shared either way.
 
 </details>
 
-### 3-vs-footprint/overwash_vs_footprint.py
+### 3-vs-footprint/overwash_vs_footprint.py (retired 2026-10-19; outputs in `_archive/3-vs-footprint-1984/`)
 
 Does the observed overwash of 1984-1997 line up with the rows the 1984 reconstruction adds and removes?
 
@@ -567,7 +570,7 @@ the images, the footprint, the flags.
 
 </details>
 
-### 4-vs-model/overwash_vs_model.py
+### 3-vs-model/overwash_vs_model.py
 
 Does the model overwash where and when the imagery shows washover?
 
@@ -583,7 +586,7 @@ cell's left edge, square-root length, 400 m3/m filling the column (`QOW_FULL`); 
 island total per image interval (all 90 domains, assessed or not) and the matrix is (d).
 `--run-dir` reads `<run>_overwash.npy` when a run saved no `.npz`.
 
-### 4-vs-model/overwash_total.py (2026-10-27)
+### 3-vs-model/overwash_total.py (2026-10-27)
 
 How much one run overwashed over its whole period, asked for by the advisor: (a) the map shaded by
 each domain's total (m3/m, square-root, YlOrBr), (b) the island total per model year (10^3 m3),
@@ -605,9 +608,9 @@ against the overwash Barrier3D records in the hindcast runs, for the two
 calendar-year windows: calibration (1996 DEM, storms 1997-2009) and test
 (2009 DEM, storms 2010-2025).
 
-    python scripts/input_prep/8-overwash-analysis/4-vs-model/overwash_vs_model.py
+    python scripts/input_prep/8-overwash-analysis/3-vs-model/overwash_vs_model.py
 
-Writes to data/hatteras_init/8-overwash-analysis/4-vs-model/ (figures) and
+Writes to data/hatteras_init/8-overwash-analysis/3-vs-model/ (figures) and
 tables/ inside it (hat_overwash.VS_MODEL, VS_MODEL_TABLES).
 
 HOW AN IMAGE IS MATCHED TO THE MODEL

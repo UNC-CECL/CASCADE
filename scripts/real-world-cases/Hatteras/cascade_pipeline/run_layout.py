@@ -44,10 +44,10 @@ KINDS = {
     # The same with no smoothing on either side, for reference (2026-12-01)
     "figure_net_change_raw": (FIGURES, "shoreline_position_change_unsmoothed.png",
                               "{run}_net_change_unsmoothed.png"),
-    # Where the run overwashed against the washover in the imagery (8-overwash-analysis/4-vs-model)
+    # Where the run overwashed against the washover in the imagery (8-overwash-analysis/3-vs-model)
     "figure_overwash":      (FIGURES, "overwash_vs_observed.png",
                              "{run}_overwash_vs_observed.png"),
-    # How much the run overwashed over its whole period, where and when (8-overwash-analysis/4-vs-model)
+    # How much the run overwashed over its whole period, where and when (8-overwash-analysis/3-vs-model)
     "figure_overwash_total": (FIGURES, "overwash_total.png",
                               "{run}_overwash_total.png"),
 

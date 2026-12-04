@@ -193,7 +193,7 @@ THE CHECK
                (2026-09-28), so they are clean controls.
     compare    net shoreline change and LRR skill per domain, and overwash:
                domain-years with overwash, and the observed-imagery hit rate
-               (8-overwash-analysis/4-vs-model), fixed against control
+               (8-overwash-analysis/3-vs-model), fixed against control
 
 WHERE: output/raw_runs/experiments/code-checks/2026-09-28-barrier3d-overwash-gap-momentum-fix/
            runs/fixed_<member>/<period>/edgeBE/<run_name>/     the runs

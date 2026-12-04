@@ -1,7 +1,7 @@
 """
 Where and when did the model overwash, and when was washover seen?
 
-    python scripts/input_prep/8-overwash-analysis/4-vs-model/overwash_timeline.py
+    python scripts/input_prep/8-overwash-analysis/3-vs-model/overwash_timeline.py
 
 Years across and GIS domains up: the managed runs' overwash per model year as
 shading, each image as a narrow column on its date (washover seen / none seen /

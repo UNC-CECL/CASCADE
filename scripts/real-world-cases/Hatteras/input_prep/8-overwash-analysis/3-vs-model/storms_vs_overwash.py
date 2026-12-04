@@ -1,7 +1,7 @@
 """
 How well does the model reproduce the overwash record, when, where, and for which storms?
 
-    python scripts/input_prep/8-overwash-analysis/4-vs-model/storms_vs_overwash.py
+    python scripts/input_prep/8-overwash-analysis/3-vs-model/storms_vs_overwash.py
 
 Skill scores per window; every storm the model runs; hits, misses and false
 alarms per image and per domain; the model's dunes alongshore against the storms;
