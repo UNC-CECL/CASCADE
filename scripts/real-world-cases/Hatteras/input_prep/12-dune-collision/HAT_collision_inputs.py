@@ -100,8 +100,9 @@ def toes():
     import rasterio
     X, tv = S.X, S.tv
     prod, surveys = S.STARTS[START]
+    # The hand-picked windows: CURRENT's if it has them, else v3's (fab_manual, CURRENT since 2026-12-04, has none)
     windows = json.loads(tv.picks_dir(START).joinpath(
-        f"HAT_dune_search_windows_{tv.topo_dirs(START)[2]}.json").read_text(encoding="utf-8"))
+        f"HAT_dune_search_windows_{tv.window_picks_version(START)}.json").read_text(encoding="utf-8"))
     frames = {g: S.frame(START, g, windows) for g in range(1, 91)}
     clips = S.product(prod).gapfill_1m
     grids = {g: S.clip_grid(clips / f"clip_domain_{g}_filled.tif") for g in range(1, 91)}
