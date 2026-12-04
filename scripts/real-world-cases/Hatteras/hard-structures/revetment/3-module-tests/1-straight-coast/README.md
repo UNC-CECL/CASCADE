@@ -14,7 +14,7 @@ results are summarised at the end.
 - `straight_coast_revetment.py`: the two runs, the checks and the figure.
 - `tables/`: every domain every year per case, the wall's own record, `checks.csv`.
 - Runs: `output/raw_runs/experiments/revetment/2026-10-12-straight-coast/<case>/`.
-- How the module works, as schematics: `../figures/`.
+- How the module works, as schematics: `../../2-module-explained/`.
 
 ## Setup
 

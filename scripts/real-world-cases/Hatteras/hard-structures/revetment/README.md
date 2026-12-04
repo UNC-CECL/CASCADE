@@ -5,13 +5,17 @@ still open. Keep it simple first: no pinned shoreline, no storm feedback, no
 end erosion.
 
 ```
-2-module-tests/            what the module does on its own; no Hatteras fit
+2-module-explained/        how the module works, as schematics
+3-module-tests/            what the module does on its own; no Hatteras fit
     1-straight-coast/          the simple wall vs no wall, full CASCADE, 60 yr
-    figures/                   how the module works, as schematics
 ```
 
+Stage numbers match `groin/` and `dune-collision/` (1-observations, 2-module-explained, 3-module-tests,
+4-hindcast, 5-forecast); the stages not started yet have no folder. Until 2026-12-04 the schematics sat in
+`2-module-tests/figures/` and the tests in `2-module-tests/`.
+
 **Where it stands (2026-10-12):** the simple version works on a straight coast
-(`2-module-tests/1-straight-coast/README.md`). The wall is **repaired, never
+(`3-module-tests/1-straight-coast/README.md`). The wall is **repaired, never
 fails** (Hannah, 10-12): once the gap closes, the shoreline is held at the wall
 through CASCADE's nourishment path and the sand is tallied. Dune line, crest
 floor and overwash all behave. But the held shoreline sticks out and BRIE
