@@ -369,7 +369,7 @@ figure's name in the folder's one CAPTIONS.md, beside the primary's.
 
 Cross-shore elevation profiles from every lidar survey, coloured by year
 (oldest red to newest purple), written to
-`output/figures/2-observations/transect_profiles/`: `by_domain/` has one
+`output/figures/2-observations/5-transect-profiles/`: `by_domain/` has one
 figure per GIS domain and `examples/` eleven named sites, each the median over
 the domain's CoastSat transects. `--all-surveys` draws every survey at full
 width into `by_domain_all_surveys/` and `examples_all_surveys/`, for checking.

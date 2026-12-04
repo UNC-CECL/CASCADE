@@ -68,13 +68,12 @@ def open_frame(ax) -> None:
     ax.spines[["top", "right"]].set_visible(False)
 
 
-# PNG in the folder; PDF and the caption under supporting/
+# PNG in the folder; the caption under supporting/ (no PDF since 2026-12-04)
 def save(fig, out_dir: Path, name: str, caption: str) -> Path:
     support = out_dir / "supporting"
     support.mkdir(parents=True, exist_ok=True)
     png = out_dir / f"{name}.png"
     fig.savefig(png)
-    fig.savefig(support / f"{name}.pdf")
     captions = support / "CAPTIONS.md"
     entries = captions.read_text(encoding="utf-8").split("\n\n") if captions.exists() else []
     entries = [e for e in entries if e.strip() and not e.startswith(f"**`{png.name}`")]
@@ -120,7 +119,7 @@ def main() -> None:
     draw(fig, axes)
     png = save(fig, OUT_DIR, NAME, CAPTION)
     plt.close(fig)
-    print(f"wrote {png.resolve()} (+ supporting/{NAME}.pdf, supporting/CAPTIONS.md)")
+    print(f"wrote {png.resolve()} (+ supporting/CAPTIONS.md)")
 
 
 if __name__ == "__main__":

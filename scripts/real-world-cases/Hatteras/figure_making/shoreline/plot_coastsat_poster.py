@@ -5,7 +5,7 @@ The LOWESS-smoothed companion to the CoastSat calibration-periods figure (7 doma
     python scripts/figure_making/shoreline/plot_coastsat_poster.py
 
 Same periods and style as the primary, only the smoothing differs. Writes to
-output/figures/2-observations/shoreline/. Details: scripts/figure_making/shoreline/README.md.
+output/figures/2-observations/1-shoreline/. Details: scripts/figure_making/shoreline/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill

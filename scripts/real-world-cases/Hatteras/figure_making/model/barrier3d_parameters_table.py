@@ -9,7 +9,7 @@ the live file, holds what ran), then lays the current settings over it: Dmaxel
 from the live yaml, rmin/rmax and beta from the runner. Defaults come from the CASCADE template
 data/default_cascade_variables/barrier3d-default-parameters.yaml. Elevations are
 shown in m NAVD88 and m MHW. Writes
-output/figures/4-model-mechanics/barrier3d/barrier3d_parameters_table.png.
+output/figures/4-model-mechanics/1-barrier3d/barrier3d_parameters_table.png.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill

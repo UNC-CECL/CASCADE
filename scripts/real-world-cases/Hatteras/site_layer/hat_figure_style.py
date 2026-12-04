@@ -53,6 +53,13 @@ FIGURE_SUBJECTS = {
 # the model-input steps under 3-model-inputs/, numbered as data/hatteras_init/
 INPUT_STEPS = ("0-elevation", "1-barrier3d-domains", "2-brie-offset", "3-env-forcings",
                "4-mgmt-forcings", "5-scr", "6-scr-smooth", "7-source-sink", "9-dune-toes")
+# the numbered topic folders under 2-observations/ and 4-model-mechanics/ (2026-12-04); scripts keep the short names
+TOPIC_FOLDERS = {
+    "observations": {"shoreline": "1-shoreline", "mean_shoreline": "2-mean-shoreline", "duneline": "3-duneline",
+                     "shoreline_vs_duneline": "4-shoreline-vs-duneline", "transect_profiles": "5-transect-profiles"},
+    "mechanics": {"barrier3d": "1-barrier3d", "brie": "2-brie", "cascade": "3-cascade",
+                  "storm_routing": "4-storm-routing"},
+}
 
 
 def figure_dir(subject: str, *parts: str) -> Path:
@@ -62,6 +69,8 @@ def figure_dir(subject: str, *parts: str) -> Path:
                          f"{', '.join(FIGURE_SUBJECTS)} (output/figures/README.md)")
     if subject == "inputs" and parts and parts[0] not in INPUT_STEPS:
         raise ValueError(f"unknown model-input step {parts[0]!r}; one of {INPUT_STEPS}")
+    if parts and subject in TOPIC_FOLDERS:
+        parts = (TOPIC_FOLDERS[subject].get(parts[0], parts[0]),) + parts[1:]
     return FIGURES_ROOT.joinpath(FIGURE_SUBJECTS[subject], *parts)
 
 # Type, ink, the vintage pair
@@ -278,18 +287,13 @@ def support_dir(folder) -> Path:
     return d
 
 
-def save(fig, path, vector=True, close=False, **kwargs):
-    """PNG at 300 dpi in the folder and, for `vector`, a PDF with the same
-    stem under `supporting/`, so a line or bar figure stays sharp in a
-    manuscript without the folder showing two files per figure. Returns the
-    paths."""
+def save(fig, path, vector=False, close=False, **kwargs):
+    """PNG at 300 dpi in the folder. Returns the paths. `vector` is ignored:
+    figures are PNG only since 2026-12-04 (Hannah: no PDF versions)."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     out = [path.with_suffix(".png")]
     fig.savefig(out[0], **kwargs)
-    if vector:
-        out.append(support_dir(path.parent) / path.with_suffix(".pdf").name)
-        fig.savefig(out[-1], **kwargs)
     if close:
         import matplotlib.pyplot as plt
         plt.close(fig)

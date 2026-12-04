@@ -37,13 +37,14 @@ PRODUCERS = FIGURES / "supporting" / "producers.json"
 LAYOUT = {
     "1-site": "Where the reach is, how the 90 model domains tile it, and what one domain is.",
     "2-observations": "What was measured: CoastSat shoreline, the digitised dune lines, the mean shoreline on imagery.",
-    "2-observations/shoreline": "CoastSat shoreline-change rates by domain and period.",
-    "2-observations/duneline": "The digitised dune lines: where they sit, how they moved, beach width, distance to NC-12.",
-    "2-observations/shoreline_vs_duneline": "CoastSat shoreline change against dune-line change, side by side.",
-    "2-observations/mean_shoreline": "The CoastSat mean shorelines: the three the model starts from and is graded against, and each start window on aerial imagery.",
-    "2-observations/mean_shoreline/line_and_band": "The mean line and its spread.",
-    "2-observations/mean_shoreline/with_domains": "The same with the model domain boxes.",
-    "2-observations/mean_shoreline/with_positions": "The same with every satellite position in the window.",
+    "2-observations/1-shoreline": "CoastSat shoreline-change rates by domain and period.",
+    "2-observations/2-mean-shoreline": "The CoastSat mean shorelines: the three the model starts from and is graded against, and each start window on aerial imagery.",
+    "2-observations/2-mean-shoreline/line_and_band": "The mean line and its spread.",
+    "2-observations/2-mean-shoreline/with_domains": "The same with the model domain boxes.",
+    "2-observations/2-mean-shoreline/with_positions": "The same with every satellite position in the window.",
+    "2-observations/3-duneline": "The digitised dune lines: where they sit, how they moved, beach width, distance to NC-12.",
+    "2-observations/4-shoreline-vs-duneline": "CoastSat shoreline change against dune-line change, side by side.",
+    "2-observations/5-transect-profiles": "Observed cross-shore elevation profiles from the lidar surveys, 1996-2019: one per GIS domain, plus named examples.",
     "3-model-inputs": "How each model input is built from its source data, one folder per data/hatteras_init/ step.",
     "3-model-inputs/0-elevation": "Which survey supplies each domain's topography, and the resample to 10 m.",
     "3-model-inputs/1-barrier3d-domains": "How one domain's Barrier3D arrays are cut from the DEM.",
@@ -56,23 +57,23 @@ LAYOUT = {
     "3-model-inputs/7-source-sink": "The source/sink (background erosion) field and the end-domain solve.",
     "3-model-inputs/9-dune-toes": "The dune toe the collision module reads, one per GIS domain, and how it is picked.",
     "4-model-mechanics": "How the models work, drawn from a finished Hatteras run.",
-    "4-model-mechanics/barrier3d": "Barrier3D: one domain through a storm year and over a window.",
-    "4-model-mechanics/brie": "BRIE: alongshore diffusion, the wave asymmetry, and the domain order.",
-    "4-model-mechanics/cascade": "CASCADE: the coupling loop, the island as held, the shoreline split, the management modules.",
-    "4-model-mechanics/storm_routing": "How Barrier3D routes overwash, replayed storm by storm.",
-    "5-results": "What the model gives: hindcasts against CoastSat, every management scenario, worked examples.",
+    "4-model-mechanics/1-barrier3d": "Barrier3D: one domain through a storm year and over a window.",
+    "4-model-mechanics/2-brie": "BRIE: alongshore diffusion, the wave asymmetry, and the domain order.",
+    "4-model-mechanics/3-cascade": "CASCADE: the coupling loop, the island as held, the shoreline split, the management modules.",
+    "4-model-mechanics/4-storm-routing": "How Barrier3D routes overwash, replayed storm by storm.",
+    "5-results": "What the model gives: hindcasts against CoastSat, every management scenario, worked examples (empty until the next hindcast).",
     "style": "The house style sheet every figure is drawn under.",
 }
 
 # Where do I find ...: common questions pointed at checked paths
 FAQ = [
     ("Where is the study area / a map of the domains?", "1-site/study-area/study_area.png"),
-    ("Which way do the domain numbers run?", "4-model-mechanics/brie/brie_domain_orientation.png"),
+    ("Which way do the domain numbers run?", "4-model-mechanics/2-brie/brie_domain_orientation.png"),
     ("What does one domain look like as the model reads it?", "1-site/domain-geometry/domain_grid.png"),
-    ("What are the observed shoreline-change rates?", "2-observations/shoreline/observed_rates.png"),
-    ("How do the two calibration periods compare (observed)?", "2-observations/shoreline/coastsat_calibration_periods.png"),
-    ("How has the dune line moved?", "2-observations/duneline/duneline_positions_overview.png"),
-    ("Shoreline change vs dune-line change?", "2-observations/shoreline_vs_duneline/coastsat_endpoint_vs_duneline_1996_2010_2024_stacked.png"),
+    ("What are the observed shoreline-change rates?", "2-observations/1-shoreline/observed_rates.png"),
+    ("How do the two calibration periods compare (observed)?", "2-observations/1-shoreline/coastsat_calibration_periods.png"),
+    ("How has the dune line moved?", "2-observations/3-duneline/duneline_positions_overview.png"),
+    ("Shoreline change vs dune-line change?", "2-observations/4-shoreline-vs-duneline/coastsat_endpoint_vs_duneline_1996_2010_2024_stacked.png"),
     ("What does the 1996-2010 run read, all on one page?", "3-model-inputs/inputs_overview_1996_2010.png"),
     ("What does the 2010-2024 run read, all on one page?", "3-model-inputs/inputs_overview_2010_2024.png"),
     ("What island does the model start from?", "3-model-inputs/1-barrier3d-domains/initial_island/1996/terrain/island_1996.png"),
@@ -81,13 +82,11 @@ FAQ = [
     ("When and where was the reach managed?", "3-model-inputs/4-mgmt-forcings/timeline_1996_2024.png"),
     ("How is the observed target built?", "3-model-inputs/5-scr/observed_target_1996_2010.png"),
     ("Why is the target smoothed at 7 domains?", "3-model-inputs/6-scr-smooth/smoothing_window_comparison.png"),
-    ("How does CASCADE couple Barrier3D and BRIE?", "4-model-mechanics/cascade/cascade_coupling_loop.png"),
-    ("What does BRIE's wave asymmetry do?", "4-model-mechanics/brie/brie_asymmetry_explained.png"),
-    ("How does overwash get routed in a storm?", "4-model-mechanics/storm_routing/storm_routing_hours.png"),
-    ("How well does the hindcast match CoastSat?", "5-results/hindcast_edgeBE.png"),
-    ("What does each management scenario do?", "5-results/scenario_grid.png"),
+    ("How does CASCADE couple Barrier3D and BRIE?", "4-model-mechanics/3-cascade/cascade_coupling_loop.png"),
+    ("What does BRIE's wave asymmetry do?", "4-model-mechanics/2-brie/brie_asymmetry_explained.png"),
+    ("How does overwash get routed in a storm?", "4-model-mechanics/4-storm-routing/storm_routing_hours.png"),
 ]
-SKIP_PARTS = {"supporting", "talk"}
+SKIP_PARTS = {"supporting", "talk", "_archive"}   # _archive/: superseded figures, kept out of the index
 # -----------------------------------------------------------------------------
 
 
@@ -158,12 +157,12 @@ def tree_lines() -> list[str]:
         d = FIGURES / key
         if not d.is_dir():
             continue
-        n = sum(1 for p in d.rglob("*.png") if not {"supporting", "talk"} & set(p.parts))
+        n = sum(1 for p in d.rglob("*.png") if not SKIP_PARTS & set(p.parts))
         depth = key.count("/")
         name = key.split("/")[-1] + "/"
         short = blurb.split(":")[0].split(".")[0]
         lines.append(f"{'  ' * (depth + 1)}{name:<{30 - 2 * depth}} {n:>3}  {short}")
-    n = sum(1 for p in FIGURES.rglob("*.png") if "talk" in p.parts and "supporting" not in p.parts)
+    n = sum(1 for p in FIGURES.rglob("*.png") if "talk" in p.parts and not {"supporting", "_archive"} & set(p.parts))
     if n:
         lines.append(f"  {'<topic>/talk/':<30} {n:>3}  projector versions, inside each topic folder")
     lines.append("```")

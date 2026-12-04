@@ -244,7 +244,6 @@ def build(y0, stem, pre_run=False):
 
     png = OUT / f"{stem}.png"
     fig.savefig(png, dpi=300, facecolor='white')
-    fig.savefig(OUT / "supporting" / f"{stem}.pdf", facecolor='white')
     plt.close(fig)
     print(f"Saved: {png}")
     return png, y1

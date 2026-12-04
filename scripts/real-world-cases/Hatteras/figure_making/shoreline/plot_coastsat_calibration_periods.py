@@ -5,7 +5,7 @@ Observed CoastSat shoreline change rate per domain, one curve per run period: th
     python scripts/figure_making/shoreline/plot_coastsat_calibration_periods.py
 
 Each curve from its window's own LRR product; periods from HATTERAS_PERIODS.
-Writes to output/figures/2-observations/shoreline/. Details: scripts/figure_making/shoreline/README.md.
+Writes to output/figures/2-observations/1-shoreline/. Details: scripts/figure_making/shoreline/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill

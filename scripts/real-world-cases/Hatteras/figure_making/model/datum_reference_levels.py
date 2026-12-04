@@ -3,7 +3,7 @@ The three vertical references a dune height passes through: NAVD88, MHW and the 
 
     python scripts/figure_making/model/datum_reference_levels.py
 
-Writes output/figures/4-model-mechanics/barrier3d/barrier3d_datums_navd88_mhw_berm.png.
+Writes output/figures/4-model-mechanics/1-barrier3d/barrier3d_datums_navd88_mhw_berm.png.
 (a) the three zeros close up; (b) a schematic dune profile with the dune cap (Dmaxel)
 and a 12 m NAVD88 DEM dune, each given in all three references. Values are the
 runner's (HAT_hindcast.py BERM_ELEVATION, MHW_ELEVATION), with

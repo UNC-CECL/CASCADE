@@ -143,7 +143,6 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     png = out_dir / "dsas_calibration_periods.png"
     fig.savefig(png, dpi=300, facecolor="white")
-    fig.savefig(out_dir / "dsas_calibration_periods.pdf", facecolor="white")
     plt.close(fig)
 
     record_caption(FIG_DIR / "dsas_calibration_periods.png",

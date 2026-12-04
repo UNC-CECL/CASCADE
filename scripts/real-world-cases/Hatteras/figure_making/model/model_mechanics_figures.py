@@ -47,7 +47,7 @@ from site_layer.hat_figure_style import (  # noqa: E402
 from site_layer.hatteras_site_config import HATTERAS_DOMAINS as DOM  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from storm_replay import replay  # noqa: E402
-OUT = figure_dir("mechanics")   # one sub-folder per model: barrier3d/, brie/, cascade/, storm_routing/
+OUT = figure_dir("mechanics")   # one numbered sub-folder per model (figure_dir maps the short names)
 RAW_RUNS = REPO / "output" / "raw_runs"
 DAM = 10.0                      # Barrier3D decametre -> metre
 RUN_NATURAL = ("1996_2009", "edgeBE", "HAT_1996-2009_natural_nogroin_edgeBE")
@@ -203,7 +203,7 @@ def fig_barrier3d_storm_year():
     cb.outline.set_linewidth(0.5)
 
     q = np.asarray(b.QowTS)[t]
-    out = save(fig, OUT / "barrier3d" / "barrier3d_storm_year.png")
+    out = save(fig, figure_dir("mechanics", "barrier3d") / "barrier3d_storm_year.png")
     plt.close(fig)
     record_caption(out[0],
         f"Barrier3D through one storm year: GIS {STORM_GIS}, model year {year} (the natural 1996-2009 run, "
@@ -299,7 +299,7 @@ def fig_barrier3d_domain_budget():
     open_frame(ax_h)
     _title(ax_h, 4, "Barrier height")
 
-    out = save(fig, OUT / "barrier3d" / "barrier3d_domain_budget.png")
+    out = save(fig, figure_dir("mechanics", "barrier3d") / "barrier3d_domain_budget.png")
     plt.close(fig)
     record_caption(out[0],
         f"One Barrier3D domain over a hindcast window: GIS {BUDGET_GIS}, {years[0]}-{years[-1]}, the natural "
@@ -391,7 +391,7 @@ def fig_brie_diffusion():
                 frameon=False, fontsize=7.5, loc="upper left", ncol=2)
     _title(ax_k, 3, "Where each domain sits on that curve")
 
-    out = save(fig, OUT / "brie" / "brie_diffusion.png")
+    out = save(fig, figure_dir("mechanics", "brie") / "brie_diffusion.png")
     plt.close(fig)
     record_caption(out[0],
         "How BRIE moves sand alongshore in CASCADE. (a) The angle dependence of alongshore transport "
@@ -474,7 +474,7 @@ def fig_brie_domain_order():
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="outside lower center", ncol=3, frameon=False, fontsize=7.5)
 
-    out = save(fig, OUT / "brie" / "brie_domain_order.png")
+    out = save(fig, figure_dir("mechanics", "brie") / "brie_domain_order.png")
     plt.close(fig)
     record_caption(out[0],
         "Does the order of the domains matter to BRIE? BRIE's alongshore step alone (no Barrier3D, no "
@@ -595,7 +595,7 @@ def fig_brie_domain_orientation():
     ax.axis("off")
     _title(ax, 1, "BRIE's shoreline array")
 
-    out = save(fig, OUT / "brie" / "brie_domain_orientation.png")
+    out = save(fig, figure_dir("mechanics", "brie") / "brie_domain_orientation.png")
     plt.close(fig)
     record_caption(out[0],
         "Which way the domains run, and what BRIE's wave asymmetry means in that frame. (a) The 90 model "
@@ -812,7 +812,7 @@ def fig_brie_asymmetry_explained():
     open_frame(ax)
     _title(ax, 5, "What the asymmetry changes in 20 years")
 
-    out = save(fig, OUT / "brie" / "brie_asymmetry_explained.png")
+    out = save(fig, figure_dir("mechanics", "brie") / "brie_asymmetry_explained.png")
     plt.close(fig)
     straight = float(np.abs(brie_cape(1.0, 0.0, c, years=20, ny=ny, amp=0.0)[1]).max())
     mirror = float(np.abs(runs[0.0] - brie_cape_reversed(1.0, 0.0, c, years=20, ny=ny)).max())
@@ -924,7 +924,7 @@ def fig_cascade_shoreline_split():
     cb.outline.set_linewidth(0.5)
     _title(ax_h, 1, "Cumulative shoreline change, blue seaward, red landward")
 
-    out = save(fig, OUT / "cascade" / "cascade_shoreline_split.png")
+    out = save(fig, figure_dir("mechanics", "cascade") / "cascade_shoreline_split.png")
     plt.close(fig)
     resid = np.abs(total - (b3d + ast)).max()
     record_caption(out[0],
@@ -1012,7 +1012,7 @@ def fig_cascade_island_grids():
     cb.set_label("elevation (m MHW)")
     cb.outline.set_linewidth(0.5)
 
-    out = save(fig, OUT / "cascade" / "cascade_island_grids.png", vector=False)
+    out = save(fig, figure_dir("mechanics", "cascade") / "cascade_island_grids.png", vector=False)
     plt.close(fig)
     record_caption(out[0],
         f"The island as CASCADE holds it at the start of the {y0} window. (a) Every Barrier3D domain's 10 m "
@@ -1078,7 +1078,7 @@ def fig_cascade_coupling_loop():
     ax.text(50, 6, "Groin (GroinManager, when on): after step 1, adds a source and sink to Δx$_s$ in metres "
             "at the groin's two domains.   Units: UNITS.md.", ha="center", fontsize=7.3, color=INK_MUTED)
 
-    out = save(fig, OUT / "cascade" / "cascade_coupling_loop.png")
+    out = save(fig, figure_dir("mechanics", "cascade") / "cascade_coupling_loop.png")
     plt.close(fig)
     record_caption(out[0],
         "CASCADE's annual loop (cascade/cascade_groin.py, Cascade.update) and the unit each exchange is made "
@@ -1189,7 +1189,7 @@ def fig_management_modules():
     ax_a.legend(frameon=False, fontsize=7.5, ncol=5, loc="upper left", title="end of year", title_fontsize=7.5)
     _title(ax_a, 4, "BRIE spreads the fill alongshore")
 
-    out = save(fig, OUT / "cascade" / "management_modules.png")
+    out = save(fig, figure_dir("mechanics", "cascade") / "management_modules.png")
     plt.close(fig)
     record_caption(out[0],
         "What the two CASCADE management modules do to the grid. (a-c) The roadway manager, GIS "

@@ -3,7 +3,7 @@ How Barrier3D's logistic dune growth raises a 1, 5 and 10 m dune over 30 years, 
 
     python scripts/figure_making/model/dune_growth_examples.py
 
-Writes output/figures/4-model-mechanics/barrier3d/barrier3d_dune_growth_examples.png. The growth is
+Writes output/figures/4-model-mechanics/1-barrier3d/barrier3d_dune_growth_examples.png. The growth is
 Barrier3D's own equation (barrier3d.py, update_dune_domain), h += r * h * (1 - h / Dmax), on the front dune
 row with no storms; r is drawn once per 10 m dune cell between rmin and rmax and kept for the run. Rates
 and Dmax are read from the runner and the parameter file at the values of 2026-10-22.
