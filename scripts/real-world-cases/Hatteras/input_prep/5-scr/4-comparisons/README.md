@@ -322,7 +322,7 @@ THE FIGURES   data/hatteras_init/5-scr/4-comparisons/duneline_positions/
 
 YEAR COLOURS: one ordered ramp, light grey 1997 -> slate 2009 -> ink 2023, so
 the order reads at a glance and red / blue stay free for seaward / landward.
-Every figure is also published to output/figures/2-observations/duneline/.
+Every figure is also published to output/figures/2-observations/3-duneline/.
 
 USAGE
     python scripts/input_prep/5-scr/4-comparisons/duneline_positions/duneline_positions.py
@@ -769,7 +769,7 @@ WHAT IS DRAWN
 OUTPUT   data/hatteras_init/5-scr/4-comparisons/shoreline_vs_duneline/endpoint_net_change/chains/
     (was 4-comparisons/net_change_1996_2024/ until 2026-09-19)
     net_change_chain_1996_2010_2024.png   also published to
-                                          output/figures/2-observations/shoreline_vs_duneline/
+                                          output/figures/2-observations/4-shoreline-vs-duneline/
     supporting/
         domain_comparison.csv   one row per window x domain: shoreline, dune,
                                 beach-width change, whether they agree in sign

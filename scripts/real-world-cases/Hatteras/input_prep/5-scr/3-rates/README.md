@@ -1120,7 +1120,7 @@ OUTPUT   data/hatteras_init/5-scr/3-rates/coastsat/lrr/  (since 2026-09-19)
                                    lines; the y axis is the tightest whole
                                    metre holding every line, NOT the shared
                                    bound. Also published to
-                                   output/figures/2-observations/shoreline/
+                                   output/figures/2-observations/1-shoreline/
     supporting/lrr_1996_2024_halves.csv   the three means side by side
     The long window is context, not a grading target, so it is NOT added to
     the default four or to the 2 x 2.
@@ -1296,7 +1296,7 @@ Panel (b): the two periods as solid lines over the same furniture as
 **`_save_both()`**
 
 ```text
-Into the comparison folder, and published to output/figures/2-observations/shoreline/
+Into the comparison folder, and published to output/figures/2-observations/1-shoreline/
 (finished figures publish by subject, 2026-09-18). Each copy gets its
 CAPTIONS.md entry through the caption() wrapper.
 ```

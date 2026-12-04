@@ -39,7 +39,7 @@ mean_shoreline/
         (1996, 2009, 2025), drawn as the island: distance from the offshore
         datum per domain, six sections in one row.
         Writes 1-observations/mean_shoreline/compared/ and a copy to
-        output/figures/2-observations/mean_shoreline/.
+        output/figures/2-observations/2-mean-shoreline/.
 
 shoreline_patterns/
     shoreline_trajectory_classification.py
@@ -677,7 +677,7 @@ OUTPUT   <mean_shoreline_dir(window)>/on_imagery/
     with_domains/mean_shoreline_<window>_on_imagery_with_domains_island_1996.png
         each subfolder with supporting/CAPTIONS.md (no PDFs: raster panels)
     supporting/sites.csv   the windows, both files and the position counts per site
-    Also published to output/figures/2-observations/mean_shoreline/<the same subfolders>.
+    Also published to output/figures/2-observations/2-mean-shoreline/<the same subfolders>.
 
 USAGE
     python coastsat_mean_shoreline_on_imagery.py

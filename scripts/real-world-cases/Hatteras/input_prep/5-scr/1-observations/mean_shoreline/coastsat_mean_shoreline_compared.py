@@ -6,7 +6,7 @@ The three mean shorelines the model starts from and is graded against, drawn as 
 The 1996, 2009 and 2025 window means of NET_CHANGE_WINDOWS, as distance from
 the offshore datum per GIS domain, six sections in one row (the panels of
 2-brie-offset's duneline_vs_shoreline figure). Writes mean_shoreline/compared/
-and a copy to output/figures/2-observations/mean_shoreline/.
+and a copy to output/figures/2-observations/2-mean-shoreline/.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill

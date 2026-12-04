@@ -523,7 +523,7 @@ def overlay_figure(long_w, halves, frames, half, shared):
     return _save_both(fig, f"{a}_{b}", f"lrr_{a}_{b}_halves"), fills
 
 
-# Into the comparison folder and published to output/figures/2-observations/shoreline/, captioned
+# Into the comparison folder and published to output/figures/2-observations/1-shoreline/, captioned
 def _save_both(fig, window, stem):
     out = save(fig, OUT_DIR / window / stem)
     out += save(fig, figure_dir("observations", "shoreline") / stem)
