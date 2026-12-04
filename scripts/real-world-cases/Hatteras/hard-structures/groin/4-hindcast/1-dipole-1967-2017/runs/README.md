@@ -29,7 +29,8 @@ nothing imports them; other scripts mention them only as where they were
 adapted from. Retired code is deleted, not parked (ORGANIZATION.md rule 4).
 Their figures were git-ignored and were kept in `1967_1997_run/comparison/`
 (`base_vs_60M/`, `M_sweep_noBE/`) until 2026-10-09, when they were moved to
-`D:\research\UNC\ch1_hatteras\model_runs\hard-structures\groin\3-hindcast\1-dipole-1967-2017\runs\1967_1997_run\`.
+`D:\research\UNC\ch1_hatteras\model_runs\hard-structures\groin\4-hindcast\1-dipole-1967-2017\_archive\runs\1967_1997_run\`
+(there since 2026-12-04; first parked in a leftover `3-hindcast/` folder).
 
 To recover any of them:
 

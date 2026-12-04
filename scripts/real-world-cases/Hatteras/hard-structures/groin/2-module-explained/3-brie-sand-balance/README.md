@@ -65,11 +65,11 @@ common.py                  BRIE runs, the shared-rate solve, drawing helpers (im
 6-pamphlet/                the whole story in plain words, one step per panel (the six-section example, first half-year)
     brie_sand_pamphlet.py                     writes the page; static HTML, no script in the page
     brie_sand_pamphlet.html                   open in a browser; also published as a private Claude artifact
-6-worksheet/               work BRIE's step by hand: fill-in steps with checks, hints and a sandbox
+7-worksheet/               work BRIE's step by hand: fill-in steps with checks, hints and a sandbox
     brie_sand_worksheet.html                  open in a browser; also published as a private Claude artifact
 ```
 
-To present it, go 1 → 5 (the worksheet in 6 is for working it through yourself); within a folder, the first figure is the plain one and the rest add detail.
+To present it, go 1 → 5 (the worksheet in 7 is for working it through yourself); within a folder, the first figure is the plain one and the rest add detail.
 
 Run (each about a minute; `5-shape-matters` a few minutes, `--no-gif` for its figures only):
 

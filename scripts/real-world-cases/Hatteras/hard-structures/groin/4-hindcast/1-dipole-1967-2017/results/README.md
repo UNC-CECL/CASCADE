@@ -17,7 +17,8 @@ sensitivity_sweep/   the (M, f) sweep on the rig, written by
 
 Two earlier sweeps, `sensitivity_sweep/archive_july_20260824_081742/` and
 `sensitivity_sweep/archive_pre1984start_20260830/`, were moved on 2026-10-09 to
-`D:\research\UNC\ch1_hatteras\model_runs\hard-structures\groin\3-hindcast\1-dipole-1967-2017\results\sensitivity_sweep\`
+`D:\research\UNC\ch1_hatteras\model_runs\hard-structures\groin\4-hindcast\1-dipole-1967-2017\_archive\results\sensitivity_sweep\`
+(there since 2026-12-04; first parked in a leftover `3-hindcast/` folder)
 (same folder names; their `HAT_groin_sweep_results.csv` left git then).
 
 `../dipole_fit_notes.md` cites `sensitivity_sweep/` as the 1967 rig's sweep.
