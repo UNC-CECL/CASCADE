@@ -300,7 +300,7 @@ def draw(d, window, geom, out_path, run_desc):
     x = np.arange(n)
     ax_n.bar(x - 0.19, n_o, width=0.36, color=C_OBS, label="Observed")
     ax_n.bar(x + 0.19, n_m, width=0.36, color=C_MOD, label="Modelled")
-    ax_n.set_ylim(0, 90)
+    ax_n.set_ylim(0, 115)    # headroom over 90 domains so the legend never sits on a bar
     ax_n.set_yticks([0, 45, 90])
     ax_n.set_ylabel("domains")
     ax_n.tick_params(labelbottom=False)
