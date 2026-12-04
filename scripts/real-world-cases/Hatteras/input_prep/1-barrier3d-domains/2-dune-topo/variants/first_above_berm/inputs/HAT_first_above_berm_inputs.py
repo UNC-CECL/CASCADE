@@ -18,9 +18,9 @@ ROAD_LINE_FOR_YEAR gives the start: 1978 for 1996, 2008 for 2009) get the same t
 one file, road/nc12_<vintage>_masks.npz (keys domain_<N>), which hat_road_masks.py reads in place of her
 road GeoJSON and domain polygons.
 
-Writes <start>/2-dune-topo/variants/first_above_berm/elevation/ (+ SOURCE.json: the files read and their sha256)
+Writes <start>/2-dune-topo/2-first-above-berm/review/elevation/ (variants/first_above_berm before 2026-12-04) (+ SOURCE.json: the files read and their sha256)
 and road/ on D:. A rerun recomputes and checks each existing file is identical; it never overwrites.
-The editor's default review folder is 2-dune-topo/variants/first_above_berm/first_above_berm_review/.
+The editor's default review folder is 2-dune-topo/2-first-above-berm/review/first_above_berm_review/.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
