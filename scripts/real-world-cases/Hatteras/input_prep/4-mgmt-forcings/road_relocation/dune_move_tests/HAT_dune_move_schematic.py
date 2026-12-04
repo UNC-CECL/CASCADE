@@ -27,7 +27,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, Rectangle
 
 # --- CONFIG ------------------------------------------------------------------
-OUT = Path("D:/research/UNC/ch1_hatteras/model_runs/dune-collision/4-hindcast/meetings/"
+OUT = Path("D:/research/UNC/ch1_hatteras/model_runs/output/modules/dune-collision/4-hindcast/meetings/"
            "2026-11-24-laura-questions/2g_three_tests_schematic.png")
 TESTS = (("(1) Road relocated, dunes left in place", "#D7301F", "road",
           "NC-12 moves landward in 1999. Dunes and shoreline stay where they are."),

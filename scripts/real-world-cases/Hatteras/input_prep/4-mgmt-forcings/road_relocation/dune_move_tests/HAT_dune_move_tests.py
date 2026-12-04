@@ -19,14 +19,14 @@ import sys
 from pathlib import Path
 
 _HAT_DIR = next(p for p in Path(__file__).resolve().parents if (p / "hatteras_paths.py").exists())
-sys.path.insert(0, str(_HAT_DIR / "dune-collision" / "4-hindcast" / "3-on-vs-off"))  # collision helpers
+sys.path.insert(0, str(_HAT_DIR / "modules" / "dune-collision" / "4-hindcast" / "3-on-vs-off"))  # collision helpers
 
 import numpy as np
 import HAT_wave_climate_sensitivity as WC
 import HAT_collision_on_off_position as P
 
 H = WC.H
-OUT = Path(H.PROJECT_ROOT) / "dune-collision" / "4-hindcast" / "meetings" / "2026-11-24-laura-questions"
+OUT = Path(H.PROJECT_ROOT) / "output" / "modules" / "dune-collision" / "4-hindcast" / "meetings" / "2026-11-24-laura-questions"
 TESTS = (("cal_step2_growth_noscrape_vdefault_reloc", "(1) Road relocated, dunes left in place", "#D7301F", 2.0, "-"),
          ("cal_step2_growth_noscrape_vdefault_reloc_shift14_retreat",
           "(2) Dunes shifted, shoreline moved back with them", "#F28E2B", 2.4, "-"),

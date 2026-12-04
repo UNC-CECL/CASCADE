@@ -32,7 +32,7 @@ import numpy as np
 import pandas as pd
 
 _HAT_DIR = next(p for p in Path(__file__).resolve().parents if (p / "hatteras_paths.py").exists())
-sys.path.insert(0, str(_HAT_DIR / "dune-collision" / "4-hindcast" / "3-on-vs-off"))  # collision helpers
+sys.path.insert(0, str(_HAT_DIR / "modules" / "dune-collision" / "4-hindcast" / "3-on-vs-off"))  # collision helpers
 import HAT_collision_on_off_position as P  # noqa: E402
 import HAT_collision_row_mode_sweep as R  # noqa: E402
 

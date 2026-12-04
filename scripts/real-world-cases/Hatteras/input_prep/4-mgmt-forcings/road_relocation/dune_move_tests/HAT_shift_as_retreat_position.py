@@ -20,13 +20,13 @@ import sys
 from pathlib import Path
 
 _HAT_DIR = next(p for p in Path(__file__).resolve().parents if (p / "hatteras_paths.py").exists())
-sys.path.insert(0, str(_HAT_DIR / "dune-collision" / "4-hindcast" / "3-on-vs-off"))  # collision helpers
+sys.path.insert(0, str(_HAT_DIR / "modules" / "dune-collision" / "4-hindcast" / "3-on-vs-off"))  # collision helpers
 
 import numpy as np
 import HAT_wave_climate_sensitivity as WC
 
 H = WC.H
-OUT = (Path(H.PROJECT_ROOT) / "dune-collision" / "4-hindcast" / "meetings" / "2026-11-24-laura-questions")
+OUT = (Path(H.PROJECT_ROOT) / "output" / "modules" / "dune-collision" / "4-hindcast" / "meetings" / "2026-11-24-laura-questions")
 SHIFT_RUN = "cal_step2_growth_noscrape_vdefault_reloc_shift14"
 RELOC_RUN = "cal_step2_growth_noscrape_vdefault_reloc"
 RETREAT_RUN = "cal_step2_growth_noscrape_vdefault_reloc_shift14_retreat"   # the shift recorded as retreat, a model run

@@ -30,7 +30,7 @@ import pandas as pd
 
 _HERE = Path(__file__).resolve()
 _HAT = next(p for p in _HERE.parents if (p / "hatteras_paths.py").exists())
-sys.path.insert(0, str(_HAT / "dune-collision" / "3-module-tests" / "1-rule-comparison"))
+sys.path.insert(0, str(_HAT / "modules" / "dune-collision" / "3-module-tests" / "1-rule-comparison"))
 sys.path.insert(0, str(_HERE.parent))
 import HAT_collision_rule_comparison as R  # noqa: E402
 import HAT_toe_common as M  # noqa: E402

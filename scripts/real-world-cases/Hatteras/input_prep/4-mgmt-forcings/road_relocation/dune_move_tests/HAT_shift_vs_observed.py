@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 from hatteras_paths import WORKSPACE
 
-OUT = WORKSPACE / "dune-collision" / "4-hindcast" / "meetings" / "2026-11-24-laura-questions"
+OUT = WORKSPACE / "output" / "modules" / "dune-collision" / "4-hindcast" / "meetings" / "2026-11-24-laura-questions"
 
 
 def main():

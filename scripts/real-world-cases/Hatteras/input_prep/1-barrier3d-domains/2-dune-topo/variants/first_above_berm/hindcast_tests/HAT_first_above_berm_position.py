@@ -30,7 +30,7 @@ import numpy as np
 
 _HERE = Path(__file__).resolve()
 _HAT_DIR = next(_p for _p in _HERE.parents if (_p / "hatteras_paths.py").exists())
-sys.path.insert(0, str(_HAT_DIR / "dune-collision" / "4-hindcast" / "3-on-vs-off"))
+sys.path.insert(0, str(_HAT_DIR / "modules" / "dune-collision" / "4-hindcast" / "3-on-vs-off"))
 import HAT_collision_on_off_position as P  # noqa: E402  (puts the runner's folder on the path)
 from hatteras_paths import WORKSPACE  # noqa: E402
 

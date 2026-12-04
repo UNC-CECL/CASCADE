@@ -18,8 +18,9 @@ they sat beside the workspace, which scripts reached as WORKSPACE.parent.
 workspace_twin(folder) is where a folder of scripts keeps its non-code files:
 the same place in the workspace. In the old repository a study wrote its
 figures and tables beside its script; here the script stays in Hatteras/ and
-they go to the twin. Hatteras/hard-structures/<x> pairs with
-WORKSPACE/hard-structures/<x>, and every other Hatteras/<x> with
+they go to the twin. Hatteras/modules/<module>/<x> (dune-collision,
+hard-structures; since 2026-12-04) pairs with WORKSPACE/output/modules/<module>/<x>,
+and every other Hatteras/<x> with
 WORKSPACE/scripts/<x>, where the old repository's scripts/ folder kept them.
 
 A script finds this file by walking up from its own location to the folder
@@ -55,8 +56,8 @@ def workspace_twin(folder) -> Path:
     if folder.is_relative_to(WORKSPACE):
         return folder
     rel = folder.resolve().relative_to(HATTERAS_DIR)
-    if rel.parts and rel.parts[0] in ("hard-structures", "dune-collision"):   # laid out alike, D: twin at the top
-        return WORKSPACE / rel
+    if rel.parts and rel.parts[0] == "modules":   # modules/<module>/ (2026-12-04): D: twin in output/modules/
+        return WORKSPACE / "output" / rel
     return WORKSPACE / "scripts" / rel
 
 
