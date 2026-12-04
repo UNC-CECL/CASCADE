@@ -32,17 +32,21 @@ from site_layer.hat_figure_style import C, INK, INK_MUTED, apply_style, figure_d
 # --- CONFIG ------------------------------------------------------------------
 OUT = figure_dir("mechanics") / "talk" / "dune_and_wave_settings_table.png"   # a projector figure only
 HEADER = ("Parameter", "Value", "Source")
+# Typed by hand: check against HAT_hindcast_setup.py / HAT_hindcast_config.py when the settings move
+# (2026-12-04: Dmaxel, growth, Hs, village cap and collision brought up to date)
 ROWS = (
-    ("Maximum dune elevation\n(Dmaxel)", "5.5 m NAVD88\none value, island-wide",
-     "Surveyed dune crest height; top of the\ncalibration overwash plateau (4.5–5.5 m)"),
-    ("Dune growth rate\n(rmin – rmax)", "0.55 – 0.95 per year\nrandom per 10 m dune cell",
-     "CASCADE high-growth setting;\nresults insensitive to it"),
-    ("Dune rebuild height\n(design elevation)", "4.3 m NAVD88\n(3.94 m MHW)",
+    ("Maximum dune elevation\n(Dmaxel)", "12.2 m NAVD88\n(10.5 m above the berm), island-wide",
+     "Paired with the growth rate\n(2026-10-20)"),
+    ("Dune growth rate\n(rmin – rmax)", "0.02 – 0.04 per year\nrandom per 10 m dune cell",
+     "Fit to the 2009 and 2014–2019\nlidar dune crests"),
+    ("Dune rebuild height\n(design elevation)", "4.3 m NAVD88\n(3.94 m MHW), roads within 20 m",
      "NC-12 safe dune crest\n(Velasquez-Montoya et al., 2021)"),
-    ("Dune rebuild trigger", "2.0 m NAVD88\n(1.64 m MHW = berm + 0.3 m)",
-     "CASCADE's built-in minimum"),
-    ("Wave climate\n(sets alongshore diffusivity)", "Hs 2.0 m · Tp 7.5 s\nasymmetry 0.6 · high-angle 0.5",
-     "Calibrated wave climate"),
+    ("Village dune cap", "8.0 m NAVD88",
+     "Lidar village dunes (p95)"),
+    ("Dune collision erosion", "on, Cs 1.9 × 10$^{-5}$",
+     "Larson et al. (2004), per storm"),
+    ("Wave climate\n(sets alongshore diffusivity)", "Hs 3.0 m · Tp 7.5 s\nasymmetry 0.6 · high-angle 0.5",
+     "Best shoreline fit of Hs 2.0 / 2.5 / 3.0\nin both windows"),
 )
 FOOTNOTE = ("Same settings for the calibration (1996–2009) and test (2009–2025) runs. "
             "Rebuilds apply to managed runs only.  Berm 1.7 m NAVD88; MHW 0.36 m NAVD88.")
