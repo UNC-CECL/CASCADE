@@ -73,6 +73,8 @@ HINDCAST = _HERE.parent / "HAT_hindcast.py"
 HINDCAST_SETUP = _HERE.parent / "hindcast" / "HAT_hindcast_setup.py"
 
 RAW_RUNS = PROJECT_BASE_DIR / "output" / "raw_runs"
+# The rerun these runs belong to: raw_runs/hindcast/<window>/<RERUN>/ (2026-12-04); --rerun sets it
+RERUN = time.strftime("%Y-%m-%d")
 
 PARAMETER_FILE = (PROJECT_BASE_DIR / "data" / "hatteras_init"
                   / "Hatteras-CASCADE-parameters.yaml")
@@ -312,8 +314,9 @@ def run_hindcast(period, preset, scenario, reloc, groin,
         "HAT_START_YEAR": str(period),
         "HAT_SOURCE_SINK_PRESET": preset,
         "HAT_SCENARIO": scenario,
-        # The production matrix, filed under raw_runs/matrix/ (2026-09-16).
+        # The production matrix, filed under raw_runs/hindcast/<window>/<RERUN>/ (2026-12-04)
         "HAT_RUN_KIND": "matrix",
+        "HAT_RUN_TAG": RERUN,
         "HAT_RELOCATIONS": "true" if reloc else "false",
         "HAT_GROIN_ENABLED": "true" if groin else "false",
         "HAT_OVERWRITE": "true" if overwrite else "false",
@@ -439,6 +442,7 @@ def matrix_stage(stage, groin, manifest, args):
 
 # Run: every stage asked for, in order
 def main():
+    global RERUN
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     parser.add_argument("--dry-run", action="store_true",
                         help="print the plan without running anything")
@@ -471,7 +475,11 @@ def main():
                         help="comma-separated source/sink presets to cover "
                              f"(default {','.join(PRESETS)}; also accepts "
                              f"{', '.join(p for p in ALL_PRESETS if p not in PRESETS)})")
+    parser.add_argument("--rerun", default=RERUN,
+                        help="label of this full rerun, the hindcast/<window>/<label>/ folder "
+                             "(default today's date); pass the same label to resume one")
     args = parser.parse_args()
+    RERUN = args.rerun
 
     stages = {int(s) for s in args.stages.split(",") if s.strip()}
     # Order follows PRESETS, not the order they were typed
