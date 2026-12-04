@@ -54,7 +54,8 @@ STEPS = [
     ("3-model-inputs", "1 initial island", [S + "figure_making/island/initialization_figures.py"]),
     ("3-model-inputs", "2 BRIE offset", [S + "figure_making/pipeline/2-brie-offset/offset_build_figures.py"]),
     ("3-model-inputs", "2 BRIE domains vs imagery", [S + "figure_making/pipeline/2-brie-offset/brie_domains_vs_imagery.py"]),
-    ("3-model-inputs", "3 storms", [S + "input_prep/3-env-forcings/3-storms/storm_figures.py"]),   # storm_construction_figures.py (split12/trim24) retired 2026-12-04
+    ("3-model-inputs", "3 storms", [S + "input_prep/3-env-forcings/3-storms/storm_figures.py"]),
+    ("3-model-inputs", "3 storm construction", [S + "figure_making/pipeline/3-env-forcings/storm_construction_figures.py"]),   # v3_240 since 2026-12-04
     ("3-model-inputs", "4 road setbacks", [S + "figure_making/pipeline/4-mgmt-forcings/road_setback_figures.py"]),
     ("3-model-inputs", "4 management timeline", [S + "figure_making/management/management_timeline_figure.py"]),
     ("3-model-inputs", "4 management rules", [S + "figure_making/management/management_rules_table_figure.py"]),

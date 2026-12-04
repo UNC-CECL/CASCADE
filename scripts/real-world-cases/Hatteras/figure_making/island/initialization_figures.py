@@ -55,7 +55,7 @@ from site_layer.hat_figure_style import figure_dir as _figure_dir  # noqa: E402
 OUTPUT_DIR         = str(_figure_dir("inputs", "1-barrier3d-domains", "initial_island"))   # rule 1
 
 # Orientation years: every hindcast period start
-YEARS = (1984, 1996, 2004, 2009)
+YEARS = (1996, 2009)   # the hindcast starts; 1984 and 2004 (old chain, no shoreline offset) dropped 2026-12-04
 
 # Which extraction: resolved like the runner resolves it, never pinned
 from site_layer.hat_topo_version import (topo_dirs, array_name,  # scripts/, on sys.path above
