@@ -1,10 +1,10 @@
 """
 Are the unsurveyed holes that truncate the model island real ponds, or lidar dropouts?
 
-    python scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/HAT_test_hole_pond_or_dropout.py
+    python scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/HAT_test_hole_pond_or_dropout.py
 
 Votes each hole with reference A (the NCFMP stamp test) and reference B (the
-aerial review), and writes hole_verdicts.csv and per-domain dropout masks. Details: scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/README.md.
+aerial review), and writes hole_verdicts.csv and per-domain dropout masks. Details: scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill

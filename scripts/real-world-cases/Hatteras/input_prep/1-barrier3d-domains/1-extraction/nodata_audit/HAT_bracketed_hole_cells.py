@@ -1,12 +1,12 @@
 """
 The unsurveyed holes that stop FindWidths with measured land on both sides, cell by cell.
 
-    python scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/HAT_bracketed_hole_cells.py
+    python scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/HAT_bracketed_hole_cells.py
 
 Reads a 2-dune-topo version's topography and nodata arrays, its picks and the
 product's npy-arrays; writes bracketed_hole_cells.csv (interior row, npy cell,
 UTM centre per hole cell) to the version's nodata-audit/. Refuses if the saved
-arrays are not a plain extraction. Details: scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/README.md.
+arrays are not a plain extraction. Details: scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill

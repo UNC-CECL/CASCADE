@@ -1,10 +1,10 @@
 """
 Reference B: 1996 aerial chips for the holes where references A and C disagree.
 
-    python scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/HAT_hole_aerial_chips.py
+    python scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/HAT_hole_aerial_chips.py
 
 Reads hole_verdicts.csv; writes contact sheets of 12 chips each and a blank
-aerial_review.csv to fill with HAT_hole_aerial_picker.py. Needs the D: drive. Details: scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/README.md.
+aerial_review.csv to fill with HAT_hole_aerial_picker.py. Needs the D: drive. Details: scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill

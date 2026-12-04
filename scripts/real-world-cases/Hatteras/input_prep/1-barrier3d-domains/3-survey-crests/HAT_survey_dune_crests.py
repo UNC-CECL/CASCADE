@@ -1,8 +1,8 @@
 """
 Dune crests from the lidar surveys flown inside a hindcast window, on that start's dune windows.
 
-    python scripts/input_prep/1-barrier3d-domains/3-survey-crests/HAT_survey_dune_crests.py                    # 2009-start
-    python scripts/input_prep/1-barrier3d-domains/3-survey-crests/HAT_survey_dune_crests.py --start 1996-start
+    python scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/3-survey-crests/HAT_survey_dune_crests.py                    # 2009-start
+    python scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/3-survey-crests/HAT_survey_dune_crests.py --start 1996-start
 
 For each survey of the start's window, per GIS domain: put the survey on the
 start product's 1 m domain clip, resample to 10 m as HAT_dem_resample_clip.py

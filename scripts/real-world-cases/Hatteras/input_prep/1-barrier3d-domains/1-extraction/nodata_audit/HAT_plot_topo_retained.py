@@ -1,10 +1,10 @@
 """
 What the DEM's unsurveyed ground becomes in a CASCADE input domain, and what Barrier3D does with it at t = 0.
 
-    python scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/HAT_plot_topo_retained.py
+    python scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/HAT_plot_topo_retained.py
 
 Reads the product's npy-arrays; writes figures/HAT_topo_retained_<version>.png
-in the 2-dune-topo version. Details: scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/README.md.
+in the 2-dune-topo version. Details: scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill

@@ -1,14 +1,14 @@
 """
 Build each domain's Barrier3D dune and interior arrays from its DEM, with a hand-picked dune search window.
 
-    python scripts/input_prep/1-barrier3d-domains/2-dune-topo/HAT_dune_topo_extractor.py
+    python scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/2-dune-topo/HAT_dune_topo_extractor.py
 
 MODE (in CONFIG) picks the pass: "pick" drags a dune search window per domain
 on the profile stack (NC-12 drawn for reference, saved after every domain),
 "run" extracts with the saved windows, "pick_and_run" does both. Writes the
 topography and dune arrays (dam), the picks JSON, a settings sheet, a manifest
 and QC figures to the product's 2-dune-topo/<version>/ folder.
-Details: scripts/input_prep/1-barrier3d-domains/README.md.
+Details: scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill

@@ -1,10 +1,10 @@
 """
 The island plan view reduced to one question: where is the unsurveyed ground in what CASCADE runs on?
 
-    python scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/HAT_plot_island_nodata.py
+    python scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/HAT_plot_island_nodata.py
 
 Reads a 2-dune-topo version's topography arrays; writes the plan view beside the
-elevation plan view it is compared with, plus zooms. Details: scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/README.md.
+elevation plan view it is compared with, plus zooms. Details: scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill

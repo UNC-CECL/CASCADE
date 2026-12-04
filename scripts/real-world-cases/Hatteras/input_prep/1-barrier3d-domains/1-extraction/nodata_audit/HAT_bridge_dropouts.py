@@ -1,11 +1,11 @@
 """
 Fill the unsurveyed cells that three references agreed are survey dropouts, as a new 2-dune-topo version.
 
-    python scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/HAT_bridge_dropouts.py
+    python scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/HAT_bridge_dropouts.py
 
 Copies SRC_VERSION's arrays and picks to DST_VERSION, linearly bridges each
 cleared hole along its profile, and writes the topography, nodata and bridged
-masks plus BRIDGE_MANIFEST.txt. Details: scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/README.md.
+masks plus BRIDGE_MANIFEST.txt. Details: scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -208,7 +208,7 @@ MASKS
 RE-RUNNING THE EXTRACTOR WILL DESTROY THIS
   The extractor's VERSION literal is now "{DST_VERSION}", so a re-run writes a
   fresh UNBRIDGED extraction over these arrays. Recover with:
-      python scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/\\
+      python scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/\\
           HAT_bridge_dropouts.py
 
 TO REVERT

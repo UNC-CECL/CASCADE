@@ -1,12 +1,12 @@
 """
 Review the aerial chips one hole at a time: a keystroke per hole records pond, dropout or unclear.
 
-    python scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/HAT_hole_aerial_picker.py
+    python scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/HAT_hole_aerial_picker.py
 
 Interactive (needs a windowing backend and the D: drive). Cycles through 1996
 and later imagery, with an NDWI view where a source has a verified NIR band;
 writes the aerial_verdict column of aerial_review.csv, backing up before it
-would lose a verdict. Details: scripts/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/README.md.
+would lose a verdict. Details: scripts/real-world-cases/Hatteras/input_prep/1-barrier3d-domains/1-extraction/nodata_audit/README.md.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
