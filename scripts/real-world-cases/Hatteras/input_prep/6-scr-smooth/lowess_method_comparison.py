@@ -47,8 +47,13 @@ from pathlib import Path as _RP
 _sys.path.insert(0, str(next(_q for _q in _RP(__file__).resolve().parents
                              if (_q / "hatteras_paths.py").exists())))
 from site_layer import hat_observed_rates as _obs  # noqa: E402
-DOMAIN_CSV_1984_2004 = str(_obs.domain_csv(1984, 2004))
-DOMAIN_CSV_2004_2024 = str(_obs.domain_csv(2004, 2024))
+# The two hindcast windows the model runs and is scored on (calibration, test); 1984-2004 / 2004-2024 until 2026-12-04
+PERIOD_1 = (1996, 2009)
+PERIOD_2 = (2009, 2025)
+LABEL_1, LABEL_2 = (f"{a}–{b}" for a, b in (PERIOD_1, PERIOD_2))
+TAG_1, TAG_2 = (f"{a}_{b}" for a, b in (PERIOD_1, PERIOD_2))
+DOMAIN_CSV_P1 = str(_obs.domain_csv(*PERIOD_1))
+DOMAIN_CSV_P2 = str(_obs.domain_csv(*PERIOD_2))
 CS_DOMAIN_COL = "domain_number"
 CS_LRR_COL    = "mean_lrr"
 CS_STD_COL    = "std_lrr"
@@ -56,8 +61,8 @@ CS_STD_COL    = "std_lrr"
 # Transect-mode inputs
 
 # Point to your transect_lrr_full.csv files for each period
-TRANSECT_CSV_1984_2004 = str(_obs.lrr_csv(1984, 2004))
-TRANSECT_CSV_2004_2024 = str(_obs.lrr_csv(2004, 2024))
+TRANSECT_CSV_P1 = str(_obs.lrr_csv(*PERIOD_1))
+TRANSECT_CSV_P2 = str(_obs.lrr_csv(*PERIOD_2))
 
 # Column names in your transect CSV (transect_lrr_full.csv)
 T_TRANSECT_ID_COL = "transect_id"    # string IDs — converted to sequential int internally
@@ -130,8 +135,8 @@ from site_layer.hatteras_site_config import HATTERAS_ANNOTATIONS as ANN   # noqa
 apply_style()
 
 # Two periods drawn together are the house vintage pair
-C_PERIOD_1984 = C_1984
-C_PERIOD_2004 = C_1997
+C_PERIOD_1 = C_1984
+C_PERIOD_2 = C_1997
 
 # The withheld-LOWESS band, and town_bands()' village shade (repeated for the legend patch)
 C_SKIP_ZONE = C["WATER"]
@@ -451,9 +456,9 @@ def style_transect_axis(ax, x_values, is_bottom=True):
 # Domain-space figures Works identically for both modes
 
 # Both periods as two panels, raw optional
-def _domain_two_panel(d1984, d2004, show_raw, out_path, cap):
-    configs   = [(d1984, "1984–2004", C_1984),
-                 (d2004, "2004–2024", C_1997)]
+def _domain_two_panel(d1, d2, show_raw, out_path, cap):
+    configs   = [(d1, LABEL_1, C_PERIOD_1),
+                 (d2, LABEL_2, C_PERIOD_2)]
     fig, axes = plt.subplots(2, 1, figsize=figsize("double", height=5.8),
                              sharex=True, constrained_layout=True)
     caption(fig, cap)
@@ -494,9 +499,9 @@ def _domain_two_panel(d1984, d2004, show_raw, out_path, cap):
 
 
 # Raw and smoothed rates by domain, both periods
-def plot_domain_overview(d1984, d2004, out_path, method=""):
+def plot_domain_overview(d1, d2, out_path, method=""):
     _domain_two_panel(
-        d1984, d2004, show_raw=True, out_path=out_path,
+        d1, d2, show_raw=True, out_path=out_path,
         cap=("CoastSat shoreline change rate by CASCADE domain, "
              f"{method}. The pale line and band are the unsmoothed "
              "domain mean and its standard deviation over the transects in "
@@ -507,9 +512,9 @@ def plot_domain_overview(d1984, d2004, out_path, method=""):
 
 
 # The smoothed rates alone, both periods
-def plot_domain_smoothed_only(d1984, d2004, out_path, method=""):
+def plot_domain_smoothed_only(d1, d2, out_path, method=""):
     _domain_two_panel(
-        d1984, d2004, show_raw=False, out_path=out_path,
+        d1, d2, show_raw=False, out_path=out_path,
         cap=("The smoothed CoastSat shoreline change rate alone, by CASCADE "
              f"domain, {method}: the LOWESS curve at a "
              f"{LOWESS_WINDOW_KM:g} km window, with the unsmoothed domain means "
@@ -519,7 +524,7 @@ def plot_domain_smoothed_only(d1984, d2004, out_path, method=""):
 
 
 # Both periods on one panel, smoothed
-def plot_domain_combined(d1984, d2004, out_path, method=""):
+def plot_domain_combined(d1, d2, out_path, method=""):
     fig, ax = plt.subplots(figsize=figsize("double", height=3.6),
                            constrained_layout=True)
     caption(fig, "Both hindcast periods on one panel, " + method + ": the "
@@ -527,8 +532,8 @@ def plot_domain_combined(d1984, d2004, out_path, method=""):
                  "one standard deviation of the transects in each domain. " +
                  CAP_GUARD + " " + CAP_ENDPOINTS + " " + CAP_MARKS)
     labelled_zone = False
-    for df, period, color in [(d1984, "1984–2004", C_1984),
-                               (d2004, "2004–2024", C_1997)]:
+    for df, period, color in [(d1, LABEL_1, C_PERIOD_1),
+                               (d2, LABEL_2, C_PERIOD_2)]:
         if df is None:
             continue
         draw_raw_in_guard_zone(
@@ -583,9 +588,9 @@ def plot_domain_sensitivity(df, period_label, color, out_path, method=""):
 
 
 # All window sizes overlaid in domain space — both periods
-def plot_domain_window_comparison(d1984, d2004, out_path, method=""):
-    configs   = [(d1984, "1984–2004", C_1984),
-                 (d2004, "2004–2024", C_1997)]
+def plot_domain_window_comparison(d1, d2, out_path, method=""):
+    configs   = [(d1, LABEL_1, C_PERIOD_1),
+                 (d2, LABEL_2, C_PERIOD_2)]
     fig, axes = plt.subplots(2, 1, figsize=figsize("double", height=6.2),
                              sharex=True, constrained_layout=True)
     caption(fig, "The three LOWESS windows overlaid, " + method + ", one panel "
@@ -618,9 +623,9 @@ def plot_domain_window_comparison(d1984, d2004, out_path, method=""):
 # Transect-space figures (produced only in "transect" mode)
 
 # Raw transect scatter and the LOWESS curve along the coast, with domain-averaged LRR overlaid
-def plot_transect_overview(t1984, t2004, d1984, d2004, out_path):
-    configs   = [(t1984, d1984, "1984–2004", C_1984),
-                 (t2004, d2004, "2004–2024", C_1997)]
+def plot_transect_overview(t1, t2, d1, d2, out_path):
+    configs   = [(t1, d1, LABEL_1, C_PERIOD_1),
+                 (t2, d2, LABEL_2, C_PERIOD_2)]
     fig, axes = plt.subplots(2, 1, figsize=figsize("double", height=5.8),
                              sharex=True, constrained_layout=True)
     caption(fig, "CoastSat shoreline change rate at the resolution it is "
@@ -667,9 +672,9 @@ def plot_transect_overview(t1984, t2004, d1984, d2004, out_path):
 
 
 # Window sensitivity in transect space — all km windows overlaid, both periods
-def plot_transect_window_comparison(t1984, t2004, out_path):
-    configs = [(t1984, "1984–2004", C_1984),
-               (t2004, "2004–2024", C_1997)]
+def plot_transect_window_comparison(t1, t2, out_path):
+    configs = [(t1, LABEL_1, C_PERIOD_1),
+               (t2, LABEL_2, C_PERIOD_2)]
     fig, axes = plt.subplots(2, 1, figsize=figsize("double", height=6.2),
                              sharex=True, constrained_layout=True)
     caption(fig, "The three LOWESS windows overlaid at transect resolution, "
@@ -705,9 +710,9 @@ def plot_transect_window_comparison(t1984, t2004, out_path):
 # Transect-smoothed windows in domain space Smooths at transect level for each window
 
 # For each window in COMPARE_WINDOWS_KM
-def plot_transect_windows_domain_space(t1984, t2004, out_path):
-    configs   = [(t1984, "1984–2004", C_1984),
-                 (t2004, "2004–2024", C_1997)]
+def plot_transect_windows_domain_space(t1, t2, out_path):
+    configs   = [(t1, LABEL_1, C_PERIOD_1),
+                 (t2, LABEL_2, C_PERIOD_2)]
     fig, axes = plt.subplots(2, 1, figsize=figsize("double", height=6.2),
                              sharex=True, constrained_layout=True)
     caption(fig, "The three LOWESS windows overlaid, each fitted to the "
@@ -811,9 +816,9 @@ def _method_raw(ax, t_df):
 
 
 # For each window in COMPARE_WINDOWS_KM, plots both
-def plot_method_comparison(t1984, t2004, da1984, da2004, out_path):
-    configs   = [(t1984, da1984, "1984–2004"),
-                 (t2004, da2004, "2004–2024")]
+def plot_method_comparison(t1, t2, da1, da2, out_path):
+    configs   = [(t1, da1, LABEL_1),
+                 (t2, da2, LABEL_2)]
     fig, axes = plt.subplots(2, 1, figsize=figsize("double", height=6.4),
                              sharex=True, constrained_layout=True)
     caption(fig, "Do the two ways of smoothing the CoastSat rates differ? "
@@ -863,11 +868,11 @@ def plot_method_comparison(t1984, t2004, da1984, da2004, out_path):
 
 
 # Single-window method comparison
-def plot_method_comparison_single(t1984, t2004, da1984, da2004,
+def plot_method_comparison_single(t1, t2, da1, da2,
                                    window_km, out_path):
     ndom  = int(round(window_km * 1000 / DOMAIN_SPACING_M))
-    configs   = [(t1984, da1984, "1984–2004"),
-                 (t2004, da2004, "2004–2024")]
+    configs   = [(t1, da1, LABEL_1),
+                 (t2, da2, LABEL_2)]
     fig, axes = plt.subplots(2, 1, figsize=figsize("double", height=5.8),
                              sharex=True, constrained_layout=True)
     caption(fig, "Do the two ways of smoothing the CoastSat rates differ? "
@@ -921,95 +926,95 @@ def main():
     print("=" * 65)
 
     # Create subfolders
-    DIR_T       = os.path.join(OUTPUT_DIR, "01_transect_based")
-    DIR_D       = os.path.join(OUTPUT_DIR, "02_domain_averaged")
-    DIR_C       = os.path.join(OUTPUT_DIR, "03_cascade_inputs")
-    DIR_COMPARE = os.path.join(OUTPUT_DIR, "04_method_comparison")
+    DIR_T       = os.path.join(OUTPUT_DIR, "1-transect-based")
+    DIR_D       = os.path.join(OUTPUT_DIR, "2-domain-averaged")
+    DIR_C       = os.path.join(OUTPUT_DIR, "3-cascade-inputs")
+    DIR_COMPARE = os.path.join(OUTPUT_DIR, "4-method-comparison")
     for d in [DIR_T, DIR_D, DIR_C, DIR_COMPARE]:
         os.makedirs(d, exist_ok=True)
 
     # Load transect data
     print("\nLoading transect data...")
-    t1984_raw = load_transect_csv(TRANSECT_CSV_1984_2004, "1984–2004")
-    t2004_raw = load_transect_csv(TRANSECT_CSV_2004_2024, "2004–2024")
-    t1984 = smooth_transect_df(t1984_raw) if t1984_raw is not None else None
-    t2004 = smooth_transect_df(t2004_raw) if t2004_raw is not None else None
-    td1984 = aggregate_to_domains(t1984) if t1984 is not None else None
-    td2004 = aggregate_to_domains(t2004) if t2004 is not None else None
+    t1_raw = load_transect_csv(TRANSECT_CSV_P1, LABEL_1)
+    t2_raw = load_transect_csv(TRANSECT_CSV_P2, LABEL_2)
+    t1 = smooth_transect_df(t1_raw) if t1_raw is not None else None
+    t2 = smooth_transect_df(t2_raw) if t2_raw is not None else None
+    td1 = aggregate_to_domains(t1) if t1 is not None else None
+    td2 = aggregate_to_domains(t2) if t2 is not None else None
 
     # Load domain-averaged data
     print("\nLoading domain-averaged data...")
-    da1984 = load_domain_csv(DOMAIN_CSV_1984_2004, "1984–2004")
-    da2004 = load_domain_csv(DOMAIN_CSV_2004_2024, "2004–2024")
-    if da1984 is not None: da1984 = smooth_domain_df(da1984)
-    if da2004 is not None: da2004 = smooth_domain_df(da2004)
+    da1 = load_domain_csv(DOMAIN_CSV_P1, LABEL_1)
+    da2 = load_domain_csv(DOMAIN_CSV_P2, LABEL_2)
+    if da1 is not None: da1 = smooth_domain_df(da1)
+    if da2 is not None: da2 = smooth_domain_df(da2)
 
     # 01: Transect-based figures
-    print("\n[01] Transect-based figures → 01_transect_based/")
+    print("\n[1] Transect-based figures → 1-transect-based/")
 
     # Transect overview: raw scatter + LOWESS + domain averages overlaid
-    plot_transect_overview(t1984, t2004, td1984, td2004,
+    plot_transect_overview(t1, t2, td1, td2,
         os.path.join(DIR_T, "transect_overview.png"))
 
     # Domain-space overview using transect-smoothed values
-    plot_domain_overview(td1984, td2004,
+    plot_domain_overview(td1, td2,
         os.path.join(DIR_T, "overview_smoothed.png"),
         "smoothed on the individual transects")
-    plot_domain_smoothed_only(td1984, td2004,
+    plot_domain_smoothed_only(td1, td2,
         os.path.join(DIR_T, "smoothed_only.png"),
         "smoothed on the individual transects")
-    plot_domain_combined(td1984, td2004,
+    plot_domain_combined(td1, td2,
         os.path.join(DIR_T, "combined_periods.png"),
         "smoothed on the individual transects")
 
     # Window comparison in domain space (transect-smoothed)
-    plot_transect_windows_domain_space(t1984, t2004,
+    plot_transect_windows_domain_space(t1, t2,
         os.path.join(DIR_T, "window_comparison.png"))
 
     # Sensitivity — transect-based
-    if t1984 is not None:
-        plot_transect_sensitivity(t1984, "1984–2004", C_PERIOD_1984,
-            os.path.join(DIR_T, "sensitivity_1984_2004.png"),
+    if t1 is not None:
+        plot_transect_sensitivity(t1, LABEL_1, C_PERIOD_1,
+            os.path.join(DIR_T, f"sensitivity_{TAG_1}.png"),
             "smoothed on the individual transects")
-    if t2004 is not None:
-        plot_transect_sensitivity(t2004, "2004–2024", C_PERIOD_2004,
-            os.path.join(DIR_T, "sensitivity_2004_2024.png"),
+    if t2 is not None:
+        plot_transect_sensitivity(t2, LABEL_2, C_PERIOD_2,
+            os.path.join(DIR_T, f"sensitivity_{TAG_2}.png"),
             "smoothed on the individual transects")
 
     # 02: Domain-averaged figures
-    print("\n[02] Domain-averaged figures → 02_domain_averaged/")
+    print("\n[2] Domain-averaged figures → 2-domain-averaged/")
 
-    plot_domain_window_comparison(da1984, da2004,
+    plot_domain_window_comparison(da1, da2,
         os.path.join(DIR_D, "window_comparison.png"),
         "smoothed on the domain averages")
 
-    if da1984 is not None:
-        plot_domain_sensitivity(da1984, "1984–2004", C_PERIOD_1984,
-            os.path.join(DIR_D, "sensitivity_1984_2004.png"),
+    if da1 is not None:
+        plot_domain_sensitivity(da1, LABEL_1, C_PERIOD_1,
+            os.path.join(DIR_D, f"sensitivity_{TAG_1}.png"),
             "smoothed on the domain averages")
-    if da2004 is not None:
-        plot_domain_sensitivity(da2004, "2004–2024", C_PERIOD_2004,
-            os.path.join(DIR_D, "sensitivity_2004_2024.png"),
+    if da2 is not None:
+        plot_domain_sensitivity(da2, LABEL_2, C_PERIOD_2,
+            os.path.join(DIR_D, f"sensitivity_{TAG_2}.png"),
             "smoothed on the domain averages")
 
     # 04: Method comparison (Laura's request)
-    print("\n[04] Method comparison figures → 04_method_comparison/")
+    print("\n[4] Method comparison figures → 4-method-comparison/")
 
-    plot_method_comparison(t1984, t2004, da1984, da2004,
+    plot_method_comparison(t1, t2, da1, da2,
         os.path.join(DIR_COMPARE, "transect_vs_domain_smoothing.png"))
 
     # Individual window figures — one per window size
     for km in COMPARE_WINDOWS_KM:
         ndom  = int(round(km * 1000 / DOMAIN_SPACING_M))
         fname = f"transect_vs_domain_{ndom}domains_{km:.1f}km.png"
-        plot_method_comparison_single(t1984, t2004, da1984, da2004,
+        plot_method_comparison_single(t1, t2, da1, da2,
             km, os.path.join(DIR_COMPARE, fname))
 
     # 03: CASCADE inputs (transect-based)
-    print("\n[03] Exporting CASCADE inputs → 03_cascade_inputs/")
+    print("\n[3] Exporting CASCADE inputs → 3-cascade-inputs/")
 
     parts = []
-    for df, lbl in [(td1984, "1984_2004"), (td2004, "2004_2024")]:
+    for df, lbl in [(td1, TAG_1), (td2, TAG_2)]:
         if df is None:
             continue
         t = df[["domain", "cs_lrr", "cs_std", "cs_lrr_smooth"]].copy()
@@ -1023,7 +1028,7 @@ def main():
         print(f"  Saved: {fname}")
 
     # Also save full transect-level tables for reference
-    for df, lbl in [(t1984, "1984_2004"), (t2004, "2004_2024")]:
+    for df, lbl in [(t1, TAG_1), (t2, TAG_2)]:
         if df is None:
             continue
         cols = ["transect_id", "along_coast_m", "domain", "lrr", "lrr_smooth"]
@@ -1035,9 +1040,9 @@ def main():
 
     print("\n" + "=" * 65)
     print("Done!  Output structure:")
-    print(f"  01_transect_based/   — transect-smoothed figures")
-    print(f"  02_domain_averaged/  — domain-averaged figures")
-    print(f"  03_cascade_inputs/   — CASCADE-ready CSV + transect tables")
+    print(f"  1-transect-based/   — transect-smoothed figures")
+    print(f"  2-domain-averaged/  — domain-averaged figures")
+    print(f"  3-cascade-inputs/   — CASCADE-ready CSV + transect tables")
     print("=" * 65)
 
 

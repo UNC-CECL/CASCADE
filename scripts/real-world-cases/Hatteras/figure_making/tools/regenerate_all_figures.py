@@ -59,6 +59,7 @@ STEPS = [
     ("3-model-inputs", "4 management timeline", [S + "figure_making/management/management_timeline_figure.py"]),
     ("3-model-inputs", "4 management rules", [S + "figure_making/management/management_rules_table_figure.py"]),
     ("3-model-inputs", "5 observed target", [S + "figure_making/pipeline/5-scr/observed_target_figures.py"]),
+    ("3-model-inputs", "6 smoothing choice", [S + "figure_making/pipeline/6-scr-smooth/smoothing_choice_figures.py"]),
     ("3-model-inputs", "7 source/sink", [S + "figure_making/pipeline/7-source-sink/be_method_figures.py"]),
     ("3-model-inputs", "inputs overview", [S + "figure_making/pipeline/inputs_overview_figure.py"]),
     ("4-model-mechanics", "model mechanics", [S + "figure_making/model/model_mechanics_figures.py"]),

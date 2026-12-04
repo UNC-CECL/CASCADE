@@ -13,6 +13,7 @@ writes to `output/figures/3-model-inputs/<step>/`. All are redrawn by
 3-storms/storm_construction_figures.py            how the storm series is built (reproduced, checked)
 4-mgmt-forcings/road_setback_figures.py           how the NC-12 setback is measured
 5-scr/observed_target_figures.py                  how the observed shoreline target is built
+6-scr-smooth/smoothing_choice_figures.py         why the target is LOWESS on transects at a 7-domain window
 7-source-sink/be_method_figures.py                how the source/sink end rates are solved
 inputs_overview_figure.py                         every input the 1996 and 2010 runs read, one page each
 ```

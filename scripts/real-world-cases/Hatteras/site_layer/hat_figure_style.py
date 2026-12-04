@@ -52,7 +52,7 @@ FIGURE_SUBJECTS = {
 }
 # the model-input steps under 3-model-inputs/, numbered as data/hatteras_init/
 INPUT_STEPS = ("0-elevation", "1-domains", "2-brie-offset", "3-forcing",
-               "4-management", "5-observed-target", "7-source-sink")
+               "4-management", "5-observed-target", "6-scr-smooth", "7-source-sink")
 
 
 def figure_dir(subject: str, *parts: str) -> Path:

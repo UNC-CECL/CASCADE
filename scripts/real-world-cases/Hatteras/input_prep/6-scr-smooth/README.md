@@ -56,14 +56,17 @@ The one that settled the method. Runs **both** smoothers on every call:
 
 `LOWESS_WINDOW_KM = 3.5` (7 domains) is the primary window;
 `COMPARE_WINDOWS_KM = [2.5, 3.5, 5.0]` (5, 7, 10 domains) is the sensitivity set.
-Writes to `data/hatteras_init/6-scr-smooth/method_comparison/`
-in four numbered subfolders:
-`01_transect_based`, `02_domain_averaged`, `03_cascade_inputs`,
-`04_method_comparison`.
+Runs on the two hindcast windows, 1996-2009 and 2009-2025 (`PERIOD_1`, `PERIOD_2`;
+1984-2004 and 2004-2024 until 2026-12-04). Writes to
+`data/hatteras_init/6-scr-smooth/method_comparison/` in four numbered subfolders:
+`1-transect-based`, `2-domain-averaged`, `3-cascade-inputs`, `4-method-comparison`
+(`01_transect_based` etc. until 2026-12-04). Two of its figures, the window comparison and
+transect vs domain, are also drawn into `output/figures/3-model-inputs/6-scr-smooth/` by
+`figure_making/pipeline/6-scr-smooth/smoothing_choice_figures.py`.
 
 The two methods agree across most of the island and separate only where the
-gradient is steepest - Rodanthe around domains 76-80 in period 1, Buxton around
-7-8 in period 2, and the first few domains. That is the argument for
+gradient is steepest - Wimble Shoals (GIS 67-69) and Rodanthe (77-82) in
+1996-2009, Avon (29-30) and Wimble Shoals (65-67) in 2009-2025. That is the argument for
 transect-first: domain-first pre-averages away the structure exactly where it
 matters.
 
@@ -100,9 +103,9 @@ This script never showed the -6.21 m/yr excursion the DSAS one did. The guard
 is applied for consistency with what the model is actually scored against, not
 because the artifact appeared.
 
-Note the folder name `03_cascade_inputs` overstates it: nothing reads that CSV,
-and it is smoothed at this script's primary window (7 domains), whereas the
-hindcast scores against the 10-domain curve. Its `cs_lrr_smooth_*` columns are
+Note the folder name `3-cascade-inputs` overstates it: nothing reads that CSV.
+It is smoothed at this script's primary window (7 domains), the same window the
+hindcast scores against (`site_layer/hat_scoring.py`, `SMOOTH_DOMAINS = 7`). Its `cs_lrr_smooth_*` columns are
 blank across domains 1-10 like everything else; the raw columns are complete.
 Treat it as a table to read, not as an input to a run.
 
