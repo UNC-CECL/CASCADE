@@ -11,7 +11,7 @@ dune growth, after each storm's overwash (Barrier3D), after that storm's collisi
 after Barrier3D's dune diffusion. The hooks are the two DuneCollisionManager methods that stand in for
 Barrier3D's DuneGrowth and DiffuseDunes (cascade/dune_collision.py), wrapped to record and then do exactly what
 they did. Written to the workspace twin's data/ folder; the run goes under
-output/raw_runs/dune-storm-response/2026-11-03-module-explained/. gif draws the record: one frame for each
+output/raw_runs/_archive/2026-11-03-collision-module-explained/. gif draws the record: one frame for each
 year's growth, one for each storm that changes the dunes, one for each year's management.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
@@ -42,7 +42,7 @@ GIS = 12
 HINDCAST = E._HAT_DIR / "hatteras_ms" / "HAT_hindcast.py"
 TOES = E.WORKSPACE / "data" / "hatteras_init" / "9-dune-toes" / "1-model-toes" / "1996-start" / "dune_toe_cells.csv"
 DATA = E.workspace_twin(E._HERE.parent) / "data"
-RUN_TAG = "2026-11-03-module-explained"
+RUN_TAG = "2026-11-03-collision-module-explained"   # in raw_runs/_archive/ since 2026-12-04
 FIRST_YEAR = 1996               # Barrier3D time t is calendar year FIRST_YEAR + t
 MIN_CHANGE_M = 0.005            # a storm frame is drawn when some cell moves at least this much
 BIG_M = 1.0                     # a step that moves some cell this much is held longer
@@ -124,7 +124,7 @@ def record(gis):
     DC.DuneCollisionManager.diffuse_dunes = diffuse_dunes
     Barrier3d.update_dune_domain = update_dune_domain
 
-    os.environ.update({"HAT_RUN_KIND": "dune-storm-response", "HAT_RUN_TAG": f"{RUN_TAG}/gis{gis:02d}",
+    os.environ.update({"HAT_RUN_KIND": "archive", "HAT_RUN_TAG": f"{RUN_TAG}/gis{gis:02d}",
                        "HAT_SAVE_MODEL_STATE": "0", "HAT_MAKE_GIFS": "0", "HAT_SHOW_FIGURES": "0",
                        "HAT_OVERWRITE": "1", "PYTHONIOENCODING": "utf-8"})
     import runpy

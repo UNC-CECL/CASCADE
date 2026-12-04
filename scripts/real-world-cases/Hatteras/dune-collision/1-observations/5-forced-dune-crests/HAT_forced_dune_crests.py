@@ -54,10 +54,10 @@ from hatteras_paths import WORKSPACE as PROJECT_ROOT  # noqa: E402
 from cascade_pipeline.saved_runs import load_saved_cascade  # noqa: E402
 
 # --- CONFIG ------------------------------------------------------------------
-TAG = "2026-10-26-forced-dune-crests"
+TAG = "2026-10-26-dunes-forced-dune-crests"   # in raw_runs/_archive/ since 2026-12-04
 # The runs and their logs stay where the runner files them (cascade_pipeline/run_registry.py); the figures and
 # tables go to the step's workspace folder (moved there 2026-11-03), the tables under supporting/
-EXP_DIR = PROJECT_ROOT / "output" / "raw_runs" / "dune-storm-response" / TAG
+EXP_DIR = PROJECT_ROOT / "output" / "raw_runs" / "_archive" / TAG
 FIG_DIR = PROJECT_ROOT / "dune-collision" / "1-observations" / "5-forced-dune-crests"
 TABLE_DIR = FIG_DIR / "supporting"
 HINDCAST = _HAT_DIR / "hatteras_ms" / "HAT_hindcast.py"
@@ -167,7 +167,7 @@ def launch(variant):
     env = dict(os.environ)
     env.update({"HAT_IGNORE_SETTINGS": "1", "HAT_START_YEAR": str(START),
                 "HAT_SOURCE_SINK_PRESET": PRESET, "HAT_SCENARIO": SCENARIO, "HAT_GROIN_ENABLED": "1",
-                "HAT_RUN_KIND": "dune-storm-response", "HAT_RUN_TAG": f"{TAG}/runs/{variant}",
+                "HAT_RUN_KIND": "archive", "HAT_RUN_TAG": f"{TAG}/runs/{variant}",
                 "HAT_SAVE_MODEL_STATE": "1", "HAT_MAKE_GIFS": "0", "HAT_SHOW_FIGURES": "0",
                 "HAT_OVERWRITE": "1", "PYTHONIOENCODING": "utf-8"})
     t0 = time.time()

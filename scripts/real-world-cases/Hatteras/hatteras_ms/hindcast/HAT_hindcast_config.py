@@ -360,10 +360,13 @@ def describe(config: Optional[RunConfig] = None) -> str:
 
 # Median wall-clock of prior matrix runs of this period, from their metadata
 def _runtime_estimate(start_year: int, raw_runs: Optional[Path] = None):
-    root = (RAW_RUNS_PATH if raw_runs is None else Path(raw_runs)) / "matrix"
+    root = RAW_RUNS_PATH if raw_runs is None else Path(raw_runs)
     minutes = []
     try:
-        for meta in root.glob(f"{start_year}_*/*/*/*_run_metadata.json"):
+        # hindcast/<window>/<rerun>/<period>/<preset>/<run>/, and the pre-2026-12-04 matrix in _archive
+        metas = (list(root.glob(f"hindcast/*/*/{start_year}_*/*/*/*_run_metadata.json"))
+                 + list(root.glob(f"_archive/*-matrix-*/{start_year}_*/*/*/*_run_metadata.json")))
+        for meta in metas:
             row = json.loads(meta.read_text(encoding="utf-8")).get("index row", {})
             if row.get("runtime_min") not in (None, ""):
                 minutes.append(float(row["runtime_min"]))

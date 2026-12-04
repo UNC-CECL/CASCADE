@@ -96,8 +96,16 @@ if str(_HAT_DIR) not in sys.path:
 from hatteras_paths import WORKSPACE as PROJECT_ROOT  # noqa: E402
 
 # --- CONFIG ------------------------------------------------------------------
-TAG = "2026-10-26-dune-collision"
-EXP_DIR = PROJECT_ROOT / "output" / "raw_runs" / "dune-storm-response" / TAG
+# raw_runs since 2026-12-04 (raw_runs/README.md): new runs go in experiments/<TAG>/; everything made before is in
+# _archive/ (the 10-26 study's tables and logs in 2026-10-26-collision-overview/, its runs split into dated studies)
+RAW_RUNS = PROJECT_ROOT / "output" / "raw_runs"
+ARCHIVE = RAW_RUNS / "_archive"
+OLD_DIR = ARCHIVE / "2026-10-26-collision-overview"
+# Name the next collision study before launching runs: <YYYY-MM-DD>-collision-<question>
+TAG = "YYYY-MM-DD-collision-NAME-ME"
+EXP_DIR = RAW_RUNS / "experiments" / TAG
+# The calibration's inputs (toes, hourly TWL, the fits): model inputs, in data/ since 2026-12-04
+INPUTS = PROJECT_ROOT / "data" / "hatteras_init" / "12-dune-collision"
 START = "1996-start"
 SURVEY_CRESTS = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / START
                  / "3-survey-crests" / "survey_dune_crests.csv")
@@ -122,8 +130,7 @@ EMPIRICAL_INTERVALS = ("1998-1999", "2004-2005")
 BACKGROUND_BEACH_WIDTH_M = 60.0
 # Model runs
 HINDCAST = _HAT_DIR / "hatteras_ms" / "HAT_hindcast.py"
-CONTROL_DIR = (PROJECT_ROOT / "output" / "raw_runs" / "dune-storm-response" / "2026-10-26-forced-dune-crests"
-               / "runs" / "control")
+CONTROL_DIR = ARCHIVE / "2026-10-26-dunes-forced-dune-crests" / "runs" / "control"
 RUN_START, RUN_END, PRESET, SCENARIO = 1996, 2009, "edgeBE", "full_management"
 # The rule, its Cs (Larson) or the lowest year-maximum TWL it acts in (beach width, m NAVD88; None: any year
 # the water reaches the toe), whether the eroded sand goes onto the beach, and the dune growth bounds
@@ -414,7 +421,7 @@ WIDTH_FROM_START = TOES_FROM_START + ("cal_g16_nocape_dynw_sw",)
 # (SHORELINE_GATE, ROAD_TEST's <run>_road) road-dune gates below. New runs use CASCADE's 20 m road-behind-dune trigger
 # (hat_run.yaml road_dune_rebuild_trigger_m, the pipeline default); these variants stay only to reproduce past runs.
 # The road's dune rebuild per variant, (setback gate m, rebuild trigger m MHW or None for the hindcast's berm floor),
-# from the lidar rebuilds along NC-12 (dune-storm-response/2026-10-29-collision-test-2009-2025, tables/
+# from the lidar rebuilds along NC-12 (_archive/2026-10-29-collision-test-2009-2025, tables/
 # observed_dune_rebuilds.csv): rebuilt up to 140 m behind the dune; crest before a rebuild median 2.66 m NAVD88
 ROAD_DUNE_REBUILD = {"cal_g16_nocape_rd150": (150.0, None), "cal_g16_nocape_rd150h": (150.0, 2.66 - MHW_NAVD88_M),
                      "cal_final_rd150u": (150.0, None),
@@ -1106,13 +1113,13 @@ def toes():
     t = t.merge(sc.rename(columns={"crest_m_navd88": "crest_script_m_navd88"}), on=["survey", "gis", "cell"],
                 how="left")
     t.loc[t.survey == "start", "status"] = "ok"
-    EXP_DIR.mkdir(parents=True, exist_ok=True)
-    t.round(3).to_csv(EXP_DIR / "dune_toes.csv", index=False)
+    INPUTS.mkdir(parents=True, exist_ok=True)
+    t.round(3).to_csv(INPUTS / "dune_toes.csv", index=False)
     same = (t.crest_m_navd88 - t.crest_script_m_navd88).abs()
     print(f"crest check against survey_dune_crests.csv: max |difference| {same.max():.4f} m")
     ok = t[(t.status == "ok") & t.toe_m_navd88.notna()]
     print(ok.groupby("survey")[["toe_m_navd88", "crest_m_navd88", "beach_width_m"]].median().round(2))
-    print(f"wrote {EXP_DIR / 'dune_toes.csv'}")
+    print(f"wrote {INPUTS / 'dune_toes.csv'}")
 
 
 # Hourly total water level
@@ -1137,16 +1144,16 @@ def twl(slope=BEACH_SLOPE, summary=None, name="twl_hourly_1996_2009.csv"):
     diff = peak - (ev.Rhigh * 10 + MHW_NAVD88_M)
     print(f"{len(df)} hours; storm peaks against the series: max |difference| {np.nanmax(np.abs(diff)):.4f} m "
           f"over {len(ev)} events")
-    EXP_DIR.mkdir(parents=True, exist_ok=True)
-    df.round(4).to_csv(EXP_DIR / name, index_label="time")
-    print(f"wrote {EXP_DIR / name}")
+    INPUTS.mkdir(parents=True, exist_ok=True)
+    df.round(4).to_csv(INPUTS / name, index_label="time")
+    print(f"wrote {INPUTS / name}")
 
 
 # Calibration
 
 # The survey rows that passed the crest script's screen
 def survey_table():
-    t = pd.read_csv(EXP_DIR / "dune_toes.csv")
+    t = pd.read_csv(INPUTS / "dune_toes.csv")
     t = t[(t.survey != "start") & (t.status == "ok")].copy()
     t["survey"] = t.survey.astype(int)
     return t
@@ -1191,7 +1198,7 @@ def calibrate():
     print(f"per-cell toe: {len(toe_cell)} cells, median {toe_cell.median():.2f}, "
           f"10-90% {toe_cell.quantile(0.1):.2f}-{toe_cell.quantile(0.9):.2f} m NAVD88")
     flown = pd.read_csv(SURVEY_CRESTS).groupby("survey").flown.first()
-    h = pd.read_csv(EXP_DIR / "twl_hourly_1996_2009.csv", index_col="time", parse_dates=True)
+    h = pd.read_csv(INPUTS / "twl_hourly_1996_2009.csv", index_col="time", parse_dates=True)
     storms = storm_table()
     years = sorted(t.survey.unique())
     cells, summary = [], []
@@ -1264,10 +1271,10 @@ def calibrate():
           f"every interval, 2001-2004 too: Cs {cs_every:.2e}")
     print(f"per storm: Cs {cs_storm:.2e}  growth {g_storm:+.3f} m/yr   r {r_storm:.2f} (domain medians)")
     print(f"Larson et al. (2004) laboratory Cs: 1.7e-04")
-    c.round(4).to_csv(EXP_DIR / "collision_calibration_cells.csv", index=False)
+    c.round(4).to_csv(INPUTS / "collision_calibration_cells.csv", index=False)
     s.assign(cs_domains=cs_dom, growth_domains_m_yr=g_dom, r_domains=r_dom, cs_storm_domains=cs_storm,
              growth_storm_m_yr=g_storm, r_storm_domains=r_storm).round(6).to_csv(
-        EXP_DIR / "collision_calibration.csv")
+        INPUTS / "collision_calibration.csv")
 
     fig, axs = plt.subplots(1, 2, figsize=(10, 4.2))
     ax = axs[0]
@@ -1285,7 +1292,7 @@ def calibrate():
     crest0 = t[t.survey == years[0]].groupby("gis").crest_m_navd88.median()
     ax.plot(toe0.index, crest0, color="0.5", lw=1.2, label=f"crest, {years[0]} survey")
     ax.plot(toe0.index, toe0, color="#2166AC", lw=1.6, label=f"toe, {years[0]} survey")
-    st = pd.read_csv(EXP_DIR / "dune_toes.csv")
+    st = pd.read_csv(INPUTS / "dune_toes.csv")
     st = st[st.survey == "start"].groupby("gis").toe_m_navd88.median()
     ax.plot(st.index, st, color="#2166AC", lw=1.0, ls="--", label="toe, model start arrays")
     ax.axhline(1.7, color="0.3", lw=0.8, ls=":", label="Barrier3D berm, 1.7 m")
@@ -1316,8 +1323,8 @@ def empirical():
     from site_layer.hat_figure_style import apply_style, record_caption
     apply_style()
 
-    c = pd.read_csv(EXP_DIR / "collision_calibration_cells.csv")
-    r_high = pd.read_csv(EXP_DIR / "collision_calibration.csv").set_index("interval").twl_max_m_navd88
+    c = pd.read_csv(INPUTS / "collision_calibration_cells.csv")
+    r_high = pd.read_csv(INPUTS / "collision_calibration.csv").set_index("interval").twl_max_m_navd88
     c = c[c.interval != "2001-2004"].copy()
     c["r_high"] = c.interval.map(r_high)
     c["x"] = c.r_high / c.crest_m_navd88
@@ -1343,7 +1350,7 @@ def empirical():
     tab.round(4).to_csv(EXP_DIR / "collision_empirical.csv", index=False)
     pd.DataFrame([dict(a=a, w0_m=w0, r_cells=r_cells, r_domains=r_dom, r_domains_rhigh_only=r_dom_x,
                        intervals=" ".join(EMPIRICAL_INTERVALS), cells=len(st))]).round(4).to_csv(
-        EXP_DIR / "collision_empirical_fit.csv", index=False)
+        INPUTS / "collision_empirical_fit.csv", index=False)
 
     fig, axs = plt.subplots(1, 2, figsize=(10, 4.2))
     shades = ["#7F2704", "#D94801", "#FD8D3C", "#FDBE85", "#BDBDBD"]
@@ -1658,16 +1665,16 @@ def _launch(variant):
               f"{ct.toe_m_navd88.mean():.2f} m NAVD88, range {ct.toe_m_navd88.min():.2f}-{ct.toe_m_navd88.max():.2f}",
               flush=True)
     if variant in WIDTH_FROM_START:
-        sp = pd.read_csv(EXP_DIR / "dune_toes.csv")
+        sp = pd.read_csv(INPUTS / "dune_toes.csv")
         sp = sp[sp.survey == "start"]
         start_width = per_gis(sp.set_index(["gis", "cell"]).beach_width_m)
     if variant in TOES_FROM_START:
         good = sp[(sp.toe_m_navd88 > TOE_MIN_M_NAVD88) & (sp.toe_m_navd88 < sp.crest_m_navd88 - TOE_BELOW_CREST_M)]
         toe = per_gis(good.set_index(["gis", "cell"]).toe_m_navd88)
-    hours = pd.read_csv(EXP_DIR / ("twl_hourly_1996_2009_b0p085.csv" if variant in SLOPE_0P085
+    hours = pd.read_csv(INPUTS / ("twl_hourly_1996_2009_b0p085.csv" if variant in SLOPE_0P085
                                    else "twl_hourly_1996_2009.csv"), index_col="time", parse_dates=True)
     if rule == "width":
-        fit = pd.read_csv(EXP_DIR / "collision_empirical_fit.csv").iloc[0]
+        fit = pd.read_csv(INPUTS / "collision_empirical_fit.csv").iloc[0]
         flown = pd.read_csv(SURVEY_CRESTS).groupby("survey").flown.first()
         widths = {y: per_gis(st[st.survey == y].set_index(["gis", "cell"]).beach_width_m)
                   for y in sorted(st.survey.unique())}
@@ -1950,7 +1957,8 @@ def plot_collapse(variants, out_names=None):
     from site_layer import hat_figure_style as S
     S.apply_style()
     for v in variants:
-        f = EXP_DIR / "logs" / f"collision_cells_{v}.csv"
+        f = next((d / "logs" / f"collision_cells_{v}.csv" for d in (EXP_DIR, OLD_DIR)
+                  if (d / "logs" / f"collision_cells_{v}.csv").exists()), EXP_DIR / "logs" / f"collision_cells_{v}.csv")
         if not f.exists():
             print(f"  no {f.name}: run {v} first")
             continue
@@ -1991,7 +1999,7 @@ def launch(variant):
     env = dict(os.environ)
     env.update({"HAT_IGNORE_SETTINGS": "1", "HAT_START_YEAR": str(RUN_START),
                 "HAT_SOURCE_SINK_PRESET": PRESET, "HAT_SCENARIO": SCENARIO, "HAT_GROIN_ENABLED": "1",
-                "HAT_RUN_KIND": "dune-storm-response", "HAT_RUN_TAG": f"{TAG}/runs/{variant}",
+                "HAT_RUN_KIND": "experiment", "HAT_RUN_TAG": f"{TAG}/runs/{variant}",
                 "HAT_SAVE_MODEL_STATE": "1", "HAT_MAKE_GIFS": "0", "HAT_SHOW_FIGURES": "0",
                 "HAT_OVERWRITE": "1", "PYTHONIOENCODING": "utf-8"})
     rule, cs, to_beach, growth = VARIANTS[variant]

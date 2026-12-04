@@ -22,7 +22,7 @@ calibration), on the 2009 start's own toes and beach widths. Variants:
                  the 2014-2019 surveys, all after Irene and Sandy)
 
 run     each variant in its own process (HAT_hindcast.py, its run figures included), under
-        output/raw_runs/dune-storm-response/<TAG>/runs/<variant>/
+        output/raw_runs/experiments/<TAG>/runs/<variant>/
 score   shoreline LRR RMSE against CoastSat by zone and island-wide, and the dune crests against the 2009-start lidar
         surveys (share of domain-survey cells within 0.5 m, and over 1 m too high). Writes tables/scores.csv
 
@@ -52,8 +52,11 @@ if str(_HAT_DIR) not in sys.path:
 from hatteras_paths import WORKSPACE as PROJECT_ROOT  # noqa: E402
 
 # --- CONFIG ------------------------------------------------------------------
-TAG = "2026-10-29-collision-test-2009-2025"
-EXP_DIR = PROJECT_ROOT / "output" / "raw_runs" / "dune-storm-response" / TAG
+# raw_runs since 2026-12-04: new runs go in experiments/<TAG>/; the 10-29 study is in _archive/
+OLD_DIR = PROJECT_ROOT / "output" / "raw_runs" / "_archive" / "2026-10-29-collision-test-2009-2025"
+# Name the next 2009-2025 test study before launching runs: <YYYY-MM-DD>-collision-<question>
+TAG = "YYYY-MM-DD-collision-test-2009-2025-NAME-ME"
+EXP_DIR = PROJECT_ROOT / "output" / "raw_runs" / "experiments" / TAG
 HINDCAST = _HAT_DIR / "hatteras_ms" / "HAT_hindcast.py"
 RUN_START = 2009
 PRESET, SCENARIO = "edgeBE", "full_management"
@@ -150,7 +153,7 @@ RODANTHE_40 = ("step1_base", "step2_module", "step3_road")
 # and 2009 (read on the 1996 start's windows moved with the shoreline; nothing after 2009), 2026-11-04
 VARIANTS["nocape_rd198_dry_toeavg"] = VARIANTS["nocape"]
 TOE_DOMAIN_AVG = {"nocape_rd198_dry_toeavg": (2004, 2005, 2009)}
-TOE_DOMAIN_AVG_TABLE = PROJECT_ROOT / "output" / "raw_runs" / "dune-storm-response" / "2026-10-26-dune-collision" / "dune_toes.csv"
+TOE_DOMAIN_AVG_TABLE = PROJECT_ROOT / "data" / "hatteras_init" / "12-dune-collision" / "dune_toes.csv"
 DRY_BEACH = DRY_BEACH + tuple(TOE_DOMAIN_AVG)
 # Steps 2 and 3 again on the domain toes, which dune_toe_cells.csv holds since 2026-11-04 (HAT_dune_toes.py
 # TOE_DOMAIN_SURVEYS; step 4 is nocape_rd198_dry_toeavg, the same toes)
@@ -220,9 +223,11 @@ SCORE_SURVEYS = (2014, 2016, 2017, 2018, 2019)
 
 # The newest run folder of a variant
 def run_dir(variant):
-    base = EXP_DIR / "runs" / variant
-    meta = sorted(base.glob("**/HAT_*/*_run_metadata.json"), key=lambda f: f.stat().st_mtime) if base.exists() else []
-    return meta[-1].parent if meta else None
+    for base in (EXP_DIR / "runs" / variant, OLD_DIR / "runs" / variant):
+        meta = sorted(base.glob("**/HAT_*/*_run_metadata.json"), key=lambda f: f.stat().st_mtime) if base.exists() else []
+        if meta:
+            return meta[-1].parent
+    return None
 
 
 # Each road manager's rebuild gate (m behind the dune) set to SHORELINE_GATE_M less its domain's median beach width
@@ -479,12 +484,14 @@ def _launch(variant):
 
 # One variant in its own process, logged
 def launch(variant):
+    if TAG.startswith("YYYY"):
+        raise SystemExit(f"name the study these runs go in first: TAG = '<YYYY-MM-DD>-collision-<question>' (now {TAG!r})")
     logs = EXP_DIR / "logs"
     logs.mkdir(parents=True, exist_ok=True)
     on, _ = VARIANTS[variant]
     env = dict(os.environ, HAT_IGNORE_SETTINGS="1", HAT_START_YEAR=str(RUN_START), HAT_SOURCE_SINK_PRESET=PRESET,
                HAT_SCENARIO=SCENARIO_OF.get(variant, SCENARIO), HAT_GROIN_ENABLED="1", HAT_DUNE_COLLISION="1" if on else "0",
-               HAT_RUN_KIND="dune-storm-response", HAT_RUN_TAG=f"{TAG}/runs/{variant}", HAT_SAVE_MODEL_STATE="1",
+               HAT_RUN_KIND="experiment", HAT_RUN_TAG=f"{TAG}/runs/{variant}", HAT_SAVE_MODEL_STATE="1",
                HAT_MAKE_GIFS="0", HAT_SHOW_FIGURES="0", HAT_OVERWRITE="1", PYTHONIOENCODING="utf-8")
     if variant in HS_OF:
         hs = HS_OF[variant]

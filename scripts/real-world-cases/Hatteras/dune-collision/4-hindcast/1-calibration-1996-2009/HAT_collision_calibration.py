@@ -52,8 +52,8 @@ sys.path.insert(0, str(_HERE.parent))
 import HAT_dune_collision as H  # noqa: E402
 
 # --- CONFIG ------------------------------------------------------------------
-TAG = "2026-10-29-collision-calibration"
-OUT = H.PROJECT_ROOT / "output" / "raw_runs" / "dune-storm-response" / TAG
+TAG = "2026-10-29-collision-calibration"   # in raw_runs/_archive/ since 2026-12-04
+OUT = H.PROJECT_ROOT / "output" / "raw_runs" / "_archive" / TAG
 # (name, first GIS, last GIS)
 ZONES = (("cape", 1, 7), ("buxton_avon_road", 8, 20), ("avon", 21, 31), ("avon_salvo_road", 32, 67),
          ("tri_village", 68, 83), ("rodanthe_north", 84, 90))

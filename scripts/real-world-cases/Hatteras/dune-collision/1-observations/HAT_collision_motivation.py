@@ -44,9 +44,11 @@ from hatteras_paths import WORKSPACE as PROJECT_ROOT  # noqa: E402
 # One folder per topic in 1-observations/, each with its PNGs and a supporting/ (2026-11-03); this script draws 3-mechanism
 ROOT_DIR = PROJECT_ROOT / "dune-collision" / "1-observations"
 OUT_DIR = ROOT_DIR / "3-mechanism"
-RUNS = PROJECT_ROOT / "output" / "raw_runs" / "dune-storm-response"
-COLLISION_DIR = RUNS / "2026-10-26-dune-collision"
-CONTROL_NPZ = (COLLISION_DIR / "runs" / "cal_control_g16" / "1996_2009" / "edgeBE" / "HAT_1996-2009_managed_groin_edgeBE"
+# raw_runs since 2026-12-04: the runs are in _archive/ (model-state .npz deleted 2026-12-04), the calibration
+# tables (toes, collision_calibration*.csv) in data/
+RUNS = PROJECT_ROOT / "output" / "raw_runs" / "_archive"
+COLLISION_DIR = PROJECT_ROOT / "data" / "hatteras_init" / "12-dune-collision"
+CONTROL_NPZ = (RUNS / "2026-10-29-collision-calibration-grid" / "runs" / "cal_control_g16" / "1996_2009" / "edgeBE" / "HAT_1996-2009_managed_groin_edgeBE"
                / "HAT_1996-2009_managed_groin_edgeBE.npz")
 START = "1996-start"
 SURVEY_CRESTS = (PROJECT_ROOT / "data" / "hatteras_init" / "1-barrier3d-domains" / START

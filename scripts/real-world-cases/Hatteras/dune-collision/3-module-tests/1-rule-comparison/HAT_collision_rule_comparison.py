@@ -97,7 +97,7 @@ def parkcox_c(w_b, tp, curve):
 
 # Per cell and interval, everything the rules need
 def features():
-    c = pd.read_csv(H.EXP_DIR / "collision_calibration_cells.csv")
+    c = pd.read_csv(H.INPUTS / "collision_calibration_cells.csv")
     c = c[c.interval.isin(H.FIT_INTERVALS)].copy()
     st = H.survey_table()
     # Two beach widths, per-cell medians over the surveys (1998 left out): w, beach start to crest, the dune face
@@ -126,7 +126,7 @@ def features():
         c[name] = c[name].fillna(c[name].median())
     flown = pd.read_csv(H.SURVEY_CRESTS).groupby("survey").flown.first()
     storms = H.storm_table()
-    hours = pd.read_csv(H.EXP_DIR / "twl_hourly_1996_2009.csv", index_col="time", parse_dates=True)
+    hours = pd.read_csv(H.INPUTS / "twl_hourly_1996_2009.csv", index_col="time", parse_dates=True)
     c["larson_storm_x"] = c["larson_hourly_x"] = 0.0
     runup_cols = ("x_island", "x_stockdon", "x_parkcox_mean", "x_parkcox_cons")
     for col in runup_cols:

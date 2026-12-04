@@ -71,7 +71,7 @@ def metrics(v, cs):
     t = t[t.gis.between(GIS_LO, GIS_HI) & (t.survey > 1996)]       # 1996 is the shared start
     f = lambda x: float(np.sqrt((x ** 2).mean()))
     sk = json.loads((rd / f"{rd.name}_run_metadata.json").read_text(encoding="utf-8"))["skill"]
-    log = (H.EXP_DIR / "logs" / f"{v}.log").read_text(encoding="utf-8", errors="ignore")
+    log = (H.OLD_DIR / "logs" / f"{v}.log").read_text(encoding="utf-8", errors="ignore")
     ow = re.findall(r"overwash vs observed\s+hit ([\d.]+)\s+false alarm ([\d.]+)", log)
     hit, fa = (100 * float(ow[-1][0]), 100 * float(ow[-1][1])) if ow else (np.nan, np.nan)
     return dict(variant=v, cs=cs, crest_rmse_m=f(t.model_minus_survey_m),
@@ -148,7 +148,7 @@ def recount_collapses(v):
 def collapse(variants):
     (OUT / "logs").mkdir(parents=True, exist_ok=True)
     for v in variants:
-        src = H.EXP_DIR / "logs" / f"collision_cells_{v}.csv"
+        src = H.OLD_DIR / "logs" / f"collision_cells_{v}.csv"
         if src.exists():
             t = pd.read_csv(src).drop(columns="front_rows_collapsed").merge(recount_collapses(v), on=["year", "gis"])
             t.to_csv(OUT / "logs" / src.name, index=False)

@@ -51,6 +51,8 @@ from cascade_pipeline.run_registry import (
     barrier3d_provenance,
     sweep_family,
     preset_dir_for,
+    hindcast_window,
+    HINDCAST_WINDOWS,
 )
 
 from site_layer.hatteras_site_config import (
@@ -337,7 +339,7 @@ def setup_scenario(r):
 
     # Run directories are filed by period, so every later path (RUN_DIR, the 12.3 baseline) is too
     r.PERIOD_TAG = f"{r.START_YEAR}_{r.END_YEAR}"
-    # Filed by purpose: matrix/, sensitivity/<axis>/, experiments/<tag>/, versions/<tag>/ (run_registry)
+    # Filed by purpose: hindcast/<window>/<rerun>/ or experiments/<study>/ (run_registry, since 2026-12-04)
     r.RUN_KIND = r.RUN_CONFIG.run_kind
     r.RUN_TAG = r.RUN_CONFIG.run_tag
     # HAT_ARM_TAG, the pre-09-16 spelling, is read as an experiment tag
@@ -368,6 +370,17 @@ def setup_scenario(r):
         raise ValueError(
             "HAT_RUN_KIND=sensitivity but every swept forcing is at its default; "
             "this cell would be the matrix run under another name.")
+    # A hindcast run is filed under hindcast/<window>/<rerun>/ (2026-12-04): it must name its rerun
+    if r.RUN_KIND == "matrix" and not r.RUN_TAG:
+        raise ValueError(
+            "HAT_RUN_KIND is matrix (a hindcast run) but HAT_RUN_TAG is empty. Set HAT_RUN_TAG to the "
+            "rerun's label, e.g. its start date 2026-12-10; the run goes in "
+            "raw_runs/hindcast/<window>/<label>/. Anything else is an experiment "
+            "(HAT_RUN_KIND=experiment HAT_RUN_TAG=<YYYY-MM-DD>-<topic>-<question>).")
+    if r.RUN_KIND == "matrix" and not hindcast_window(r.PERIOD_TAG):
+        raise ValueError(
+            f"hindcast runs are filed for {sorted(HINDCAST_WINDOWS)} only, not {r.PERIOD_TAG}. "
+            f"File it as an experiment (HAT_RUN_KIND=experiment HAT_RUN_TAG=<YYYY-MM-DD>-<topic>-<question>).")
     if r.RUN_KIND == "sensitivity" and not r.RUN_TAG:
         r.RUN_TAG = sweep_family(f"x_{r.WAVE_TOKEN or r.RELOCATION_SETBACK_TOKEN}")
     # Model state (~99% of a run's size) kept for matrix runs unless output.save_model_state says otherwise

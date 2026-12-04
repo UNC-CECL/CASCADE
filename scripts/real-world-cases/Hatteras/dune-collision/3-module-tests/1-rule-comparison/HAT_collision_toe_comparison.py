@@ -54,7 +54,7 @@ def toe_column(c, choice):
     if choice == "survey":
         own = c.toe_m_navd88.where(ok(c))
         return own.fillna(med)
-    sp = pd.read_csv(H.EXP_DIR / "dune_toes.csv")
+    sp = pd.read_csv(H.INPUTS / "dune_toes.csv")
     sp = sp[sp.survey.astype(str) == "start"]
     sp = sp[ok(sp)].set_index(["gis", "cell"]).toe_m_navd88
     if choice == "start_domain":

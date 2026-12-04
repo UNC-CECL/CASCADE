@@ -161,19 +161,39 @@ def values_digest(mapping, length=12):
 
 # The tree (2026-09-16): filed by purpose
 
-# Filed by purpose: matrix/, sensitivity/<axis>/, experiments/<tag>/, versions/<tag>/, archive/<tag>/
+# The tree since 2026-12-04 (Hannah): three folders, raw_runs/README.md
+#   hindcast/<window>/<rerun>/<period>/<preset>/<run>    the main runs; <window>/CURRENT.md names the rerun to trust
+#   experiments/<YYYY-MM-DD>-<topic>-<question>/[...]/<period>/<preset>/<run>    live studies, flat
+#   _archive/<YYYY-MM-DD>-<topic>-<question>/...         finished studies, moved whole from experiments/
+# Everything filed before 2026-12-04 was moved to _archive/; _archive/MOVED_2026-12-04.csv maps each old
+# path to its new one, and find_run_dir follows it, so an old (kind, tag) still finds its run.
 
 KINDS = ("matrix", "sensitivity", "experiment", "version", "archive", "dune-storm-response")
 MATRIX_KIND = "matrix"
 KIND_DIR = {
+    "matrix": "hindcast",
+    # Sensitivity cells, version comparisons and dune work are experiments now; the kinds are kept for callers
+    "sensitivity": "experiments",
+    "experiment": "experiments",
+    "version": "experiments",
+    "archive": "_archive",
+    "dune-storm-response": "experiments",
+}
+# The folder each kind was filed under before 2026-12-04, for translating an old address
+OLD_KIND_DIR = {
     "matrix": "matrix",
     "sensitivity": "sensitivity",
     "experiment": "experiments",
     "version": "versions",
     "archive": "archive",
-    # Active work, out of experiments/ (2026-10-29): scripts in Hatteras/dune-collision/ (named dune-storm-response/ until 2026-11-03)
     "dune-storm-response": "dune-storm-response",
 }
+# Which kind a top-level folder holds, for reading a run's place in the tree
+FOLDER_KIND = {"hindcast": MATRIX_KIND, "experiments": "experiment", "_archive": "archive"}
+# The hindcast windows, and the folder each one's reruns sit in
+HINDCAST_WINDOWS = {"1996_2009": "1-calibration-1996-2009", "2009_2025": "2-test-2009-2025"}
+CURRENT_FILE = "CURRENT.md"
+MOVED_TABLE = Path("_archive") / "MOVED_2026-12-04.csv"
 # The legacy name of the unscoped tree, still in old index rows and call sites
 CALIBRATION_ARM = "calibration"
 ARMS_DIR = "arms"
@@ -351,9 +371,61 @@ def _resolve_identity(kind, tag, arm, run_name=None):
                     f"a sensitivity run needs an axis: {run_name!r} carries no "
                     f"sweep token and no tag was given")
             tag = family
-    if kind == MATRIX_KIND and tag:
-        raise ValueError(f"a matrix run carries no tag, got {tag!r}")
+    if kind == MATRIX_KIND and "/" in tag:
+        raise ValueError(f"a hindcast run's tag is its rerun label (e.g. 2026-12-10), got {tag!r}")
     return kind, tag
+
+
+def hindcast_window(period):
+    """The hindcast/ folder of a period's window; "" for a period that is not a window."""
+    return HINDCAST_WINDOWS.get(period_component(period), "")
+
+
+def current_hindcast(raw_runs, period):
+    """The rerun label a window's CURRENT.md names (a `current: <label>` line), or ""."""
+    window = hindcast_window(period)
+    f = Path(raw_runs) / KIND_DIR[MATRIX_KIND] / window / CURRENT_FILE
+    if not window or not f.is_file():
+        return ""
+    m = re.search(r"^\s*current:\s*(\S+)", f.read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else ""
+
+
+_MOVED = {}
+
+
+def moved_table(raw_runs):
+    """[(old, new)] relative paths from MOVED_TABLE, longest old path first; [] when there is none."""
+    f = Path(raw_runs) / MOVED_TABLE
+    key = str(f)
+    if key not in _MOVED:
+        pairs = []
+        if f.is_file():
+            table = pd.read_csv(f, dtype=str).fillna("")
+            pairs = [(o.strip("/"), n.strip("/")) for o, n in zip(table["old_path"], table["new_path"]) if o and n]
+        _MOVED[key] = sorted(pairs, key=lambda p: -len(p[0]))
+    return _MOVED[key]
+
+
+def moved_path(raw_runs, path):
+    """Where a pre-2026-12-04 path is now, through MOVED_TABLE; the path itself when nothing moved it."""
+    root = Path(raw_runs)
+    try:
+        rel = Path(path).relative_to(root).as_posix()
+    except ValueError:
+        return Path(path)
+    for old, new in moved_table(root):
+        if rel == old or rel.startswith(old + "/"):
+            return root / (new + rel[len(old):])
+    return Path(path)
+
+
+def old_preset_dir_for(raw_runs, period, preset, kind=MATRIX_KIND, tag=""):
+    """Where a (kind, tag) run's preset directory was before 2026-12-04 (matrix/ carried no tag)."""
+    base = Path(raw_runs) / OLD_KIND_DIR[kind]
+    if tag and kind != MATRIX_KIND:
+        base = base / tag
+    return base / period_component(period) / preset
 
 
 def preset_dir_for(raw_runs, period, preset, kind=MATRIX_KIND, tag="",
@@ -371,12 +443,23 @@ def preset_dir_for(raw_runs, period, preset, kind=MATRIX_KIND, tag="",
         preset: Source/sink preset, e.g. "calibBE".
         kind: One of KINDS; the default is the matrix.
         tag: The experiment/version tag, or the axis for a sensitivity run.
+            For a hindcast (matrix) run, the rerun label; "" reads the one
+            the window's CURRENT.md names, and with none, the pre-2026-12-04
+            matrix where it was archived.
         arm: LEGACY. A pre-09-16 arm name, translated through LEGACY_ARMS.
 
     Returns:
         The preset directory as a Path. Does not check it exists.
     """
     kind, tag = _resolve_identity(kind, tag, arm)
+    if kind == MATRIX_KIND:
+        window = hindcast_window(period)
+        rerun = tag or current_hindcast(raw_runs, period)
+        if not (window and rerun):
+            # No rerun named: the old matrix/ run, wherever it was moved
+            return moved_path(raw_runs, old_preset_dir_for(raw_runs, period, preset))
+        return (Path(raw_runs) / KIND_DIR[kind] / window / rerun
+                / period_component(period) / preset)
     base = Path(raw_runs) / KIND_DIR[kind]
     if tag:
         base = base / tag
@@ -479,8 +562,24 @@ def kinds_holding(raw_runs, run_name, period, preset):
         return []
     per = period_component(period)
     found = set()
-    # The purpose layout: kind folders holding tags, or periods directly for the matrix
-    for kind, folder in KIND_DIR.items():
+    # The 2026-12-04 tree: hindcast/<window>/<rerun>/, experiments/<study>[/<member>]/, _archive/ likewise
+    for folder, kind in FOLDER_KIND.items():
+        top = root / folder
+        if not top.is_dir():
+            continue
+        for child in sorted(top.iterdir()):
+            if not child.is_dir():
+                continue
+            subdirs = [g for g in child.iterdir() if g.is_dir()]
+            candidates = ([child.name] if any(_PERIOD_DIR.fullmatch(g.name) for g in subdirs)
+                          else [f"{child.name}/{g.name}" for g in sorted(subdirs)])
+            for tag in candidates:
+                if (top / tag / per / preset / run_name).is_dir():
+                    found.add((kind, tag.split("/", 1)[1] if kind == MATRIX_KIND else tag))
+    # The purpose layout before 2026-12-04: kind folders holding tags, or periods directly for the matrix
+    for kind, folder in OLD_KIND_DIR.items():
+        if folder in FOLDER_KIND:
+            continue
         top = root / folder
         if not top.is_dir():
             continue
@@ -504,7 +603,8 @@ def kinds_holding(raw_runs, run_name, period, preset):
     for top in ([root / ARMS_DIR] if (root / ARMS_DIR).is_dir() else []) + [root]:
         for child in sorted(top.iterdir()):
             if (not child.is_dir() or _PERIOD_DIR.fullmatch(child.name)
-                    or child.name in KIND_DIR.values() or child.name == ARMS_DIR):
+                    or child.name in OLD_KIND_DIR.values() or child.name in FOLDER_KIND
+                    or child.name in ("forecast", ARMS_DIR) or child.name.startswith("_")):
                 continue
             arms.append(child.name)
             if not any(_PERIOD_DIR.fullmatch(g.name) for g in child.iterdir()
@@ -562,6 +662,12 @@ def find_run_dir(raw_runs, run_name, period, preset, kind=MATRIX_KIND, tag="",
         if candidate.is_dir():
             return candidate
     kind, tag = _resolve_identity(kind, tag, arm, run_name)
+    # Filed before 2026-12-04: its old address, through the move table
+    old = moved_path(raw_runs, old_preset_dir_for(raw_runs, period, preset, kind, tag) / run_name)
+    for name in [run_name] + other_spellings(run_name):
+        candidate = old.with_name(name)
+        if candidate.is_dir():
+            return candidate
     legacy_arm = arm if arm else _legacy_arm_for(kind, tag, run_name)
     for name in [run_name] + other_spellings(run_name):
         for candidate in legacy_run_dirs_for(raw_runs, name, period, preset,
@@ -680,7 +786,15 @@ def _kind_tag_from_path(raw_runs, run_dir):
     rel = Path(run_dir).relative_to(raw_runs).parts
     if not rel:
         return MATRIX_KIND, ""
-    for kind, folder in KIND_DIR.items():
+    if rel[0] in FOLDER_KIND:
+        # hindcast/<window>/<rerun>/<period>/...: the tag is the rerun; otherwise <study parts>/<period>/...
+        kind = FOLDER_KIND[rel[0]]
+        i = next((k for k, part in enumerate(rel) if _PERIOD_DIR.fullmatch(part)), None)
+        parts = rel[1:i] if i else rel[1:-1]
+        if kind == MATRIX_KIND:
+            parts = parts[1:]
+        return kind, "/".join(parts)
+    for kind, folder in OLD_KIND_DIR.items():
         if rel[0] == folder:
             if kind == MATRIX_KIND:
                 return kind, ""

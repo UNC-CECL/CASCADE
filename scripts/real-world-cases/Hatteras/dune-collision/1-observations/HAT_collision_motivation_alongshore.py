@@ -80,7 +80,7 @@ DRIVER_DIR = M.ROOT_DIR / "4-storms-and-beach-width"    # the offset against col
 RUNS = M.RUNS
 PERIODS = {
     "calibration": dict(label="Calibration, 1996–2009", start="1996-start",
-                        run=RUNS / "2026-10-26-dune-collision" / "runs" / "cal_control_g16" / "1996_2009" / "edgeBE"
+                        run=RUNS / "2026-10-29-collision-calibration-grid" / "runs" / "cal_control_g16" / "1996_2009" / "edgeBE"
                         / "HAT_1996-2009_managed_groin_edgeBE"),
     "test": dict(label="Test, 2009–2025", start="2009-start",
                  run=RUNS / "2026-10-29-collision-test-2009-2025" / "runs" / "control" / "2009_2025" / "edgeBE"
