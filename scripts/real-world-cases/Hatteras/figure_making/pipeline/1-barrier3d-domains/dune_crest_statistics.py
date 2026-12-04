@@ -33,6 +33,11 @@ from matplotlib.patches import Patch  # noqa: E402
 # --- CONFIG ------------------------------------------------------------------
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dune_crest_figures as DC  # noqa: E402
+import os as _os  # noqa: E402
+# Crest figures read the 1996 window-crest build (v3), not CURRENT fab_manual, whose dune rows are the toe
+# (first cell above the berm + next): as a crest it reads 2-3 m low. Until Hannah decides how dune height is
+# measured on fab dunes (2026-12-04); the environment can still name another version.
+_os.environ.setdefault("HAT_TOPO_VERSION_1996_START", "v3")
 from site_layer import hat_topo_version as tv  # noqa: E402
 from site_layer.hat_figure_style import (  # noqa: E402
     apply_style, INK, INK_MUTED, GRID_C, figsize, figure_dir, save, record_caption, support_dir,

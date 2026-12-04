@@ -41,6 +41,11 @@ if str(_HAT_DIR) not in _hat_sys.path:
     _hat_sys.path.insert(0, str(_HAT_DIR))
 from hatteras_paths import WORKSPACE as REPO  # noqa: E402
 sys.path.insert(0, str(_HAT_DIR))
+import os as _os  # noqa: E402
+# Crest figures read the 1996 window-crest build (v3), not CURRENT fab_manual, whose dune rows are the toe
+# (first cell above the berm + next): as a crest it reads 2-3 m low. Until Hannah decides how dune height is
+# measured on fab dunes (2026-12-04); the environment can still name another version.
+_os.environ.setdefault("HAT_TOPO_VERSION_1996_START", "v3")
 from site_layer import hat_topo_version as tv  # noqa: E402
 from cascade_pipeline.coastsat_lowess import lowess_transect_values  # noqa: E402
 from site_layer.hatteras_site_config import HATTERAS_ANNOTATIONS as A  # noqa: E402
