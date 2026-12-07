@@ -29,7 +29,7 @@ plt.ioff()
 plot_colors = ["black", "red"]
 
 year = "2014"
-version = "2dunerows_v2"  # same version name from the dune_topo_extractor
+version = "2dunerows_final"  # same version name from the dune_topo_extractor
 
 # specify the directories where domains are saved
 gis_datadir = r"C:\Users\agfig\model\final_domains\{0}_final_GIS_npys".format(
@@ -38,7 +38,7 @@ casc_datadir = r"C:\Users\agfig\model\final_domains\cascade_domains\domains_{0}_
     year, version)  # domains that were processed using dune_top_extractor script
 casc_datadir_dunes = r"C:\Users\agfig\model\final_domains\cascade_domains\dunes_{0}_{1}".format(
     year, version)  # dunes that were processed using dune_top_extractor script
-save_dir = r"C:\Users\agfig\model\final_domains\comparison\{0}_multi_dunerows\{0}_combined_figure".format(year)  # location to save the plots
+save_dir = r"C:\Users\agfig\model\final_domains\comparison\{0}_multi_dunerows\{0}_combined_figure\berm_controlled\final".format(year)  # location to save the plots
 
 if not os.path.exists(save_dir):
     os.makedirs(save_dir)
@@ -128,6 +128,7 @@ for d in range(start_domain, stop_domain + 1):
         # make subfigures so we can have transects on bottom of domains plot
         fig1 = plt.figure(figsize=(30, 15), layout="constrained")
         subfigs = fig1.subfigures(2,1, height_ratios=[0.6,0.4])  # 2 rows, 1 col
+        fig1.suptitle(year, fontsize=20, weight="bold", y=0.99)
         # the first row will be three subfigures with the domains
         axs = subfigs[0].subplots(1, 5)  # 1 row, 3 cols but we want to make 5 cols for spacing purposes
         subfigs[0].supxlabel(xlabel)
@@ -165,7 +166,7 @@ for d in range(start_domain, stop_domain + 1):
         for dune_row in range(np.shape(dune_locs_d)[1]):
             ax3.scatter(np.arange(0, max_col), dune_locs_d[:,dune_row], color=plot_colors[dune_row], s=5)
         ax3.plot(np.arange(0, max_col), int_locs_d[0], color="magenta")
-        ax3.set_title("GIS domain")
+        ax3.set_title("GIS domain {0}".format(d))
         ax3.xaxis.set_ticks_position("bottom")
 
         # cascade domain plot with dunes
@@ -209,6 +210,8 @@ for d in range(start_domain, stop_domain + 1):
             ax.set_title("column {0}".format(c), y=0.85)
             ax.hlines(y=berm_elev_mMHW, xmin=xlim1, xmax=xlim2,  color="black", lw=0.5)
             counter+=1
+            # plot a vertical line on our dune figure (ax3 here)
+            ax3.vlines(x=c, ymin=xlim1, ymax=xlim2, color="grey", ls="solid", lw=0.5)
 
     # for all plots
     fig1.savefig(os.path.join(save_dir, "domains{0}_{1}.png".format(d, version)))

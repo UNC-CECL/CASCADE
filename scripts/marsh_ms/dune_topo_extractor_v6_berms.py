@@ -328,6 +328,12 @@ def process_domain_file(
     dune_out = Path(dune_out_dir) / f"{stem}_dunes_{year}.npy"
     np.save(topo_out, topo_dm)
     np.save(dune_out, dune_dm)
+    if n_dunes_rows > 1:
+        dune_out_flat = str(dune_out_dir) + "_flat"
+        if not os.path.exists(dune_out_flat):
+            os.makedirs(dune_out_flat)
+        dunes_flat = Path(dune_out_flat) / f"{stem}_dunes_{year}.npy"
+        np.save(dunes_flat, dune_dm.flatten(order="F"))  # ‘C’ means to flatten in row-major (C-style) order. ‘F’ means to flatten in column-major (Fortran- style) order
     print(
         f"[ok] wrote {topo_out.name} (shape {topo_dm.shape}), "
         f"{dune_out.name} (len {dune_dm.size})"
@@ -342,7 +348,7 @@ def process_domain_file(
 plt.rcParams["font.size"] = 14
 
 # --- PATHS --------------------------------------------------------------
-version = "2dunerows_bv5"  # save version to append to folder name
+version = "2dunerows_final"  # save version to append to folder name
 year = 2004
 # lexi update 11/16/2026: copied and renamed the 2004_domainscopy_GIS_shrubs_npys folder
 # for consistency with other years
