@@ -23,33 +23,33 @@ from tools.lexi_plotters import (
 
 # choose whether to plot and save the cascade animations since it is automatic
 # the other plots just produce and output on screen
-# plot_and_save_elev_anim = True
-# plot_dunes = True
-# plot_overwash = True
-# plot_domain_comparison = True
-# plot_linear_dune = True
-# plot_shoreline = True
-# plot_shoreline_change = True
-# plot_marsh_elev_change = True
-# plot_accretion_percent = True
-# plot_marsh_percent = True
+plot_and_save_elev_anim = True
+plot_dunes = True
+plot_overwash = True
+plot_domain_comparison = True
+plot_linear_dune = True
+plot_shoreline = True
+plot_shoreline_change = True
+plot_marsh_elev_change = True
+plot_accretion_percent = True
+plot_marsh_percent = True
 plot_marsh_changes_per_domain = True
 
-plot_and_save_elev_anim = False
-plot_dunes = False
-plot_overwash = False
-plot_domain_comparison = False
-plot_linear_dune = False
-plot_shoreline = False
-plot_shoreline_change = False
-plot_marsh_elev_change = False
-plot_accretion_percent = False
-plot_marsh_percent = False
+# plot_and_save_elev_anim = False
+# plot_dunes = False
+# plot_overwash = False
+# plot_domain_comparison = False
+# plot_linear_dune = False
+# plot_shoreline = False
+# plot_shoreline_change = False
+# plot_marsh_elev_change = False
+# plot_accretion_percent = False
+# plot_marsh_percent = False
 # plot_marsh_changes_per_domain = False
 
 # model results
 datadir = r"C:\Users\agfig\model\calibration"
-run_name = "test_17.5"
+run_name = "calib_26"
 file = os.path.join(datadir, "results", "{0}.npz".format(run_name))
 calib = np.load(file, allow_pickle=True)["cascade"][0]
 calib_b3d = calib.barrier3d  # all domains
@@ -57,8 +57,10 @@ calib_tmax = calib.barrier3d[0].TMAX  # since the whole model stops when one dom
 # all domains should have the same TMAX
 
 # 2014 datadir for comparison to observed results
-dunes_2014_datadir = r"C:\Users\agfig\model\calibration\dunes_2014_final_berm2pt0"
-elev_2014_datadir = r"C:\Users\agfig\model\calibration\domains_2014_final_berm2pt0"
+dunes_2014_datadir = r"C:\Users\agfig\model\calibration\dunes_2014_2dunerows_final"
+elev_2014_datadir = r"C:\Users\agfig\model\calibration\domains_2014_2dunerows_final"
+# dunes_2014_datadir = r"C:\Users\agfig\model\calibration\dunes_2014_final_berm2pt0"
+# elev_2014_datadir = r"C:\Users\agfig\model\calibration\domains_2014_final_berm2pt0"
 
 # domains
 d_start_num = 3
@@ -87,25 +89,40 @@ coastsat_xs_change = coastsat_df["mean_change_m"].values
 # reverse the order since ib3d[0] corresponds to domain 25
 coastsat_xs_change = np.flip(coastsat_xs_change)
 
+# check for buffer domains
+if len(calib_b3d) > len(elev_files):
+    start_real_domain = int((len(calib_b3d) - len(elev_files)) / 2)
+    end_real_domain = int(start_real_domain + len(elev_files))
+    calib_b3d = calib_b3d[start_real_domain:end_real_domain]
+    # domain_labels = ["b"] * start_real_domain +
+    buffer_labels = np.arange(1, start_real_domain+1).astype("str")
+    buffer_labels = buffer_labels + ["b"]
+    domain_labels = np.arange(start_real_domain, end_real_domain) - start_real_domain
+    domain_buffer_labels = np.concatenate([buffer_labels, domain_labels, buffer_labels])
+else:
+    start_real_domain = 0
+    end_real_domain = len(calib_b3d)
+    domain_buffer_labels=[]
+
 # plot domains as a full island with offsets and save as gif
 if plot_and_save_elev_anim:
     plot_ElevAnimation_CASCADE(
         cascade=calib,
         directory=r"C:\Users\agfig\model\calibration\results",
         TMAX_MGMT=0,
-        name=run_name,
+        name="{0}_inverted".format(run_name),
         TMAX_SIM=calib_tmax,
-        ny=items,
+        ny=len(calib.barrier3d),
         beach_management_ny=None,  # list of bool the length of ny, or None for all False
         roadway_management_ny=None,
         # y_lim=(0, 300),
-        y_lim=(150, 375),
+        y_lim=(150, 400),
         z_lim=5,
-        fig_size=(20, 5),
+        fig_size=(25, 5),
         fig_eps=False,
         km_on=True,
-        flip_domain=True,
-        invert_y=False
+        flip_domain=False,
+        invert_y=True
         )
 
 if plot_dunes:
@@ -122,7 +139,8 @@ if plot_overwash:
     overwash = plot_overwash_flux(
         cascade_b3d=calib_b3d,
         save_dir=r"C:\Users\agfig\model\calibration\results\{0}".format(run_name),
-        figsize=[15, 8]
+        figsize=[15, 8],
+        calib_name=run_name
     )
 
 if plot_domain_comparison:
@@ -143,7 +161,8 @@ if plot_linear_dune:
         observed_dunes_list=dune_files,
         min_z=-5,
         max_z=5,
-        figsize=[15, 8]
+        figsize=[15, 8],
+        calib_name=run_name
 )
 
 if plot_shoreline:
@@ -151,7 +170,12 @@ if plot_shoreline:
         cascade=calib,
         years=[0,5,10],
         save_dir=r"C:\Users\agfig\model\calibration\results\{0}".format(run_name),
-        figsize=[16, 8]
+        figsize=[16, 8],
+        ylims=[-2200, -1600],
+        calib_name=run_name,
+        start_domain=start_real_domain,
+        end_domain=end_real_domain,
+        buffer_labels=domain_buffer_labels,
     )
 
 if plot_shoreline_change:
@@ -160,31 +184,45 @@ if plot_shoreline_change:
         years=[0,-1],
         coastsat=coastsat_xs_change,
         save_dir=r"C:\Users\agfig\model\calibration\results\{0}".format(run_name),
-        title="{0} to {1}".format(startyear, endyear),
+        title="{2} \n {0} to {1}".format(startyear, endyear, run_name),
         figsize=[16,8],
-        seaward_pos=True)
+        seaward_pos=True,
+        ylims=[-360, 60],
+        start_domain=start_real_domain,
+        end_domain=end_real_domain,
+    )
 
 if plot_marsh_elev_change:
     plot_avg_increase_marsh_elev(
         cascade=calib,
         save_dir=r"C:\Users\agfig\model\calibration\results\{0}".format(run_name),
         target_elev_change=0.05,
+        calib_name=run_name,
+        start_domain=start_real_domain,
+        end_domain=end_real_domain,
     )
 
 if plot_accretion_percent:
     plot_percent_organic_mineral_accretion(
         cascade=calib,
         save_dir=r"C:\Users\agfig\model\calibration\results\{0}\accretion_percents".format(run_name),
+        start_domain=start_real_domain,
+        end_domain=end_real_domain,
     )
 
 if plot_marsh_percent:
     plot_percent_marsh(
         cascade=calib,
         save_dir=r"C:\Users\agfig\model\calibration\results\{0}".format(run_name),
+        calib_name=run_name,
+        start_domain=start_real_domain,
+        end_domain=end_real_domain,
     )
 
 if plot_marsh_changes_per_domain:
     plot_marsh_elev_change_per_domain(
             cascade=calib,
             save_dir=r"C:\Users\agfig\model\calibration\results\{0}\marsh_dynamics".format(run_name),
+            start_domain=start_real_domain,
+            end_domain=end_real_domain,
     )

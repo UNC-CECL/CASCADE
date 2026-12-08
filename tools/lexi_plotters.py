@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import colormaps
 import imageio.v2 as iio
+from scipy.spatial.transform import rotation
 
 
 # new from Lexi
@@ -122,7 +123,8 @@ def plot_start_end_domains(
 def plot_overwash_flux(
         cascade_b3d,
         save_dir,
-        figsize=[10,8]
+        figsize=[10,8],
+        calib_name=""
 ):
     """
     plots overwash along all domains on one figure
@@ -164,7 +166,9 @@ def plot_overwash_flux(
     ax1.set_ylabel(ylabel)
     ax1.set_xlabel(xlabel)
     ax1.set_xticks(np.arange(0,ib3ds,1))
+    ax1.set_xlim(-0.5,ib3ds-0.5)
     ax1.set_ylim(0,100)
+    ax1.set_title("{0}".format(calib_name))
     # save the figure
     fig1.tight_layout()
     fig1.savefig(os.path.join(save_dir, "overwash.png"))
@@ -293,7 +297,8 @@ def plot_linear_dune_dif(
         observed_dunes_list,
         min_z,
         max_z,
-        figsize=[15, 8]
+        figsize=[15, 8],
+        calib_name=""
 ):
     # plot parameters
     plt.rcParams["font.size"] = 12
@@ -305,11 +310,15 @@ def plot_linear_dune_dif(
 
     # loop through each domain and plot the first and last model year, plus observed year
     ib3ds = len(cascade_b3d)
+    # berm_elev = cascade_b3d[0].BermEl  # dam MHW (all domains have the same value)
+    # berm_elev_m = berm_elev * 10  # m MHW
 
 
     # intialize the arrays for tracking over the entire island
     modeled_dif_island = []
     observed_dif_island = []
+    modeled_final_dunes_island = []
+    observed_final_dunes_island = []
 
     # make individual domain plots and one showing all domains
     for i in range(ib3ds):
@@ -336,6 +345,8 @@ def plot_linear_dune_dif(
         last_model_year_dunes = np.max(last_model_year_dunes, axis=1)
         if len(np.shape(observed_dunes)) == 2:
             observed_dunes = np.max(observed_dunes, axis=1)
+        modeled_final_dunes_island.append(last_model_year_dunes)  # m above berm
+        observed_final_dunes_island.append(observed_dunes)  # m above berm
 
         # differences
         modeled_dif = last_model_year_dunes - first_model_year_dunes
@@ -354,6 +365,7 @@ def plot_linear_dune_dif(
         ax1.set_ylabel(ylabel)
         ax1.set_xlabel(xlabel)
         ax1.set_ylim(minz, maxz)
+        ax1.set_xlim(0, len(modeled_dif)-1)
         ax1.legend(loc="upper right")
 
 
@@ -375,6 +387,7 @@ def plot_linear_dune_dif(
     ax1.set_ylabel(ylabel)
     ax1.set_xlabel("alongshore distance, north to south (dam)")
     ax1.set_ylim(minz, maxz)
+    ax1.set_xlim(0, len(modeled_dif_island))
     ax1.legend(loc="upper right")
     # plot domain edges as vertical lines
     domain_len_dam = len(modeled_dif)
@@ -390,10 +403,41 @@ def plot_linear_dune_dif(
         d_text += 1
 
     # once all years are plotted, save the figure
-    fig2.suptitle("difference in dune heights")
+    fig2.suptitle("difference in dune heights {0}".format(calib_name))
     fig2.tight_layout()
     fig2.savefig(os.path.join(save_dir, "dune_height_dif_island.png"))
     plt.close(fig2)
+
+    # figure 3: final dune elevations
+    # plot the full changes
+    modeled_final_dunes_island = np.concatenate(modeled_final_dunes_island)
+    observed_final_dunes_island = np.concatenate(observed_final_dunes_island)
+    fig3 = plt.figure(figsize=figsize)
+    ax1 = fig3.add_subplot(1, 1, 1)
+    ax1.plot(modeled_final_dunes_island, label="modeled")
+    ax1.plot(observed_final_dunes_island, label="observed")
+    ax1.axhline(0, c="black", ls="dashed")
+    ax1.set_ylabel("dune height above berm (m)")
+    ax1.set_xlabel("alongshore distance, north to south (dam)")
+    ax1.set_ylim(minz, maxz)
+    ax1.set_xlim(0, len(modeled_dif_island))
+    ax1.legend(loc="upper right")
+    # plot domain edges as vertical lines
+    plt.vlines(domain_edges, ymin=minz, ymax=maxz, colors="black", ls="dotted", linewidth=0.5)
+    # plot domain labels as text at the top of the figure, halfway between the domain limits
+    start_text = domain_len_dam / 2  # first label at 25 dam
+    end_text = (ib3ds+1)*domain_len_dam - start_text
+    text_pos = np.arange(start_text, end_text, domain_len_dam)
+    d_text = 0  # ib3d domain
+    for t in range(len(text_pos)):
+        plt.text(x=text_pos[t], y=minz+0.5, s="{0}".format(d_text), va="center", ha="center")
+        d_text += 1
+
+    # once all years are plotted, save the figure
+    fig3.suptitle("final dune heights {0}".format(calib_name))
+    fig3.tight_layout()
+    fig3.savefig(os.path.join(save_dir, "dune_height_final_island.png"))
+    plt.close(fig3)
 
     print("finished. saved {0} figures to {1}".format(ib3ds, save_dir))
 
@@ -401,13 +445,25 @@ def plot_linear_dune_dif(
     # np.save(os.path.join(save_dir, "dune_height_dif_island"), observed_dif_island)
 
 
-def plot_shoreline_all_domains(cascade, years, save_dir, figsize=[10,4], seaward_pos=True):
+def plot_shoreline_all_domains(
+        cascade,
+        years,
+        save_dir,
+        start_domain,
+        end_domain,
+        figsize=[10,4],
+        seaward_pos=True,
+        ylims=False,
+        calib_name="",
+        buffer_labels=[]
+):
     """
     :param cascade: cascade class loaded from the output npz file
     :param years: list of the year(s) you want to plot
     :param figsize: size of the figure
     :param seaward_pos: if True, an increase in shoreline position
         corresponds to seaward movement of the barrier
+    :param ylims: ylims of the figure, optional
     :return: fig
 
     Shoreline positions for a model year over each domain
@@ -418,11 +474,14 @@ def plot_shoreline_all_domains(cascade, years, save_dir, figsize=[10,4], seaward
         os.makedirs(save_dir)
 
     plt.rcParams["font.size"] = 16
+
+    # always plot the real ib3d domains
+    n_domains = end_domain - start_domain
     fig1 = plt.figure(figsize=figsize)
     for year in years:
         shorelines = []
         # group all domains from the same year in one list
-        for iB3D in range(cascade._ny):
+        for iB3D in range(start_domain, end_domain):
             b3d = cascade.barrier3d[iB3D]
             if seaward_pos:
                 x_s = b3d.x_s_TS[year] * -10  # in b3d, shorelines are in dam
@@ -434,16 +493,70 @@ def plot_shoreline_all_domains(cascade, years, save_dir, figsize=[10,4], seaward
         plt.plot(shorelines, marker='o', markersize=4, label="year {0}".format(year))
     plt.ylabel(ylab)
     plt.xlabel("iB3D Domain")
+    plt.title(calib_name)
+    if ylims:
+        plt.ylim(ylims)
+    plt.xlim(-0.5, n_domains - 0.5)
+    xlabels = np.arange(0, n_domains)
+    plt.xticks(xlabels, labels=xlabels)
     plt.legend()
     fig1.tight_layout()
     fig1.savefig(os.path.join(save_dir, "shorelines_all_domains.png"))
     plt.close()
 
-def plot_shoreline_change_all_domains(cascade, years, coastsat, save_dir, title, figsize=[10,4], seaward_pos=True):
+    # also plot the buffers if they are present
+    if start_domain != 0:
+        length = figsize[0]
+        width = figsize[1]
+        fig2 = plt.figure(figsize=[length*1.5, width])
+        for year in years:
+            shorelines = []
+            # group all domains from the same year in one list
+            for iB3D in range(cascade._ny):
+                b3d = cascade.barrier3d[iB3D]
+                if seaward_pos:
+                    x_s = b3d.x_s_TS[year] * -10  # in b3d, shorelines are in dam
+                    ylab = "Shoreline Position (m) \n <--- landward || seaward --->"
+                else:
+                    x_s = b3d.x_s_TS[year] * 10  # in b3d, shorelines are in dam
+                    ylab = "Shoreline Position (m) \n <--- seaward || landward --->"
+                shorelines.append(x_s)  # all shorelines per domain
+            plt.plot(shorelines, marker='o', markersize=4, label="year {0}".format(year))
+        plt.ylabel(ylab)
+        plt.xlabel("iB3D Domain")
+        # add vertical lines at the start and end of the real domains
+        plt.axvline(x=start_domain, color="grey", lw=0.5)
+        plt.axvline(x=end_domain-1, color="grey", lw=0.5)
+        # relabel the x-axis based on which are buffer domains
+        if len(buffer_labels)>0:
+            plt.xticks(np.arange(0,cascade._ny), labels=buffer_labels, rotation=45)
+        # limit the x and y axes
+        if ylims:
+            plt.ylim(ylims)
+        plt.xlim(-0.5,cascade._ny-0.5)
+        plt.title(calib_name)
+        plt.legend()
+        fig2.tight_layout()
+        fig2.savefig(os.path.join(save_dir, "shorelines_all_domains_buffers.png"))
+        plt.close()
+
+def plot_shoreline_change_all_domains(
+        cascade,
+        years,
+        coastsat,
+        save_dir,
+        title,
+        start_domain,
+        end_domain,
+        figsize=[10,4],
+        seaward_pos=True,
+        ylims=False,
+):
     """
     :param cascade: cascade class loaded from the output npz file
     :param years: list of two model years to use for calculating the difference
     :param coastsat: list of observed change (in same orientation as iB3D domains)
+    :param ylims: ylims of the figure, optional
     :return: fig
 
     Shoreline positions for a model year over each domain
@@ -454,12 +567,13 @@ def plot_shoreline_change_all_domains(cascade, years, coastsat, save_dir, title,
         os.makedirs(save_dir)
 
     plt.rcParams["font.size"] = 16
+    n_domains = end_domain - start_domain
     fig1 = plt.figure(figsize=figsize)
     shoreline_change = []
     year1 = years[0]
     year2 = years[1]
     # group all domains in one list
-    for iB3D in range(cascade._ny):
+    for iB3D in range(start_domain, end_domain):
         b3d = cascade.barrier3d[iB3D]
         xs1 = b3d.x_s_TS[year1] * 10  # in b3d, shorelines are in dam
         xs2 = b3d.x_s_TS[year2] * 10
@@ -475,7 +589,12 @@ def plot_shoreline_change_all_domains(cascade, years, coastsat, save_dir, title,
     plt.ylabel("Change in Shoreline Position (m) \n <--- landward || seaward --->")
     plt.xlabel("iB3D Domain")
     plt.axhline(y=0,color="grey", linewidth=0.5)
-    plt.legend()
+    if ylims:
+        plt.ylim(ylims)
+    plt.xlim(-0.5, n_domains - 0.5)
+    xlabels = np.arange(0, n_domains)
+    plt.xticks(xlabels, labels=xlabels)
+    plt.legend(loc="lower right")
     plt.title(title)
     fig1.tight_layout()
     fig1.savefig(os.path.join(save_dir, "shoreline_change_comparison.png"))
@@ -485,9 +604,12 @@ def plot_shoreline_change_all_domains(cascade, years, coastsat, save_dir, title,
 def plot_avg_increase_marsh_elev(
         cascade,
         save_dir,
+        start_domain,
+        end_domain,
         comparison_year=None,
         figsize=(15,6),
-        target_elev_change=None
+        target_elev_change=None,
+        calib_name="",
 ):
     """
     calculates the average change in elevation between "marsh" cells and
@@ -506,13 +628,13 @@ def plot_avg_increase_marsh_elev(
     plt.rcParams["font.size"] = 16
 
     # set barrier3d and marsh classes for easier calling
-    ib3ds = cascade._ny
+    ib3ds = end_domain - start_domain
     b3d = cascade.barrier3d
     marsh = cascade.marsh
     avg_elev_change_ib3d = np.ones(ib3ds)*np.nan
 
     # loop through each domain and find the average difference in the marsh elevation
-    for i in range(ib3ds):
+    for i in range(start_domain, end_domain,):
         initial_elev = b3d[i].DomainTS[0]
         if comparison_year is None:
             final_elev = b3d[i].DomainTS[-1]
@@ -538,7 +660,7 @@ def plot_avg_increase_marsh_elev(
             avg_elev_change = avg_final_elev - avg_initial_elev  # positive means they grew
             # convert to m and update array value
             avg_elev_change_m = avg_elev_change * 10
-            avg_elev_change_ib3d[i] = avg_elev_change_m
+            avg_elev_change_ib3d[i-start_domain] = avg_elev_change_m
 
     # plot the avg per domain and the avg of all domains
     overall_avg = round(np.nanmean(avg_elev_change_ib3d),3)
@@ -554,7 +676,7 @@ def plot_avg_increase_marsh_elev(
     ax1.text(x=0.02,y=0.86,s="std deviation = {0} m".format(std), transform=ax1.transAxes)
     plt.xlabel("iB3D Domain")
     plt.ylabel("avg change in elevation (m)")
-    plt.title("avg change in elevation of cells defined as 'marsh'")
+    plt.title("{0} \n avg change in elevation of cells defined as 'marsh'".format(calib_name))
     plt.tight_layout()
     fig1.savefig(os.path.join(save_dir, "avg_change_marsh_elev.png"))
     plt.close()
@@ -563,7 +685,10 @@ def plot_avg_increase_marsh_elev(
 def plot_percent_organic_mineral_accretion(
         cascade,
         save_dir,
+        start_domain,
+        end_domain,
         figsize=(15,6),
+        calib_name=""
 ):
     """
     plots the mineral vs organic contributions to accretion
@@ -578,7 +703,7 @@ def plot_percent_organic_mineral_accretion(
         os.makedirs(save_dir)
 
     # set barrier3d and marsh classes for easier calling
-    ib3ds = cascade._ny
+    ib3ds = end_domain - start_domain
     marsh = cascade.marsh
     years = cascade._nt
     years_array = np.arange(0,years)
@@ -596,7 +721,7 @@ def plot_percent_organic_mineral_accretion(
         percent_m_list = []
         fig1, ax1 = plt.subplots(figsize=figsize)
         # loop through each domain
-        for i in range(ib3ds):
+        for i in range(start_domain, end_domain):
             organic = marsh[i]._organic_accretion_TS[y]  # organic contribution for this ib3d and this year
             mineral = marsh[i]._mineral_accretion_TS[y]  # mineral contribution for this ib3d and this year
             total = organic + mineral  # total for this ib3d this year
@@ -636,7 +761,7 @@ def plot_percent_organic_mineral_accretion(
 
     ax2.set_xlabel("iB3D Domain")
     ax2.set_ylabel("percent")
-    ax2.set_title("organic vs mineral contributions to accretion")
+    ax2.set_title("{0} \n organic vs mineral contributions to accretion".format(calib_name))
     ax2.set_xticks(domains, domains)
     # custom legend
     ax2.legend(handles=legend_elements, fontsize=10, loc="center right")
@@ -648,7 +773,10 @@ def plot_percent_organic_mineral_accretion(
 def plot_percent_marsh(
         cascade,
         save_dir,
+        start_domain,
+        end_domain,
         figsize=(15,6),
+        calib_name=""
 ):
     """
     calculates the average change in elevation between "marsh" cells and
@@ -666,7 +794,7 @@ def plot_percent_marsh(
         os.makedirs(save_dir)
 
     # set barrier3d and marsh classes for easier calling
-    ib3ds = cascade._ny
+    ib3ds = end_domain - start_domain
     b3d = cascade.barrier3d
     marsh = cascade.marsh
     years = cascade._nt
@@ -682,7 +810,7 @@ def plot_percent_marsh(
         # initialize empty lists each year bc we want to plot all ib3ds for a single year
         percent_marsh_list = []
         # loop through each domain
-        for i in range(ib3ds):
+        for i in range(start_domain, end_domain):
             domain = b3d[i].DomainTS[y]  # domain for this ib3d this year, dam MHW
             # cells that are identified as marsh cells
             min_marsh_elev = marsh[i]._m_min  # dam MHW
@@ -699,10 +827,11 @@ def plot_percent_marsh(
     ax1.set(
         xlabel="iB3D Domain",
         ylabel="percent marsh",
-        title="percent of cells defined as 'marsh'",
+        title="{0} \n percent of cells defined as 'marsh'".format(calib_name),
         xticks=domains,
         xticklabels=domains,
-        ylim=[0,100]
+        ylim=[0,100],
+        xlim=[-0.5,ib3ds-0.5]
     )
     ax1.legend(title="year", loc="upper right", bbox_to_anchor=(1.1, 1))
     fig1.tight_layout()
@@ -713,6 +842,8 @@ def plot_percent_marsh(
 def plot_marsh_elev_change_per_domain(
         cascade,
         save_dir,
+        start_domain,
+        end_domain,
         figsize=(15,10),
 ):
     """
@@ -722,13 +853,14 @@ def plot_marsh_elev_change_per_domain(
     :param cascade: cascade class loaded from the output npz file
     :param save_dir: directory to save the figure
     :param figsize: size of the output figure
+    :param start_domain: the first real domain (in case there are buffers)
+    :param end_domain: the last real domain (in case there are buffers)
     :return: fig
     """
     plt.rcParams["font.size"] = 16
     plt.ioff()  # dont show figure pop-up when it's first created
 
     # set barrier3d and marsh classes for easier calling
-    ib3ds = cascade._ny
     marsh = cascade.marsh
     years = cascade._nt
     years_array = np.arange(1,years)
@@ -740,9 +872,9 @@ def plot_marsh_elev_change_per_domain(
 
     # add all years to a single folder for ib3ds
     # loop through each domain
-    for i in range(0,ib3ds):
+    for i in range(start_domain, end_domain):
         # make subfolders for each domain to save their individual years in a single folder
-        local_save_dir = os.path.join(save_dir, "ib3d_{0}".format(i))
+        local_save_dir = os.path.join(save_dir, "ib3d_{0}".format(i-start_domain))
         # create the save folder if it does not already exist
         if not os.path.exists(local_save_dir):
             os.makedirs(local_save_dir)
@@ -805,17 +937,33 @@ def plot_marsh_elev_change_per_domain(
             # ax2.legend(loc="lower left", markerscale=3, fontsize=12)
 
 
-            fig1.suptitle("iB3D {0} - Year {1}".format(i, y))
+            fig1.suptitle("iB3D {0} - Year {1}".format(i-start_domain, y))
             # once all years are plotted, save the figure
             fig1.tight_layout()
-            fig1.savefig(os.path.join(local_save_dir, "iB3D{0}_year{1}.png".format(i, y)))
+            fig1.savefig(os.path.join(local_save_dir, "iB3D{0}_year{1}.png".format(i-start_domain, y)))
             plt.close(fig1)
             # for the gif
-            filename = os.path.join(local_save_dir, "iB3D{0}_year{1}.png".format(i, y))
+            filename = os.path.join(local_save_dir, "iB3D{0}_year{1}.png".format(i-start_domain, y))
             frames.append(iio.imread(filename))
 
         # make a gif of all of them!
         iio.mimwrite(os.path.join(local_save_dir,"marsh.gif"), ims=frames, duration=500, loop=0)
         print()
-        print("[ * iB3D {0} GIF successfully generated * ]".format(i))
+        print("[ * iB3D {0} marsh GIF successfully generated * ]".format(i-start_domain))
 
+
+def gif_creator(frames, save_dir, name, duration=500):
+    """
+    create a gif of the input frames
+    :param name: name of the gif without extension
+    :param save_dir: location to save the gif
+    :param frames: list of pictures to make into a gif
+    :return: gif file save to the specified directory
+    """
+    # create the save folder if it does not already exist
+    if not os.path.exists(save_dir):
+        os.makedirs(save_dir)
+    # make a gif of all of them!
+    iio.mimwrite(os.path.join(save_dir, "{0}.gif".format(name)), ims=frames, duration=duration, loop=0)
+    print()
+    print("[ * {0} GIF successfully generated * ]".format(name))
