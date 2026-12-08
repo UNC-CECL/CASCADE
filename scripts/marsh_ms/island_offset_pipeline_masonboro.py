@@ -255,7 +255,7 @@ END_DOMAIN = 25
 B3D_GRIDS = list(range(START_DOMAIN, END_DOMAIN + 1))
 
 # Buffer settings (15 left + 15 right)
-PADDING_ZEROS = 15   # number of buffer domains on each side
+PADDING_ZEROS = 30   # number of buffer domains on each side
 TARGET_LENGTH = (END_DOMAIN - START_DOMAIN + 1) + 2 * PADDING_ZEROS  # 90 + 30 = 120
 
 # Column mapping from raw CSV → standardized names

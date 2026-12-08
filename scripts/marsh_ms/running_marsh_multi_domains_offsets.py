@@ -19,8 +19,10 @@ datadir = r"C:\Users\agfig\model\calibration"
 elev_files = []
 dune_files = []
 # folder that contains the dunes and interior elevations for all domains
-dunes_datadir = r"C:\Users\agfig\model\calibration\dunes_2004_final_shrubs_v1_berm2pt0"
-elev_datadir = r"C:\Users\agfig\model\calibration\domains_2004_final_shrubs_v1_berm2pt0"
+dunes_datadir = r"C:\Users\agfig\model\calibration\dunes_2004_2dunerows_final_flat"
+elev_datadir = r"C:\Users\agfig\model\calibration\domains_2004_2dunerows_final"
+# dunes_datadir = r"C:\Users\agfig\model\calibration\dunes_2004_final_shrubs_v1_berm2pt0"
+# elev_datadir = r"C:\Users\agfig\model\calibration\domains_2004_final_shrubs_v1_berm2pt0"
 
 # not including end domains in the model (1, 2, 26)
 d_start_num = 3
@@ -33,17 +35,24 @@ for i in range(d_start_num, d_end_num+1):
     elev_files.append(elev_name)
 
 # ---------------------------------- set model parameters ------------------------------------------
-run_name = "calib_14"
-overwash_storm = "blank_storms.npy"
-# overwash_storm = "storms_berm_2pt0_slope_0pt06.npy"
+run_name = "calib_26"
+# overwash_storm = "blank_storms.npy"
+overwash_storm = "storms_berm_2pt0_slope_0pt06.npy"
 beach_slope = 0.06
 model_duration = 11  # runs to nt - 1, so this is saying include up to 9 (0-9 = storms 1-10)
 berm_elev = 2.00  # m NAVD88
 MHW = 0.421
 RSLR = 0.0057  # m/yr
-suspended_sed_conc_bay = 0.025  # kg/m3
-min_marsh_elev = -0.29  # dam MHW
+# marsh variables
+suspended_sed_conc_bay = 0.027  # kg/m3
+min_marsh_elev = -0.2  # dam MHW
+mineral_sed_decay_coeff = -0.001
+# keeping as default for now
+bmax = 2500
+# turn on marsh dynamics
 marsh_on = True
+# alongshore transport
+ast = True
 
 # one list per ib3d domain
 tlp_list = []  # if no thin layer placement
@@ -160,14 +169,29 @@ if not os.path.exists(save_dir):
     os.makedirs(save_dir)
 
 # offsets
-# Units: CSV is in meters, convert to decameters for CASCADE
+# Units: CSV is in meters, DO NOT CONVERT TO DECAMETERS
 # processing script already includes only the domains I wanted to include in cascade (3-25)
 # and they are currently ordered 3 first, 25 last
-# dune_offsets_file = r"C:\Users\agfig\model\calibration\offsets\coastsat_2003\Island_CoastSat_Offsets_2003_CASCADE_Input_unpadded.csv"
-dune_offsets_file = r"C:\Users\agfig\model\calibration\offsets\Island_Dune_Offsets_2004_CASCADE_Input.csv"
+dune_offsets_file = r"C:\Users\agfig\model\calibration\offsets\coastsat_2003\Island_CoastSat_Offsets_2003_PADDED_83.csv"
+# dune_offsets_file = r"C:\Users\agfig\model\calibration\offsets\Island_Dune_Offsets_2004_CASCADE_Input.csv"
 dune_offsets = np.loadtxt(dune_offsets_file, skiprows=1, delimiter=',')
 print(f"✓ Loaded dune offsets: {len(dune_offsets)} domains")
 print(f"  Range: {np.min(dune_offsets):.1f} to {np.max(dune_offsets):.1f} m")
+
+# account for buffers
+if len(dune_offsets) > len(elev_files):
+    n_buffers = len(dune_offsets) - len(elev_files)
+    # use an arbitrary domain for the buffers
+    buffer_elev_list = [elev_files[0]] * int((n_buffers / 2))
+    buffer_dunes_list = [dune_files[0]] * int((n_buffers / 2))
+    # add to front and back of existing list
+    elev_files = buffer_elev_list + elev_files + buffer_elev_list
+    dune_files = buffer_dunes_list + dune_files + buffer_dunes_list
+    # same for the dune growth rates!
+    buffer_r = [0] * int((n_buffers / 2))
+    min_dune_r = buffer_r + min_dune_r + buffer_r
+    max_dune_r = buffer_r + max_dune_r + buffer_r
+    items = len(elev_files)
 
 # --------------------------------- running overwash scenario for 1 storm --------------------------------------
 # need to load the domains in left-right based on the orientation of ocean on top
@@ -191,7 +215,7 @@ cascade_marsh = Cascade(
     storm_file=overwash_storm,
     num_cores=1,  # cascade can run in parallel, can never specify more cores than that
     roadway_management_module=False,
-    alongshore_transport_module=False,
+    alongshore_transport_module=ast,
     beach_nourishment_module=False,
     community_economics_module=False,
     outwash_module=False,
@@ -218,7 +242,7 @@ cascade_marsh = Cascade(
     numiterations=500,
     tidal_period=12.5,
     settling_velocity=0.05 * 10 ** (-3),
-    max_biomass=2500,
+    max_biomass=bmax,
     min_depth_veg_growth=0,
     density_organic_matter=85,
     density_sediment=2000,
@@ -232,6 +256,7 @@ cascade_marsh = Cascade(
     thin_layer_placement_years=tlp_list,
     min_thin_layer_placement_elev=0.1,
     max_thin_layer_placement_elev=0.1,
+    mineral_deposition_coeff=mineral_sed_decay_coeff,
     # ---------- offsets ----------- #
     enable_shoreline_offset=True,
     shoreline_offset=dune_offsets,
