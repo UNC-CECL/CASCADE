@@ -49,7 +49,7 @@ plot_marsh_changes_per_domain = True
 
 # model results
 datadir = r"C:\Users\agfig\model\calibration"
-run_name = "calib_26"
+run_name = "calib_28"
 file = os.path.join(datadir, "results", "{0}.npz".format(run_name))
 calib = np.load(file, allow_pickle=True)["cascade"][0]
 calib_b3d = calib.barrier3d  # all domains
@@ -94,7 +94,6 @@ if len(calib_b3d) > len(elev_files):
     start_real_domain = int((len(calib_b3d) - len(elev_files)) / 2)
     end_real_domain = int(start_real_domain + len(elev_files))
     calib_b3d = calib_b3d[start_real_domain:end_real_domain]
-    # domain_labels = ["b"] * start_real_domain +
     buffer_labels = np.arange(1, start_real_domain+1).astype("str")
     buffer_labels = buffer_labels + ["b"]
     domain_labels = np.arange(start_real_domain, end_real_domain) - start_real_domain
