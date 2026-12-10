@@ -7,9 +7,9 @@ import numpy as np
 import pandas as pd
 from cascade.tools.plotters import (
     plot_ElevAnimation_CASCADE,
-    plot_dune_domain,
 )
 from tools.lexi_plotters import (
+    plot_dune_domain,
     plot_overwash_flux,
     compare_modeled_observed_domains,
     plot_linear_dune_dif,

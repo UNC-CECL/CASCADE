@@ -15,111 +15,50 @@ from matplotlib import colormaps
 import imageio.v2 as iio
 from scipy.spatial.transform import rotation
 
+# adapted from cascade.tools plotters
+def plot_dune_domain(b3d, TMAX):
+    """
+    :param b3d: a list containing BMI objects from cascade
+    :param TMAX: the last time index for plotting
+    :return: dune figure
+
+    Dune Height Over Time for CASCADE
+
+    """
+    DuneCrest = []
+    Dmax = []
+
+    for iB3D in range(len(b3d)):
+        sub_domain = b3d[iB3D]._DuneDomain[0:TMAX, :, :]
+        DuneCrest.append(sub_domain.max(axis=2))
+        Dmax.append(b3d[iB3D]._Dmax)
+
+    DuneCrest = np.hstack(DuneCrest).astype(float)
+    Dmax = np.max(Dmax)
+
+    duneFig = plt.figure(figsize=(14, 8))
+    plt.rcParams.update({"font.size": 13})
+    ax = duneFig.add_subplot(111)
+    mat = ax.matshow(
+        (DuneCrest) * 10,
+        origin="lower",
+        cmap="bwr",
+        aspect="auto",
+        vmin=0,
+        vmax=Dmax * 10,
+    )
+    ax.xaxis.set_ticks_position("bottom")  # analysis:ignore
+    # ax.xaxis.set_ticks_position("bottom")  # analysis:ignore
+    cbar = duneFig.colorbar(mat)
+    cbar.set_label('Dune Height Above Berm Elevation (m)', rotation=270)
+    plt.xlabel("Alongshore Distance (dam)")
+    plt.ylabel("Year")
+    plt.title("Dune Height (m)")
+    # plt.show()
+
+    return duneFig
 
 # new from Lexi
-def plot_start_end_domains(
-        cascade_b3d,
-        save_dir,
-        min_z,
-        max_z,
-        figsize=[10,8]
-):
-    """
-    plots the start cascade domain (model year 1) with the end domain (dunes and interior)
-    and saves them to a specified directory
-    :param max_z: min elevation (m MHW) for plot
-    :param min_z: max elevation (m MHW) for plot
-    :param cascade_b3d: barrier3d object of a cascade class
-    :param save_dir: folder path to save the plots. makes it if it does not exist
-
-    :return: nothing, saves the plots to specified location
-    """
-    # plot parameters
-    plt.rcParams["font.size"] = 12
-    plt.ioff()
-
-    # create the save folder if it does not already exist
-    if not os.path.exists(save_dir):
-        os.makedirs(save_dir)
-
-    # loop through each domain and plot model years 1 and the last
-    ib3ds = len(cascade_b3d)
-
-    for i in range(ib3ds):
-        # make 1 plot per domain and save it after
-        fig1 = plt.figure(figsize=figsize)
-        # create and format the plot
-        xlabel = "alongshore distance (dam)"
-        ylabel = "cross-shore distance (dam)"
-        minz = min_z
-        maxz = max_z
-
-        # interiors in decameters
-        first_model_year = cascade_b3d[i].DomainTS[1]  # model year 1
-        last_model_year = cascade_b3d[i].DomainTS[-1]  # last model year
-
-        # dunes in decameters above berm elevation
-        first_model_year_dunes = cascade_b3d[i].DuneDomain[1]  # model year 1
-        last_model_year_dunes = cascade_b3d[i].DuneDomain[-1]  # last model year
-
-        # berm elev
-        berm_elev = cascade_b3d[i].BermEl  # dam MHW
-
-        # TMAX
-        tmax = cascade_b3d[i].TMAX
-
-        # convert domains into m MHW
-        first_model_year = first_model_year * 10
-        last_model_year = last_model_year * 10
-        first_model_year_dunes = (first_model_year_dunes + berm_elev) * 10
-        last_model_year_dunes = (last_model_year_dunes + berm_elev) * 10
-
-        # flip dunes
-        first_model_year_dunes = np.transpose(first_model_year_dunes)
-        last_model_year_dunes = np.transpose(last_model_year_dunes)
-
-        # ---------------- plotting the domains --------------------------------
-        n_plots = 2
-
-        # model year 1 domain
-        ax1 = fig1.add_subplot(1, n_plots, 1)  # rows, cols, plot number
-        mat1 = ax1.matshow(
-            np.vstack((first_model_year_dunes, first_model_year)),
-            cmap="terrain",
-            vmin=minz,
-            vmax=maxz,
-        )
-        cbar = fig1.colorbar(mat1)
-        cbar.set_label('m MHW', rotation=270, labelpad=10)
-        ax1.set_title("model year 1")
-        ax1.set_ylabel(ylabel)
-        ax1.set_xlabel(xlabel)
-        plt.gca().xaxis.tick_bottom()
-
-        # last model year domain
-        ax2 = fig1.add_subplot(1, n_plots, 2)  # rows, cols, plot number
-        mat1 = ax2.matshow(
-            np.vstack((last_model_year_dunes, last_model_year)),
-            cmap="terrain",
-            vmin=minz,
-            vmax=maxz,
-        )
-        cbar = fig1.colorbar(mat1)
-        cbar.set_label('m MHW', rotation=270, labelpad=10)
-        ax2.set_title("model year {0}".format(tmax))
-        ax2.set_ylabel(ylabel)
-        ax2.set_xlabel(xlabel)
-        plt.gca().xaxis.tick_bottom()
-
-        # once all years are plotted, save the figure
-        fig1.suptitle("iB3D {0}".format(i))
-        fig1.tight_layout()
-        fig1.savefig(os.path.join(save_dir, "iB3D_{0}.png".format(i)))
-        plt.close(fig1)
-
-    print("finished. saved {0} figures to {1}".format(ib3ds, save_dir))
-
-
 def plot_overwash_flux(
         cascade_b3d,
         save_dir,
