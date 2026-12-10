@@ -16,7 +16,12 @@ import imageio.v2 as iio
 from scipy.spatial.transform import rotation
 
 # adapted from cascade.tools plotters
-def plot_dune_domain(b3d, TMAX):
+def plot_dune_domain(
+        b3d,
+        TMAX,
+        savedir,
+        calib_name="",
+):
     """
     :param b3d: a list containing BMI objects from cascade
     :param TMAX: the last time index for plotting
@@ -50,13 +55,23 @@ def plot_dune_domain(b3d, TMAX):
     ax.xaxis.set_ticks_position("bottom")  # analysis:ignore
     # ax.xaxis.set_ticks_position("bottom")  # analysis:ignore
     cbar = duneFig.colorbar(mat)
-    cbar.set_label('Dune Height Above Berm Elevation (m)', rotation=270)
-    plt.xlabel("Alongshore Distance (dam)")
+    cbar.set_label('Dune Height Above Berm Elevation (m)', rotation=270, labelpad=20)
+    plt.xlabel("iB3D Domain")
     plt.ylabel("Year")
-    plt.title("Dune Height (m)")
-    # plt.show()
+    plt.title("Dune Height (m) {0}".format(calib_name))
+    # make xticks correspond to center of domains
+    len_per_domain = int(np.shape(DuneCrest)[1]/len(b3d))
+    total_len = int(np.shape(DuneCrest)[1])
+    start_center = len_per_domain/2
+    xticks = np.arange(start_center, total_len, len_per_domain)
+    xtick_labels = np.arange(0,len(b3d))
+    plt.xticks(xticks, xtick_labels)
+    duneFig.tight_layout()
 
-    return duneFig
+    if not os.path.exists(savedir):
+        os.makedirs(savedir)
+    duneFig.savefig(os.path.join(savedir, "dunes.png"))
+    plt.close(duneFig)
 
 # new from Lexi
 def plot_overwash_flux(

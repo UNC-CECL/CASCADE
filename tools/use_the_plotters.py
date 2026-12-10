@@ -23,29 +23,29 @@ from tools.lexi_plotters import (
 
 # choose whether to plot and save the cascade animations since it is automatic
 # the other plots just produce and output on screen
-plot_and_save_elev_anim = True
+# plot_and_save_elev_anim = True
 plot_dunes = True
-plot_overwash = True
-plot_domain_comparison = True
-plot_linear_dune = True
-plot_shoreline = True
-plot_shoreline_change = True
-plot_marsh_elev_change = True
-plot_accretion_percent = True
-plot_marsh_percent = True
-plot_marsh_changes_per_domain = True
+# plot_overwash = True
+# plot_domain_comparison = True
+# plot_linear_dune = True
+# plot_shoreline = True
+# plot_shoreline_change = True
+# plot_marsh_elev_change = True
+# plot_accretion_percent = True
+# plot_marsh_percent = True
+# plot_marsh_changes_per_domain = True
 
-# plot_and_save_elev_anim = False
+plot_and_save_elev_anim = False
 # plot_dunes = False
-# plot_overwash = False
-# plot_domain_comparison = False
-# plot_linear_dune = False
-# plot_shoreline = False
-# plot_shoreline_change = False
-# plot_marsh_elev_change = False
-# plot_accretion_percent = False
-# plot_marsh_percent = False
-# plot_marsh_changes_per_domain = False
+plot_overwash = False
+plot_domain_comparison = False
+plot_linear_dune = False
+plot_shoreline = False
+plot_shoreline_change = False
+plot_marsh_elev_change = False
+plot_accretion_percent = False
+plot_marsh_percent = False
+plot_marsh_changes_per_domain = False
 
 # model results
 datadir = r"C:\Users\agfig\model\calibration"
@@ -103,6 +103,9 @@ else:
     end_real_domain = len(calib_b3d)
     domain_buffer_labels=[]
 
+# ---------------------------------------------------------------------------------------------------------------------
+# ------------------------ PLOTS --------------------------------
+# ---------------------------------------------------------------------------------------------------------------------
 # plot domains as a full island with offsets and save as gif
 if plot_and_save_elev_anim:
     plot_ElevAnimation_CASCADE(
@@ -126,12 +129,12 @@ if plot_and_save_elev_anim:
 
 if plot_dunes:
     # plot the dune domain over time
-    dune_fig = plot_dune_domain(b3d=calib_b3d, TMAX=calib_tmax)
-    # create the save folder if it does not already exist
-    savedir = r"C:\Users\agfig\model\calibration\results\{0}".format(run_name)
-    if not os.path.exists(savedir):
-        os.makedirs(savedir)
-    dune_fig.savefig(os.path.join(savedir, "dunes.png"))
+    dune_fig = plot_dune_domain(
+        b3d=calib_b3d,
+        TMAX=calib_tmax,
+        savedir = r"C:\Users\agfig\model\calibration\results\{0}".format(run_name),
+        calib_name=run_name
+    )
 
 
 if plot_overwash:
