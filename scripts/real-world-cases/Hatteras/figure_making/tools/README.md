@@ -10,6 +10,7 @@ regenerate_all_figures.py  redraw every published figure from its producer, in l
 figure_index.py            write output/figures/README.md: layout, captions, producers, dates
 clip_nc_coast.py           rebuild the clipped NC coastline map layer from the D: drive
 color_picker.py            preview a hex-to-hex colour gradient (needs rgb_gradient)
+flicker_gif.py             loop two or more finished PNGs, or two run folders' figures, as GIFs to compare runs (from Lexi Fiegelist's create_gifs.py)
 ```
 
 What not to trust: `clip_nc_coast.py` needs the D: GIS drive.
@@ -55,6 +56,22 @@ WHY
 ### color_picker.py
 
 Preview a linear colour gradient between two hex colours, with each step's hex code.
+
+### flicker_gif.py
+
+Flicker between finished figures as a looping GIF, to see what changed between runs.
+
+```
+python scripts/real-world-cases/Hatteras/figure_making/tools/flicker_gif.py A.png B.png --labels "run A" "run B" --ms 1000 --out <folder>/a_vs_b.gif
+python scripts/real-world-cases/Hatteras/figure_making/tools/flicker_gif.py --dirs <run A figures> <run B figures> --out <folder>
+```
+
+`--dirs` makes one GIF for every PNG the folders share by name and subfolder, labelled with the folder names,
+in the same subfolders under `--out` (default `<first folder's parent>/<A>_vs_<B>/`); figures identical in
+every folder, and figures only one folder has, are listed, not drawn. All frames share one colour palette, so
+what did not change does not flicker. Frames of different sizes are padded with white (top-left aligned) and
+the script says so; the flicker only reads well when the figures share axes limits and colour scales. Based on `create_gifs.py` by Lexi (Van Blunk)
+Fiegelist, shared 2026-12-07, which hard-coded her own paths. Added 2026-12-08.
 
 ### figure_index.py
 
