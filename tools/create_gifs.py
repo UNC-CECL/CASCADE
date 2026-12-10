@@ -1,5 +1,5 @@
 # Lexi (Van Blunk) Fiegelist
-# Dec. 7, 2026
+# Dec. 10, 2026
 # create gifs of existing figures
 
 import imageio.v2 as iio
@@ -7,11 +7,12 @@ from tools.lexi_plotters import gif_creator
 import os
 
 source_dif = r"C:\Users\agfig\model\calibration\results"
-save_dir = r"C:\Users\agfig\model\calibration\results\compare_runs"
 calib_list = ["24", "27", "28"]
-files = ["dunes.png", "dune_differences/dune_height_final_island.png", "shorelines_all_domains.png"]
-names = ["yearly_dunes", "final_dunes", "shoreline_pos"]
+files = ["dunes.png", "dune_differences/dune_height_final_island.png", "shorelines_all_domains.png", "overwash.png", "shoreline_change_comparison.png"]
+names = ["yearly_dunes", "final_dunes", "shoreline_pos", "overwash", "shoreline_change"]
 calib_list_name = "_".join(calib_list)
+
+save_dir = r"C:\Users\agfig\model\calibration\results\compare_runs\calib_{0}".format(calib_list_name)
 
 
 for f in files:
