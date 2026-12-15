@@ -372,20 +372,17 @@ def plot_linear_dune_dif(
     ax1.plot(observed_final_dunes_island, label="observed")
     ax1.axhline(0, c="black", ls="dashed")
     ax1.set_ylabel("dune height above berm (m)")
-    ax1.set_xlabel("alongshore distance, north to south (dam)")
-    ax1.set_ylim(minz, maxz)
+    ax1.set_xlabel("iB3D Domain (north to south)")
+    ax1.set_ylim(-0.5, maxz)
     ax1.set_xlim(0, len(modeled_dif_island))
     ax1.legend(loc="upper right")
     # plot domain edges as vertical lines
-    plt.vlines(domain_edges, ymin=minz, ymax=maxz, colors="black", ls="dotted", linewidth=0.5)
+    plt.vlines(domain_edges, ymin=-0.5, ymax=maxz, colors="black", ls="dotted", linewidth=0.5)
     # plot domain labels as text at the top of the figure, halfway between the domain limits
     start_text = domain_len_dam / 2  # first label at 25 dam
     end_text = (ib3ds+1)*domain_len_dam - start_text
     text_pos = np.arange(start_text, end_text, domain_len_dam)
-    d_text = 0  # ib3d domain
-    for t in range(len(text_pos)):
-        plt.text(x=text_pos[t], y=minz+0.5, s="{0}".format(d_text), va="center", ha="center")
-        d_text += 1
+    ax1.set_xticks(ticks=text_pos, labels=np.arange(0, ib3ds))
 
     # once all years are plotted, save the figure
     fig3.suptitle("final dune heights {0}".format(calib_name))
