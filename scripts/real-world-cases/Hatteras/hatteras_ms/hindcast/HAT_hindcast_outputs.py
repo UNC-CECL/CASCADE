@@ -56,7 +56,22 @@ from run_figures import OVERWASH_NPY, RELOCATIONS_NPY
 REPO_DIR = next(_p for _p in Path(__file__).resolve().parents if (_p / "pyproject.toml").exists())
 
 
+# The dune-move schedule, for the run metadata
+
+def _dune_schedule_text():
+    """The dune-move schedule a run used, e.g. "2001:11;2003:9,10,12" (HAT_DUNE_MOVE_SCHEDULE's spelling)."""
+    from site_layer.hatteras_site_config import dune_move_schedule
+    return ";".join(f"{y}:{','.join(map(str, g))}" for y, g in sorted(dune_move_schedule().items()))
+
+
+def _ridge_record(r):
+    """(schedule, crests) of the run's NCDOT ridge (hatteras_site_config.ridge_only_record)."""
+    from site_layer.hatteras_site_config import ridge_only_record
+    return ridge_only_record(getattr(r, "DUNE_RIDGE_ONLY", ""))
+
+
 # Section 11.3: read-outs of the built model, and the groin prediction written down before the run
+
 def pre_run_diagnostics(r):
     # 11.3 Pre-run diagnostics, and the groin prediction
 
@@ -289,7 +304,9 @@ def write_run_outputs(r):
             "dune_ceiling": ("per-cell, from the starting dunes"
                              if getattr(r.cascade.barrier3d[0], "_DuneCeilingFromStart", False)
                              else f"uniform Dmaxel {r.cascade.barrier3d[0].Dmaxel * 10 + r.MHW_ELEVATION:.2f} m NAVD88"),
-            "storm_file": str(r.STORM_FILE.relative_to(r.HATTERAS_DATA_BASE)),
+            # relative to the data folder; a HAT_STORM_FILE test series kept elsewhere is written in full
+            "storm_file": str(r.STORM_FILE.relative_to(r.HATTERAS_DATA_BASE)
+                              if r.STORM_FILE.is_relative_to(r.HATTERAS_DATA_BASE) else r.STORM_FILE),
             # beach_dune_manager's 4 m bulldozer cap: what it clips (2026-09-28).
             "bdm_dune_cap_applies_to": getattr(_bdm_module, "DUNE_CAP_APPLIES_TO", "whole dune cell"),
         },
@@ -328,6 +345,21 @@ def write_run_outputs(r):
             "village_dune_migration_until_nourished": (r.VILLAGE_MIGRATE_UNTIL_NOURISHED,
                                                        "village dune lines follow the shoreline until first nourished"),
             "relocations_enabled": r.ENABLE_HISTORICAL_ROAD_RELOCATIONS,
+            "dune_relocations": (getattr(r, "DUNE_RELOCATIONS", False),
+                                 "dune line moved with the 1999 relocation (hatteras_dune_events)"),
+            "dune_move_schedule": (_dune_schedule_text() if getattr(r, "DUNE_RELOCATIONS", False) else "",
+                                   "year: GIS moved before that year's storms"),
+            "dune_lower_ridge": (getattr(r, "DUNE_LOWER_RIDGE", False),
+                                 "front dune lowered 2000 (GIS 9-13) + interior ridge (GIS 11 2001; 9, 10, 12, 13 2003)"),
+            "dune_nov_flat_ridge": (getattr(r, "DUNE_NOV_FLAT_RIDGE", False),
+                                    "November option 3: GIS 10-12 scaled to the 1999 crest 2000 + 2-cell road ridge 2001"),
+            "dune_nov_flat_measured_ridge": (getattr(r, "DUNE_NOV_FLAT_MRIDGE", False),
+                                             "GIS 10-12 scaled to the 1999 crest 2000 + measured 2004 ridge GIS 9-13 staged"),
+            "dune_ridge_only": (getattr(r, "DUNE_RIDGE_ONLY", ""),
+                                "NCDOT ridge alone: measured (2004 lidar), road (2-cell, once), maintained (2-cell, rebuilt "
+                                "yearly) or measured_maintained (2004 lidar, rebuilt yearly)"),
+            "dune_ridge_schedule": (_ridge_record(r)[0], "year: GIS whose ridge is built before that year's storms"),
+            "dune_ridge_crest_m_mhw": (_ridge_record(r)[1], "per GIS, or measured (the 2004 lidar, cell by cell)"),
         },
         "source/sink": {
             "preset": r.SOURCE_SINK_PRESET,
@@ -409,6 +441,7 @@ def write_run_outputs(r):
                                 else r.cascade.groin.mean_trapping_rate_m_yr),
         "roadway_management": r.ENABLE_ROADWAY_MANAGEMENT,
         "relocations_enabled": r.ENABLE_HISTORICAL_ROAD_RELOCATIONS,
+        "dune_relocations": getattr(r, "DUNE_RELOCATIONS", False),
         "beach_dune_management": r.ENABLE_BEACH_DUNE_MANAGEMENT,
         "nourishment_fills": r.ENABLE_NOURISHMENT_FILLS,
         "bdm_domains": int(sum(r.BEACH_DUNE_MANAGEMENT_ON)),

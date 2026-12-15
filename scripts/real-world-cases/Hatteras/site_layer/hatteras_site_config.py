@@ -20,7 +20,8 @@ from cascade_pipeline.annotations import AnnotationConfig
 from cascade_pipeline.domains import DomainGeometry
 from cascade_pipeline.nourishment import BeachDuneConfig, NourishmentProject
 from cascade_pipeline.roadway import (
-    BridgeEvent, RelocationEvent, load_road_setbacks)
+    BridgeEvent, DuneLoweringEvent, DuneRelocationEvent, InteriorRidgeEvent, RelocationEvent, RoadRidgeEvent,
+    load_road_setbacks)
 
 # hat_topo_version owns the data root and the year -> input pairings (topography, road line, setback file)
 from site_layer.hat_topo_version import (INIT_ROOT, ROAD_LINE_FOR_YEAR,  # noqa: F401
@@ -819,6 +820,178 @@ HATTERAS_ROAD_EVENTS = (
         note="Jug Handle Bridge 2022; road removed GIS 82-88 -> unmanaged",
     ),
 )
+
+# The dune line moved with the 1999 relocation, a management action (2026-12-07, study
+# experiments/2026-12-07-road-buxton-dune-move). Off unless the run sets dune_relocations (HAT_DUNE_RELOCATIONS).
+# Rows and heights: Hannah's hand picks on the 2004 lidar (D1, D2 = the next landward cell), one row per profile,
+# input_prep/4-mgmt-forcings/road_relocation/dune_relocation/HAT_dune_relocation_picks.py. The move is the domain's
+# median D1 - 1996 D1. Staged as the lidar shows: GIS 11's new dune by early 2001 (moved before the 2001 storms),
+# GIS 9, 10, 12 before Isabel (before the 2003 storms). GIS 13 keeps its dune (it came through Bonnie and Dennis);
+# only its road moves (Hannah, 2026-12-07). GIS 14's dune was never rebuilt.
+DUNE_MOVE_1999_FILE = "4-mgmt-forcings/road_relocation/dune_move_1999/new_dune_rows_2004.csv"
+DUNE_MOVE_1999_SCHEDULE = {2001: (11,), 2003: (9, 10, 12)}
+
+
+def dune_move_schedule():
+    """DUNE_MOVE_1999_SCHEDULE, or HAT_DUNE_MOVE_SCHEDULE for a test ("2001:11;2003:9,10,12,13")."""
+    raw = os.environ.get("HAT_DUNE_MOVE_SCHEDULE", "").strip()
+    if not raw:
+        return DUNE_MOVE_1999_SCHEDULE
+    return {int(y): tuple(int(g) for g in gl.split(",")) for y, gl in
+            (part.split(":") for part in raw.split(";") if part.strip())}
+
+
+def hatteras_dune_events(path=None):
+    """The 1999 dune-line move as DuneRelocationEvents, one per year of the schedule (dune_move_schedule)."""
+    import numpy as np
+    import pandas as pd
+    df = pd.read_csv(path or INIT_ROOT / DUNE_MOVE_1999_FILE)
+    events = []
+    for year, gis_list in sorted(dune_move_schedule().items()):
+        move, heights = {}, {}
+        for g in gis_list:
+            d = df[df.domain == g].sort_values("alongshore_profile")
+            if len(d) != 50 or d[["d1_m", "d2_m"]].isna().any().any():
+                raise ValueError(f"{DUNE_MOVE_1999_FILE}: GIS {g} needs 50 picked profiles")
+            move[g] = int(round(float(np.median(d.move_rows))))
+            heights[g] = d[["d1_m", "d2_m"]].to_numpy(float)
+        events.append(DuneRelocationEvent(
+            year=year, move_rows=move, heights_m=heights,
+            note=f"dune line moved with the 1999 NC-12 relocation, GIS {', '.join(map(str, gis_list))}"))
+    return tuple(events)
+
+
+# The committee's alternative to the dune move (2026-12-07): the old front dune lowered to the post-Dennis 1999 dune
+# (picked like fab_manual on the 1999 survey) before the 2000 storms, and NCDOT's new dune copied from the 2004 lidar
+# into the interior as a ridge at Hannah's picks, staged as the lidar shows. Off unless the run sets dune_lower_ridge
+# (HAT_DUNE_LOWER_RIDGE). Inputs: dune_relocation/HAT_lower_ridge_inputs.py.
+LOWER_RIDGE_FILE = "4-mgmt-forcings/road_relocation/dune_move_1999/lower_ridge_inputs.npz"
+LOWER_1999 = {2000: (9, 10, 11, 12, 13)}
+RIDGE_1999_SCHEDULE = {2001: (11,), 2003: (9, 10, 12, 13)}
+
+
+def hatteras_lower_ridge_events(path=None):
+    """(lowering events, ridge events) for the 1999 Buxton relocation."""
+    import numpy as np
+    with np.load(path or INIT_ROOT / LOWER_RIDGE_FILE) as f:
+        data = {k: f[k] for k in f.files}
+    lower = tuple(DuneLoweringEvent(
+        year=y, target_m={g: data[f"lower_m_{g}"] for g in gl},
+        note=f"front dune lowered to the post-Dennis 1999 dune, GIS {', '.join(map(str, gl))}")
+        for y, gl in sorted(LOWER_1999.items()))
+    ridge = tuple(InteriorRidgeEvent(
+        year=y, ridge_m={g: np.where(data[f"ridge_rows_{g}"], data[f"lidar_2004_{g}"], np.nan) for g in gl},
+        first_row={g: data[f"first_row_{g}"] for g in gl},
+        note=f"NCDOT dune copied from the 2004 lidar into the interior, GIS {', '.join(map(str, gl))}")
+        for y, gl in sorted(RIDGE_1999_SCHEDULE.items()))
+    return lower, ridge
+
+
+# November's option 3 (HAT_dune_collision.py `_reloc_flat_ridge`, 2026-11-20) as pipeline events, to rerun it on other
+# dunes (Hannah, 2026-12-07): GIS 10-12 dune cells taller than their 1999 post-Dennis lidar crest
+# (3-survey-crests/survey_dune_crests.csv, ok cells) scaled down to it after the 1999 storms; a 2-cell ridge just
+# seaward of the road before the 2001 storms at the median 2004 independent crest. Off unless dune_nov_flat_ridge.
+NOV_FLAT_GIS, NOV_RIDGE_CREST_M_NAVD88 = (10, 11, 12), {10: 6.02, 11: 6.53, 12: 5.87}
+MHW_NAVD88_M = 0.36                                 # m, as HAT_dune_collision.py
+
+
+def hatteras_nov_flat_ridge_events():
+    """(lowering event, road-ridge event) of November's option 3."""
+    import numpy as np
+    import pandas as pd
+    s = pd.read_csv(INIT_ROOT / "1-barrier3d-domains" / "1996-start" / "3-survey-crests" / "survey_dune_crests.csv")
+    s = s[(s.survey.astype(str) == "1999") & (s.status == "ok") & s.gis.isin(NOV_FLAT_GIS)]
+    target = {}
+    for g in NOV_FLAT_GIS:
+        t = np.full(50, np.nan)
+        grp = s[s.gis == g]
+        t[grp.cell.to_numpy(int)] = grp.crest_m_navd88.to_numpy(float) - MHW_NAVD88_M
+        target[g] = t
+    return (DuneLoweringEvent(year=2000, target_m=target, scale=True,
+                              note="GIS 10-12 dunes scaled to the 1999 lidar crest (November option 3)"),
+            RoadRidgeEvent(year=2001, crest_m={g: c - MHW_NAVD88_M for g, c in NOV_RIDGE_CREST_M_NAVD88.items()},
+                           note="2-cell ridge just seaward of NC-12, GIS 10-12 (November option 3)"))
+
+
+def hatteras_nov_flat_measured_ridge_events():
+    """November's GIS 10-12 flattening (2000) with the measured 2004 ridge at Hannah's picks in place of the road
+    ridge (Hannah, 2026-12-07): GIS 9-13, staged as RIDGE_1999_SCHEDULE (GIS 11 2001; 9, 10, 12, 13 2003)."""
+    return (hatteras_nov_flat_ridge_events()[0], *hatteras_lower_ridge_events()[1])
+
+
+def hatteras_ridge_only_events(kind):
+    """The NCDOT ridge alone, no dune lowering (Hannah, 2026-12-07: the ridge is documented). kind "measured": the
+    2004 lidar ridge at Hannah's picks, GIS 9-13, staged; "road": November's 2-cell ridge in front of the road, GIS
+    10-12, before the 2001 storms; "maintained": a 2-cell ridge rebuilt yearly; "measured_maintained": the measured
+    2004 ridge rebuilt yearly (hatteras_measured_maintained_ridge_events)."""
+    if kind == "measured":
+        return hatteras_lower_ridge_events()[1]
+    if kind == "measured_maintained":
+        return hatteras_measured_maintained_ridge_events()
+    if kind == "road":
+        return (hatteras_nov_flat_ridge_events()[1],)
+    if kind == "maintained":
+        return hatteras_maintained_ridge_events()
+    raise ValueError(f"ridge_only must be measured, road, maintained or measured_maintained, not {kind!r}")
+
+
+MAINTAINED_RIDGE_END_YEAR = 2025
+
+
+def hatteras_measured_maintained_ridge_events():
+    """The measured 2004 NCDOT ridge (the lidar dune at Hannah's picks, GIS 9-13, as `measured`) built on
+    RIDGE_1999_SCHEDULE and rebuilt before every later year's storms, raise-only (Hannah, 2026-12-09: "yes run all
+    three", test 3: a ridge like the lidar's, ~50 m wide at 5-7 m MHW, in place of the 2-cell maintained ridge).
+    One InteriorRidgeEvent per year, each carrying every domain built by then."""
+    from dataclasses import replace
+    staged = hatteras_lower_ridge_events()[1]
+    built = {}
+    out = []
+    for y in range(min(e.year for e in staged), MAINTAINED_RIDGE_END_YEAR + 1):
+        new = [e for e in staged if e.year == y]
+        for e in new:
+            built.update({g: (e.ridge_m[g], e.first_row[g]) for g in e.ridge_m})
+        out.append(replace(staged[0], year=y, ridge_m={g: v[0] for g, v in built.items()},
+                           first_row={g: v[1] for g, v in built.items()},
+                           note=f"measured 2004 NCDOT ridge, GIS {', '.join(map(str, sorted(built)))}"
+                                + (" (built)" if new else " (rebuilt)")))
+    return tuple(out)
+
+
+def hatteras_maintained_ridge_events():
+    """NCDOT's new dune line in front of the relocated NC-12, kept up every year (Hannah, 2026-12-08): the old front
+    dune is abandoned and left to the storms (so its overwash, and the shoreline retreat it drives, stay in the
+    model), and a 2-cell ridge just seaward of the road is built to a crest and rebuilt each year after, raise-only,
+    as NCDOT's dune maintenance (CAMA permit 86-99 from Sep 1999; rebuilds 1-2 times a year). Built on the dune-move
+    schedule (default: GIS 11 before the 2001 storms, GIS 9, 10, 12 before 2003's, i.e. before Isabel; GIS 13 only with
+    HAT_DUNE_MOVE_SCHEDULE="2001:11;2003:9,10,12,13", as the 2026-12 base runs set); one RoadRidgeEvent per year,
+    applied before that year's storms, so each is the rebuild after the year before. Crest HAT_RIDGE_CREST_MHW
+    (m MHW; default the model's road dune design height, 3.94 = 4.3 m NAVD88; the 2026-12 base runs set 5.0)."""
+    import os
+    crest = float(os.environ.get("HAT_RIDGE_CREST_MHW", "3.94"))
+    built = {g: y for y, gs in dune_move_schedule().items() for g in gs}
+    return tuple(RoadRidgeEvent(year=y, crest_m={g: crest for g, y0 in built.items() if y0 <= y},
+                                note=f"maintained NCDOT ridge, {crest:g} m MHW, in front of NC-12" +
+                                     (" (built)" if y in built.values() else " (rebuilt)"))
+                 for y in range(min(built.values()), MAINTAINED_RIDGE_END_YEAR + 1))
+
+
+def ridge_only_record(kind):
+    """(schedule, crests) of a dune_ridge_only run for its metadata, read off the events it applies: the year each
+    domain's ridge is first built ("2001:11;2003:9,10,12"), and {gis: crest m MHW} for a ridge of one height, or
+    "measured" for the 2004 lidar ridge. ("", "") with no ridge."""
+    if not kind:
+        return "", ""
+    built, crests = {}, {}
+    for event in hatteras_ridge_only_events(kind):
+        road = isinstance(event, RoadRidgeEvent)
+        for g in event.crest_m if road else event.ridge_m:
+            built.setdefault(g, event.year)
+            crests[str(g)] = round(float(event.crest_m[g]), 2) if road else "measured"
+    schedule = ";".join(f"{y}:{','.join(str(g) for g in sorted(built) if built[g] == y)}"
+                        for y in sorted(set(built.values())))
+    return schedule, "measured" if "measured" in crests.values() else crests
+
 
 # Report-only check: a relocated setback against the measured 2004 setback
 

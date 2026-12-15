@@ -348,6 +348,39 @@ def setup_scenario(r):
                                and not r.ENABLE_ROADWAY_MANAGEMENT)
     if _RELOCATIONS_FORCED_OFF:
         r.ENABLE_HISTORICAL_ROAD_RELOCATIONS = False
+    # The dune move goes with the road it follows: refused without the relocations
+    r.DUNE_RELOCATIONS = r.RUN_CONFIG.dune_relocations
+    if r.DUNE_RELOCATIONS and not r.ENABLE_HISTORICAL_ROAD_RELOCATIONS:
+        raise ValueError("dune_relocations needs the historical road relocations on (HAT_RELOCATIONS=true)")
+    r.DUNE_MOVE_TOKEN = "dunemove" if r.DUNE_RELOCATIONS else None
+    r.DUNE_LOWER_RIDGE = r.RUN_CONFIG.dune_lower_ridge
+    if r.DUNE_LOWER_RIDGE and not r.ENABLE_HISTORICAL_ROAD_RELOCATIONS:
+        raise ValueError("dune_lower_ridge needs the historical road relocations on (HAT_RELOCATIONS=true)")
+    if r.DUNE_LOWER_RIDGE and r.DUNE_RELOCATIONS:
+        raise ValueError("dune_lower_ridge and dune_relocations are alternatives; set one")
+    r.LOWER_RIDGE_TOKEN = "lowerridge" if r.DUNE_LOWER_RIDGE else None
+    r.DUNE_NOV_FLAT_RIDGE = r.RUN_CONFIG.dune_nov_flat_ridge
+    if r.DUNE_NOV_FLAT_RIDGE and not r.ENABLE_HISTORICAL_ROAD_RELOCATIONS:
+        raise ValueError("dune_nov_flat_ridge needs the historical road relocations on (HAT_RELOCATIONS=true)")
+    if r.DUNE_NOV_FLAT_RIDGE and (r.DUNE_RELOCATIONS or r.DUNE_LOWER_RIDGE):
+        raise ValueError("dune_nov_flat_ridge, dune_lower_ridge and dune_relocations are alternatives; set one")
+    r.NOV_FLAT_RIDGE_TOKEN = "novflatridge" if r.DUNE_NOV_FLAT_RIDGE else None
+    r.DUNE_NOV_FLAT_MRIDGE = r.RUN_CONFIG.dune_nov_flat_measured_ridge
+    if r.DUNE_NOV_FLAT_MRIDGE and not r.ENABLE_HISTORICAL_ROAD_RELOCATIONS:
+        raise ValueError("dune_nov_flat_measured_ridge needs the historical road relocations on (HAT_RELOCATIONS=true)")
+    if r.DUNE_NOV_FLAT_MRIDGE and (r.DUNE_RELOCATIONS or r.DUNE_LOWER_RIDGE or r.DUNE_NOV_FLAT_RIDGE):
+        raise ValueError("the dune treatments of the 1999 relocation are alternatives; set one")
+    r.NOV_FLAT_MRIDGE_TOKEN = "novflatmridge" if r.DUNE_NOV_FLAT_MRIDGE else None
+    r.DUNE_RIDGE_ONLY = r.RUN_CONFIG.dune_ridge_only.strip().lower()
+    if r.DUNE_RIDGE_ONLY not in ("", "measured", "road", "maintained", "measured_maintained"):
+        raise ValueError("dune_ridge_only must be measured, road, maintained or measured_maintained, "
+                         f"not {r.DUNE_RIDGE_ONLY!r}")
+    if r.DUNE_RIDGE_ONLY and not r.ENABLE_HISTORICAL_ROAD_RELOCATIONS:
+        raise ValueError("dune_ridge_only needs the historical road relocations on (HAT_RELOCATIONS=true)")
+    if r.DUNE_RIDGE_ONLY and (r.DUNE_RELOCATIONS or r.DUNE_LOWER_RIDGE or r.DUNE_NOV_FLAT_RIDGE
+                              or r.DUNE_NOV_FLAT_MRIDGE):
+        raise ValueError("the dune treatments of the 1999 relocation are alternatives; set one")
+    r.RIDGE_ONLY_TOKEN = f"ridge{r.DUNE_RIDGE_ONLY}" if r.DUNE_RIDGE_ONLY else None
 
     # Run name: the period stem; the scenario suffix is derived from the switches in 7.5
     r.RUN_NAME_STEM = f"{RUN_NAME_SITE}_{r.START_YEAR}-{r.END_YEAR}"
@@ -448,7 +481,10 @@ def setup_scenario(r):
         fills_withheld=(_PERIOD_HAS_FILL and r.ENABLE_BEACH_DUNE_MANAGEMENT
                         and not r.ENABLE_NOURISHMENT_FILLS),
         relocations=r.ENABLE_HISTORICAL_ROAD_RELOCATIONS,
-        perturbations=(r.COLLISION_TOKEN, r.RELOCATION_SETBACK_TOKEN, r.WAVE_TOKEN))
+        perturbations=(r.COLLISION_TOKEN, r.DUNE_MOVE_TOKEN, r.LOWER_RIDGE_TOKEN, r.NOV_FLAT_RIDGE_TOKEN,
+                       r.NOV_FLAT_MRIDGE_TOKEN, r.RIDGE_ONLY_TOKEN,
+                       r.RELOCATION_SETBACK_TOKEN,
+                       r.WAVE_TOKEN))
 
     # Name, destination, collision and rough run time, reported before sections 4-10 run
     print("\n" + _preflight(r.RUN_NAME_PREVIEW,
@@ -785,6 +821,11 @@ def setup_run_name(r):
         ("dune collision",
          f"Cs {r.RUN_CONFIG.dune_collision_cs:g}, Larson alone" if r.DUNE_COLLISION else "off",
          r.COLLISION_TOKEN),
+        ("dune line moved with the 1999 relocation", r.DUNE_RELOCATIONS, r.DUNE_MOVE_TOKEN),
+        ("front dune lowered + interior ridge, 1999 relocation", r.DUNE_LOWER_RIDGE, r.LOWER_RIDGE_TOKEN),
+        ("November option 3: GIS 10-12 flattened + road ridge", r.DUNE_NOV_FLAT_RIDGE, r.NOV_FLAT_RIDGE_TOKEN),
+        ("GIS 10-12 flattened + measured 2004 ridge", r.DUNE_NOV_FLAT_MRIDGE, r.NOV_FLAT_MRIDGE_TOKEN),
+        ("NCDOT ridge only, 1999 relocation", bool(r.DUNE_RIDGE_ONLY), r.RIDGE_ONLY_TOKEN),
         ("relocation target",
          "each domain's measured offset" if r.RELOCATION_SETBACK_M is None
          else f"{r.RELOCATION_SETBACK_M:g} m behind the dune line",
@@ -976,7 +1017,10 @@ def setup_parameters(r):
     # (data/.../2009-start/dune-growth-rate/README.md). 1984/2004 keep the calibration rate.
     # 1996 at 0.02-0.04 too since 2026-10-29, with dune collision on: the calibration's best fit paired the
     # module with it (dune-storm-response/2026-10-29-collision-calibration, cal_g16); 0.01-0.03 without it
-    r.DUNE_GROWTH_RATES = {1996: (0.02, 0.04), 2009: (0.02, 0.04)}
+    # 1996 raised to 0.03-0.05 on 2026-12-10 (Hannah): refitted on the C dune-lowering base, crest start; best 2009
+    # fit at the stable-dune domains (GIS 20-22, 59-62: -0.08 m vs -0.43 at 0.02-0.04), island crest RMSE 0.24 m;
+    # overwash and shoreline unchanged (experiments/2026-12-10-growth-on-C). 2009-2025 not refitted yet.
+    r.DUNE_GROWTH_RATES = {1996: (0.03, 0.05), 2009: (0.02, 0.04)}
     _RLO, _RHI = r.DUNE_GROWTH_RATES.get(r.START_YEAR, r.DUNE_GROWTH_RATES[1996])
     r.RMIN = [_RLO] * HATTERAS_DOMAINS.total_domains
     r.RMAX = [_RHI] * HATTERAS_DOMAINS.total_domains

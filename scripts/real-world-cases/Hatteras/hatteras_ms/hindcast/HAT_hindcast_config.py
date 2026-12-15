@@ -125,6 +125,19 @@ _FIELDS: Tuple[Tuple[str, Tuple[str, ...], object, object], ...] = (
     ("source_sink_preset",           ("source_sink",),       _as_str,      "zeroBE"),
     ("scenario",                     ("scenario",),          _as_str,      "full_management"),
     ("relocations",                  ("relocations",),       _as_opt_bool, None),
+    # The dune line moved with the 1999 Buxton road relocation (GIS 9-12; hatteras_dune_events), a management
+    # action; needs the relocations on. Off by default until decided (2026-12-07); on earns a `dunemove` token
+    ("dune_relocations",             ("dune_relocations",),  _as_bool,     False),
+    # The committee's alternative (2026-12-07): the old front dune lowered to the post-Dennis 1999 dune and NCDOT's new
+    # dune copied into the interior as a ridge (hatteras_lower_ridge_events); needs the relocations; `lowerridge` token
+    ("dune_lower_ridge",             ("dune_lower_ridge",),  _as_bool,     False),
+    # November's option 3 rebuilt as events (hatteras_nov_flat_ridge_events); needs the relocations; `novflatridge`
+    ("dune_nov_flat_ridge",          ("dune_nov_flat_ridge",), _as_bool,   False),
+    # November's flattening + the measured 2004 ridge (hatteras_nov_flat_measured_ridge_events); `novflatmridge`
+    ("dune_nov_flat_measured_ridge", ("dune_nov_flat_measured_ridge",), _as_bool, False),
+    # The NCDOT ridge alone (hatteras_ridge_only_events): "" off, "measured", "road", "maintained" (rebuilt
+    # yearly, crest HAT_RIDGE_CREST_MHW) or "measured_maintained" (the 2004 ridge, rebuilt yearly); token `ridge<kind>`
+    ("dune_ridge_only",              ("dune_ridge_only",),   _as_str,      ""),
     # The reach (2026-09-16): a name from hat_extension_domains.GEOMETRIES
     ("geometry",                     ("geometry",),          _as_str,      "base"),
 

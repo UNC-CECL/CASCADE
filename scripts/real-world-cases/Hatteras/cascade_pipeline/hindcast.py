@@ -941,7 +941,7 @@ def run_cascade_simulation(
     alongshore_section_count,
     historical_road_events=(), relocations_enabled=True, setback_check=None,
     nourishment_schedule=None, progress=None,
-    save_model_state=True,
+    save_model_state=True, dune_events=(),
 ):
     """Steps a built Cascade through its period and writes the run artifacts.
 
@@ -966,11 +966,16 @@ def run_cascade_simulation(
         save_model_state: Whether to write the ~160 MB model pickle.
             The caller passes RUN_CONFIG.save_model_state; everything
             else is written either way.
+        dune_events: DuneRelocationEvent / DuneLoweringEvent /
+            InteriorRidgeEvent sequence (prescribed dune changes around a
+            relocated road); () for none. Applied after the year's road
+            events, before its storms.
 
     Returns:
         The same Cascade, after the run.
     """
     nourishment_log = []
+    dune_banked = {}       # pad -> (gis, beach width before a dune move): the moved dunes' banked beach
     # One emitter for everything the loop says: tqdm's write, or print
     emit = progress.write if progress is not None else print
 
@@ -1022,7 +1027,43 @@ def run_cascade_simulation(
                     emit(f"                   -> applied anyway "
                          f"(prescribed historical event)")
 
+        # Dune lines moved with a relocated road (management action, 2026-12-07)
+        for _event in dune_events or ():
+            if current_year != _event.year:
+                continue
+            emit(f"\n  -> {current_year}: {_event.note}")
+            if isinstance(_event, roadway_module.DuneLoweringEvent):
+                for _row in roadway_module.apply_dune_lowering(cascade, _event, geometry):
+                    emit(f"       GIS {_row['gis']:>3} (pad {_row['pad']:>3})  {_row['cells']} dune cells lowered, "
+                         f"crest {_row['crest_before_m']:.2f} -> {_row['crest_after_m']:.2f} m MHW")
+                continue
+            if isinstance(_event, roadway_module.RoadRidgeEvent):
+                for _row in roadway_module.apply_road_ridge(cascade, _event, geometry):
+                    emit(f"       GIS {_row['gis']:>3} (pad {_row['pad']:>3})  road ridge: interior rows {_row['lo']}-"
+                         f"{_row['hi']} (setback {_row['setback_m']:g} m) raised from median {_row['before_m']:.2f} "
+                         f"to {_row['crest_m']:.2f} m MHW")
+                continue
+            if isinstance(_event, roadway_module.InteriorRidgeEvent):
+                for _row in roadway_module.apply_interior_ridge(cascade, _event, geometry):
+                    emit(f"       GIS {_row['gis']:>3} (pad {_row['pad']:>3})  ridge: {_row['cells']} interior cells "
+                         f"raised, crest {_row['crest_m']:.2f} m MHW ({_row['skipped']} cells at/behind the road or "
+                         f"off the grid skipped; road row {_row['road_row']}, {_row['shift']} rows migrated)")
+                continue
+            for _row in roadway_module.apply_dune_relocation(cascade, _event, geometry, dune_banked):
+                if _row["rows"]:
+                    emit(f"       GIS {_row['gis']:>3} (pad {_row['pad']:>3})  dune {_row['rows'] * 10} m "
+                         f"landward ({_row['migrated']} rows migrated since the start), crest "
+                         f"{_row['crest_before_m']:.2f} -> {_row['crest_after_m']:.2f} m MHW, setback "
+                         f"{_row['setback_before_m']:.0f} -> {_row['setback_after_m']:.0f} m, beach "
+                         f"{_row['beach_before_m']:.0f} -> {_row['beach_after_m']:.0f} m")
+                for _warn in _row["warnings"]:
+                    emit(f"       GIS {_row['gis']:>3}  [warn] {_warn}")
+
         cascade.update()
+
+        for _row in roadway_module.update_banked_beaches(cascade, dune_banked):
+            emit(f"\n  -> {current_year}: GIS {_row['gis']:>3} (pad {_row['pad']:>3})  moved dune's banked beach "
+                 f"eroded (width {_row['beach_m']:.1f} m); native dune migration resumes")
 
         # One manager per domain on obx-cascade: a drowned road's domain goes to BeachDuneManager, so later fills land
         for _row in nourishment_module.hand_drowned_roads_to_beach_dune(cascade, geometry):
