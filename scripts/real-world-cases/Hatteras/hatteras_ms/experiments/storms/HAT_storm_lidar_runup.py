@@ -20,7 +20,10 @@ Hannah, 2026-12-08: "yes do the lidar run-up check".
 Each survey's points are binned (median) into the model's 10 m domain cells, on the same clips and in the same
 orientation as the other survey arrays (HAT_first_above_berm_picks_on_surveys.py), so the 1996 fab_manual front-row
 picks (the dune toe) line up. Per alongshore profile (50 per domain), the dune is the highest pre-storm cell within
-CREST_CELLS landward of the toe pick; the change is post minus pre, after removing the domain's median change on
+CREST_CELLS landward of the toe pick; when that maximum is on the band's landward edge the ground is still rising, so
+the search follows it landward while each next cell is higher, up to CREST_CLIMB_MAX (the climb rule, Hannah
+2026-12-11: "go with the climb rule"; with 80 m alone 42% of Isabel's overtopped crests were read on the dune face,
+see experiments/dunes/HAT_crest_band_sensitivity.py); the change is post minus pre, after removing the domain's median change on
 back-barrier cells: the post-Isabel flight reads ~0.45 m below the pre-Isabel flight AND the 2001 and 2004 surveys
 there, which agree with each other within ~0.1 m, so it is a datum bias of that flight, not real change; domains with
 fewer than DATUM_MIN_CELLS such cells take the island median. Sallenger (2000) regimes, from the change:
@@ -35,7 +38,7 @@ The overwash bound favours high run-up (a higher Rhigh always clears more crests
 estimated without that bias: the elevation that best separates overwashed crests (below it) from crests that held
 (collision or swash, above it), fewest profiles on the wrong side; over all profiles, Buxton GIS 8-14, and the rest.
 
-Writes into the study's 2-water-levels/: tables/<storm>_lidar_runup_profiles.csv (one row per profile),
+Writes into the study's 2-water-levels/3-lidar-runup/: tables/<storm>_lidar_runup_profiles.csv (one row per profile),
 _by_domain.csv, _split.csv, figures/<storm>_lidar_runup.png.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
@@ -74,7 +77,16 @@ LIDAR = Path("D:/research/UNC/ch1_hatteras/gis_sources/elevation/lidar/2003")
 PRE = LIDAR / "usgs_eaarl_2003_PreIsabel" / "CAHA2003_PreIsabel_EAARLA_BE_n88g96.xyz"     # 16 Sep 2003
 POST = LIDAR / "usgs_eaarl_2003_PostIsabel" / "CAHA2003_PostIsabel_EAARLA_BE_n88g96.xyz"  # 21 Sep 2003
 STUDY = WORKSPACE / "output" / "raw_runs" / "experiments" / "2026-12-08-base-committee-questions"
-OUT = STUDY / "2-water-levels"
+OUT = STUDY / "2-water-levels"                 # reorganized 2026-12-10: one numbered folder per check
+SERIES_DIR = OUT / "0-storm-series"            # 1997-2024 series, b<slope>/
+STILL_DIR = OUT / "1-still-water"
+DUCK_DIR = OUT / "2-runup-duck-frf"
+LIDAR_DIR = OUT / "3-lidar-runup"
+MORPH_DIR = OUT / "4-morphology"
+HWM_DIR = OUT / "5-high-water-marks"
+NC12_DIR = OUT / "6-nc12-overwash"
+SUMMARY_DIR = OUT / "7-summary"
+OBS = WORKSPACE.parent / "data" / "raw" / "storm_observations"   # downloads: gauges, STN, data search, papers
 STORMS = STUDY / "1-slope-sensitivity" / "storms"          # b<slope>/*_summary.csv
 SLOPES = (0.04, 0.05, 0.06, 0.07, 0.08, 0.10)
 # name: title, survey labels, the storm's window in the series (its Rhigh = the highest in it), still-water lines
@@ -118,7 +130,9 @@ def read_laz(folder):
     return np.vstack(out)
 MHW = S.X.MHW_M            # m NAVD88
 MIN_POINTS = 2             # lidar points a 10 m cell needs
-CREST_CELLS = 8            # dune crest searched up to 80 m landward of the toe pick
+CREST_CELLS = 8            # dune crest searched up to 80 m landward of the toe pick ...
+CREST_CLIMB = True         # ... and further while the ground keeps rising, if the maximum is on that edge (2026-12-11)
+CREST_CLIMB_MAX = 20       # the climb stops 200 m from the toe at most
 BEHIND_CELLS = 6           # overwash deposit searched up to 60 m behind the crest
 # Above the flights' noise: on stable back-barrier cells the post-minus-pre change has IQR -0.16..+0.22 m, 16% of
 # single cells above +0.3 m, 4% above +0.5, 9% below -0.5 (first pass at 0.5 / 0.3 single cell / 0.3 called 70% of
@@ -152,12 +166,25 @@ def on_domain(pts, grid):
     return P.orient(out.reshape(hb, wb))
 
 
+def crest_cells(pre, toe):
+    """Cells from the toe the crest is searched over: CREST_CELLS, or, when the maximum is on that edge and
+    CREST_CLIMB is on, further landward while each next cell is higher (the front dune's own peak, not a row behind)."""
+    n = CREST_CELLS
+    seg = pre[toe:toe + n + 1]
+    if CREST_CLIMB and len(seg) == n + 1 and np.isfinite(seg).all() and int(np.argmax(seg)) == n:
+        while (n < CREST_CLIMB_MAX and toe + n + 1 < len(pre) and np.isfinite(pre[toe + n + 1])
+               and pre[toe + n + 1] > pre[toe + n]):
+            n += 1
+    return n
+
+
 def classify(pre, post, toe):
     """One profile's regime and run-up bounds (m NAVD88)."""
-    seg = slice(toe, toe + CREST_CELLS + 1)
+    n = crest_cells(pre, toe)
+    seg = slice(toe, toe + n + 1)
     if not (np.isfinite(pre[seg]).all() and np.isfinite(post[seg]).all()):
         return None
-    zone = slice(toe, toe + CREST_CELLS + BEHIND_CELLS + 1)
+    zone = slice(toe, toe + n + BEHIND_CELLS + 1)
     if np.nanmax(pre[zone]) > SPIKE_M or np.nanmax(post[zone]) > SPIKE_M:
         return None                     # a spike
     if pre[toe] < 0:
@@ -257,8 +284,8 @@ def run(storm, ev):
     print(dat.to_string(index=False))
     if t.empty:
         raise SystemExit("no profile seen by both flights")
-    (OUT / "tables").mkdir(parents=True, exist_ok=True)
-    t.to_csv(OUT / "tables" / f"{storm}_lidar_runup_profiles.csv", index=False, float_format="%.3f")
+    (LIDAR_DIR / "tables").mkdir(parents=True, exist_ok=True)
+    t.to_csv(LIDAR_DIR / "tables" / f"{storm}_lidar_runup_profiles.csv", index=False, float_format="%.3f")
 
     by = t.groupby("gis").agg(
         profiles=("profile", "size"),
@@ -269,7 +296,7 @@ def run(storm, ev):
         overwash_crest_m=("runup_low", "median"), collision_runup_m=("runup_est", "median"),
         swash_toe_m=("runup_high", lambda s: s[t.loc[s.index, "regime"] == "swash"].median())).reset_index()
     by = by.merge(dat, on="gis")
-    by.to_csv(OUT / "tables" / f"{storm}_lidar_runup_by_domain.csv", index=False, float_format="%.3f")
+    by.to_csv(LIDAR_DIR / "tables" / f"{storm}_lidar_runup_by_domain.csv", index=False, float_format="%.3f")
     print(by.round(2).to_string(index=False))
 
     # Island summary: the run-up all profiles allow, and each slope's Rhigh against the regimes
@@ -312,7 +339,7 @@ def run(storm, ev):
         print(f"  {name}: {best.min():.2f}-{best.max():.2f} m ({wrong.min():.0%} of {len(u)} profiles on the "
               f"wrong side)")
     pd.DataFrame([dict(area=k, runup_lo_m=v[0], runup_hi_m=v[1], wrong_side=v[2]) for k, v in split.items()]).to_csv(
-        OUT / "tables" / f"{storm}_lidar_runup_split.csv", index=False, float_format="%.3f")
+        LIDAR_DIR / "tables" / f"{storm}_lidar_runup_split.csv", index=False, float_format="%.3f")
 
     # Figure: along the island, the observed bounds per profile and each slope's Rhigh
     apply_style()
@@ -349,10 +376,10 @@ def run(storm, ev):
              "lines: the storm's highest TWL (Duck still water + Stockdon 2006 R2%) at each beach slope. Orange bands: "
              "NCDOT hot spots.", fontsize=8, color="0.35")
     fig.tight_layout(rect=(0, .03, .95, 1))
-    (OUT / "figures").mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT / "figures" / f"{storm}_lidar_runup.png", dpi=200)
+    (LIDAR_DIR / "figures").mkdir(parents=True, exist_ok=True)
+    fig.savefig(LIDAR_DIR / "figures" / f"{storm}_lidar_runup.png", dpi=200)
     plt.close(fig)
-    print(f"wrote {OUT}")
+    print(f"wrote {LIDAR_DIR}")
 
 
 if __name__ == "__main__":
