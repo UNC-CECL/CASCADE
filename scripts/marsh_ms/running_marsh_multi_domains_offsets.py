@@ -13,9 +13,46 @@ import numpy as np
 from cascade.cascade import Cascade
 
 # ---------------------------------- set model parameters ------------------------------------------
-runs = [55]
-slopes = [0.04]
+runs = np.arange(57, 71, 1)
+slopes = [0.03] * len(runs)
 slopes_str = np.array(slopes).astype(str)
+yamls = [4, 3, 2, "", 5, 4, 3, 2, "", 5, 4, 3, 2, "",]
+
+rmin_list = [0.3,
+0.3,
+0.3,
+0.3,
+0.4,
+0.4,
+0.4,
+0.4,
+0.4,
+0.2,
+0.2,
+0.2,
+0.2,
+0.2,
+             ]  # gets applied to the full domain
+rmax_list = [0.5,
+0.5,
+0.5,
+0.5,
+0.6,
+0.6,
+0.6,
+0.6,
+0.6,
+0.4,
+0.4,
+0.4,
+0.4,
+0.4,
+             ]  # gets applied to the full domain
+
+# check length of lists
+if len(runs) != len(slopes) or len(runs) != len(yamls) or len(runs) != len(rmin_list) or len(runs) != len(rmax_list):
+    print("input lists are not the same size!")
+
 for c in range(len(runs)):
     # input datadir
     datadir = r"C:\Users\agfig\model\calibration"
@@ -36,6 +73,12 @@ for c in range(len(runs)):
     # overwash_storm = "blank_storms.npy"
     overwash_storm = "storms_berm_2pt0_slope_0pt{0}.npy".format(s_str)
     beach_slope = s
+    # calibrations 57-70 are input
+    min_dune_r = rmin_list[c]
+    max_dune_r = rmax_list[c]
+    # yaml
+    yaml = yamls[c]
+
     model_duration = 11  # runs to nt - 1, so this is saying include up to 9 (0-9 = storms 1-10)
     berm_elev = 2.00  # m NAVD88
     MHW = 0.421
@@ -72,9 +115,10 @@ for c in range(len(runs)):
     # min_dune_r = 0.4
     # max_dune_r = 0.6
 
-    # calibration 29-35
-    min_dune_r = 0.5
-    max_dune_r = 0.7
+    # # calibration 29-35
+    # min_dune_r = 0.5
+    # max_dune_r = 0.7
+
     # # calibration 36-47, 49-51
     # min_dune_r = 0.3
     # max_dune_r = 0.5
@@ -175,6 +219,55 @@ for c in range(len(runs)):
     # 0.6,
     # 0.6]
 
+    # # calibration 55, 56
+    # min_dune_r = [0.45,
+    # 0.45,
+    # 0.45,
+    # 0.45,
+    # 0.45,
+    # 0.45,
+    # 0.45,
+    # 0.45,
+    # 0.45,
+    # 0.45,
+    # 0.45,
+    # 0.45,
+    # 0.45,
+    # 0.45,
+    # 0.45,
+    # 0.45,
+    # 0.45,
+    # 0.45,
+    # 0.45,
+    # 0.45,
+    # 0.3,
+    # 0.3,
+    # 0.3]
+    # # max_dune_r = 0.5
+    # max_dune_r = [0.58,
+    # 0.58,
+    # 0.58,
+    # 0.58,
+    # 0.58,
+    # 0.58,
+    # 0.58,
+    # 0.58,
+    # 0.58,
+    # 0.58,
+    # 0.58,
+    # 0.58,
+    # 0.58,
+    # 0.58,
+    # 0.58,
+    # 0.58,
+    # 0.58,
+    # 0.58,
+    # 0.58,
+    # 0.58,
+    # 0.5,
+    # 0.5,
+    # 0.5]
+
 
     # save to results folder
     save_dir = r"C:\Users\agfig\model\calibration\results"
@@ -225,7 +318,7 @@ for c in range(len(runs)):
         name=run_name,
         elevation_file=elev_files,
         dune_file=dune_files,
-        parameter_file="marsh-default-parameters.yaml",
+        parameter_file="marsh{0}-default-parameters.yaml".format(yaml),
         storm_file=overwash_storm,
         num_cores=1,  # cascade can run in parallel, can never specify more cores than that
         roadway_management_module=False,
@@ -294,3 +387,4 @@ for c in range(len(runs)):
 
     # save variables
     cascade_marsh.save(save_dir)
+    print("  --Finished calibration run ", r, end="\n")
