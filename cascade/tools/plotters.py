@@ -683,6 +683,8 @@ def plot_ElevAnimation_CASCADE(
 
     barrier3d = cascade.barrier3d
 
+    plt.rcParams["font.size"] = 16
+
     # set up the domain; here we just use the first grid, but that could break in
     # future runs
     BarrierLength = barrier3d[0].BarrierLength
@@ -953,14 +955,17 @@ def plot_ElevAnimation_CASCADE(
             ax.yaxis.set_minor_locator(AutoMinorLocator())
         if y_lim is not None:
             plt.ylim(y_lim)
-            plt.text(3, y_lim[0] + 3, timestr, color="w")
+            if invert_y is False:
+                plt.text(3, y_lim[0] + 3, timestr, color="w")
         else:
             plt.ylim(bottom=OriginY - 35)
-            plt.text(1, OriginY - 33, timestr)
+            if invert_y is False:
+                plt.text(1, OriginY - 33, timestr)
         if invert_y:
             ax.invert_yaxis()
+            plt.text(3, y_lim[1] - 3, timestr, color="w")
         plt.tight_layout()
-        plt.rcParams.update({"font.size": 11})
+        # plt.rcParams.update({"font.size": 11})
         # elevFig2.tight_layout()
         if fig_eps:
             name = "elev_" + str(t) + ".eps"
