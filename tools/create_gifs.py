@@ -5,9 +5,13 @@
 import imageio.v2 as iio
 from tools.lexi_plotters import gif_creator
 import os
+import numpy as np
 
 source_dif = r"C:\Users\agfig\model\calibration\results"
-calib_list = ["24", "27", "28"]
+# calib_list = np.arange(57, 71, 1).astype(str)
+# calib_list = list(calib_list)
+# calib_list.insert(0, "39")
+calib_list = ["24", "23", "25", "26"]
 files = ["dunes.png", "dune_differences/dune_height_final_island.png", "shorelines_all_domains.png", "overwash.png", "shoreline_change_comparison.png"]
 names = ["yearly_dunes", "final_dunes", "shoreline_pos", "overwash", "shoreline_change"]
 calib_list_name = "_".join(calib_list)

@@ -15,9 +15,9 @@ MHW = 0.421  # m NAVD88
 berm_mMHW = berm_elev - MHW
 
 # load the data
-slope=0.04  # make sure this matches the file name!
+slope=0.03  # make sure this matches the file name!
 datadir = r"C:\Users\agfig\model\historical_storms"
-file = "storms_berm_2pt0_slope_0pt04_2004_2024_summary.csv"
+file = "storms_berm_2pt0_slope_0pt03_2004_2024_summary.csv"
 storms = pd.read_csv(os.path.join(datadir, file))
 years = storms.time.values  # model year
 cal_year = storms.calendar_year.values
