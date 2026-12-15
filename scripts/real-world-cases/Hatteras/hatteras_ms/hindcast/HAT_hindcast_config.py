@@ -135,9 +135,11 @@ _FIELDS: Tuple[Tuple[str, Tuple[str, ...], object, object], ...] = (
     ("dune_nov_flat_ridge",          ("dune_nov_flat_ridge",), _as_bool,   False),
     # November's flattening + the measured 2004 ridge (hatteras_nov_flat_measured_ridge_events); `novflatmridge`
     ("dune_nov_flat_measured_ridge", ("dune_nov_flat_measured_ridge",), _as_bool, False),
-    # The NCDOT ridge alone (hatteras_ridge_only_events): "" off, "measured", "road", "maintained" (rebuilt
+    # The NCDOT ridge alone (hatteras_ridge_only_events). "auto" (default since 2026-12-15, Hannah): "maintained" on
+    # 1996-2009 runs with the 1999 relocation, off otherwise or beside another dune treatment above.
+    # Or set it: "off", "measured", "road", "maintained" (rebuilt
     # yearly, crest HAT_RIDGE_CREST_MHW) or "measured_maintained" (the 2004 ridge, rebuilt yearly); token `ridge<kind>`
-    ("dune_ridge_only",              ("dune_ridge_only",),   _as_str,      ""),
+    ("dune_ridge_only",              ("dune_ridge_only",),   _as_str,      "auto"),
     # The reach (2026-09-16): a name from hat_extension_domains.GEOMETRIES
     ("geometry",                     ("geometry",),          _as_str,      "base"),
 

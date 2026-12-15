@@ -62,10 +62,8 @@ from tqdm.auto import tqdm  # noqa: E402
 from cascade_pipeline.hindcast import build_cascade, run_cascade_simulation  # noqa: E402
 from cascade_pipeline.run_registry import guard_run_dir, run_dir_contents  # noqa: E402
 from site_layer.hatteras_site_config import (  # noqa: E402
-    HATTERAS_DOMAINS, HATTERAS_RELOCATION_CHECK_2004, HATTERAS_ROAD_EVENTS, hatteras_dune_events,
-    hatteras_lower_ridge_events, hatteras_nov_flat_measured_ridge_events, hatteras_nov_flat_ridge_events,
-    hatteras_ridge_only_events)
-from HAT_hindcast_setup import prepare_run  # noqa: E402
+    HATTERAS_DOMAINS, HATTERAS_RELOCATION_CHECK_2004, HATTERAS_ROAD_EVENTS)
+from HAT_hindcast_setup import dune_events_for, prepare_run  # noqa: E402
 from HAT_hindcast_outputs import pre_run_diagnostics, verify_run, write_run_outputs  # noqa: E402
 from run_figures import make_run_figures  # noqa: E402
 
@@ -211,11 +209,7 @@ with tqdm(total=r.RUN_YEARS, desc=r.RUN_NAME, unit="yr") as _progress:
         setback_check=HATTERAS_RELOCATION_CHECK_2004,
         save_model_state=r.SAVE_MODEL_STATE,
         progress=_progress,
-        dune_events=(hatteras_dune_events() if r.DUNE_RELOCATIONS else ())
-                    + (sum(hatteras_lower_ridge_events(), ()) if r.DUNE_LOWER_RIDGE else ())
-                    + (hatteras_nov_flat_ridge_events() if r.DUNE_NOV_FLAT_RIDGE else ())
-                    + (hatteras_nov_flat_measured_ridge_events() if r.DUNE_NOV_FLAT_MRIDGE else ())
-                    + (hatteras_ridge_only_events(r.DUNE_RIDGE_ONLY) if r.DUNE_RIDGE_ONLY else ()),
+        dune_events=dune_events_for(r),
     )
 r.RUN_SECONDS = time.perf_counter() - _start
 print(f"\nruntime               {r.RUN_SECONDS / 60:.1f} min "

@@ -55,9 +55,13 @@ dune_collision:
 
 
 # --- management --------------------------------------------------------------
-# NC-12 relocations (1989, 1999): null = follow scenario, true = force on, false = force off.
-# Only 1999 falls in a period (1996-2009).
+# NC-12 relocations (1989, 1999): null = on for 1996-2009 with the road managed (since 2026-12-15), else off;
+# true = force on, false = force off. Only 1999 falls in a period (1996-2009).
 relocations: null
+
+# NCDOT's dune ridge in front of the relocated NC-12, Buxton (GIS 9-13, 5.0 m MHW, rebuilt yearly):
+# auto = on wherever the 1999 relocation is (1996-2009), "off", or measured | road | maintained | measured_maintained
+dune_ridge_only: auto
 
 # Where a relocated road is rebuilt, m behind the dune (multiples of 10), or `measured`
 relocation_setback_m: 20

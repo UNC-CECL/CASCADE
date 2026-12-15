@@ -936,6 +936,7 @@ def hatteras_ridge_only_events(kind):
 
 
 MAINTAINED_RIDGE_END_YEAR = 2025
+MAINTAINED_RIDGE_CREST_M_MHW = 5.0
 
 
 def hatteras_measured_maintained_ridge_events():
@@ -962,14 +963,14 @@ def hatteras_maintained_ridge_events():
     """NCDOT's new dune line in front of the relocated NC-12, kept up every year (Hannah, 2026-12-08): the old front
     dune is abandoned and left to the storms (so its overwash, and the shoreline retreat it drives, stay in the
     model), and a 2-cell ridge just seaward of the road is built to a crest and rebuilt each year after, raise-only,
-    as NCDOT's dune maintenance (CAMA permit 86-99 from Sep 1999; rebuilds 1-2 times a year). Built on the dune-move
-    schedule (default: GIS 11 before the 2001 storms, GIS 9, 10, 12 before 2003's, i.e. before Isabel; GIS 13 only with
-    HAT_DUNE_MOVE_SCHEDULE="2001:11;2003:9,10,12,13", as the 2026-12 base runs set); one RoadRidgeEvent per year,
-    applied before that year's storms, so each is the rebuild after the year before. Crest HAT_RIDGE_CREST_MHW
-    (m MHW; default the model's road dune design height, 3.94 = 4.3 m NAVD88; the 2026-12 base runs set 5.0)."""
-    import os
-    crest = float(os.environ.get("HAT_RIDGE_CREST_MHW", "3.94"))
-    built = {g: y for y, gs in dune_move_schedule().items() for g in gs}
+    as NCDOT's dune maintenance (CAMA permit 86-99 from Sep 1999; rebuilds 1-2 times a year). Built on
+    RIDGE_1999_SCHEDULE (GIS 11 before the 2001 storms, GIS 9, 10, 12, 13 before 2003's, i.e. before Isabel), or
+    HAT_DUNE_MOVE_SCHEDULE when set; one RoadRidgeEvent per year, applied before that year's storms, so each is the
+    rebuild after the year before. Crest HAT_RIDGE_CREST_MHW (m MHW; default 5.0, the 2026-12 base runs'; until
+    2026-12-15 it was the road dune design height, 3.94, and GIS 13 was left out)."""
+    crest = float(os.environ.get("HAT_RIDGE_CREST_MHW", "").strip() or MAINTAINED_RIDGE_CREST_M_MHW)
+    schedule = dune_move_schedule() if os.environ.get("HAT_DUNE_MOVE_SCHEDULE", "").strip() else RIDGE_1999_SCHEDULE
+    built = {g: y for y, gs in schedule.items() for g in gs}
     return tuple(RoadRidgeEvent(year=y, crest_m={g: crest for g, y0 in built.items() if y0 <= y},
                                 note=f"maintained NCDOT ridge, {crest:g} m MHW, in front of NC-12" +
                                      (" (built)" if y in built.values() else " (rebuilt)"))

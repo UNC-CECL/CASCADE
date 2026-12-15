@@ -6,7 +6,8 @@ The shortest Hatteras CASCADE run: load the inputs, build the model, run it, sav
 
 Every input file is named below, and every value the model gets is written out. Edit the settings
 and run. No checks, reports or figures: for those use HAT_hindcast.py, which gives the model the
-same inputs. The historical NC-12 relocations are not applied (they are off in every hindcast scenario).
+same inputs, except that the 1999 NC-12 relocation and Buxton ridge, on by default there for 1996-2009 since
+2026-12-15, are not applied here.
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill

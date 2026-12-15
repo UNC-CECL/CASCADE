@@ -249,6 +249,9 @@ def job_key(stage, period=None, preset=None, scenario=None, groin=None,
     # The wave angles joined on 2026-12-15, when they moved off 0.6 / 0.5; runs at those keep their key
     if WAVE_ANGLES != (0.6, 0.5):
         parts.append(f"asym{WAVE_ANGLES[0]:g}ahf{WAVE_ANGLES[1]:g}")
+    # The Buxton ridge comes with the 1996 relocation since 2026-12-15 (HAT_hindcast_setup.resolve_ridge)
+    if reloc and period == 1996 and field_default("dune_ridge_only") == "auto":
+        parts.append("ridge5.0")
     return "|".join(str(x) for x in parts)
 
 

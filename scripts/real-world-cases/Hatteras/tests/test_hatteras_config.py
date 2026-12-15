@@ -227,3 +227,43 @@ def test_period_forcing_files_exist(start_year):
     if missing:
         pytest.xfail(
             f"period {start_year} names {missing}, which are not built yet")
+
+
+# ---------------------------------------------------------------------------
+# THE 1996-2009 BASE: THE 1999 RELOCATION AND THE BUXTON RIDGE
+# ---------------------------------------------------------------------------
+
+def _setup_module():
+    for folder in (SCRIPTS / "hatteras_ms" / "hindcast", SCRIPTS / "figure_making" / "model_output"):
+        if str(folder) not in sys.path:
+            sys.path.insert(0, str(folder))
+    return pytest.importorskip("HAT_hindcast_setup")
+
+
+@pytest.mark.parametrize("start_year, scenario, expected", [
+    (1996, "full_management", True), (1996, "roadway_only", True), (1996, "natural", False),
+    (1996, "beachdune_only", False), (2009, "full_management", False)])
+def test_relocation_is_on_by_default_only_for_1996_with_the_road_managed(start_year, scenario, expected):
+    setup = _setup_module()
+    assert setup.default_relocations(start_year, setup.SCENARIOS[scenario]) is expected
+
+
+@pytest.mark.parametrize("setting, start_year, relocations_on, other, expected", [
+    ("auto", 1996, True, False, "maintained"), ("auto", 1996, False, False, ""), ("auto", 1996, True, True, ""),
+    ("auto", 2009, True, False, ""), ("off", 1996, True, False, ""), ("measured", 1996, True, False, "measured")])
+def test_the_ridge_follows_the_1996_relocation_unless_set(setting, start_year, relocations_on, other, expected):
+    assert _setup_module().resolve_ridge(setting, start_year, relocations_on, other) == expected
+
+
+def test_the_default_ridge_is_the_base_runs(monkeypatch):
+    monkeypatch.delenv("HAT_RIDGE_CREST_MHW", raising=False)
+    monkeypatch.delenv("HAT_DUNE_MOVE_SCHEDULE", raising=False)
+    default = site_config.hatteras_ridge_only_events("maintained")
+    monkeypatch.setenv("HAT_RIDGE_CREST_MHW", "5.0")
+    monkeypatch.setenv("HAT_DUNE_MOVE_SCHEDULE", "2001:11;2003:9,10,12,13")
+    assert default == site_config.hatteras_ridge_only_events("maintained")
+
+
+def test_both_runners_pass_the_dune_events():
+    for runner in (RUNNER_NB, RUNNER_NB.with_suffix(".py")):
+        assert "dune_events=dune_events_for(r)" in runner.read_text(encoding="utf-8")

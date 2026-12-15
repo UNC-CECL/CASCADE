@@ -112,6 +112,33 @@ SCENARIOS = {
 }
 
 
+# The 1996-2009 base has the 1999 NC-12 relocation and NCDOT's maintained ridge in front of it (Hannah, 2026-12-15)
+BASE_RELOCATION_STARTS = (1996,)
+
+
+def default_relocations(start_year, scenario):
+    """Whether the road relocations are on when the `relocations` setting is null."""
+    return bool(scenario["relocations"] or (scenario["roadway"] and start_year in BASE_RELOCATION_STARTS))
+
+
+def resolve_ridge(setting, start_year, relocations_on, other_treatment=False):
+    """The dune_ridge_only setting as the kind of ridge to build, "" for none; "auto" follows the relocation."""
+    kind = setting.strip().lower()
+    if kind == "auto":
+        return "maintained" if (start_year in BASE_RELOCATION_STARTS and relocations_on and not other_treatment) else ""
+    return "" if kind in ("off", "none", "false") else kind
+
+
+def dune_events_for(r):
+    """The run's prescribed dune events, for run_cascade_simulation; both runners call this."""
+    from site_layer import hatteras_site_config as site
+    return ((site.hatteras_dune_events() if r.DUNE_RELOCATIONS else ())
+            + (sum(site.hatteras_lower_ridge_events(), ()) if r.DUNE_LOWER_RIDGE else ())
+            + (site.hatteras_nov_flat_ridge_events() if r.DUNE_NOV_FLAT_RIDGE else ())
+            + (site.hatteras_nov_flat_measured_ridge_events() if r.DUNE_NOV_FLAT_MRIDGE else ())
+            + (site.hatteras_ridge_only_events(r.DUNE_RIDGE_ONLY) if r.DUNE_RIDGE_ONLY else ()))
+
+
 # What the steps build, one attribute per value, named as the runner named it
 class RunSetup(SimpleNamespace):
     pass
@@ -283,9 +310,10 @@ def setup_scenario(r):
     r.ENABLE_ROADWAY_MANAGEMENT = _SCENARIO_PRESET["roadway"]
     r.ENABLE_BEACH_DUNE_MANAGEMENT = _SCENARIO_PRESET["beach_dune"]
     r.ENABLE_NOURISHMENT_FILLS = _SCENARIO_PRESET["fills"]
-    # HAT_RELOCATIONS overrides the scenario when set; None leaves the preset in charge
+    # HAT_RELOCATIONS overrides when set; None: the scenario's, and on for 1996-2009 with the road managed
+    _RELOCATIONS_DEFAULT = default_relocations(r.START_YEAR, _SCENARIO_PRESET)
     r.ENABLE_HISTORICAL_ROAD_RELOCATIONS = (
-        _SCENARIO_PRESET["relocations"] if r.RUN_CONFIG.relocations is None
+        _RELOCATIONS_DEFAULT if r.RUN_CONFIG.relocations is None
         else r.RUN_CONFIG.relocations)
 
     # One-off overrides
@@ -302,7 +330,7 @@ def setup_scenario(r):
             ("beach_dune", _SCENARIO_PRESET["beach_dune"],
              r.ENABLE_BEACH_DUNE_MANAGEMENT),
             ("fills", _SCENARIO_PRESET["fills"], r.ENABLE_NOURISHMENT_FILLS),
-            ("relocations", _SCENARIO_PRESET["relocations"],
+            ("relocations", _RELOCATIONS_DEFAULT,
              r.ENABLE_HISTORICAL_ROAD_RELOCATIONS),
         ) if want != got
     }
@@ -371,9 +399,11 @@ def setup_scenario(r):
     if r.DUNE_NOV_FLAT_MRIDGE and (r.DUNE_RELOCATIONS or r.DUNE_LOWER_RIDGE or r.DUNE_NOV_FLAT_RIDGE):
         raise ValueError("the dune treatments of the 1999 relocation are alternatives; set one")
     r.NOV_FLAT_MRIDGE_TOKEN = "novflatmridge" if r.DUNE_NOV_FLAT_MRIDGE else None
-    r.DUNE_RIDGE_ONLY = r.RUN_CONFIG.dune_ridge_only.strip().lower()
+    r.DUNE_RIDGE_ONLY = resolve_ridge(
+        r.RUN_CONFIG.dune_ridge_only, r.START_YEAR, r.ENABLE_HISTORICAL_ROAD_RELOCATIONS,
+        r.DUNE_RELOCATIONS or r.DUNE_LOWER_RIDGE or r.DUNE_NOV_FLAT_RIDGE or r.DUNE_NOV_FLAT_MRIDGE)
     if r.DUNE_RIDGE_ONLY not in ("", "measured", "road", "maintained", "measured_maintained"):
-        raise ValueError("dune_ridge_only must be measured, road, maintained or measured_maintained, "
+        raise ValueError("dune_ridge_only must be auto, off, measured, road, maintained or measured_maintained, "
                          f"not {r.DUNE_RIDGE_ONLY!r}")
     if r.DUNE_RIDGE_ONLY and not r.ENABLE_HISTORICAL_ROAD_RELOCATIONS:
         raise ValueError("dune_ridge_only needs the historical road relocations on (HAT_RELOCATIONS=true)")
