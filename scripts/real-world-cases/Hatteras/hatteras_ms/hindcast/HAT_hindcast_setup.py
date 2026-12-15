@@ -712,10 +712,9 @@ def setup_groin(r):
     r.GROIN_INSTALL_YEAR = 1969   # confirmed construction date
 
     # The groin's settings (hat_run.yaml): the share of the arriving drift it holds back, per window; the
-    # first year it no longer works (the 2017 Buxton fill); and the spread, the shares of GIS 6's loss across
-    # the face taken from GIS 6, 7, 8 (0, 2/3, 1/3: the spread groin, fitted with its strength on the
-    # calibration window in hard-structures/groin/4-hindcast/3-wave-driven-1967-2025/2026-10-20-spread-
-    # relaxation/). Another start year needs groin.strength set
+    # first year it no longer works (the 2017 Buxton fill); and the shares of the trapped sand on GIS 6, 7, 8
+    # (trap_weights) and of GIS 6's loss across the face taken from GIS 6, 7, 8, 9 (spread_weights), picked with
+    # the strength on the calibration window (hard-structures/groin/PAPER_METHODS.md, 2026-12-15). Another start year needs groin.strength set
     r.GROIN_STRENGTH = groin_strength_for(r.START_YEAR, r.RUN_CONFIG)
     if r.GROIN_STRENGTH is None:
         if r.GROIN_ENABLED:

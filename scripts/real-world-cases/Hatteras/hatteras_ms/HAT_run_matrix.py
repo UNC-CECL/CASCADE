@@ -63,6 +63,9 @@ LAST_MODEL_YEAR = {p: last_model_year(p) for p in HATTERAS_PERIODS}
 GROIN_STRENGTH = {p: groin_strength_for(p) for p in PERIODS}
 GROIN_END_YEAR = field_default("groin_end_year")
 GROIN_SPREAD_WEIGHTS = field_default("groin_spread_weights")
+GROIN_TRAP_WEIGHTS = field_default("groin_trap_weights")
+# The wave angles reach the runner as code defaults too; they key every run
+WAVE_ANGLES = (field_default("wave_asymmetry"), field_default("wave_angle_high_fraction"))
 # Dune collision (on since 2026-10-29) reaches the runner as code defaults too; it keys every run
 DUNE_COLLISION = field_default("dune_collision")
 # w25 is the beach width limit the module had until 2026-11-04, kept so the runs made before keep their key
@@ -231,6 +234,9 @@ def job_key(stage, period=None, preset=None, scenario=None, groin=None,
         # The spread joined the key on 2026-10-21; the plain groin keeps its old key
         if tuple(GROIN_SPREAD_WEIGHTS) != (1.0, 0.0, 0.0):
             parts.append("spread" + "-".join(f"{w:.3g}" for w in GROIN_SPREAD_WEIGHTS))
+        # The fillet shares joined it on 2026-12-15
+        if tuple(GROIN_TRAP_WEIGHTS) != (1.0, 0.0, 0.0):
+            parts.append("trap" + "-".join(f"{w:.3g}" for w in GROIN_TRAP_WEIGHTS))
     # Collision joined the key on 2026-10-29: a run made without it, or with other settings, is a different job
     if DUNE_COLLISION:
         parts.append(DUNE_COLLISION_KEY)
@@ -240,6 +246,9 @@ def job_key(stage, period=None, preset=None, scenario=None, groin=None,
     # Hs JOINED THE KEY ON 2026-09-01, the fourth instance of the failure this docstring already records three of
     if hs is not None and float(hs) != 2.5:
         parts.append(f"Hs{float(hs):g}")
+    # The wave angles joined on 2026-12-15, when they moved off 0.6 / 0.5; runs at those keep their key
+    if WAVE_ANGLES != (0.6, 0.5):
+        parts.append(f"asym{WAVE_ANGLES[0]:g}ahf{WAVE_ANGLES[1]:g}")
     return "|".join(str(x) for x in parts)
 
 
@@ -423,6 +432,7 @@ def matrix_stage(stage, groin, manifest, args):
                         groin_strength=GROIN_STRENGTH[period] if groin else None,
                         groin_end_year=GROIN_END_YEAR if groin else None,
                         groin_spread_weights=list(GROIN_SPREAD_WEIGHTS) if groin else None,
+                        groin_trap_weights=list(GROIN_TRAP_WEIGHTS) if groin else None,
                         ok=ok, seconds=round(seconds, 1),
                         detail=detail,
                         # Read back from the runner's output, not derived -- see run_name_from_log

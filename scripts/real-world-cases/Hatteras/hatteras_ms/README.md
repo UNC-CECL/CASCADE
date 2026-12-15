@@ -390,6 +390,11 @@ HS 3.0 SINCE 2026-10-29 (Hannah): the best shoreline fit of Hs 2.0 / 2.5 /
 high-angle are unchanged. Runs named before then are at Hs 2.0. The
 edge ends in HATTERAS_BE_EDGE_ONLY are the Hs 3.0 solves (1996-2009
 2026-10-28, 2009-2025 2026-10-29).
+ASYMMETRY 0.55 AND HIGH-ANGLE 0.49 SINCE 2026-12-15 (Hannah), with the
+groin at strength 0.80 and its trapped sand and loss shared over GIS 6-8
+and 7-9 (modules/hard-structures/groin/PAPER_METHODS.md). Runs without a
+`wave...` token made before then are at 0.6 / 0.5. The edge ends were
+re-solved at the new values, groin off (2026-12-15).
 Until 2026-09-27 these read 2.5 / 8.0 / 0.7 / 0.1, the /10-offset
 calibration; every run named before then is named against those.
 ```

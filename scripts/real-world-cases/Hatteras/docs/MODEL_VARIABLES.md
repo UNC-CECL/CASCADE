@@ -39,8 +39,8 @@ Compiled 2026-10-13 from the code, not from a run's saved output. Updated 2026-1
 | `shoreline_offset` | Modules | [] | measured offset per domain | yes | m | Cross-shore start position |
 | `wave_height` | Waves | 1 | 3.0 since 2026-10-29 (was 2.0): best shoreline fit of Hs 2.0/2.5/3.0 | yes | m | Deepwater Hs |
 | `wave_period` | Waves | 7 | 7.5 | yes | s | Peak period |
-| `wave_asymmetry` | Waves | 0.8 | 0.6 | yes | — | Fraction of waves from the left, looking onshore |
-| `wave_angle_high_fraction` | Waves | 0.2 | 0.5 | yes | — | Fraction of waves at more than 45° |
+| `wave_asymmetry` | Waves | 0.8 | 0.55 since 2026-12-15 (was 0.6) | yes | — | Fraction of waves from the left, looking onshore |
+| `wave_angle_high_fraction` | Waves | 0.2 | 0.49 since 2026-12-15 (was 0.5) | yes | — | Fraction of waves at more than 45° |
 | `bay_depth` | Environment | 3.0 | 3.0 | no | m | Back-barrier bay depth |
 | `s_background` | Environment | 0.001 | 0.001 | no | — | Background slope |
 | `berm_elevation` | Environment | 1.9 | 1.7 | yes | m NAVD88 | Berm elevation |
@@ -182,8 +182,10 @@ Run settings from `scripts/real-world-cases/Hatteras/hatteras_ms/hat_run.yaml`, 
 | `relocations` | None | Historical road relocations on/off |
 | `geometry` | base | Reach (90 real domains) |
 | `groin_enabled` | False | GroinManager on/off (`Cascade(groin_module=...)`) |
-| `groin_strength_1996` | 0.16 | Share of the arriving drift the groin holds back, 1996 start |
-| `groin_strength_2009` | 0.10 | Share of the arriving drift the groin holds back, 2009 start |
+| `groin_strength_1996` | 0.80 | Share of the arriving drift the groin holds back, 1996 start |
+| `groin_strength_2009` | 0.80 | Share of the arriving drift the groin holds back, 2009 start |
+| `groin_trap_weights` | 1/2, 1/3, 1/6 | Shares of the trapped sand put on GIS 6, 7, 8 |
+| `groin_spread_weights` | 0, 1/2, 1/3, 1/6 | Shares of GIS 6's loss across the groin face taken from GIS 6, 7, 8, 9 |
 | `groin_strength` | None | Overrides both when set; needed for any other start year (0.25 = whole-life strength) |
 | `groin_end_year` | 2017 | First year the groin no longer works (the 2017 Buxton fill) |
 | `relocation_setback_m` | 20.0 | Relocated-road setback [m] |

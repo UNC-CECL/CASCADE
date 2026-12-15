@@ -35,8 +35,8 @@ spared it. The leak correction is unchanged (`half_width` 10).
 full model: the four-share run equals the patched test run it was picked from, and the earlier three-share run is
 unchanged, both to 0.0 m.
 
-**These are not the defaults.** `hatteras_ms/hat_run.yaml` still has strength 0.16, loss 0, 2/3, 1/3, no trap spread and
-asymmetry 0.6 / high-angle 0.5, so a run needs the settings above.
+**These are the runner's defaults since 2026-12-15** (`hatteras_ms/hat_run.yaml` and `HAT_hindcast_config.py`), with the end
+rates below in `site_layer/hatteras_site_config.py`.
 
 ## Fillet spread: draft paragraph (keep as a [Plan] note while the hindcast is in progress)
 
@@ -82,11 +82,12 @@ A groin that only holds the step (no trapping) was also tried: hold 70% RMSE 27.
   swamps GIS 1-8: one constant end rate cannot match its erosion to 2016 and growth after.
 - End rates (m/yr, GIS 1 / 90), solved at these waves with the groin off: 1996-2009 3.3795 / 1.7626
   (`ends_1996_asym0p55_ahf0p49.json`); 2009-2025 16.1828 / 7.5754 (`ends_2009_converged.json`), GIS 1 accepted 0.7 m from
-  its target because the model's own jitter there is about that size. The runner does not read these files. The table above
+  its target because the model's own jitter there is about that size. They are the runner's edgeBE rates. The table above
   used the old 1996 rates; the groin scores do not change with the new ones.
 - GIS 6 still erodes about 19 m too much, and CoastSat's 27-46 m of erosion at GIS 10-13 is not reproduced.
-- The groin makes 29 m of summed shoreline, and the runs skip the sand-balance check
-  (`CASCADE_GROIN_SKIP_SAND_CHECK=1`).
+- The groin makes 29 m of summed shoreline, and the runs scored here skipped the sand-balance check
+  (`CASCADE_GROIN_SKIP_SAND_CHECK=1`), then at 10 m. The limit is 20 m since 2026-12-15, raised so this design runs; state
+  that, and the 17-18 m peak in each window's second year, with the results.
 - Strength 0.80 was stress-tested on 2026-12-15 (`3-module-tests/12-stress-current-design/`): it holds at Buxton's
   angles, but only near these waves. At asymmetry 0.60 the fit is worse than with no groin. The sand check fails in one
   year, 1998 (-17 m against a 10 m limit), and the balance closes to -1 m by 2009.

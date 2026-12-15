@@ -19,10 +19,13 @@ scenario: full_management
 groin:
   enabled: true
   # Share of arriving drift held back (0-1), per start year
-  strength_1996: 0.16
-  strength_2009: 0.16
+  # 0.80 since 2026-12-15, picked on 1996-2009 and carried to 2009 (modules/hard-structures/groin/PAPER_METHODS.md)
+  strength_1996: 0.80
+  strength_2009: 0.80
+  # Shares of the trapped sand put on GIS 6, 7, 8 (the fillet); [1, 0, 0] puts it all on GIS 6
+  trap_weights: [1/2, 1/3, 1/6]
   # Shares of GIS 6's loss taken from GIS 6, 7, 8 (optional 4th: GIS 9); [1, 0, 0] is the plain groin
-  spread_weights: [0, 2/3, 1/3]
+  spread_weights: [0, 1/2, 1/3, 1/6]
   # strength: 0.25   # overrides both; needed for any other start year
   # First year the groin no longer works (2017 Buxton fill)
   end_year: 2017
@@ -35,8 +38,8 @@ groin:
 physics:
   wave_height_Hs: 3.0           # m (2.0 before 2026-10-29)
   wave_period_s: 7.5            # s
-  wave_asymmetry: 0.6           # fraction from the left of shore-normal
-  wave_angle_high_fraction: 0.5 # fraction at more than 45 deg
+  wave_asymmetry: 0.55          # fraction from the left of shore-normal (0.6 before 2026-12-15)
+  wave_angle_high_fraction: 0.49 # fraction at more than 45 deg (0.5 before 2026-12-15)
 
 
 # --- dune collision ----------------------------------------------------------

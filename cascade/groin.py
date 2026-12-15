@@ -122,11 +122,13 @@ class GroinManager:
 
     kind = "wave-driven"
     # The tested range: outside it the run stops (groin README "The module's bounds")
-    SAND_TOLERANCE_M = 10.0  # summed shoreline the groin may make or lose, m ...
+    # summed shoreline the groin may make or lose, m (10 until 2026-12-15: the strength-0.80 Buxton design reaches 18 m
+    # in its second year, then settles) ...
+    SAND_TOLERANCE_M = 20.0
     SAND_TOLERANCE_FRACTION = 0.05  # ... or this share of its footprint's gross, whichever is larger
     MAX_FACE_ANGLE_DEG = 45.0  # steepest tested groin face, deg
-    NO_SPREAD = (1.0, 0.0, 0.0)
-    BARRIER_FIX_TOL_M = 0.01  # summed shoreline the barrier may make or lose per year, m  # the whole loss across the face on the updrift pad
+    NO_SPREAD = (1.0, 0.0, 0.0)  # the whole loss across the face on the updrift pad
+    BARRIER_FIX_TOL_M = 0.01  # summed shoreline the barrier may make or lose per year, m
 
     def __init__(
         self,

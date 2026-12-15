@@ -137,12 +137,13 @@ _FIELDS: Tuple[Tuple[str, Tuple[str, ...], object, object], ...] = (
     # window's observed shoreline. 0.16 since 2026-10-29, refit with the dune-collision module at Hs 3.0
     # (dune-storm-response/2026-10-29-collision-calibration), carried unchanged to 2009; 0.10 before
     # (hard-structures/groin/4-hindcast/3-wave-driven-1967-2025/2026-10-20-spread-relaxation).
+    # 0.80 with the trap and spread shares below since 2026-12-15 (groin/PAPER_METHODS.md; 0.16 before).
     # `strength`, when set, overrides both and is the only way to run another start year with the groin on
-    ("groin_strength_1996",          ("groin", "strength_1996"),   _as_float, 0.16),
-    ("groin_strength_2009",          ("groin", "strength_2009"),   _as_float, 0.16),
+    ("groin_strength_1996",          ("groin", "strength_1996"),   _as_float, 0.80),
+    ("groin_strength_2009",          ("groin", "strength_2009"),   _as_float, 0.80),
     ("groin_strength",               ("groin", "strength"),        _as_opt_float, None),
     # Shares of GIS 6's loss across the groin face taken from GIS 6, 7, 8 and, with a 4th share, 9 (cascade.groin spread_weights)
-    ("groin_spread_weights",         ("groin", "spread_weights"),  _as_spread_shares, (0.0, 2 / 3, 1 / 3)),
+    ("groin_spread_weights",         ("groin", "spread_weights"),  _as_spread_shares, (0.0, 1 / 2, 1 / 3, 1 / 6)),
     # Barrier groin (2026-12-11, testing): "drift" = the module as fitted; "barrier" also blocks BRIE's diffusion
     # across the face until the step reaches length_m, then bypasses over ramp_m (groin/3-module-tests/10-barrier-sketch)
     ("groin_mode",                   ("groin", "mode"),            _as_str,   "drift"),
@@ -150,7 +151,7 @@ _FIELDS: Tuple[Tuple[str, Tuple[str, ...], object, object], ...] = (
     ("groin_barrier_ramp_m",         ("groin", "barrier_ramp_m"),  _as_float, 300.0),
     ("groin_barrier_faces",          ("groin", "barrier_faces"),   _as_int,   1),
     ("groin_barrier_trap",           ("groin", "barrier_trap"),    _as_bool,  True),
-    ("groin_trap_weights",           ("groin", "trap_weights"),    _as_float_triple, (1.0, 0.0, 0.0)),
+    ("groin_trap_weights",           ("groin", "trap_weights"),    _as_float_triple, (1 / 2, 1 / 3, 1 / 6)),
     ("groin_sand_fix",               ("groin", "sand_fix"),        _as_bool,  False),
     ("groin_face_block",             ("groin", "face_block"),      _as_float, 0.0),
     # The first year the groin no longer works (the 2017 Buxton fill)
@@ -159,11 +160,12 @@ _FIELDS: Tuple[Tuple[str, Tuple[str, ...], object, object], ...] = (
     # Wave climate: option A since 2026-09-27; moving one earns a name token (README)
     # Hs 3.0 since 2026-10-29 (was 2.0): best shoreline fit of 2.0/2.5/3.0 in both windows
     # (hatteras_ms/experiments/dunes/HAT_measured_dune_heights.py); the edgeBE ends were re-solved at 3.0 on 2026-10-28
+    # Asymmetry 0.55 and high-angle 0.49 since 2026-12-15 (were 0.6 / 0.5); the edgeBE ends were re-solved at them
     ("hs",                           ("physics", "wave_height_Hs"), _as_float, 3.0),
     ("wave_period_s",                ("physics", "wave_period_s"),  _as_float, 7.5),
-    ("wave_asymmetry",               ("physics", "wave_asymmetry"), _as_float, 0.6),
+    ("wave_asymmetry",               ("physics", "wave_asymmetry"), _as_float, 0.55),
     ("wave_angle_high_fraction",     ("physics", "wave_angle_high_fraction"),
-                                                                    _as_float, 0.5),
+                                                                    _as_float, 0.49),
 
     # Collision-regime dune erosion (cascade/dune_collision.py), on since 2026-10-29: Larson et al. (2004)
     # per storm, alone since 2026-11-04 (the beach factor removed: git tag collision-with-beach-factor).

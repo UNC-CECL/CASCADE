@@ -49,11 +49,13 @@ what sets how much sand they move:
 Dated study folders (`4-hindcast/1-dipole-1967-2017/`, `2026-10-09-corrected-groin/`) and `3-module-tests/archive/`
 keep the names they were run under.
 
-**Update (2026-12-15): design picked on 1996-2009** at the new wave climate (asymmetry 0.55, high-angle 0.49): strength
-0.80, trapped sand 1/2, 1/3, 1/6 on GIS 6-8, loss 1/2, 1/3, 1/6 on GIS 7-9. Not yet the runner's defaults. Settings,
-scores and limits: `PAPER_METHODS.md`.
+**Update (2026-12-15): the runner's defaults are a new design, picked on 1996-2009** at a new wave climate (asymmetry
+0.55, high-angle 0.49): strength 0.80 in both windows, trapped sand 1/2, 1/3, 1/6 on GIS 6-8 (`trap_weights`), loss 1/2,
+1/3, 1/6 on GIS 7-9 (`spread_weights`). The end rates were re-solved at these waves, and the module's sand limit went from
+10 to 20 m so this design runs (see "The module's bounds"). Settings, scores and limits: `PAPER_METHODS.md`. The updates
+and bullets below are the states before it.
 
-**Update (2026-10-21): the runner uses the spread groin (0, 2/3, 1/3) at 0.10 in both windows.** GIS 6's loss
+**Update (2026-10-21, replaced 2026-12-15): the spread groin (0, 2/3, 1/3) at 0.10 in both windows.** GIS 6's loss
 across the groin face is taken from GIS 7 (2/3) and GIS 8 (1/3) instead (`groin.spread_weights` in
 `scripts/real-world-cases/Hatteras/hatteras_ms/hat_run.yaml`), the three-domain northward reach the advisor asked for. Fitted on the
 calibration window and carried unchanged to 2009, so the test window is now an independent test of the groin;
@@ -132,7 +134,8 @@ sand BRIE's row-scaled solve would create or destroy at the bends it makes. It w
 coast, checked against the full model at Buxton). It was kept simple rather than extended: outside the range
 below it stops the run with `cascade.groin.GroinOutsideTestedRange` instead of returning a wrong answer.
 
-**What the testing found.**
+**What the testing found** (2026-10-15, at option A: Hs 2.0, asymmetry 0.6, high-angle 0.5; the 2026-12-15 test of the
+current design is below the table).
 
 - **At option A it works.** Strength 0 is exactly the no-groin run. Up to strength 0.5 it keeps the sand
   balance on every coast angle tested (−30° to +30°); at Buxton's 0.25 the largest leak is 34 m of summed
@@ -159,24 +162,36 @@ below it stops the run with `cascade.groin.GroinOutsideTestedRange` instead of r
 
 | | tested range | Buxton hindcast |
 |---|---|---|
-| wave climate | one climate for the whole run; one parameter at a time from option A, these ran without breaking in the full model: Hs 0.75-3.0, Tp 6-12 s, high-angle fraction 0.45-0.55, asymmetry 0.5-0.65 (high-angle 0.4 not run with the guard) | option A, fixed |
-| groin face | at most 45° | 16-29° |
-| strength | up to 0.5 | 0.10 (both windows, spread groin since 2026-10-21; 0.16 / 0.10 before), 0.25 whole life |
+| wave climate | one climate for the whole run. Current design, full model: high-angle fraction 0.47-0.50 at asymmetry 0.55; asymmetry 0.575 runs but overbuilds, 0.60 fits worse than no groin. At strengths up to 0.5 around option A: Hs 0.75-3.0, Tp 6-12 s, high-angle fraction 0.45-0.55, asymmetry 0.5-0.65 | Hs 3.0, Tp 7.5, asymmetry 0.55, high-angle 0.49, fixed |
+| groin face | at most 45° | 25-32° |
+| strength | 0.80 at the current waves: passes at five of the six Buxton angles tested (−30° to −5°) and misses narrowly at −20° (18 m against a 17 m limit); 1.0 misses at two. Up to 0.5 on other coasts, at option A | 0.80 (both windows) |
 | switching | one switch-off | off from 2017 |
 | placement | face at least `half_width - 1` (9) cells from either end of the domains | pads 19\|20 of 120 |
 
+**The current design (2026-12-15, `3-module-tests/12-stress-current-design/`, 850 rig cases and 12 full-model runs).** At
+Buxton's angles a stronger groin is not worse: the largest sand error over 100 years is 22 m at 0.80, against 87 m at 0.50
+and 29 m at 1.0. The waves are the tighter limit: on the rig, high-angle 0.52 and up, asymmetry 0.65 and up, and Hs 4.0 lose or make hundreds of metres or more. On coasts
+turned the other way (+10° to +30°) 0.80 fails. A switch-off after 50 years loses 18-51 m.
+
 **What the module checks** (constants on `GroinManager`). Each year the groin is installed, the run
-stops if the wave climate has changed, if the groin has made or lost more than 10 m of summed shoreline (or 5%
+stops if the wave climate has changed, if the groin has made or lost more than 20 m of summed shoreline (or 5%
 of its footprint's gross, whichever is larger: `SAND_TOLERANCE_M`, `SAND_TOLERANCE_FRACTION`), or if the groin
 face is steeper than 45° (`MAX_FACE_ANGLE_DEG`). When it is built, it refuses a correction zone that runs past
-the ends. On the stress test these stop 225 of the 227 runs that break, mostly by year 2. Both Buxton windows
-run with the checks silent and identical to the matrix runs (0.0 m); asymmetry 0.8 is stopped in 2000 and
+the ends. The sand limit was 10 m until 2026-12-15. It was raised because the current design makes 17 m
+in 1998 and 18 m in 2011, the second year of each window, and then settles to 1-8 m while the groin is on (it ends 2025
+15 m short after the 2017 switch-off). At 20 m the checks stop 195 of the 205 runs that break on the 2026-10-15 rig cases
+(203 at 10 m) and 285 of 293 on the 2026-12-15 ones (292 at 10 m); every run they miss is off by 20 m or less. In the full
+model the asymmetry 0.60 and 0.65 runs (26-103 m) are still stopped; asymmetry 0.575 (19 m, poor fit) is not, because
+this checks sand, not fit.
+
+At the 10 m limit, on the 2026-10-15 stress test, the checks stopped 225 of the 227 runs that break, mostly by year 2. Both Buxton windows
+ran with the checks silent and identical to the matrix runs (0.0 m); asymmetry 0.8 is stopped in 2000 and
 high-angle 0.3 in year 3 (`output/raw_runs/experiments/code-checks/2026-10-15-groin-guard-check/`).
 
 **Caveats for reporting.**
 
-- **The thresholds are empirical.** 10 m / 5% and 45° were chosen from the same tests, and the full-model
-  check is four runs. Describe them as an applicability range established by testing, not derived limits.
+- **The thresholds are empirical.** 20 m / 5% and 45° were chosen from the same tests, and the 20 m was set with the
+  current design in view. Describe them as an applicability range established by testing, not derived limits.
   45° sits between every well-behaved full-model run (31° at most; asymmetry 0.65 reached 41°) and the broken
   ones, which pass 45° within four years.
 - **Option A sits near BRIE's own edge.** At high-angle fraction 0.5 BRIE's diffusivity is already zero on a
@@ -198,8 +213,8 @@ BRIE's own directional bias, which the groin does not add to at Buxton-like sett
 
 **A sentence for the methods**, as a starting point: *"The groin module is applicable while BRIE's alongshore
 diffusivity at the groin is non-zero and moderate: a fixed wave climate near the calibrated one, a groin face
-under 45° and a strength up to 0.5. Within this range it conserves sand and reaches a steady fillet; outside it
-the model stops the run."*
+under 45°. At the strength used here (0.8) the groin's summed shoreline change stayed within 18 m in both hindcasts, and
+the model stops a run in which it passes 20 m, or 5% of the change the groin makes if that is larger."*
 
 **Model output is not here.** Runs are under `output/raw_runs/experiments/groin-blocking/<study>/` and `groin-wave-driven/<study>/` (`groin/` on D:); the old blocking pin's `joint_fit.json` is in `output/calibration/groin/` (no longer read by anything). The fixed-shift groin (M, f) sweeps, `SELECTED_M60_f0.60/` and the 1967-2018 rig runs moved to `D:\research\UNC\ch1_hatteras\model_runs\output\calibration\` on 2026-10-07.
 

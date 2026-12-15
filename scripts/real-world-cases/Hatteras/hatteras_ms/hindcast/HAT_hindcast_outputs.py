@@ -375,6 +375,7 @@ def write_run_outputs(r):
             "kind": r.cascade.groin.kind,
             "strength_history": r.cascade.groin.strength_history,
             "spread_weights": list(r.cascade.groin.spread_weights),
+            "trap_weights": list(r.GROIN_TRAP_WEIGHTS),
             "mean_trapping_rate_m_yr": f"{r.cascade.groin.mean_trapping_rate_m_yr:.2f}",
             "updrift / downdrift": f"GIS {r.GROIN_UPDRIFT_GIS} / {r.GROIN_DOWNDRIFT_GIS}",
             "install_year": r.cascade.groin.install_year,

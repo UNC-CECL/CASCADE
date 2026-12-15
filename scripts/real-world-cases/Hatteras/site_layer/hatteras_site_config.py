@@ -501,7 +501,10 @@ HATTERAS_BE_EDGE_ONLY = {
     # residuals -0.019 / +0.000 m (experiments/end-domain-boundaries-1996-2009/2026-10-28-ends-solved-on-obx-hs3-1996_2009);
     # the 2026-10-29 repeat with the 8.0 m village dune cap gave the same values.
     # Hs 2.0 (island-wide dune growth): (+3.9368, +1.2077)
-    1996: (+3.0688, +2.0647),
+    # Re-solved 2026-12-15 at asymmetry 0.55 / high-angle 0.49 (the defaults since), groin off, C1/C2 25.1 / 3.97, two
+    # steps, residuals -0.02 / +0.04 m (hatteras_ms/experiments/waves/HAT_groin_1996_new_ends.py).
+    # Asymmetry 0.6 / high-angle 0.5: (+3.0688, +2.0647)
+    1996: (+3.3795, +1.7626),
     # 1996-2010 before it: (+4.3888, +19.0935), split12 storms, 2026-09-29; trim24 (+4.3509, +19.0935); adopted model, 2026-09-28; pre-adoption LOWESS-7 (+4.8394, +18.2545); LOWESS-10 +17.545; /10 (+32.2, +10.0)
 
     # /10-offset solve, 2010, superseded 2026-09-27
@@ -541,7 +544,10 @@ HATTERAS_BE_EDGE_ONLY = {
     # village dune cap, six steps, residuals -0.290 / -0.130 m; GIS 1 still scatters (step 5, 0.16 m/yr away, missed
     # by -5.5 m) (experiments/end-domain-boundaries-2009-2025/2026-10-29-ends-solved-on-obx-hs3-2009_2025).
     # Hs 2.0 (island-wide dune growth): (+64.2148, +7.5470)
-    2009: (+51.0016, +10.3255),
+    # Re-solved 2026-12-15 at asymmetry 0.55 / high-angle 0.49 (the defaults since), groin off, residuals -0.72 / -0.02 m;
+    # GIS 1 is accepted within 1 m, the model's own jitter there (hatteras_ms/experiments/waves/HAT_groin_2009_new_ends.py).
+    # Asymmetry 0.6 / high-angle 0.5: (+51.0016, +10.3255)
+    2009: (+16.1828, +7.5754),
     # before 2026-10-04: (+172.89, +24.08); 2010-2024 before it: (+8.0405, +21.2582), split12 storms, 2026-09-29; trim24 (+8.0, +21.2582) after the dune-cap fix, 2026-09-28; adopted before it (+8.0, +22.4937); pre-adoption LOWESS-7 (+18.8657, +24.2358); LOWESS-10 (+18.8, +24.535); /10 (+72.6, +31.3)
 }
 

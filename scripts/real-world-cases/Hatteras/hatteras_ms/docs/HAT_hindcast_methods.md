@@ -273,7 +273,12 @@ back, and the **first year it no longer works** (`groin.end_year`, 2017, the
 Buxton fill placed across the whole groin field: left on, the groin misses
 2017-2025 by 47 m).
 
-**The hindcast windows use their own strength**: `groin.strength_1996` 0.16
+**Since 2026-12-15 both windows use strength 0.80** at the new waves (asymmetry
+0.55, high-angle 0.49), with the trapped sand on GIS 6-8 and the loss on GIS 7-9,
+picked on 1996-2009 and carried unchanged to 2009
+(`hard-structures/groin/PAPER_METHODS.md`). What follows is the setup before it.
+
+**The hindcast windows used their own strength**: `groin.strength_1996` 0.16
 and `groin.strength_2009` 0.10, each the annual-CoastSat minimum of the gap
 across the groins for a run from that window's observed shoreline, with
 edgeBE and full management
