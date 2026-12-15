@@ -16,6 +16,10 @@ tables/dune_crest_vs_lidar.csv. A survey cell where the dune window is now beach
 (the berm), as in HAT_dune_crest_vs_surveys.py; spikes and unsurveyed cells are left out. Called
 by run_figures.py; skipped for a run that saved no model.
 
+The model's crest counts the old dune where the shoreline built seaward (2026-12-15, domain_crests):
+until then only the two dune rows were read, so those domains scored metres too low. Tables written
+before that date use the old score; redraw a run before comparing its crests with a newer one.
+
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
 Contact: hahenry@unc.edu
@@ -106,13 +110,30 @@ def position_change(run_dir, window):
     return model, observed
 
 
+# One domain's dune crests, m above MHW: (states, cells). The tallest of the dune rows and, where the shoreline
+# has built seaward, the old dune rows behind them: for each cell gained Barrier3D starts a new DuneRestart-high row
+# in front and passes the back dune row to the interior, where it is the first row (migrate_dunes); a cell lost takes
+# the first interior row back. ShorelineChangeTS holds the cells, seaward +, so a running count (never below 0)
+# says how many interior rows are old dunes.
+def domain_crests(b):
+    crest = np.asarray(b.DuneDomain, float).max(axis=2) + b._BermEl
+    n = 0
+    for t in range(len(crest)):
+        n = max(0, n + int(round(float(b.ShorelineChangeTS[t]))))
+        if n:
+            old = np.asarray(b.DomainTS[t], float)[:n]
+            if old.size:
+                crest[t] = np.maximum(crest[t], old.max(axis=0))
+    return crest * 10
+
+
 # The run's crests, m NAVD88: (states, 90 GIS, cells), from its own berm and MHW
 def model_crests(cascade):
     dom = HATTERAS_DOMAINS.for_total(len(cascade.barrier3d))   # the run's own buffers
     out = []
     for g in range(dom.first_gis_id, dom.last_gis_id + 1):
         b = cascade.barrier3d[dom.gis_to_pad(g)]
-        out.append((np.asarray(b.DuneDomain, float).max(axis=2) + b._BermEl + b._MHW) * 10)
+        out.append(domain_crests(b) + b._MHW * 10)
     return np.stack(out, axis=1)
 
 
@@ -361,7 +382,8 @@ def plot_dune_crest_comparison(run_dir, cascade=None):
         record_caption(out, (
             f"Dune crest elevation (m NAVD88), GIS {a}-{a + CHUNK - 1}, {window[0]}-{window[1]}. Model "
             f"(grey): each annual state (1 January) of run {run_name}, the median over the domain's dune "
-            f"cells (line) and the 25th-75th percentile (band). Lidar (blue): the crests of each survey "
+            f"cells (line) and the 25th-75th percentile (band); where the shoreline built seaward, the old dune "
+            f"behind the new row counts. Lidar (blue): the crests of each survey "
             f"({surveyed}) on the same cells, median (dot) and 25th-75th percentile (bar), at the middle of "
             f"the months flown; a cell whose dune window is now beach counts as the berm. Dotted: the "
             f"{len(storms)} largest storms of the period by Rhigh. The 1997-2005 surveys are coarse grids "
