@@ -201,6 +201,14 @@ class Cascade:
         groin_start_year=1,
         groin_half_width=10,
         groin_spread_weights=(1.0, 0.0, 0.0),
+        groin_mode="drift",
+        groin_barrier_length_m=400.0,
+        groin_barrier_ramp_m=300.0,
+        groin_barrier_faces=1,
+        groin_barrier_trap=True,
+        groin_trap_weights=(1.0, 0.0, 0.0),
+        groin_sand_fix=False,
+        groin_face_block=0.0,
         # --------- dune collision ------------ #
         dune_collision_toe_elevation=None,  # dune toe per domain [m MHW]
         dune_collision_cs=None,  # Larson et al. (2004) impact coefficient [-]
@@ -367,10 +375,27 @@ class Cascade:
         groin_half_width: int, optional
             Domains either side of the groin face on which BRIE's leak of the trapped
             sand is cancelled
-        groin_spread_weights: tuple of 3 floats, optional
+        groin_spread_weights: tuple of 3 or 4 floats, optional
             Shares of the updrift domain's yearly loss across the groin face taken from
-            the updrift domain and the two domains beyond it; summing to 1 [default is
+            the updrift domain and the two (or three) domains beyond it; summing to 1 [default is
             (1, 0, 0), no spread]
+        groin_mode: str, optional
+            "drift" (default) or "barrier": also block BRIE's diffusion across the
+            groin face (cascade.groin; needs a BRIE with ast_face_scale)
+        groin_barrier_length_m: float, optional
+            Barrier mode: step across the face [m] at which sand starts to bypass
+        groin_barrier_ramp_m: float, optional
+            Barrier mode: step growth [m] over which the block falls to 0
+        groin_barrier_faces: int, optional
+            Barrier mode: number of adjacent faces blocked, one per groin (default 1)
+        groin_barrier_trap: bool, optional
+            Barrier mode: also move the trapped drift across the face (default True)
+        groin_trap_weights: sequence of 3 floats, optional
+            Drift mode: shares of the trapped sand on the updrift pad and the two beyond it
+        groin_sand_fix: bool, optional
+            Drift mode: keep the summed sand within half_width of the face (default False)
+        groin_face_block: float, optional
+            Drift mode: share by which BRIE's diffusion across the groin face is cut (default 0)
         dune_collision_module: bool, optional
             If True, use the DuneCollisionManager module (collision-regime dune erosion,
             storm by storm, on the domains given a toe elevation)
@@ -717,6 +742,14 @@ class Cascade:
                 n_domains=self._ny,
                 half_width=groin_half_width,
                 spread_weights=groin_spread_weights,
+                mode=groin_mode,
+                barrier_length_m=groin_barrier_length_m,
+                barrier_ramp_m=groin_barrier_ramp_m,
+                barrier_faces=groin_barrier_faces,
+                barrier_trap=groin_barrier_trap,
+                trap_weights=groin_trap_weights,
+                sand_fix=groin_sand_fix,
+                face_block=groin_face_block,
             )
 
         ###############################################################################

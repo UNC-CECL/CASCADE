@@ -754,6 +754,8 @@ def build_cascade(
     groin_module=False, groin_updrift_pad=None, groin_downdrift_pad=None,
     groin_strength_history=None, groin_start_year=1,
     groin_spread_weights=(1.0, 0.0, 0.0),
+    groin_mode="drift", groin_barrier_length_m=400.0, groin_barrier_ramp_m=300.0, groin_barrier_faces=1, groin_barrier_trap=True,
+    groin_trap_weights=(1.0, 0.0, 0.0), groin_sand_fix=False, groin_face_block=0.0,
     dune_collision_module=False, dune_collision_toe_elevation=None, dune_collision_cs=None,
     dune_collision_rows="proportional",
 ):
@@ -808,6 +810,8 @@ def build_cascade(
             GroinManager counts in the same years as the history.
         groin_spread_weights: Shares of the updrift pad's loss across the
             face kept on it and moved to the two pads beyond it.
+        groin_mode, groin_barrier_length_m, groin_barrier_ramp_m: "drift" or
+            "barrier" (blocks BRIE's diffusion across the face; cascade.groin).
         dune_collision_module: Whether Cascade builds its DuneCollisionManagers
             (collision-regime dune erosion, storm by storm; cascade/dune_collision.py).
         dune_collision_toe_elevation: Per padded domain, the dune toe per dune
@@ -901,6 +905,14 @@ def build_cascade(
         groin_strength_history=groin_strength_history,
         groin_start_year=groin_start_year,
         groin_spread_weights=groin_spread_weights,
+        groin_mode=groin_mode,
+        groin_barrier_length_m=groin_barrier_length_m,
+        groin_barrier_ramp_m=groin_barrier_ramp_m,
+        groin_barrier_faces=groin_barrier_faces,
+        groin_barrier_trap=groin_barrier_trap,
+        groin_trap_weights=groin_trap_weights,
+        groin_sand_fix=groin_sand_fix,
+        groin_face_block=groin_face_block,
 
         dune_collision_module=dune_collision_module,
         dune_collision_toe_elevation=dune_collision_toe_elevation,

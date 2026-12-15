@@ -725,6 +725,14 @@ def setup_groin(r):
         r.GROIN_STRENGTH = 0.0   # the groin is off; the strength history is still drawn up for the 7.4 report
     r.GROIN_END_YEAR = r.RUN_CONFIG.groin_end_year
     r.GROIN_SPREAD_WEIGHTS = r.RUN_CONFIG.groin_spread_weights
+    r.GROIN_MODE = r.RUN_CONFIG.groin_mode
+    r.GROIN_BARRIER_LENGTH_M = r.RUN_CONFIG.groin_barrier_length_m
+    r.GROIN_BARRIER_RAMP_M = r.RUN_CONFIG.groin_barrier_ramp_m
+    r.GROIN_BARRIER_FACES = r.RUN_CONFIG.groin_barrier_faces
+    r.GROIN_BARRIER_TRAP = r.RUN_CONFIG.groin_barrier_trap
+    r.GROIN_TRAP_WEIGHTS = r.RUN_CONFIG.groin_trap_weights
+    r.GROIN_SAND_FIX = r.RUN_CONFIG.groin_sand_fix
+    r.GROIN_FACE_BLOCK = r.RUN_CONFIG.groin_face_block
 
     # 7.2 The GroinManager's settings
 

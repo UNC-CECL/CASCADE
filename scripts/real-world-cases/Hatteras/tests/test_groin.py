@@ -160,6 +160,23 @@ def test_the_spread_moves_the_updrift_loss_to_the_pads_beyond_and_conserves_it(u
     assert abs(difference.sum()) < 1e-9
 
 
+@pytest.mark.parametrize("updrift, downdrift, away", [(UP, DOWN, 1), (DOWN, UP, -1)])
+def test_a_fourth_share_takes_the_loss_one_pad_farther_and_leaves_the_trapped_sand_alone(updrift, downdrift, away):
+    x = stepped_coast(updrift)
+    kw = dict(start_year=2000, n_domains=NY, trap_weights=(1 / 2, 1 / 3, 1 / 6))
+    plain = GroinManager(updrift, downdrift, [(1969, 0.8)], **kw)
+    spread = GroinManager(updrift, downdrift, [(1969, 0.8)], spread_weights=(0.0, 1 / 2, 1 / 3, 1 / 6), **kw)
+    difference = spread.update(fake_brie(x), np.zeros(NY)) - plain.update(fake_brie(x), np.zeros(NY))
+    loss_m = spread.record[-1]["spread_loss_m"]
+    assert loss_m > 0.0
+    expected = np.zeros(NY)
+    expected[updrift] = -loss_m
+    for step, share in ((1, 1 / 2), (2, 1 / 3), (3, 1 / 6)):
+        expected[updrift + step * away] = share * loss_m
+    assert np.allclose(difference, expected, atol=1e-12)
+    assert abs(difference.sum()) < 1e-9
+
+
 def test_the_spread_is_off_while_the_groin_is():
     x = stepped_coast(UP)
     g = GroinManager(UP, DOWN, [(2010, 0.25)], start_year=2000, n_domains=NY, spread_weights=BUXTON_SPREAD)
@@ -167,7 +184,7 @@ def test_the_spread_is_off_while_the_groin_is():
     assert g.record[-1]["spread_loss_m"] == 0.0
 
 
-@pytest.mark.parametrize("weights", [(0.5, 0.5, 0.5), (-0.1, 0.6, 0.5), (1.0, 0.0)])
-def test_spread_weights_must_be_three_shares_summing_to_one(weights):
+@pytest.mark.parametrize("weights", [(0.5, 0.5, 0.5), (-0.1, 0.6, 0.5), (1.0, 0.0), (0.2,) * 5])
+def test_spread_weights_must_be_three_or_four_shares_summing_to_one(weights):
     with pytest.raises(ValueError, match="spread_weights"):
         GroinManager(UP, DOWN, [(1969, 0.25)], start_year=2000, n_domains=NY, spread_weights=weights)

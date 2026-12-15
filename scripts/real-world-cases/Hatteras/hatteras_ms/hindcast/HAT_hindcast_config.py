@@ -107,6 +107,14 @@ def _as_float_triple(raw) -> Tuple[float, float, float]:
     return shares
 
 
+def _as_spread_shares(raw) -> Tuple[float, ...]:
+    items = raw.split(",") if isinstance(raw, str) else list(raw)
+    shares = tuple(float(Fraction(str(item).strip())) for item in items)
+    if len(shares) not in (3, 4):
+        raise ValueError(f"expected 3 or 4 shares, got {raw!r}")
+    return shares
+
+
 # The fields
 
 # (attribute, yaml path, cast, default); env name = HAT_ + attribute, never from the yaml path
@@ -133,8 +141,18 @@ _FIELDS: Tuple[Tuple[str, Tuple[str, ...], object, object], ...] = (
     ("groin_strength_1996",          ("groin", "strength_1996"),   _as_float, 0.16),
     ("groin_strength_2009",          ("groin", "strength_2009"),   _as_float, 0.16),
     ("groin_strength",               ("groin", "strength"),        _as_opt_float, None),
-    # Shares of GIS 6's loss across the groin face taken from GIS 6, 7, 8 (cascade.groin spread_weights)
-    ("groin_spread_weights",         ("groin", "spread_weights"),  _as_float_triple, (0.0, 2 / 3, 1 / 3)),
+    # Shares of GIS 6's loss across the groin face taken from GIS 6, 7, 8 and, with a 4th share, 9 (cascade.groin spread_weights)
+    ("groin_spread_weights",         ("groin", "spread_weights"),  _as_spread_shares, (0.0, 2 / 3, 1 / 3)),
+    # Barrier groin (2026-12-11, testing): "drift" = the module as fitted; "barrier" also blocks BRIE's diffusion
+    # across the face until the step reaches length_m, then bypasses over ramp_m (groin/3-module-tests/10-barrier-sketch)
+    ("groin_mode",                   ("groin", "mode"),            _as_str,   "drift"),
+    ("groin_barrier_length_m",       ("groin", "barrier_length_m"), _as_float, 400.0),
+    ("groin_barrier_ramp_m",         ("groin", "barrier_ramp_m"),  _as_float, 300.0),
+    ("groin_barrier_faces",          ("groin", "barrier_faces"),   _as_int,   1),
+    ("groin_barrier_trap",           ("groin", "barrier_trap"),    _as_bool,  True),
+    ("groin_trap_weights",           ("groin", "trap_weights"),    _as_float_triple, (1.0, 0.0, 0.0)),
+    ("groin_sand_fix",               ("groin", "sand_fix"),        _as_bool,  False),
+    ("groin_face_block",             ("groin", "face_block"),      _as_float, 0.0),
     # The first year the groin no longer works (the 2017 Buxton fill)
     ("groin_end_year",               ("groin", "end_year"),        _as_int,   2017),
 

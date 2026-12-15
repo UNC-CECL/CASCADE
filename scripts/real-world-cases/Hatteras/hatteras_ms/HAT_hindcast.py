@@ -158,6 +158,14 @@ r.cascade = build_cascade(
     groin_strength_history=r.GROIN_STRENGTH_HISTORY,
     groin_start_year=r.FIRST_MODEL_YEAR,
     groin_spread_weights=r.GROIN_SPREAD_WEIGHTS,
+    groin_mode=r.GROIN_MODE,
+    groin_barrier_length_m=r.GROIN_BARRIER_LENGTH_M,
+    groin_barrier_ramp_m=r.GROIN_BARRIER_RAMP_M,
+    groin_barrier_faces=r.GROIN_BARRIER_FACES,
+    groin_barrier_trap=r.GROIN_BARRIER_TRAP,
+    groin_trap_weights=r.GROIN_TRAP_WEIGHTS,
+    groin_sand_fix=r.GROIN_SAND_FIX,
+    groin_face_block=r.GROIN_FACE_BLOCK,
 
     # Collision-regime dune erosion, storm by storm (toes per dune cell)
     dune_collision_module=r.DUNE_COLLISION,

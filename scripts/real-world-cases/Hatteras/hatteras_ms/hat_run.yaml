@@ -21,7 +21,7 @@ groin:
   # Share of arriving drift held back (0-1), per start year
   strength_1996: 0.16
   strength_2009: 0.16
-  # Shares of GIS 6's loss taken from GIS 6, 7, 8; [1, 0, 0] is the plain groin
+  # Shares of GIS 6's loss taken from GIS 6, 7, 8 (optional 4th: GIS 9); [1, 0, 0] is the plain groin
   spread_weights: [0, 2/3, 1/3]
   # strength: 0.25   # overrides both; needed for any other start year
   # First year the groin no longer works (2017 Buxton fill)

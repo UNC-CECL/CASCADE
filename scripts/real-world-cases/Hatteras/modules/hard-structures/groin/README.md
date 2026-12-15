@@ -49,6 +49,10 @@ what sets how much sand they move:
 Dated study folders (`4-hindcast/1-dipole-1967-2017/`, `2026-10-09-corrected-groin/`) and `3-module-tests/archive/`
 keep the names they were run under.
 
+**Update (2026-12-15): design picked on 1996-2009** at the new wave climate (asymmetry 0.55, high-angle 0.49): strength
+0.80, trapped sand 1/2, 1/3, 1/6 on GIS 6-8, loss 1/2, 1/3, 1/6 on GIS 7-9. Not yet the runner's defaults. Settings,
+scores and limits: `PAPER_METHODS.md`.
+
 **Update (2026-10-21): the runner uses the spread groin (0, 2/3, 1/3) at 0.10 in both windows.** GIS 6's loss
 across the groin face is taken from GIS 7 (2/3) and GIS 8 (1/3) instead (`groin.spread_weights` in
 `scripts/real-world-cases/Hatteras/hatteras_ms/hat_run.yaml`), the three-domain northward reach the advisor asked for. Fitted on the
@@ -107,8 +111,8 @@ if the spread is set:
 next, and the first year is the install year (strength 0 before it; there is no separate `install_year`
 since 2026-10-20). A groin at 0.25 until the 2017 fill is `[(1969, 0.25), (2017, 0.0)]`. Each year's
 numbers are kept in `record` and written out by `diagnostics_frame()`. `half_width` defaults to 10
-cells: at 5 it leaks on a grid-aligned coast (`3-module-tests/5-long-term/`). `spread_weights` (three shares
-summing to 1) defaults to `(1, 0, 0)`; each year's spread is in `record` and the diagnostics as `spread_loss_m`.
+cells: at 5 it leaks on a grid-aligned coast (`3-module-tests/5-long-term/`). `spread_weights` (three shares,
+or four to reach one domain farther, summing to 1) defaults to `(1, 0, 0)`; each year's spread is in `record` and the diagnostics as `spread_loss_m`.
 
 **Conventions (checked against `brie_coupler`).** `x_s_dt` is passed to BRIE in metres (`brie_coupler`
 converts back to decametres). `x_s` increases landward, so a negative `x_s_dt` is a seaward advance. The
@@ -189,6 +193,8 @@ on 2009-2025, and the reverse 0.84 (`4-hindcast/3-wave-driven-1967-2025/2026-10-
 groin's response to drift from the other direction is its exact mirror image; whole runs mirror only to within
 BRIE's own directional bias, which the groin does not add to at Buxton-like settings by more than 10 m
 (`3-module-tests/7-mirror/`).
+
+**Paper text** (Eq. 1, its variables, the current design and the fillet spread): `PAPER_METHODS.md`.
 
 **A sentence for the methods**, as a starting point: *"The groin module is applicable while BRIE's alongshore
 diffusivity at the groin is non-zero and moderate: a fixed wave climate near the calibrated one, a groin face
