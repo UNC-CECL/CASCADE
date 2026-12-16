@@ -13,45 +13,52 @@ import numpy as np
 from cascade.cascade import Cascade
 
 # ---------------------------------- set model parameters ------------------------------------------
-runs = np.arange(57, 71, 1)
+# runs = np.arange(57, 71, 1)
+runs = [77]
 slopes = [0.03] * len(runs)
 slopes_str = np.array(slopes).astype(str)
-yamls = [4, 3, 2, "", 5, 4, 3, 2, "", 5, 4, 3, 2, "",]
+yamls = [3]
 
-rmin_list = [0.3,
-0.3,
-0.3,
-0.3,
-0.4,
-0.4,
-0.4,
-0.4,
-0.4,
-0.2,
-0.2,
-0.2,
-0.2,
-0.2,
-             ]  # gets applied to the full domain
-rmax_list = [0.5,
-0.5,
-0.5,
-0.5,
-0.6,
-0.6,
-0.6,
-0.6,
-0.6,
-0.4,
-0.4,
-0.4,
-0.4,
-0.4,
-             ]  # gets applied to the full domain
+rmin_list = [0.3]  # gets applied to the full domain
+rmax_list = [0.5]  # gets applied to the full domain
+
+# yamls = [4, 3, 2, "", 5, 4, 3, 2, "", 5, 4, 3, 2, "",]
+#
+# rmin_list = [0.3,
+# 0.3,
+# 0.3,
+# 0.3,
+# 0.4,
+# 0.4,
+# 0.4,
+# 0.4,
+# 0.4,
+# 0.2,
+# 0.2,
+# 0.2,
+# 0.2,
+# 0.2,
+#              ]  # gets applied to the full domain
+# rmax_list = [0.5, 0.5,
+# 0.5,
+# 0.5,
+# 0.5,
+# 0.6,
+# 0.6,
+# 0.6,
+# 0.6,
+# 0.6,
+# 0.4,
+# 0.4,
+# 0.4,
+# 0.4,
+# 0.4,
+#              ]  # gets applied to the full domain
 
 # check length of lists
-if len(runs) != len(slopes) or len(runs) != len(yamls) or len(runs) != len(rmin_list) or len(runs) != len(rmax_list):
-    print("input lists are not the same size!")
+if type(runs) is list:
+    if len(runs) != len(slopes) or len(runs) != len(yamls) or len(runs) != len(rmin_list) or len(runs) != len(rmax_list):
+        print("input lists are not the same size!")
 
 for c in range(len(runs)):
     # input datadir
@@ -92,7 +99,7 @@ for c in range(len(runs)):
     # turn on marsh dynamics
     marsh_on = True
     # alongshore transport
-    ast = False
+    ast = True
 
     # create the domains: not including end domains in the model (1, 2, 26)
     d_start_num = 3
@@ -279,15 +286,14 @@ for c in range(len(runs)):
     # Units: CSV is in meters, DO NOT CONVERT TO DECAMETERS
     # processing script already includes only the domains I wanted to include in cascade (3-25)
     # and they are currently ordered 3 first, 25 last
-    # dune_offsets_file = r"C:\Users\agfig\model\calibration\offsets\coastsat_2003\Island_CoastSat_Offsets_2003_PADDED_83.csv"
-    dune_offsets_file = r"C:\Users\agfig\model\calibration\offsets\Island_Dune_Offsets_2004_CASCADE_Input.csv"
-    dune_offsets = np.loadtxt(dune_offsets_file, skiprows=1, delimiter=',')
-    print(f"✓ Loaded dune offsets: {len(dune_offsets)} domains")
-    print(f"  Range: {np.min(dune_offsets):.1f} to {np.max(dune_offsets):.1f} m")
+    offsets_file = r"C:\Users\agfig\model\calibration\offsets\coastsat_2003_test\Island_CoastSat_Offsets_2003_PADDED_63_hermite_bridge.csv"
+    offsets = np.loadtxt(offsets_file, skiprows=1, delimiter=',')
+    print(f"✓ Loaded dune offsets: {len(offsets)} domains")
+    print(f"  Range: {np.min(offsets):.1f} to {np.max(offsets):.1f} m")
 
     # account for buffers
-    if len(dune_offsets) > len(elev_files):
-        n_buffers = len(dune_offsets) - len(elev_files)
+    if len(offsets) > len(elev_files):
+        n_buffers = len(offsets) - len(elev_files)
         # use an arbitrary domain for the buffers
         buffer_elev_list = [elev_files[0]] * int((n_buffers / 2))
         buffer_dunes_list = [dune_files[0]] * int((n_buffers / 2))
@@ -295,9 +301,12 @@ for c in range(len(runs)):
         elev_files = buffer_elev_list + elev_files + buffer_elev_list
         dune_files = buffer_dunes_list + dune_files + buffer_dunes_list
         # same for the dune growth rates!
-        buffer_r = [0] * int((n_buffers / 2))
-        min_dune_r = buffer_r + min_dune_r + buffer_r
-        max_dune_r = buffer_r + max_dune_r + buffer_r
+        if type(min_dune_r) is list:
+            buffer_r = [0] * int((n_buffers / 2))
+            min_dune_r = buffer_r + min_dune_r + buffer_r
+        if type(max_dune_r) is list:
+            buffer_r = [0] * int((n_buffers / 2))
+            max_dune_r = buffer_r + max_dune_r + buffer_r
         items = len(elev_files)
 
     # --------------------------------- running overwash scenario for 1 storm --------------------------------------
@@ -309,7 +318,7 @@ for c in range(len(runs)):
         min_dune_r.reverse()
     if type(max_dune_r) is list:
         max_dune_r.reverse()
-    dune_offsets = np.flip(dune_offsets)
+    offsets = np.flip(offsets)
     tlp_list.reverse()
 
     # initialize class
@@ -366,7 +375,7 @@ for c in range(len(runs)):
         mineral_deposition_coeff=mineral_sed_decay_coeff,
         # ---------- offsets ----------- #
         enable_shoreline_offset=True,
-        shoreline_offset=dune_offsets,
+        shoreline_offset=offsets,
         # --------------- dredge------------------
         dredge_on=False
     )
