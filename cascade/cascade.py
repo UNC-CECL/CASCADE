@@ -31,6 +31,7 @@ class Cascade:
         road_width,
         road_ele,
         road_setback,
+        dune_mgmt_road_setback_trigger,
         nourishment_interval,
         nourishment_volume,
         overwash_filter,
@@ -65,6 +66,10 @@ class Cascade:
             self._road_setback = road_setback
         else:
             self._road_setback = [road_setback] * self._ny
+        if np.size(dune_mgmt_road_setback_trigger) > 1:
+            self._dune_mgmt_road_setback_trigger = dune_mgmt_road_setback_trigger
+        else:
+            self._dune_mgmt_road_setback_trigger = [dune_mgmt_road_setback_trigger] * self._ny
         if np.size(nourishment_interval) > 1:
             self._nourishment_interval = nourishment_interval
         else:
@@ -132,7 +137,6 @@ class Cascade:
         elevation_file="barrier3d-default-elevation.npy",
         dune_file="barrier3d-default-dunes.npy",
         parameter_file="barrier3d-default-parameters.yaml",
-        # same as "StormSeries_1kyrs_VCR_Berm1pt9m_Slope0pt04_01.npy"
         storm_file="cascade-default-storms.npy",
         num_cores=1,
         roadway_management_module=False,
@@ -161,6 +165,7 @@ class Cascade:
         road_width=30,
         road_setback=30,
         road_relocation_setback=30,
+        dune_mgmt_road_setback_trigger=None,
         dune_design_elevation=3.7,
         dune_minimum_elevation=2.2,
         trigger_dune_knockdown=False,
@@ -304,6 +309,11 @@ class Cascade:
             Width of roadway [m]
         road_setback: int or list of int, optional
             Setback of roadway from the inital dune line and after road relocations [m]
+        dune_mgmt_road_setback_trigger: float, None, or list, optional
+            Optional roadway dune-rebuilding proximity threshold [m]. None
+            (default) permits rebuilding regardless of road setback. A numeric
+            threshold requires setback strictly below it. A list may mix numbers
+            and None to configure domains independently. Road clearing is unaffected.
         road_relocation_setback: int or list of int, optional
             Setback length for roadway for road relocations [m]
         dune_design_elevation: float or list of floats, optional
@@ -559,6 +569,7 @@ class Cascade:
             road_width=road_width,
             road_ele=road_ele,
             road_setback=road_setback,
+            dune_mgmt_road_setback_trigger=dune_mgmt_road_setback_trigger,
             nourishment_interval=nourishment_interval,
             nourishment_volume=nourishment_volume,
             overwash_filter=overwash_filter,
@@ -569,6 +580,23 @@ class Cascade:
             outwash_module=outwash_module,
             marsh_module=marsh_module
         )
+
+        overlapping_management = [
+            index
+            for index, (roadway_on, beach_dune_on) in enumerate(
+                zip(
+                    self._roadway_management_module,
+                    self._beach_nourishment_module,
+                )
+            )
+            if roadway_on and beach_dune_on
+        ]
+        if overlapping_management:
+            raise CascadeError(
+                "Choose either RoadwayManager or BeachDuneManager for each "
+                "domain; both are enabled for domain indices "
+                f"{overlapping_management}."
+            )
 
         if self._community_economics_module:
             if not any(self._beach_nourishment_module):
@@ -603,20 +631,9 @@ class Cascade:
         self._nourishments = []
 
         for iB3D in range(self._ny):
-            self._roadways.append(
-                RoadwayManager(
-                    initial_road_elevation=self._road_ele[iB3D],
-                    road_width=self._road_width[iB3D],
-                    road_setback=self._road_setback[iB3D],
-                    initial_dune_design_elevation=self._dune_design_elevation[iB3D],
-                    initial_dune_minimum_elevation=self._dune_minimum_elevation[iB3D],
-                    time_step_count=self._nt,
-                    original_growth_param=self._barrier3d[iB3D].growthparam,
-                    allow_causeway=self._allow_causeway[iB3D],
-                )
-            )
-
             # set initial beach width
+            # Select the calculated or user-defined width before constructing
+            # either manager, then initialize year zero of the evolving history.
             if self._use_defined_beach_width is False:
                 self._initial_beach_width[iB3D] = (
                     int(self._barrier3d[iB3D].BermEl / self._barrier3d[iB3D]._beta) * 10
@@ -625,6 +642,35 @@ class Cascade:
                 self._initial_beach_width[iB3D] = self._user_inputed_beach_width
             self._beach_width[iB3D][0] = self._initial_beach_width[iB3D]
 
+            # Roadway domains share a beach with their own Outwasher, while
+            # retaining independent histories across alongshore domains.
+            # Copy the list so nourishment in one roadway domain cannot change
+            # another domain's beach width through a shared list reference.
+            if self._roadway_management_module[iB3D]:
+                self._beach_width[iB3D] = copy.deepcopy(self._beach_width[iB3D])
+            # Supply history and threshold using the same convention as
+            # BeachDuneManager and Outwasher. RoadwayManager activates its own
+            # beach-width control only after its first nourishment event.
+            self._roadways.append(
+                RoadwayManager(
+                    beach_width=self._beach_width[iB3D],
+                    beach_width_threshold=self._beach_width_threshold,
+                    initial_road_elevation=self._road_ele[iB3D],
+                    road_width=self._road_width[iB3D],
+                    road_setback=self._road_setback[iB3D],
+                    initial_dune_design_elevation=self._dune_design_elevation[iB3D],
+                    initial_dune_minimum_elevation=self._dune_minimum_elevation[iB3D],
+                    time_step_count=self._nt,
+                    original_growth_param=self._barrier3d[iB3D].growthparam,
+                    nourishment_interval=self._nourishment_interval[iB3D],
+                    nourishment_volume=self._nourishment_volume[iB3D],
+                    dune_mgmt_road_setback_trigger=self._dune_mgmt_road_setback_trigger[iB3D],
+                    allow_causeway=self._allow_causeway[iB3D],
+                )
+            )
+
+            # BeachDuneManager receives the history with year zero already set;
+            # its constructor no longer accepts an initial_beach_width scalar.
             self._nourishments.append(
                 BeachDuneManager(
                     beach_width=self._beach_width[iB3D],
@@ -920,6 +966,10 @@ class Cascade:
 
             if self._roadway_management_module[iB3D]:
 
+                # Start with Cascade's latest history, including any beach-width
+                # changes made by Outwasher in the previous year.
+                self._roadways[iB3D]._beach_width = self._beach_width[iB3D]
+
                 # if the roadway drowned or was too narrow for the road to be
                 # relocated, stop managing the road!
                 # NOTE: dune heights must drop below Dmax before reset, so while
@@ -980,28 +1030,33 @@ class Cascade:
                     self._roadways[iB3D].road_relocation_width = self._road_width[
                         iB3D
                     ]  # type: float
-                    self._roadways[iB3D].road_relocation_setback = (
-                        self._road_relocation_setback
+                    self._roadways[iB3D].road_relocation_setback = self._road_setback[
+                        iB3D
+                    ]
+                    self._roadways[iB3D].nourishment_interval = (
+                        self._nourishment_interval[iB3D]
+                    )
+                    self._roadways[iB3D].nourishment_volume = (
+                        self._nourishment_volume[iB3D]
+                    )
+                    self._nourish_now[iB3D] = self._roadways[iB3D].update(
+                        self._barrier3d[iB3D],
+                        self._trigger_dune_knockdown,
+                        nourish_now=self._nourish_now[iB3D],
                     )
 
-                    # self._road_setback[iB3D]
-                    # Update to send info about road distance
-                    self._roadways[iB3D].update(
-                        self._barrier3d[iB3D], self._trigger_dune_knockdown
+                beach_width_index = self._barrier3d[iB3D].time_index - 1
+                if not np.isfinite(
+                    self._roadways[iB3D].beach_width[beach_width_index]
+                ):
+                    self._roadways[iB3D].beach_width[beach_width_index] = (
+                        self._roadways[iB3D].beach_width[beach_width_index - 1]
                     )
 
-                # update x_b to include a fake beach width and the dune line; we
-                # add a fake beach width for coupling with the beach nourishment
-                # module below (i.e., if half the domain is initialized with roadways
-                # and the other half with a community, I want them to start with
-                # the same beach back barrier position)
-                self._barrier3d[iB3D].x_b_TS[-1] = (
-                    self._barrier3d[iB3D].x_s
-                    + self._barrier3d[iB3D].InteriorWidth_AvgTS[-1]
-                    + np.size(
-                        self._barrier3d[iB3D].DuneDomain, 2
-                    )  # dune domain width in dam
-                    + (self._initial_beach_width[iB3D] / 10)  # dam
+                # Save roadway nourishment changes before Outwasher receives
+                # this domain's beach-width history later in the time step.
+                self._beach_width[iB3D] = copy.deepcopy(
+                    self._roadways[iB3D].beach_width
                 )
 
         # ~~~~~~~~~~~~~~ SandbagManager ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1190,6 +1245,22 @@ class Cascade:
         ###############################################################################
         # update BRIE for any human modifications to the barrier
         ###############################################################################
+        # Outwasher runs after roadway management and may change shoreline,
+        # interior width, and beach width. Use the completed year's geometry.
+        for iB3D in range(self._ny):
+            if self._roadway_management_module[iB3D]:
+                # Give RoadwayManager the final history after any outwash changes.
+                self._roadways[iB3D]._beach_width = self._beach_width[iB3D]
+                beach_width_index = self._barrier3d[iB3D].time_index - 1
+                # Use the evolving beach width rather than the initial width.
+                # Convert metres to decametres to match Barrier3D geometry.
+                self._barrier3d[iB3D].x_b_TS[-1] = (
+                    self._barrier3d[iB3D].x_s
+                    + self._barrier3d[iB3D].InteriorWidth_AvgTS[-1]
+                    + np.size(self._barrier3d[iB3D].DuneDomain, 2)
+                    + self._beach_width[iB3D][beach_width_index] / 10
+                )
+
         if self._alongshore_transport_module:
             [x_t, x_s, x_b, h_b, s_sf] = [np.zeros(self._ny) for _ in range(5)]
 
