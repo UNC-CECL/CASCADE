@@ -406,7 +406,8 @@ def plot_shoreline_all_domains(
         seaward_pos=True,
         ylims=False,
         calib_name="",
-        buffer_labels=[]
+        buffer_labels=[],
+        ylims_buf=False
 ):
     """
     :param cascade: cascade class loaded from the output npz file
@@ -482,8 +483,8 @@ def plot_shoreline_all_domains(
         if len(buffer_labels)>0:
             plt.xticks(np.arange(0,cascade._ny), labels=buffer_labels, rotation=45)
         # limit the x and y axes
-        if ylims:
-            plt.ylim(ylims)
+        if ylims_buf:
+            plt.ylim(ylims_buf)
         plt.xlim(-0.5,cascade._ny-0.5)
         plt.title(calib_name)
         plt.legend()
@@ -918,3 +919,58 @@ def gif_creator(frames, save_dir, name, duration=500):
     iio.mimwrite(os.path.join(save_dir, "{0}.gif".format(name)), ims=frames, duration=duration, loop=0)
     print()
     print("[ * {0} GIF successfully generated * ]".format(name))
+
+
+def plot_beach_widths(
+        cascade,
+        save_dir,
+        start_domain,
+        end_domain,
+        figsize=[10,5],
+        calib_name=""
+):
+    """
+    plots beach width along all domains on one figure
+    :param cascade: the cascade class from an output file
+    :param save_dir: location to save the figure
+    :param figsize:
+    :return:
+    """
+    # plot parameters
+    plt.rcParams["font.size"] = 12
+    plt.ioff()
+
+    # create the save folder if it does not already exist
+    if not os.path.exists(save_dir):
+        os.makedirs(save_dir)
+
+    # tmax is same for all
+    tmax = cascade._nt
+    blues_cmap = colormaps['Blues']
+    blues = blues_cmap(np.linspace(0.2, 1, tmax))  # n evenly spaced colors
+    markers = list(Line2D.markers.keys())
+
+    # cascade already has all beach widths per domain and time period
+    ib3ds = end_domain - start_domain
+    all_widths = np.array(cascade._beach_width)  # nrows = ib3ds, ncols = nyears
+    real_domain_widths = all_widths[start_domain:end_domain, :]
+
+    # plot each column, which corresponds to a year and has one value per domain
+    fig1 = plt.figure(figsize=figsize)
+    ax1 = fig1.add_subplot(111)  # rows, cols, plot number
+    xlabel = "iB3D domain"
+    ylabel = "beach width (m)"
+    for y in range(tmax):
+        ax1.plot(real_domain_widths[:,y], c=blues[y], marker=markers[y], label="year {0}".format(y))
+    # other plot features
+    ax1.legend(loc="center left", bbox_to_anchor=(1.02, 0.5))  # places the corner of the legend specified by loc at x, y
+    ax1.set_ylabel(ylabel)
+    ax1.set_xlabel(xlabel)
+    ax1.set_xticks(np.arange(0,ib3ds,1))
+    ax1.set_xlim(-0.5,ib3ds-0.5)
+    ax1.set_ylim(-5,105)
+    ax1.set_title("{0}".format(calib_name))
+    # save the figure
+    fig1.tight_layout()
+    fig1.savefig(os.path.join(save_dir, "beach_widths.png"))
+    plt.close(fig1)

@@ -18,7 +18,8 @@ from tools.lexi_plotters import (
     plot_avg_increase_marsh_elev,
     plot_percent_organic_mineral_accretion,
     plot_percent_marsh,
-    plot_marsh_elev_change_per_domain
+    plot_marsh_elev_change_per_domain,
+    plot_beach_widths,
     )
 
 # choose whether to plot and save the cascade animations since it is automatic
@@ -33,6 +34,7 @@ plot_shoreline_change = True
 plot_marsh_elev_change = True
 plot_accretion_percent = True
 plot_marsh_percent = True
+plot_beach = True
 # plot_marsh_changes_per_domain = True
 
 # plot_and_save_elev_anim = False
@@ -45,12 +47,13 @@ plot_marsh_percent = True
 # plot_marsh_elev_change = False
 # plot_accretion_percent = False
 # plot_marsh_percent = False
+# plot_beach = False
 plot_marsh_changes_per_domain = False
 
 # model results
 datadir = r"C:\Users\agfig\model\calibration"
 # runs = np.arange(57, 71, 1)
-runs = [61, 66]
+runs = [77]
 for r in runs:
     run_name = "calib_{0}".format(r)
     file = os.path.join(datadir, "results", "{0}.npz".format(run_name))
@@ -121,7 +124,7 @@ for r in runs:
             beach_management_ny=None,  # list of bool the length of ny, or None for all False
             roadway_management_ny=None,
             # y_lim=(0, 300),
-            y_lim=(150, 400),
+            y_lim=(0, 400),
             z_lim=5,
             fig_size=(25, 5),
             fig_eps=False,
@@ -181,6 +184,7 @@ for r in runs:
             start_domain=start_real_domain,
             end_domain=end_real_domain,
             buffer_labels=domain_buffer_labels,
+            ylims_buf=[-2200, 0]
         )
 
     if plot_shoreline_change:
@@ -192,7 +196,7 @@ for r in runs:
             title="{2} \n {0} to {1}".format(startyear, endyear, run_name),
             figsize=[16,8],
             seaward_pos=True,
-            ylims=[-360, 60],
+            ylims=[-75, 75],
             start_domain=start_real_domain,
             end_domain=end_real_domain,
         )
@@ -230,4 +234,12 @@ for r in runs:
                 save_dir=r"C:\Users\agfig\model\calibration\results\{0}\marsh_dynamics".format(run_name),
                 start_domain=start_real_domain,
                 end_domain=end_real_domain,
+        )
+    if plot_beach:
+        plot_beach_widths(
+            cascade=calib,
+            save_dir=r"C:\Users\agfig\model\calibration\results\{0}".format(run_name),
+            start_domain=start_real_domain,
+            end_domain=end_real_domain,
+            figsize=[12, 5],
         )
