@@ -4,7 +4,7 @@ Pictures of the lidar run-up test: what each storm did to the dunes, and which s
     python scripts/real-world-cases/Hatteras/hatteras_ms/experiments/storms/HAT_storm_runup_figures.py
     python ... HAT_storm_runup_figures.py --storm isabel        (one storm; default isabel, dennis, floyd)
 
-Reads the tables HAT_storm_lidar_runup.py writes (<study>/2-water-levels/tables/<storm>_lidar_runup_*.csv) and, for
+Reads the tables HAT_storm_lidar_runup.py writes (<study>/2-water-levels/3-lidar-runup/tables/<storm>_lidar_runup_*.csv) and, for
 the example cross-sections, the same pre/post surveys on the model's 10 m domain grids. Per storm, one figure:
     (a) along the island: what the dunes did in each domain (share of profiles overwashed / face eroded / untouched),
         NCDOT hot spots marked
@@ -14,7 +14,7 @@ the example cross-sections, the same pre/post surveys on the model's 10 m domain
 and one summary figure, runup_scorecard.png: storms against slopes, share of profiles each slope's Rhigh agrees with.
 Hannah, 2026-12-08: the dot-cloud figures were not helpful; wanted a visual way to see the test.
 
-Writes <study>/2-water-levels/figures/<storm>_runup_explained.png and runup_scorecard.png
+Writes <study>/2-water-levels/3-lidar-runup/figures/<storm>_runup_explained.png and runup_scorecard.png
 
 Author:  Hannah A. Henry, Coastal Environmental Change Lab,
          University of North Carolina at Chapel Hill
@@ -38,7 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import HAT_storm_lidar_runup as L  # noqa: E402
 
 # --- CONFIG ------------------------------------------------------------------
-TABLES, FIGS = L.OUT / "tables", L.OUT / "figures"
+TABLES, FIGS = L.LIDAR_DIR / "tables", L.LIDAR_DIR / "figures"
 STORMS = ("isabel", "dennis", "floyd")
 SCORE_STORMS = (("isabel", "Isabel 2003\nBuxton-Avon, survey 5 days apart"),
                 ("dennis", "Dennis 1999\nwhole island, surveys a year apart"),
