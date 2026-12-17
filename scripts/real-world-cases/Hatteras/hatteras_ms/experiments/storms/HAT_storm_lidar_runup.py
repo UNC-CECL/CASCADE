@@ -86,6 +86,8 @@ MORPH_DIR = OUT / "4-morphology"
 HWM_DIR = OUT / "5-high-water-marks"
 NC12_DIR = OUT / "6-nc12-overwash"
 SUMMARY_DIR = OUT / "7-summary"
+# the summary figure and sensor map moved here 2026-12-17 (Hannah)
+CHECKS_FIGS = WORKSPACE / "data/hatteras_init/3-env-forcings/3-storms/storm_checks/figures"
 OBS = WORKSPACE.parent / "data" / "raw" / "storm_observations"   # downloads: gauges, STN, data search, papers
 STORMS = STUDY / "1-slope-sensitivity" / "storms"          # b<slope>/*_summary.csv
 SLOPES = (0.04, 0.05, 0.06, 0.07, 0.08, 0.10)
