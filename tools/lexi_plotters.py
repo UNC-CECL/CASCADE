@@ -974,3 +974,75 @@ def plot_beach_widths(
     fig1.tight_layout()
     fig1.savefig(os.path.join(save_dir, "beach_widths.png"))
     plt.close(fig1)
+
+
+def plot_and_save_every_shoreline_year(
+        cascade,
+        save_dir,
+        start_domain,
+        end_domain,
+        figsize=[10,4],
+        seaward_pos=True,
+        ylims=False,
+        calib_name="",
+):
+    """
+    :param cascade: cascade class loaded from the output npz file
+    :param years: list of the year(s) you want to plot
+    :param figsize: size of the figure
+    :param seaward_pos: if True, an increase in shoreline position
+        corresponds to seaward movement of the barrier
+    :param ylims: ylims of the figure, optional
+    :return: fig
+
+    Shoreline positions for a model year over each domain
+
+    """
+    # create the save folder if it does not already exist
+    if not os.path.exists(save_dir):
+        os.makedirs(save_dir)
+
+    plt.rcParams["font.size"] = 16
+    tmax = cascade._nt
+
+    # always plot the real ib3d domains
+    n_domains = end_domain - start_domain
+
+    # save each file to make a gif
+    frames = []
+
+    for year in range(tmax):
+        fig1 = plt.figure(figsize=figsize)
+        shorelines = []
+        # group all domains from the same year in one list
+        for iB3D in range(start_domain, end_domain):
+            b3d = cascade.barrier3d[iB3D]
+            if seaward_pos:
+                x_s = b3d.x_s_TS[year] * -10  # in b3d, shorelines are in dam
+                ylab = "Shoreline Position (m) \n <--- landward || seaward --->"
+            else:
+                x_s = b3d.x_s_TS[year] * 10  # in b3d, shorelines are in dam
+                ylab = "Shoreline Position (m) \n <--- seaward || landward --->"
+            shorelines.append(x_s)  # all shorelines per domain
+        plt.plot(shorelines, marker='o', markersize=4, label="year {0}".format(year))
+        plt.ylabel(ylab)
+        plt.xlabel("iB3D Domain")
+        plt.title(calib_name)
+        if ylims:
+            plt.ylim(ylims)
+        plt.xlim(-0.5, n_domains - 0.5)
+        xlabels = np.arange(0, n_domains)
+        plt.xticks(xlabels, labels=xlabels)
+        plt.legend()
+        fig1.tight_layout()
+        fig1.savefig(os.path.join(save_dir, "shorelines_all_domains_year{0}.png".format(year)))
+        plt.close()
+
+        # prepare gif
+        filename = os.path.join(save_dir, "shorelines_all_domains_year{0}.png".format(year))
+        frames.append(iio.imread(filename))
+
+    # create gif once all files are added
+    gif = os.path.join(save_dir, "shorelines.gif")
+    iio.mimwrite(gif, ims=frames, duration=500, loop=0)
+    print("\n [ * shorelines GIF successfully generated * ]")

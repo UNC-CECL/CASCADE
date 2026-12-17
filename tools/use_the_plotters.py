@@ -20,34 +20,36 @@ from tools.lexi_plotters import (
     plot_percent_marsh,
     plot_marsh_elev_change_per_domain,
     plot_beach_widths,
+    plot_and_save_every_shoreline_year,
     )
 
 # choose whether to plot and save the cascade animations since it is automatic
 # the other plots just produce and output on screen
-plot_and_save_elev_anim = True
-plot_dunes = True
-plot_overwash = True
-plot_domain_comparison = True
-plot_linear_dune = True
-plot_shoreline = True
-plot_shoreline_change = True
-plot_marsh_elev_change = True
-plot_accretion_percent = True
-plot_marsh_percent = True
-plot_beach = True
+# plot_and_save_elev_anim = True
+# plot_dunes = True
+# plot_overwash = True
+# plot_domain_comparison = True
+# plot_linear_dune = True
+# plot_shoreline = True
+# plot_shoreline_change = True
+# plot_marsh_elev_change = True
+# plot_accretion_percent = True
+# plot_marsh_percent = True
+# plot_beach = True
+plot_shoreline_years = True
 # plot_marsh_changes_per_domain = True
 
-# plot_and_save_elev_anim = False
-# plot_dunes = False
-# plot_overwash = False
-# plot_domain_comparison = False
-# plot_linear_dune = False
-# plot_shoreline = False
-# plot_shoreline_change = False
-# plot_marsh_elev_change = False
-# plot_accretion_percent = False
-# plot_marsh_percent = False
-# plot_beach = False
+plot_and_save_elev_anim = False
+plot_dunes = False
+plot_overwash = False
+plot_domain_comparison = False
+plot_linear_dune = False
+plot_shoreline = False
+plot_shoreline_change = False
+plot_marsh_elev_change = False
+plot_accretion_percent = False
+plot_marsh_percent = False
+plot_beach = False
 plot_marsh_changes_per_domain = False
 
 # model results
@@ -242,4 +244,16 @@ for r in runs:
             start_domain=start_real_domain,
             end_domain=end_real_domain,
             figsize=[12, 5],
+        )
+
+    if plot_shoreline_years:
+        plot_and_save_every_shoreline_year(
+            cascade=calib,
+            save_dir=r"C:\Users\agfig\model\calibration\results\{0}\shorelines".format(run_name),
+            start_domain=start_real_domain,
+            end_domain=end_real_domain,
+            figsize=[16, 8],
+            seaward_pos=True,
+            ylims=[-2200, -1600],
+            calib_name=run_name,
         )
