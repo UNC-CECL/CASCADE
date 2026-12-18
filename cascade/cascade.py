@@ -468,7 +468,7 @@ class Cascade:
         self._group_roadway_abandonment = group_roadway_abandonment
         # initialize fake beach which is used to control dune
         # migration when the beach/shoreface is nourished
-        self._beach_width = [[0] * self._nt] * self._ny
+        self._beach_width = [[0 for _ in range(self._nt)] for _ in range(self._ny)]  # this form creates independent inner lists
         self._beach_width_threshold = 0  # m, triggers dune migration to turn back on
         # for marsh dynamics
         tidal_period_s = tidal_period * 3600 * 1  # tidal period in seconds
@@ -1255,9 +1255,33 @@ class Cascade:
         ###############################################################################
         # additional nourishment WITHOUT roadway or community management
         ###############################################################################
-        # use the nourish now function from Roadway Manager to nourish a domain
-        # need a year, domain, and nourishment volume (m3/m) or beach width (m)
         if self._nourish_now_df is not None:
+            # reduce beach width by the amount of post-storm shoreline change; if the
+            # beach width reaches zero, turn dune migration in B3D back on
+            # (occurs in beach_width_dune_dynamics function)
+            # -- otherwise keep it off
+            for iB3D in range(self._ny):
+                # calculate change in shoreline position and new beach width
+                change_in_shoreline = (self._barrier3d[iB3D].x_s_TS[-1] - self._barrier3d[iB3D].x_s_TS[-2]) * 10  # m
+                beach_width_lastyr = self._beach_width[iB3D][self._barrier3d[iB3D]._time_index - 2]
+                beach_width_now = beach_width_lastyr - change_in_shoreline
+                # check if new beach width is greater than threshold, and update b3d variables accordingly
+                # beach width only changes if it is less than 0 (gets set to 0, otherwise it remains the same)
+                updated_beach_width = beach_width_dune_dynamics(
+                    current_beach_width=beach_width_now,
+                    beach_width_last_year=beach_width_lastyr,
+                    beach_width_threshold=self._beach_width_threshold,
+                    barrier3d=self._barrier3d[iB3D],
+                    time_index=self._barrier3d[iB3D]._time_index,
+                )
+                # update the beach width variables for cascade and roadways since roadways beach is actually
+                # what gets updated in the nourish now function
+                self._beach_width[iB3D][self._barrier3d[iB3D]._time_index - 1] = updated_beach_width
+                self._roadways[iB3D].beach_width[self._barrier3d[iB3D].time_index - 1] = updated_beach_width
+
+            # then, check if it is a nourishment year and if so, use the nourish now function
+            # from Roadway Manager to nourish specific domains
+            # need a year, domain, and nourishment volume (m3/m) or beach width (m)
             current_year = self._barrier3d[
                 0].time_index - 1  # all time index should be the same per domain
             if current_year in self._nourish_now_df.year.values:
@@ -1276,15 +1300,6 @@ class Cascade:
                             nourishment_volume=None,
                             beach_width=w
                         )
-                        # update parameters
-                        beach_width_index = self._barrier3d[iB3D].time_index - 1
-                        if not np.isfinite(
-                                self._roadways[iB3D].beach_width[beach_width_index]
-                        ):
-                            self._roadways[iB3D].beach_width[beach_width_index] = (
-                                self._roadways[iB3D].beach_width[beach_width_index - 1]
-                            )
-
                         # Save roadway nourishment changes before Outwasher receives
                         # this domain's beach-width history later in the time step.
                         self._beach_width[iB3D] = copy.deepcopy(
@@ -1296,26 +1311,17 @@ class Cascade:
                             nourishment_volume=v,
                             beach_width=None
                         )
-                        # parameters already updated in nourish now function
-                        # self._barrier3d[iB3D].x_s
-                        # self._barrier3d[iB3D].x_s_TS[-1]
-                        # self._barrier3d[iB3D].s_sf_TS[-1]
-                        # self._barrier3d[iB3D].dune_migration_on
-
-                        #parameters that need to be updated
-                        beach_width_index = self._barrier3d[iB3D].time_index - 1
-                        if not np.isfinite(
-                                self._roadways[iB3D].beach_width[beach_width_index]
-                        ):
-                            self._roadways[iB3D].beach_width[beach_width_index] = (
-                                self._roadways[iB3D].beach_width[beach_width_index - 1]
-                            )
-
                         # Save roadway nourishment changes before Outwasher receives
                         # this domain's beach-width history later in the time step.
                         self._beach_width[iB3D] = copy.deepcopy(
                             self._roadways[iB3D].beach_width
                         )
+                    # parameters already updated in nourish now function
+                    # self._barrier3d[iB3D].x_s
+                    # self._barrier3d[iB3D].x_s_TS[-1]
+                    # self._barrier3d[iB3D].s_sf_TS[-1]
+                    # self._barrier3d[iB3D].dune_migration_on
+                    # self._roadways[iB3D].beach_width, _nourishment_TS, and _nourishment_volume_TS
                     elif np.isnan(v) and np.isnan(w):
                         print(
                             "\n nourishment without roadway management not complete because both nourishment volume and beach width columns are empty")
@@ -1323,26 +1329,6 @@ class Cascade:
                         print(
                             "\n nourishment without roadway management not complete because both nourishment volume and beach width columns contain values. only put values in one column")
 
-
-        ##########################################################################
-        # check for beach/dune erosion
-        ##########################################################################
-        # reduce beach width by the amount of post-storm shoreline change; if the
-        # beach width reaches zero, turn dune migration in B3D back on
-        # (occurs in beach_width_dune_dynamics function)
-        # -- otherwise keep it off
-        for iB3D in range(self._ny):
-            change_in_shoreline = (self._barrier3d[iB3D].x_s_TS[-1] - self._barrier3d[iB3D].x_s_TS[-2]) * 10  # m
-            self._beach_width[self._barrier3d[iB3D]._time_index - 1] = (
-                self._beach_width[self._barrier3d[iB3D]._time_index - 2] - change_in_shoreline
-            )
-            self._beach_width[self._barrier3d[iB3D]._time_index - 1] = beach_width_dune_dynamics(
-                current_beach_width=self._beach_width[self._barrier3d[iB3D]._time_index - 1],
-                beach_width_last_year=self._beach_width[self._barrier3d[iB3D]._time_index - 2],
-                beach_width_threshold=self._beach_width_threshold,
-                barrier3d=self._barrier3d[iB3D],
-                time_index=self._barrier3d[iB3D]._time_index,
-            )
 
         ###############################################################################
         # update BRIE for any human modifications to the barrier
