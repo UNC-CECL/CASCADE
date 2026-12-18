@@ -42,6 +42,9 @@ work runs, and where the data tree is grouped the same way the names match.
                       recorded) come from, and a first berm measurement (2026-11-23)
 12-dune-collision/    the collision module's inputs: dune toes, hourly TWL, the Cs fits
                       (moved out of the collision runner 2026-12-04)
+13-barrier3d-parameters/  Barrier3D parameter fits: C1/C2 dune lowering (1-dune-loss-c1c2,
+                      steps as on D:) and HAT_run_b3d_params.py for per-run overrides
+14-wave-groin-options/    figures of wave climate + groin options A/B/C against CoastSat
 
 HAT_units_datum_check.py   a cross-stage check: are the inputs in the units and
                            datum the model assumes (m, MHW vs NAVD88)?

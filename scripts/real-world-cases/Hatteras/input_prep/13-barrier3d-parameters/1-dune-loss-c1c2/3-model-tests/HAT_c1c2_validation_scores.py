@@ -2,7 +2,7 @@
 Scores of the C1/C2 validation runs (experiments/2026-12-10-c1c2-validation), both periods, as the slope and C1/C2
 runs of 2026-12-08/09 were scored (HAT_beach_slope_sensitivity.one_run).
 
-    python scripts/real-world-cases/Hatteras/hatteras_ms/experiments/dunes/HAT_c1c2_validation_scores.py
+    python scripts/real-world-cases/Hatteras/input_prep/13-barrier3d-parameters/1-dune-loss-c1c2/3-model-tests/HAT_c1c2_validation_scores.py
 
 Hannah, 2026-12-10: "yes run the 2009-2025 test, I want to do all the testing needed for this C1 and C2 values".
 Runs (run_batch.sh in the study folder): 2009-2025 test (2009 start, v1 dunes, collision off) at the default, A, B,
@@ -27,7 +27,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "storms"))
+_HAT = next(p for p in Path(__file__).resolve().parents if (p / "hatteras_paths.py").exists())
+sys.path.insert(0, str(_HAT / "hatteras_ms" / "experiments" / "storms"))
 import HAT_beach_slope_sensitivity as B  # noqa: E402
 
 EXP = B.STUDY.parent

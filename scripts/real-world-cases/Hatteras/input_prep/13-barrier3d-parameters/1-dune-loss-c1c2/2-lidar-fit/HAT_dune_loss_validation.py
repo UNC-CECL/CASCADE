@@ -1,7 +1,7 @@
 """
 Out-of-sample checks of the C1/C2 dune-loss fit (HAT_dune_loss_fit.py) on the lidar profiles, as the papers did it.
 
-    python scripts/real-world-cases/Hatteras/hatteras_ms/experiments/dunes/HAT_dune_loss_validation.py
+    python scripts/real-world-cases/Hatteras/input_prep/13-barrier3d-parameters/1-dune-loss-c1c2/2-lidar-fit/HAT_dune_loss_validation.py
 
 Hannah, 2026-12-10: "I want to do all the testing needed for this C1 and C2 values and make sure to look at the papers
 to see how it was done", then "add the other pairs". Builds the profiles with HAT_dune_loss_fit.load() (crest change,

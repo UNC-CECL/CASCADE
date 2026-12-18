@@ -2,7 +2,7 @@
 A (C1 0.5, C2 -11.3) against C (C1 23.1, C2 1.25) and the default, both periods: dune crest through time against
 the lidar (island and Buxton GIS 8-14) and the scores.
 
-    python scripts/real-world-cases/Hatteras/hatteras_ms/experiments/dunes/HAT_c1c2_A_vs_C_figure.py
+    python scripts/real-world-cases/Hatteras/input_prep/13-barrier3d-parameters/1-dune-loss-c1c2/3-model-tests/HAT_c1c2_A_vs_C_figure.py
 
 Hannah, 2026-12-10: "I cant tell if C or A is better" -> "yes make that figure". Runs: 1996-2009 default =
 7-crest-start/runs/crest_manual2, A = c1c2-validation/runs/cal1996_A_pooled, C = runs/base_C (the new default);

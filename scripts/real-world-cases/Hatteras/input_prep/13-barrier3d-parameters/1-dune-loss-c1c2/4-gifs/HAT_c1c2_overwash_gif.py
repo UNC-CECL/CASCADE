@@ -3,7 +3,7 @@ One domain through the 1996-2009 hindcast in several runs side by side with the 
 overwash: Barrier3D's default dune lowering vs the adopted Hatteras C1/C2 (--set c1c2), or the routing and ridge tests
 on the new default (--set routing).
 
-    python scripts/real-world-cases/Hatteras/hatteras_ms/experiments/dunes/HAT_c1c2_overwash_gif.py [--gis 53]
+    python scripts/real-world-cases/Hatteras/input_prep/13-barrier3d-parameters/1-dune-loss-c1c2/4-gifs/HAT_c1c2_overwash_gif.py [--gis 53]
     python .../HAT_c1c2_overwash_gif.py --set routing --gis 11
     python .../HAT_c1c2_overwash_gif.py --set c1c2_three --gis 53
 

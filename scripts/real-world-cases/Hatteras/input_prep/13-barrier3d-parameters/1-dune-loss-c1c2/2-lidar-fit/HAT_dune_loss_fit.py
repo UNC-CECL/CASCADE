@@ -1,7 +1,7 @@
 """
 Barrier3D's dune-lowering rule fitted to Hatteras: crest loss when a storm overtops a dune, from lidar pairs.
 
-    python scripts/real-world-cases/Hatteras/hatteras_ms/experiments/dunes/HAT_dune_loss_fit.py
+    python scripts/real-world-cases/Hatteras/input_prep/13-barrier3d-parameters/1-dune-loss-c1c2/2-lidar-fit/HAT_dune_loss_fit.py
 
 Hannah, 2026-12-09: "yes do steps 1-3" (step 2: fit C1 and C2 to Hatteras). Barrier3D (barrier3d.py, storm loop)
 lowers every dune cell whose crest is under the storm's Rhigh by the fraction
@@ -43,7 +43,8 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scipy.optimize import least_squares  # noqa: E402
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "storms"))
+_HAT = next(p for p in Path(__file__).resolve().parents if (p / "hatteras_paths.py").exists())
+sys.path.insert(0, str(_HAT / "hatteras_ms" / "experiments" / "storms"))
 import HAT_storm_lidar_runup as L  # noqa: E402
 
 TAB, MTAB = L.LIDAR_DIR / "tables", L.MORPH_DIR / "tables"   # lidar run-up; Dorian DEM in 4-morphology

@@ -1,7 +1,7 @@
 """
 Shoreline position change per domain, C (the new default) against Barrier3D's default C1/C2 and CoastSat, both periods.
 
-    python scripts/real-world-cases/Hatteras/hatteras_ms/experiments/dunes/HAT_c1c2_position_change_figure.py
+    python scripts/real-world-cases/Hatteras/input_prep/13-barrier3d-parameters/1-dune-loss-c1c2/3-model-tests/HAT_c1c2_position_change_figure.py
 
 Hannah, 2026-12-10: "Can you show me the shoreline position change between C and the default?". Same runs as
 HAT_c1c2_A_vs_C_figure.py. Model per domain, CoastSat domain medians, unsmoothed; NCDOT hot spots in orange.

@@ -1,7 +1,7 @@
 """
 Methods figures for the C1/C2 dune-loss fit: how the curve was measured, fitted and tested, step by step.
 
-    python scripts/real-world-cases/Hatteras/hatteras_ms/experiments/dunes/HAT_c1c2_methods_figures.py [--only 1,2,...]
+    python scripts/real-world-cases/Hatteras/input_prep/13-barrier3d-parameters/1-dune-loss-c1c2/1-methods/HAT_c1c2_methods_figures.py [--only 1,2,...]
 
 Hannah, 2026-12-11: "make more figure showing the methods and whatnot I want it to be clear how this was done".
 Five figures, into data/hatteras_init/13-barrier3d-parameters/1-dune-loss-c1c2/, the first three in 1-methods/ and the
@@ -34,8 +34,9 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 from scipy.optimize import least_squares  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent / "storms"))
+_HAT = next(p for p in Path(__file__).resolve().parents if (p / "hatteras_paths.py").exists())
+sys.path.insert(0, str(HERE.parent / "2-lidar-fit"))
+sys.path.insert(0, str(_HAT / "hatteras_ms" / "experiments" / "storms"))
 import HAT_dune_loss_fit as F  # noqa: E402
 import HAT_storm_lidar_runup as L  # noqa: E402
 from hatteras_paths import WORKSPACE  # noqa: E402

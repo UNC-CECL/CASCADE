@@ -2,7 +2,7 @@
 Model results of the adopted C1/C2 (25.1, 3.97) against Barrier3D's default (8.8, 4.6), both periods: the results
 figures and score table of the C1/C2 folder.
 
-    python scripts/real-world-cases/Hatteras/hatteras_ms/experiments/dunes/HAT_c1c2_results_figures.py
+    python scripts/real-world-cases/Hatteras/input_prep/13-barrier3d-parameters/1-dune-loss-c1c2/3-model-tests/HAT_c1c2_results_figures.py
 
 Hannah, 2026-12-15: "run 2009-2025 with the new C1/C2 values", then "better organize this folder ... showing the
 methodology, results, gif examples". Each period's runs differ only in C1/C2:

@@ -1,8 +1,8 @@
 """
 Run the Hatteras hindcast with Barrier3D changed for this run only: parameters, and/or the overwash routing fix.
 
-    HAT_B3D_PARAMS="C1=0.5,C2=-11.3" <the usual HAT_* settings> python hatteras_ms/experiments/dunes/HAT_run_b3d_params.py
-    HAT_B3D_ROUTING_GATE=1 <the usual HAT_* settings> python hatteras_ms/experiments/dunes/HAT_run_b3d_params.py
+    HAT_B3D_PARAMS="C1=0.5,C2=-11.3" <the usual HAT_* settings> python input_prep/13-barrier3d-parameters/HAT_run_b3d_params.py
+    HAT_B3D_ROUTING_GATE=1 <the usual HAT_* settings> python input_prep/13-barrier3d-parameters/HAT_run_b3d_params.py
 
 Hannah, 2026-12-09: "yes run both A and B" (the C1/C2 candidates from HAT_dune_loss_fit.py), then "yes run all
 three" (the routing fix, b3d_routing_gate.py). HAT_hindcast.py copies data/hatteras_init/Hatteras-CASCADE-parameters.yaml
@@ -28,7 +28,7 @@ from pathlib import Path
 import yaml
 
 HERE = Path(__file__).resolve().parent
-HINDCAST = HERE.parents[1] / "HAT_hindcast.py"
+HINDCAST = next(p for p in HERE.parents if (p / "hatteras_paths.py").exists()) / "hatteras_ms" / "HAT_hindcast.py"
 # -----------------------------------------------------------------------------
 
 

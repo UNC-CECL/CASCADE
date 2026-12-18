@@ -2,7 +2,7 @@
 The run's standard position-change figure (shoreline_position_change_unsmoothed.png) for C, with the default C1/C2 run
 drawn on top: both periods.
 
-    python scripts/real-world-cases/Hatteras/hatteras_ms/experiments/dunes/HAT_c1c2_position_change_overlay.py
+    python scripts/real-world-cases/Hatteras/input_prep/13-barrier3d-parameters/1-dune-loss-c1c2/3-model-tests/HAT_c1c2_position_change_overlay.py
 
 Hannah, 2026-12-10: "I wanted them plotted on top of each other in the standard position change style after a run".
 Draws C with plot_net_change_comparison(unsmoothed=True) exactly as the runner does, then adds the default run's

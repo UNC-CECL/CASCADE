@@ -2,7 +2,7 @@
 The standard position-change figure (shoreline_position_change_unsmoothed.png) for the new base on the climb-rule
 C1/C2, with the old C1/C2 run drawn on top, 1996-2009.
 
-    python scripts/real-world-cases/Hatteras/hatteras_ms/experiments/dunes/HAT_c1c2_climb_position_overlay.py
+    python scripts/real-world-cases/Hatteras/input_prep/13-barrier3d-parameters/1-dune-loss-c1c2/3-model-tests/HAT_c1c2_climb_position_overlay.py
 
 Hannah, 2026-12-11: "use the new values and rerun the base, and then show me the position change plot comparing the
 old and new values". New: 2026-12-11-crest-band-sensitivity/runs/base_climb (C1 25.1, C2 3.97). Old:

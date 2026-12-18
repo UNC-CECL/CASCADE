@@ -38,6 +38,7 @@ import pandas as pd  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[2] / "input_prep" / "13-barrier3d-parameters" / "1-dune-loss-c1c2" / "2-lidar-fit"))
 sys.path.insert(0, str(HERE.parent / "storms"))
 import HAT_dune_loss_fit as F  # noqa: E402
 import HAT_dune_loss_validation as V  # noqa: E402
