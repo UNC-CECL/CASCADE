@@ -205,7 +205,7 @@ def fig_dem(gis):
     handles.append(matplotlib.lines.Line2D([], [], color=fs.INK, lw=0.7, ls="--"))
     labels.append("Model dune window (2009 start)")
     fig.legend(handles, labels, frameon=False, fontsize=6.5, loc="outside lower center", ncol=3)
-    fig.suptitle(f"GIS {gis} ({stretch_of(gis)})", fontsize=8, fontweight="bold", x=0.01, ha="left")
+    fig.suptitle(f"D{gis} ({stretch_of(gis)})", fontsize=8, fontweight="bold", x=0.01, ha="left")
     both = (pa >= 0) & (pb >= 0)
     shift = (pb[both] - pa[both]) * fs.CELL_M
     gone = int(((pa >= 0) & (pb < 0)).sum())
@@ -239,7 +239,7 @@ def fig_profile(gis):
     ax.text(win[0] + 3, -0.6, "dune window", fontsize=6, color=fs.INK_MUTED)
     ax.set(xlim=(-40, win[1] + 60), ylim=(-1, 9.5), xlabel=f"Distance landward of the {FIRST} shoreline (m)",
            ylabel="Elevation (m NAVD88)")
-    ax.text(0.97, 0.95, f"GIS {gis}", transform=ax.transAxes, ha="right", va="top", fontsize=7, fontweight="bold")
+    ax.text(0.97, 0.95, f"D{gis}", transform=ax.transAxes, ha="right", va="top", fontsize=7, fontweight="bold")
     ax.legend(frameon=False, fontsize=6.5, loc="upper left")
     F.finish(ax)
     save(fig, f"test_dune_gis{gis}_profile",
@@ -257,7 +257,7 @@ def fig_surveys(gis):
     ax.fill_between(years, w.quantile(0.25).to_numpy(), w.quantile(0.75).to_numpy(), color=F.STABLE_C[lab],
                     alpha=0.2, lw=0, label="Observed: middle half of the cells")
     ax.plot(years, w.median().to_numpy(), color=F.STABLE_C[lab], lw=2, marker="o", ms=4,
-            label=f"Observed: GIS {gis}, median")
+            label=f"Observed: D{gis}, median")
     for name, x in STORMS.items():
         ax.axvline(x, color=fs.INK_MUTED, lw=0.6, ls="--")
         ax.text(x + 0.08, 9.25, name, fontsize=6, color=fs.INK_MUTED, rotation=90, va="top")
@@ -288,7 +288,7 @@ def fig_alongshore(gis):
     both = w[[FIRST, LAST]].dropna()
     r = np.corrcoef(both[FIRST], both[LAST])[0, 1]
     rise = np.median(both[LAST] - both[FIRST])
-    ax.text(0.99, 0.97, f"GIS {gis}: {FIRST} vs {LAST} alongshore r = {r:.2f}, median change {rise:+.2f} m",
+    ax.text(0.99, 0.97, f"D{gis}: {FIRST} vs {LAST} alongshore r = {r:.2f}, median change {rise:+.2f} m",
             transform=ax.transAxes, ha="right", va="top", fontsize=6.5, color=F.STABLE_C[lab],
             fontweight="bold", bbox=dict(facecolor="white", edgecolor="none", pad=1, alpha=0.8))
     ax.set(xlim=(0, 500), ylim=(3, 9.8), ylabel="Dune crest (m NAVD88)",
@@ -311,7 +311,7 @@ def fig_crest_shift(gis):
     d = (pb[ok] - pa[ok]) * fs.CELL_M
     lab = stretch_of(gis)
     fig, ax = plt.subplots(figsize=fs.figsize("single", height=2.6), layout="constrained")
-    ax.hist(d, bins=np.arange(-65, 70, 10), color=F.STABLE_C[lab], rwidth=0.85, label=f"Observed: GIS {gis}")
+    ax.hist(d, bins=np.arange(-65, 70, 10), color=F.STABLE_C[lab], rwidth=0.85, label=f"Observed: D{gis}")
     within = np.mean(np.abs(d) <= fs.CELL_M)
     ax.axvline(0, color=fs.INK, lw=0.6, ls="--")
     ax.text(0.98, 0.95, f"{within:.0%} of {len(d)} rows within\none 10 m cell", transform=ax.transAxes,

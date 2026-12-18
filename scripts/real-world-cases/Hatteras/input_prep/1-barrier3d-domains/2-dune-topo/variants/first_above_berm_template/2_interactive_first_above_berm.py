@@ -939,7 +939,7 @@ class Editor:
                  f"{n_picks} hand pick{'s' * (n_picks != 1)}, {n_cells} excluded cell{'s' * (n_cells != 1)}")
         tags = entry.get("tags", [])
         title = self.figure._suptitle
-        title.set_text(f"GIS domain {self.number} of {N_DOMAINS}  ·  {self.review.dataset_year} start  ·  "
+        title.set_text(f"Domain {self.number} of {N_DOMAINS}  ·  {self.review.dataset_year} start  ·  "
                        f"dunes: first cell above the berm ({berm_navd:g} m NAVD88 = {berm_navd - mhw:.2f} m MHW)\n"
                        f"{status}  ·  {edits}" + (f"  ·  reason: {', '.join(tags)}" if tags else ""))
         title.set_fontsize(12.5)

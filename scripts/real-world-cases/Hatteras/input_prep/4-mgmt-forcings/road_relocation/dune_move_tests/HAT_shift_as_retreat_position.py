@@ -65,7 +65,7 @@ def main():
     ax.set_xlim(LO, HI)
     ax.set_xticks(range(6, 18))
     ax.set_ylim(-100, 15)
-    ax.set_xlabel("Model domain (GIS number, south to north)")
+    ax.set_xlabel("Domain (south to north)")
     ax.set_ylabel("Shoreline position change, 1996–2009 (m)")
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)

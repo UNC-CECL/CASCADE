@@ -100,7 +100,7 @@ def figure(gis):
     keep = dict(zip(l, h))
     ax.legend(keep.values(), keep.keys(), loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=1, fontsize=7,
               frameon=False)
-    ax.text(0.98, 0.98, f"GIS {gis}\n14 Oct 1996 photo", transform=ax.transAxes, ha="right", va="top", fontsize=8,
+    ax.text(0.98, 0.98, f"D{gis}\n14 Oct 1996 photo", transform=ax.transAxes, ha="right", va="top", fontsize=8,
             fontweight="bold", color="white", path_effects=fs.MAP_HALO)
     png = OUT_DIR / f"domain_gis{gis:02d}_1996_photo_duneline.png"
     fs.save(fig, png, close=True)

@@ -110,14 +110,14 @@ def draw(zoom):
                 ax.yaxis.set_label_position("right")
                 ax.set_ylabel(en, fontsize=9.5, rotation=270, labelpad=14)
             if r == 2:
-                ax.set_xlabel("Model domain (GIS number, south to north)", fontsize=9.5)
+                ax.set_xlabel("Domain (south to north)", fontsize=9.5)
     fig.supylabel("Shoreline position change, 1996–2009 (m)", fontsize=9.5)
     handles = [Line2D([], [], color="#08306B", lw=1.5, label="Observed (CoastSat, 7-domain LOWESS)"),
                Line2D([], [], color="#555555", lw=2.2, label="Dune shift as retreat, calibrated $C_s$"),
                Line2D([], [], color="#B0B0B0", lw=1.0, label="Dune shift as retreat, other $C_s$ (lighter = lower)"),
                Line2D([], [], color="#555555", lw=1.1, ls=(0, (4, 2)), label="Design, road moved, dunes left in place"),
                Line2D([], [], color="#A6A6A6", lw=1.0, label="No collision module, dune shift as retreat"),
-               Patch(color="#AE017E", alpha=0.18, lw=0, label="NC-12 relocated, 1999 (GIS 9–14)")]
+               Patch(color="#AE017E", alpha=0.18, lw=0, label="NC-12 relocated, 1999 (D9–14)")]
     fig.legend(handles=handles, loc="outside lower center", ncol=3, frameon=False, fontsize=8)
     fig.suptitle("Sensitivity to $C_s$: collision designs with the 1999 dune shift recorded as shoreline retreat"
                  + (", north of Buxton" if zoom else ""), fontsize=11, fontweight="bold")

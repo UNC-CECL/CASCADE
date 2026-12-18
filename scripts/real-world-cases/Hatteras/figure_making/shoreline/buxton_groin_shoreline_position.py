@@ -308,7 +308,7 @@ def main() -> None:
     cb.set_label("Change (m)\n← landward | seaward →", fontsize=8)
     cb.outline.set_linewidth(0.5)
     rate_bar(ax_map, sm)
-    title(ax_map, 0, "Buxton, GIS 3–8")
+    title(ax_map, 0, "Buxton, D3–8")
     title(ax_h, 1, "Each transect")
     title(ax_s, 2, "Each side")
 
@@ -320,7 +320,7 @@ def main() -> None:
                Line2D([], [], **FILL_STYLE)]
     labels = ["South of groin field", "North of groin field",
               f"Shoreline {BASE_YEARS[0]}–{BASE_YEARS[1]}", f"Shoreline {END_YEARS[0]}–{END_YEARS[1]}",
-              "Groin field", f"Beach fill {fill['year']} (GIS {fill['first_gis']}–{fill['last_gis']})"]
+              "Groin field", f"Beach fill {fill['year']} (D{fill['first_gis']}–{fill['last_gis']})"]
     fig.legend(handles, labels, loc="outside lower center", ncol=3, frameon=False)
 
     # Table of what is drawn

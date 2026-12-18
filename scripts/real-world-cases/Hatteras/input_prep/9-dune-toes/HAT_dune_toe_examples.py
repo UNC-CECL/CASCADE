@@ -87,7 +87,7 @@ def main():
         ax.axhline(mhw, color="#2171B5", lw=0.8)
         ax.text(x[0] + 2, mhw + 0.08, "MHW", color="#2171B5", fontsize=7)
         width = cells.beach_width_m.get((g, cell), np.nan)
-        ax.set_title(f"{name}: GIS {g}, cell {cell}   (beach {(c - s) * 10:.0f} m here, median {width:.0f} m)",
+        ax.set_title(f"{name}: D{g}, cell {cell}   (beach {(c - s) * 10:.0f} m here, median {width:.0f} m)",
                      fontsize=9, loc="left")
         ax.set_xlim(x[0], x[hi - 1])
         ax.set_ylim(-0.5, max(prof[:hi].max(), 3) + 0.8)

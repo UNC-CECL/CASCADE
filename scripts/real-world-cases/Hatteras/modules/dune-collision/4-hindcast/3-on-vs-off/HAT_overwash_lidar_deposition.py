@@ -166,7 +166,7 @@ def main():
         ax2.set_ylabel("Model overwash\n(m³/m)", fontsize=8.5)
         ax2.set_title(f"Model overwash, model years {span[0]}–{span[1]}", fontsize=9, loc="left")
         ax2.legend(fontsize=7.5, frameon=False, ncol=3, loc="upper center")
-        ax2.set_xlabel("GIS domain (south → north)")
+        ax2.set_xlabel("Domain (south → north)")
         for a in axs:
             a.grid(axis="y", color="0.92", lw=0.5)
             a.spines[["top", "right"]].set_visible(False)

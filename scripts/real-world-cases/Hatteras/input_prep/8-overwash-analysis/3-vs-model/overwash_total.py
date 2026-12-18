@@ -104,7 +104,7 @@ def draw(by_dom, by_year, years, seen, geom, out_path, run_desc, period, scale):
     ax.set_xlim(0, dmax)
     ax.set_ylim(0.5, 90.5)
     ax.set_yticks([1, 10, 20, 30, 40, 50, 60, 70, 80, 90])
-    ax.set_ylabel("GIS domain (south → north)")
+    ax.set_ylabel("Domain (south → north)")
     ax.set_xlabel("Net overwash over the run (m³/m)")
     ax.grid(axis="x", color="0.9", lw=0.5)
     open_frame(ax)

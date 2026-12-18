@@ -153,8 +153,8 @@ def main():
         ax.plot(xs, ya, color=INK, lw=1.8)
         ax.plot([0.5, 0.5], [-lim * 0.8, lim * 0.9], color=C["GROIN"], lw=3, solid_capstyle="butt")
         ax.text(0.62, lim * 0.86, "groin", color=C["GROIN"], fontsize=8, va="top")
-        ax.text(-CELLS + 0.7, -lim * 0.92, "← GIS 5 side (south, downdrift)", fontsize=7.5, color=INK_MUTED)
-        ax.text(CELLS + 0.3, -lim * 0.92, "GIS 6 side (north, updrift) →", fontsize=7.5, color=INK_MUTED, ha="right")
+        ax.text(-CELLS + 0.7, -lim * 0.92, "← D5 side (south, downdrift)", fontsize=7.5, color=INK_MUTED)
+        ax.text(CELLS + 0.3, -lim * 0.92, "D6 side (north, updrift) →", fontsize=7.5, color=INK_MUTED, ha="right")
         tot = float(after.sum()) if s == 2 else float(start.sum())
         ok = abs(tot) <= BALANCED_M
         ax.text(-CELLS + 0.7, lim * 0.88, f"sand made or lost so far: {tot:+,.0f} m" + (" (balanced)" if ok else ""),

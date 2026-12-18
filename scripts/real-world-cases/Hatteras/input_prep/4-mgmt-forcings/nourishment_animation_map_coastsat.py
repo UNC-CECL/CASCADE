@@ -162,9 +162,9 @@ def main():
                                      edgecolor="white", lw=1.0, ls="--", zorder=6))
         scalebar(ax_o, bx_o, 1000, "1 km")
         scalebar(ax_z, bx_z, 100, "100 m")
-        ax_o.text(0.04, 0.97, f"GIS {d_lo}–{d_hi}", transform=ax_o.transAxes,
+        ax_o.text(0.04, 0.97, f"D{d_lo}–{d_hi}", transform=ax_o.transAxes,
                   color="white", fontsize=8, va="top", fontweight="bold", path_effects=DARK, zorder=8)
-        ax_z.text(0.04, 0.97, f"Zoom, GIS {int(t.domain_number.iloc[j])}", transform=ax_z.transAxes,
+        ax_z.text(0.04, 0.97, f"Zoom, D{int(t.domain_number.iloc[j])}", transform=ax_z.transAxes,
                   color="white", fontsize=8, va="top", fontweight="bold", path_effects=DARK, zorder=8)
         col_o = PolyCollection([], lw=0, alpha=0.75, zorder=3)
         col_z = PolyCollection([], lw=0, alpha=0.45, zorder=3)
@@ -172,7 +172,7 @@ def main():
         ax_z.add_collection(col_z)
         (now_o,) = ax_o.plot([], [], color=INK, lw=0.7, zorder=5)
         (now_z,) = ax_z.plot([], [], color=INK, lw=1.5, zorder=5)
-        fig.text(0.02, 0.975, f"{p.name} {p.year}: model GIS {first}–{last}", fontsize=10, color=INK, va="top")
+        fig.text(0.02, 0.975, f"{p.name} {p.year}: model D{first}–{last}", fontsize=10, color=INK, va="top")
         fig.text(0.02, 0.945, f"placed {d.start_date} to {d.end_date}", fontsize=8.5, color=INK, va="top")
         date_txt = fig.text(0.98, 0.975, "", fontsize=12, fontweight="bold", color=INK, ha="right", va="top")
         stat_txt = fig.text(0.98, 0.94, "", fontsize=9, fontweight="bold", ha="right", va="top")

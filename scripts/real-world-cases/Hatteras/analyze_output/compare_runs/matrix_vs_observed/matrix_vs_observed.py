@@ -84,11 +84,11 @@ OPTION_A = ("Option A matrix on the adopted model, the 1996-2015 and 2010-2026 w
             "island offset in metres, Hs 2.0 m, Tp 7.5 s, asymmetry 0.6, high-angle fraction 0.5, no groin.")
 RATE_CAPTION = (
     OPTION_A + " (a) Modelled OLS shoreline-change rate against the CoastSat LRR scoring "
-    "target (7-domain LOWESS, raw means GIS 1-10). (b) Modelled position change over the "
+    "target (7-domain LOWESS, raw means D1-10). (b) Modelled position change over the "
     "window (endpoint rate x the window's years) against the observed CoastSat change, mean position over "
     "the last calendar year minus the first, smoothed at 7 domains. The model lines are "
-    "smoothed the same way (7-domain LOWESS, GIS 1-10 raw). Seaward positive; "
-    "scores over the interior GIS 2-89. A value beyond the axis (GIS 1, where both the "
+    "smoothed the same way (7-domain LOWESS, D1-10 raw). Seaward positive; "
+    "scores over the interior D2-89. A value beyond the axis (D1, where both the "
     "observation and the held end domain run off it) is marked with a triangle at the edge.")
 SMOOTH = 7                  # smoothing width in domains, target and observed (10 until 2026-09-28)
 # -----------------------------------------------------------------------------
@@ -305,7 +305,7 @@ def fig_start_end(r, cs_raw, cs_smooth, dune):
            "the runner's own end-year target; its survey interval is not the calendar window "
            "and is not rescaled. " if has_dune else
            f"domains). No dune line was digitized for {e}, so none is drawn. ")
-        + "Seaward positive; scores over the interior GIS 2-89. "
+        + "Seaward positive; scores over the interior D2-89. "
         + OPTION_A)
     pngs = [r.run_dir / RUN_SUBDIR / "start_and_end_positions.png",
             OUT / "start_and_end_positions" / window(r.period) / r.source_sink_preset

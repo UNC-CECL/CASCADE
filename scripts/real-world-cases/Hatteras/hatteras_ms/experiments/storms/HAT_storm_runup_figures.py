@@ -135,7 +135,7 @@ def storm_figure(storm):
     ax.set_xlim(.4, 90.6 if by.gis.max() > 30 else by.gis.max() + .6)
     ax.set_ylim(0, 100)
     ax.set_ylabel("Share of profiles (%)")
-    ax.set_xlabel("Model domain (GIS number, south to north)")
+    ax.set_xlabel("Domain (south to north)")
     ax.set_title("(a) What the dunes did, domain by domain", loc="left", fontweight="bold", pad=38)
     ax.set_xticks(range(1, int(by.gis.max()) + 1, 1 if by.gis.max() <= 30 else 5))
     ax.legend(loc="upper center", bbox_to_anchor=(.5, -.3), ncol=3, frameon=False, fontsize=10.5)
@@ -213,7 +213,7 @@ def storm_figure(storm):
             ax.legend(loc="upper left", frameon=False, fontsize=9.5)
         ok = [b for b in L.SLOPES if agreement(pd.DataFrame([r]), RH[b]) > 0]
         verdict = ("slopes that predict this: " + ", ".join(f"{b:.2f}" for b in ok)) if ok else             "no slope predicts this (every peak is too high)" if reg != "overwash" else "no slope reaches this crest"
-        ax.set_title(f"({'cde'[k]}) {REGIME_LABEL[reg].split(':')[0]}: GIS {g}, profile {j}", loc="left",
+        ax.set_title(f"({'cde'[k]}) {REGIME_LABEL[reg].split(':')[0]}: D{g}, profile {j}", loc="left",
                      fontweight="bold", color=REGIME_C[reg], pad=20)
         ax.text(0, 1.015, verdict, transform=ax.transAxes, fontsize=9.5, color="0.25")
 

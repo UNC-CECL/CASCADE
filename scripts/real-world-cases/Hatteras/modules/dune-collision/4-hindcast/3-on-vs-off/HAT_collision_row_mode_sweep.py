@@ -182,7 +182,7 @@ def crests_over_time(S, plt, runs):
         ax.axhline(H.TOE_AT_BERM_M, color="#7B3F99", lw=1, ls=(0, (4, 2)), label="Berm (the toe)")
         for x in (1998.65, 1999.67, 2003.71):
             ax.axvline(x, color="0.6", lw=0.6, ls=":")
-        ax.set_title(f"GIS {g}", loc="left", fontsize=9, fontweight="bold")
+        ax.set_title(f"D{g}", loc="left", fontsize=9, fontweight="bold")
         ax.set_ylabel("Crest (m NAVD88)", fontsize=8)
         ax.grid(axis="y", color="0.9", lw=0.5)
         ax.spines[["top", "right"]].set_visible(False)

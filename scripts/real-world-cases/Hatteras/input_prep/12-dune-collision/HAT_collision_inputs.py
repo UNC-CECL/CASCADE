@@ -332,7 +332,7 @@ def calibrate():
     st = st[st.survey == "start"].groupby("gis").toe_m_navd88.median()
     ax.plot(st.index, st, color="#2166AC", lw=1.0, ls="--", label="toe, model start arrays")
     ax.axhline(1.7, color="0.3", lw=0.8, ls=":", label="Barrier3D berm, 1.7 m")
-    ax.set_xlabel("GIS domain")
+    ax.set_xlabel("Domain")
     ax.set_ylabel("m NAVD88")
     ax.set_title("Dune toe and crest by domain (median)", loc="left")
     ax.legend(fontsize=7)

@@ -55,7 +55,7 @@ def main():
         ax.text(xi - w / 2, -shift[g] - 2, f"{shift[g]:.0f}", ha="center", va="top", fontsize=8, color="#AE017E")
     ax.axhline(0, color="#444444", lw=0.8)
     ax.set_xticks(x, [f"{g}" for g in gis])
-    ax.set_xlabel("Model domain (GIS number, south to north)")
+    ax.set_xlabel("Domain (south to north)")
     ax.set_ylabel("Shoreline change (m)")
     ax.set_ylim(-95, 5)
     for side in ("top", "right"):

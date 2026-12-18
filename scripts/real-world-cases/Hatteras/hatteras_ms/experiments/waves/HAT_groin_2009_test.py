@@ -119,7 +119,7 @@ def main():
     for (name, p), c in zip(prof.items(), ("#fdc38d", "#d94801", "#6a3d9a")):
         ax.plot(G, p, color=c, lw=2.6, label=name)
     ax.set_xticks(G)
-    ax.set_xlabel("GIS domain (south → north)")
+    ax.set_xlabel("Domain (south → north)")
     ax.set_ylabel("Shoreline position change 2009–2025 (m)")
     ax.set_title("Test window 2009–2025, layouts chosen on 1996–2009 run unchanged (Hs 3.0, high-angle 0.49, "
                  "asymmetry 0.55)", loc="left", fontsize=13, fontweight="bold")

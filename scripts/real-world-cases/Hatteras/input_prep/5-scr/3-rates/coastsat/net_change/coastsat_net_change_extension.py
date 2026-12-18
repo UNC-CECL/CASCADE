@@ -122,7 +122,7 @@ def figure(dom, out):
     c0, c1 = nc.CENTRES[PERIOD]
     island = f"{dom['net_change_m'].mean():+.1f}".replace("-", "−")
     ax.legend(handles=[
-        Line2D([], [], color=nc.C_RAW, lw=nc.LW_RAW, label=f"Domain mean (GIS 1–{N_ALL} mean {island} m)"),
+        Line2D([], [], color=nc.C_RAW, lw=nc.LW_RAW, label=f"Domain mean (D1–{N_ALL} mean {island} m)"),
         Line2D([], [], color=nc.C_SMOOTH, lw=nc.LW_SMOOTH, label=f"{nc.SMOOTH_DOMAINS}-domain LOWESS")],
         title=(f"Mean shoreline {c1[:4]} ({nc.half_width(e)}) − "
                f"mean shoreline {c0[:4]} ({nc.half_width(s)})"),

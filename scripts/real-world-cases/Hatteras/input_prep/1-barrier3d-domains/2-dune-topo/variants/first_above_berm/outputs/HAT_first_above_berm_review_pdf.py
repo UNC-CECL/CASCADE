@@ -151,7 +151,7 @@ def draw_summary(pdf, plt, np, ed, runner, review, rows, args, berm_navd, berm, 
     ax_r.set_ylim(len(labels) - .4, -.6)
     ax_r.set_xlim(.3, n_dom + .7)
     ax_r.set_xticks([1, *range(10, n_dom + 1, 10)])
-    ax_r.set_xlabel("GIS domain, south (Buxton) to north (Rodanthe); 500 m each", fontsize=10)
+    ax_r.set_xlabel("Domain, south (Buxton) to north (Rodanthe); 500 m each", fontsize=10)
     ax_r.grid(axis="x", alpha=.25, lw=.6)
     ax_r.tick_params(axis="y", length=0)
     for ax in (ax_h, ax_s, ax_p):
@@ -214,7 +214,7 @@ def draw_summary(pdf, plt, np, ed, runner, review, rows, args, berm_navd, berm, 
     fig.text(.055, .965, f"Hand-reviewed dune crests for the {args.start} model start, Hatteras Island{label}",
              fontsize=16, fontweight="bold", color=ed.INK)
     fig.text(.055, .937, f"First cell above the berm ({berm_navd:g} m NAVD88, {berm:.2f} m MHW) on each "
-             f"shore-normal profile, checked by hand  ·  GIS domains 1–{n_dom}, {n_prof} profiles each, 10 m spacing",
+             f"shore-normal profile, checked by hand  ·  domains 1–{n_dom}, {n_prof} profiles each, 10 m spacing",
              fontsize=11, color="0.35")
     caption = (
         f"Figure 1. Summary of the {args.start} first-above-berm dune review{label}. D1 is the first cell above the "
@@ -224,7 +224,7 @@ def draw_summary(pdf, plt, np, ed, runner, review, rows, args, berm_navd, berm, 
         f"(a) Median crest height of the 50 profiles in each domain, with the interquartile range, and D1 by the rule "
         f"alone for comparison. (b) Cross-shore distance from the rule's D1 to the reviewed D1 (10 m cells). "
         f"(c) Share of profiles with a hand-picked D1, and cells excluded. (d) Reason recorded in the editor, "
-        f"and domains marked reviewed. Shading: NCDOT NC-12 hot spots (Buxton GIS 8–14, Avon 28–35, Rodanthe 84–88). "
+        f"and domains marked reviewed. Shading: NCDOT NC-12 hot spots (Buxton D8–14, Avon 28–35, Rodanthe 84–88). "
         f"Elevation: {args.start} lidar DEM profiles; MHW = NAVD88 − {runner.MHW_M:g} m. "
         f"Source: {review.marks_path.name}, {review.progress_path.name}; drawn {datetime.now():%d %B %Y}.")
     import textwrap

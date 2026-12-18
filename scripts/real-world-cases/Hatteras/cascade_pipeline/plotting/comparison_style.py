@@ -138,7 +138,7 @@ def km_axis(fig, ax, subtitle, domains=HATTERAS_DOMAINS):
     top = ax.secondary_xaxis("top", functions=(lambda g: (g - first + 0.5) * km,
                                                lambda d: d / km + first - 0.5))
     top.set_xticks(np.arange(0, (domains.last_gis_id - first + 1) * km + 1e-9, KM_TICK))
-    top.set_xlabel("Alongshore distance from the south end of GIS 1 (km)")
+    top.set_xlabel("Alongshore distance from the south end of D1 (km)")
 
     shift = ScaledTranslation(0, KM_AXIS_PT / 72, fig.dpi_scale_trans)
     for text in ax.texts:

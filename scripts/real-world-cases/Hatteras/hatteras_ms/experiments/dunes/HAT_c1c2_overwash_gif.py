@@ -222,7 +222,7 @@ def main():
         ax_cr.scatter([], [], marker="v", s=80, color="white", edgecolor="black",
                       label="dune line moved landward\n(shoreline lost a cell)")
     ax_ow.set_ylabel("Model overwash (m³/m)")
-    ax_ow.set_title(f"GIS {g}: overwash per year", loc="left", fontsize=10.5, fontweight="bold")
+    ax_ow.set_title(f"D{g}: overwash per year", loc="left", fontsize=10.5, fontweight="bold")
     ax_ow.legend(frameon=False, fontsize=9, loc="upper left")
     ax_cr.set_ylabel("Mean dune crest (m above MHW)")
     ax_cr.set_title("Dune crest, model and lidar", loc="left", fontsize=10.5, fontweight="bold")
@@ -283,7 +283,7 @@ def main():
                            f"Lidar, {E._months(states[sv][1])} {sv}" + ("" if states[sv][0] == t else " (latest)"))
         for m in marks:
             m.set_xdata([y, y])
-        head.set_text(f"GIS {g}, " + ("1996, the start" if t == 0 else f"end of {y}") + f": {what}")
+        head.set_text(f"D{g}, " + ("1996, the start" if t == 0 else f"end of {y}") + f": {what}")
         if t == 0:
             sub.set_text("")
         else:

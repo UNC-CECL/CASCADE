@@ -384,7 +384,7 @@ def _save_run_gif(run_name, run_dir, shoreline_m):
             ax.set_ylim(ymax + pad, ymin - pad)   # seaward downward
         else:
             ax.set_ylim(ymin - pad, ymax + pad)
-        ax.set_xlabel(f"GIS Domain ID (D{FIRST_FILE_NUMBER}-D{LAST_FILE_NUMBER})")
+        ax.set_xlabel(f"Domain (D{FIRST_FILE_NUMBER}-D{LAST_FILE_NUMBER})")
         up_word = "landward" if OCEAN_AT_BOTTOM else "seaward"
         ax.set_ylabel(f"Cross-shore position (m, rel. {START_YEAR} mean)  {up_word} ▲")
         ax.set_title(f"{run_name}  —  {START_YEAR + t}")

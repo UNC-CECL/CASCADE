@@ -370,7 +370,7 @@ def figures(beach_width_limit_m=25.0):
         spread = per_survey.groupby("gis").toe_m_navd88.agg(lambda x: x.max() - x.min())
         ax.set_title(f"{start}: {per_survey.survey.nunique()} surveys", loc="left")
         ax.set_title(f"median survey-to-survey range {spread.median():.2f} m, widest {spread.max():.2f} m "
-                     f"(GIS {spread.idxmax()})", loc="right", fontsize=7, color=fs.INK_MUTED)
+                     f"(D{spread.idxmax()})", loc="right", fontsize=7, color=fs.INK_MUTED)
         ax.set_xlim(0.5, 90.5)
         ax.set_ylim(1.0, 4.9)          # headroom so no gridline runs through the town names
         ax.set_ylabel("Dune toe (m NAVD88)")
@@ -582,7 +582,7 @@ def method_figure():
     chord_at = base + (top - base) * k / max((fi - sb) * 10, 1)
     if chord_at - toe > 0.15:
         ax_a.annotate("", (k, toe), (k, chord_at), arrowprops=dict(arrowstyle="<->", color=c, lw=0.8))
-    ax_a.text(0.98, 0.97, f"GIS {g}, cell {cell}, {survey} survey\n"
+    ax_a.text(0.98, 0.97, f"D{g}, cell {cell}, {survey} survey\n"
               "toe: the point furthest below the dashed line\nfrom the beach start to the first dune",
               transform=ax_a.transAxes, fontsize=7, color=fs.INK_MUTED, va="top", ha="right")
     fs._title(ax_a, 0, "Reading the toe off one profile")
@@ -627,7 +627,7 @@ def method_figure():
     ax_c.text(cell * 10 + 9, 0.6, f"cell {cell}, panel (a)", fontsize=6.5, color=fs.INK_MUTED)
     ax_c.set_xlim(0, CELLS * 10)
     ax_c.set_ylim(0.5, 9.0)
-    ax_c.set_xlabel(f"Alongshore position in GIS {g}, south to north (m)")
+    ax_c.set_xlabel(f"Alongshore position in D{g}, south to north (m)")
     ax_c.set_ylabel("Elevation (m NAVD88)")
     ax_c.legend(loc="upper left", ncol=2, fontsize=6.5, frameon=False)
     fs.open_frame(ax_c)
@@ -642,7 +642,7 @@ def method_figure():
         ax_d.plot(v.index, v, color=colours[s], lw=1.6, drawstyle="steps-mid",
                   label=f"{PERIOD_LABEL.get(s, s)} run ({src_years} surveys)")
     ax_d.plot(g, dom_toe, "o", ms=6, mfc="white", mec=c, mew=1.4, zorder=5)
-    ax_d.annotate(f"GIS {g}", (g, dom_toe), xytext=(-6, -16), textcoords="offset points", ha="right", fontsize=7, color=fs.INK)
+    ax_d.annotate(f"D{g}", (g, dom_toe), xytext=(-6, -16), textcoords="offset points", ha="right", fontsize=7, color=fs.INK)
     ax_d.set_xlim(0.5, 90.5)
     ax_d.set_ylim(1.0, 4.5)
     ax_d.set_xlabel(fs.DOMAIN_AXIS_LABEL)

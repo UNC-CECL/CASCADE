@@ -209,7 +209,7 @@ def map_furniture(ax, data, x0, x1, y0, y1, bar, style, text, segments=2):
             if y0 < b < y1:
                 ax.axhline(b, color=line_c, lw=0.8, alpha=0.9 if style == "plain" else 0.6, zorder=2.5)
         if (min(b1, y1) - max(b0, y0)) > 0.12 * (y1 - y0):
-            ax.text(x0 + 0.03 * (x1 - x0), (max(b0, y0) + min(b1, y1)) / 2, f"GIS {gid}", ha="left", va="center",
+            ax.text(x0 + 0.03 * (x1 - x0), (max(b0, y0) + min(b1, y1)) / 2, f"D{gid}", ha="left", va="center",
                     **{**text, "fontsize": 7.5, "zorder": 8})
     halo = [pe.withStroke(linewidth=2.6, foreground="white" if style == "plain" else "0.1")]
     ax.plot(data.road[:, 0], data.road[:, 1], color=ROAD_PLAIN if style == "plain" else ROAD_SAT, lw=1.2,
@@ -372,7 +372,7 @@ def tight_gif(data, cx, cy, out, label, style):
             map_furniture(ax, data, x0, x1, y0, y1, 500, style, text)
             for f in fills:
                 if f["year"] == y:
-                    ax.text(0.03, 0.97, f"{y}: {f['name']}, GIS {f['lo']}-{f['hi']}\n"
+                    ax.text(0.03, 0.97, f"{y}: {f['name']}, D{f['lo']}-{f['hi']}\n"
                                         f"{f['m3'] / 1e6:.1f} million m³ placed", transform=ax.transAxes,
                             ha="left", va="top", fontsize=7, zorder=9,
                             bbox=dict(facecolor="white", alpha=0.85, edgecolor=FILL_C, boxstyle="round,pad=0.3"))
@@ -417,7 +417,7 @@ def whole_gif(data, out, style):
             spines_for_image(ax)
             scale_bar_km(ax, length_m=2000, segments=2, unit="km", x=0.05, y=0.04, text_kw=text)
             north_dart(ax, (x0 + 0.85 * (x1 - x0), y0 + 0.06 * (y1 - y0)), arrow_m=0.12 * (x1 - x0), text_kw=text)
-            fig.suptitle(f"The shoreline in {y}, GIS {REACH[0]}-{REACH[1]}", fontsize=9)
+            fig.suptitle(f"The shoreline in {y}, D{REACH[0]}-{REACH[1]}", fontsize=9)
             writer.grab_frame()
         for _ in range(HOLD):
             writer.grab_frame()

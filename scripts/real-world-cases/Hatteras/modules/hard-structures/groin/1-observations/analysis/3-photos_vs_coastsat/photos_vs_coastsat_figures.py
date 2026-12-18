@@ -119,8 +119,8 @@ def fig_what_gap():
             fontweight="bold", zorder=6)
     ax.annotate("", xy=(110, 760), xytext=(110, 960), arrowprops=dict(arrowstyle="-|>", color=INK_MUTED, lw=1.1))
     ax.text(100, 860, "net drift", rotation=90, ha="right", va="center", fontsize=6.5, color=INK_MUTED)
-    ax.text(-310, 750, "GIS 6\nnorth\n(updrift)", fontsize=7, va="center")
-    ax.text(-310, 110, "GIS 5\nsouth\n(downdrift)", fontsize=7, va="center")
+    ax.text(-310, 750, "D6\nnorth\n(updrift)", fontsize=7, va="center")
+    ax.text(-310, 110, "D5\nsouth\n(downdrift)", fontsize=7, va="center")
     ax.text(4, 990, "1967", fontsize=6.5, color=INK_MUTED, va="top")
     ax.text(n96 - 4, 990, "1996", fontsize=6.5, va="top", ha="right")
     ax.text(75, 508, "groins", fontsize=6.5, color=C["GROIN"])
@@ -237,8 +237,8 @@ def fig_align():
     question(axes[0], 0, "Before: each record has its own zero")
     question(axes[1], 1, "After: CoastSat moved onto the photos' 1967 datum")
     axes[1].set_xlabel("Year")
-    handles = [Line2D([], [], color=SIDE_COL["updrift"], lw=1.2, label=SIDE["updrift"] + ", GIS 6"),
-               Line2D([], [], color=SIDE_COL["downdrift"], lw=1.2, label=SIDE["downdrift"] + ", GIS 5"),
+    handles = [Line2D([], [], color=SIDE_COL["updrift"], lw=1.2, label=SIDE["updrift"] + ", D6"),
+               Line2D([], [], color=SIDE_COL["downdrift"], lw=1.2, label=SIDE["downdrift"] + ", D5"),
                Line2D([], [], color=INK_MUTED, lw=1.2, marker="o", ms=2.6, label="CoastSat, annual mean"),
                Line2D([], [], ls="none", marker="s", ms=4.2, color=INK_MUTED, mec="white",
                       label="aerial photos, change since 1967"),
@@ -316,9 +316,9 @@ def fig_two_sides():
     question(ax, 1, "How far is each photo from CoastSat?")
 
     handles = [Line2D([], [], color=SIDE_COL["updrift"], ls="none", marker="o", ms=4.2, mec="white",
-                      label="(b) " + SIDE["updrift"] + ", GIS 6"),
+                      label="(b) " + SIDE["updrift"] + ", D6"),
                Line2D([], [], color=SIDE_COL["downdrift"], ls="none", marker="o", ms=4.2, mec="white",
-                      label="(b) " + SIDE["downdrift"] + ", GIS 5"),
+                      label="(b) " + SIDE["downdrift"] + ", D5"),
                Line2D([], [], color=INK_MUTED, lw=1.2, marker="o", ms=2.6,
                       label="CoastSat, annual mean, moved onto the photos (figure 2)"),
                Line2D([], [], ls="none", marker="s", ms=4.2, color=INK_MUTED, mec="white",
@@ -548,7 +548,7 @@ def fig_placement():
         ax.axhline(0, color=INK_MUTED, lw=0.6)
         ax.set_xlim(1965, 2027)
         ax.set_ylim(-15, 175)
-        ax.set_ylabel(f"Gap across GIS {s}/{n} (m)\nGIS {n} minus GIS {s}")
+        ax.set_ylabel(f"Gap across D{s}/{n} (m)\nGIS {n} minus D{s}")
         life_events(ax)
         chart(ax)
         question(ax, i, f"The gap across GIS {s}/{n}" + (" (where the model groin sits now)" if (s, n) == (5, 6) else ""))

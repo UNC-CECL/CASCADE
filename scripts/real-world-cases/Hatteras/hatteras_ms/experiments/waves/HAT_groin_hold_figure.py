@@ -51,11 +51,11 @@ def main():
         for n, p, c, w in runs:
             ax.plot(G, p, color=c, lw=w, label=n)
         ax.set_xlim(0.5, top + 0.5)
-        ax.set_xlabel("GIS domain (south → north)", fontsize=12)
+        ax.set_xlabel("Domain (south → north)", fontsize=12)
         ax.set_ylabel("Shoreline position change (m)", fontsize=12)
         ax.grid(alpha=.3)
     axs[0].set_title("Whole island", loc="left", fontsize=13)
-    axs[1].set_title("Buxton, GIS 1–20", loc="left", fontsize=13)
+    axs[1].set_title("Buxton, D1–20", loc="left", fontsize=13)
     axs[1].set_xticks(range(1, 21))
     for n, p, _, _ in runs:
         e = p - og

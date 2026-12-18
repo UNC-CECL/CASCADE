@@ -156,7 +156,7 @@ def fig_classification(data, hots):
                         path_effects=A.STRIP_HALO, zorder=5)
         off = m[m.mean_m < CLASS_X[0]]
         for g, r in off.iterrows():                                # off scale to the left: named at the edge
-            ax.annotate(f"GIS {g} ({r.mean_m:.1f} m)", (CLASS_X[0], r.missed_loss_m), xytext=(4, 0),
+            ax.annotate(f"D{g} ({r.mean_m:.1f} m)", (CLASS_X[0], r.missed_loss_m), xytext=(4, 0),
                         textcoords="offset points", fontsize=6, color=INK_MUTED, va="center")
         ax.set_title(f"({letter})", loc="left", fontweight="bold")
         ax.set_title(d["label"], loc="center")
@@ -374,7 +374,7 @@ def fig_profiles(data, hots):
             if status != "ok":
                 ax.text(0.02, 0.14, status.replace("_", " "), transform=ax.transAxes, fontsize=6.5, color=INK_MUTED)
             ax.set_xlim(*PROFILE_HALF_M)
-            ax.set_title(f"({let[(i, key)]}) {A.span(h)}: GIS {g}, cell {cell}", loc="left", fontweight="bold",
+            ax.set_title(f"({let[(i, key)]}) {A.span(h)}: D{g}, cell {cell}", loc="left", fontweight="bold",
                          fontsize=8.5)
             ax.set_title(f"{d['start_year']} → {last}", loc="right", fontsize=7, color=INK_MUTED)
             if j == 0 or not axs[i, 0].get_visible():
@@ -446,7 +446,7 @@ def fig_map(data, hots):
                 frame.geoms(g).plot(ax=ax, facecolor=c, edgecolor="white", lw=0.4, zorder=6)
         for h in hots[key]:                                   # strict hotspots named off the beach
             p = frame.along((h["lo"] + h["hi"]) / 2)[0] + sea * 2300
-            ax.text(p[0], p[1], f"GIS {h['lo']}–{h['hi']}", ha="center", va="center", fontsize=8,
+            ax.text(p[0], p[1], f"D{h['lo']}–{h['hi']}", ha="center", va="center", fontsize=8,
                     fontweight="bold", color=A.HIGH_C, zorder=9, path_effects=SA.HALO)
         same = {(h["lo"], h["hi"]) for h in hots[key]}
         for lo, hi in lruns:                                  # loose stretches, one line further out

@@ -140,7 +140,7 @@ def main():
     ax.bar(GIS + 1.5 * w, after, width=w, color="0.35", label="to BRIE, after the groin")
     lim = 1.3 * max(np.abs(held).max(), np.abs(after).max())
     ax.axvline(5.5, color=C["GROIN"], lw=2.2)
-    ax.text(5.6, -lim * 0.97, "groin (GIS 5/6)", color=C["GROIN"], fontsize=6.8, va="bottom")
+    ax.text(5.6, -lim * 0.97, "groin (D5/6)", color=C["GROIN"], fontsize=6.8, va="bottom")
     ax.annotate(f"+{q:.0f} m", xy=(6 - 0.5 * w, q), xytext=(6.9, q * 0.55), fontsize=7, color=HELD_C,
                 arrowprops=dict(arrowstyle="-", color=HELD_C, lw=0.6))
     ax.annotate(f"−{q:.0f} m", xy=(5 - 0.5 * w, -q), xytext=(2.6, -q * 1.02), fontsize=7, color=HELD_C,

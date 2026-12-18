@@ -121,7 +121,7 @@ def fit_figure(t):
             for z, label, *_ in ZONES:
                 y = d[d.zone == z].set_index("step")[col].reindex(names).to_numpy()
                 if z == "island":
-                    ax.plot(x, y, "-o", color=grey[0], lw=2.6, ms=7, zorder=5, label="Island (GIS 6-90)")
+                    ax.plot(x, y, "-o", color=grey[0], lw=2.6, ms=7, zorder=5, label="Island (D6-90)")
                     for xi, yi in zip(x, y):
                         ax.annotate(f"{yi:.2f}", (xi, yi), textcoords="offset points", xytext=(0, 8),
                                     ha="center", fontsize=8.5, color=grey[0])

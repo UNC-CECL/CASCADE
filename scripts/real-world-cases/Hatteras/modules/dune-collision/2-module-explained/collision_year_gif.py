@@ -131,7 +131,7 @@ def draw(fig, axes, d, st, steps, k, phase, year):
     w.axhline(E.W0, color=INK_MUTED, lw=0.7, ls=":")
     w.text(GIS[1] + 0.48, E.W0 + 3, f"{E.W0:.0f} m: no collision loss", ha="right", va="bottom", fontsize=7,
            color=INK_MUTED)
-    w.set(xlim=a.get_xlim(), ylim=(0, 100), ylabel="Beach (m)", xlabel="GIS domain (south → north)")
+    w.set(xlim=a.get_xlim(), ylim=(0, 100), ylabel="Beach (m)", xlabel="Domain (south → north)")
     w.set_xticks(range(GIS[0], GIS[1] + 1))
     open_frame(w)
 

@@ -105,7 +105,7 @@ def figure(gis, D, picks, quiet=False, wide=None):
     if wide:
         from matplotlib.patches import Patch
         hd.append(Patch(color=DT.WINDOW, alpha=0.25, lw=0, label="Model's dune search window"))
-    fig.suptitle(f"GIS {gis}", x=0.01, ha="left", fontsize=10, fontweight="bold")
+    fig.suptitle(f"D{gis}", x=0.01, ha="left", fontsize=10, fontweight="bold")
     fig.legend(handles=hd, loc="outside upper center", ncol=len(hd), frameon=False, fontsize=7.5,
                handlelength=1.8, columnspacing=1.6)
 

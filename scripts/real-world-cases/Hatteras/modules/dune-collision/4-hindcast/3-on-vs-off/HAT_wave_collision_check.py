@@ -81,7 +81,7 @@ def main():
         ax.set_xlim(0.5, 90.5)
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
-    axs[-1].set_xlabel("Alongshore position (GIS domain, south to north)")
+    axs[-1].set_xlabel("Alongshore position (Domain, south to north)")
     t = pd.DataFrame(rows).round(2)
     t.to_csv(out_dir / "supporting" / "wave_collision_check_fit.csv", index=False)
     print(t.to_string(index=False))

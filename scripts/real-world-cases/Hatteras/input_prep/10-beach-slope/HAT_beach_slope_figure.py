@@ -51,7 +51,7 @@ def main():
     a.axhline(STORM_SLOPE, color="#D7301F", lw=1.2, ls=(0, (4, 2)), label=f"Storm series now, {STORM_SLOPE}")
     a.set_xlim(1, 90)
     a.set_ylim(0, 0.16)
-    a.set_xlabel("Alongshore position (GIS domain, south → north)")
+    a.set_xlabel("Alongshore position (Domain, south → north)")
     a.set_ylabel("Foreshore slope (–)")
     a.legend(loc="upper right", frameon=False, fontsize=7.5, ncol=3)
     a.set_title("(a) Beach slope along the island, 1996", loc="left")

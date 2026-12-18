@@ -343,7 +343,7 @@ def plot():
         entries = [(h, t.get_text()) for h, t in zip(old.legend_handles, old.get_texts())
                    if t.get_text() not in hidden]
         handles.append(Patch(fc=RUN_STYLES["buxton_8_15"][1], alpha=0.15,
-                             label=f"Dunes forced (GIS {FORCED_GIS[0]}-{FORCED_GIS[1]} run)"))
+                             label=f"Dunes forced (D{FORCED_GIS[0]}-{FORCED_GIS[1]} run)"))
         fig.legend(handles + [h for h, _ in entries],
                    [h.get_label() for h in handles] + [t for _, t in entries],
                    loc="outside lower center")
@@ -421,7 +421,7 @@ def crests():
             if g == CREST_GIS[0]:
                 ax.text(t, 0.03, name, rotation=90, ha="right", va="bottom", fontsize=7, color="0.4",
                         transform=ax.get_xaxis_transform())
-        ax.set_title(f"GIS {g}", loc="left", fontsize=10, fontweight="bold")
+        ax.set_title(f"D{g}", loc="left", fontsize=10, fontweight="bold")
     for ax in axs[:, 0]:
         ax.set_ylabel("Dune crest (m NAVD88)")
     for ax in axs[-1]:

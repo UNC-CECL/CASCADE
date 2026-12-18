@@ -60,7 +60,7 @@ def main():
         ax.text(0.04, 0.04, f"module: {gap:+.1f} m\nlidar 1996→2009: {obs:+.1f} m", transform=ax.transAxes,
                 fontsize=7.5, va="bottom", color="0.15")
         ax.axvline(2003.7, color="0.6", lw=0.7, ls=":")
-        ax.set_title(f"GIS {g}", fontsize=9.5, fontweight="bold")
+        ax.set_title(f"D{g}", fontsize=9.5, fontweight="bold")
         ax.set_xlim(1996, 2010.5)
         ax.set_xticks([1998, 2002, 2006, 2010])
         ax.tick_params(labelsize=7.5)
@@ -111,7 +111,7 @@ def observed(runs=()):
                 color="0.15", ha="right", va="top",
                 bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.9))
         ax.axvline(2003.7, color="0.6", lw=0.7, ls=":")
-        ax.set_title(f"GIS {g}", fontsize=9.5, fontweight="bold")
+        ax.set_title(f"D{g}", fontsize=9.5, fontweight="bold")
         ax.set_xlim(1996, 2010.5)
         ax.set_xticks([1998, 2002, 2006, 2010])
         ax.tick_params(labelsize=7.5)
@@ -201,7 +201,7 @@ def imagery():
         ac.axhline(poly.bounds[1], color="0.75", lw=0.6)
     ac.set_ylim(ylo, yhi)
     ac.set_yticks([(poly.bounds[1] + poly.bounds[3]) / 2 for poly in seg.geometry])
-    ac.set_yticklabels([f"GIS {g}" for g in seg.gis], fontsize=8)
+    ac.set_yticklabels([f"D{g}" for g in seg.gis], fontsize=8)
     ac.set_xlabel("Shoreline change since 1996–97 (m)\n← landward    seaward →", fontsize=8.5)
     ac.grid(axis="x", color="0.92", lw=0.5)
     ac.spines[["top", "right"]].set_visible(False)
@@ -218,7 +218,7 @@ def imagery():
             xs, ys = poly.exterior.xy
             ax.plot(xs, ys, color="white", lw=0.8, zorder=2,
                     path_effects=[pe.withStroke(linewidth=1.8, foreground="0.35")])
-            ax.text(b[0] + 0.05 * (b[2] - b[0]), (poly.bounds[1] + poly.bounds[3]) / 2, f"GIS {g}", fontsize=8,
+            ax.text(b[0] + 0.05 * (b[2] - b[0]), (poly.bounds[1] + poly.bounds[3]) / 2, f"D{g}", fontsize=8,
                     va="center", ha="left", zorder=5,
                     bbox=dict(facecolor="white", alpha=0.85, edgecolor="none", boxstyle="square,pad=0.2"))
         ax.set_xlim(b[0], b[2])
@@ -316,7 +316,7 @@ def profiles(simple=False):
             ax.plot(np.arange(z.size) * 10, z, color=col, lw=2.0 if g == 52 else 1.6, label=str(yr))
         ax.axhline(X.MHW_M, color="0.45", lw=0.7, ls="--")
         ax.axhline(X.BERM_ELEV_NAVD_M, color="0.45", lw=0.7, ls=":")
-        ax.set_title(f"GIS {g}", fontsize=9.5, fontweight="bold")
+        ax.set_title(f"D{g}", fontsize=9.5, fontweight="bold")
         ax.set_xlabel("Cross-shore distance (m), ocean → island", fontsize=8.5)
         ax.set_xlim(*((90, 300) if simple else PROFILE_XLIM))
         ax.grid(color="0.93", lw=0.5)
@@ -454,7 +454,7 @@ def imagery_beach():
     h += [Line2D([], [], color="0.2", lw=2.0, ls="-"), Line2D([], [], color="0.2", lw=2.0, ls=(0, (4, 2)))]
     fig.legend(h, [f"{y} lidar" for y in used] + ["foredune crest", "shoreline (where the beach starts)"],
                loc="outside lower center", ncol=2, fontsize=8, frameon=False)
-    fig.suptitle(f"GIS {PROFILE_GIS[0]}–{PROFILE_GIS[-1]}", fontsize=10, fontweight="bold")
+    fig.suptitle(f"D{PROFILE_GIS[0]}–{PROFILE_GIS[-1]}", fontsize=10, fontweight="bold")
     o = CD.ALL_DIR / f"gis{PROFILE_GIS[0]}-{PROFILE_GIS[-1]}_beach_on_imagery.png"
     S.save(fig, o, vector=False, close=True)
     S.record_caption(o, (

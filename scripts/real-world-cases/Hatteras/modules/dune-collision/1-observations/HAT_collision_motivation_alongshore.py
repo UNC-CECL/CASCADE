@@ -727,7 +727,7 @@ def fig_drivers(data, hots):
                            edgecolor=HIGH_C if c == "single" else "white", zorder=z,
                            label=lab if (i, j) == (0, 0) else None)
             for g in off[ok & (off.abs() > OFFSET_CLIP_M)].index:   # off the axis: drawn at the edge, value written
-                ax.annotate(f"GIS {g} ({off[g]:.1f})", (x[g], y[g]), xytext=(4, -3 if off[g] > 0 else 3),
+                ax.annotate(f"D{g} ({off[g]:.1f})", (x[g], y[g]), xytext=(4, -3 if off[g] > 0 else 3),
                             textcoords="offset points", fontsize=6, color=INK_MUTED,
                             va="top" if off[g] > 0 else "bottom")
             for h in hots[key]:                                        # each hotspot named once

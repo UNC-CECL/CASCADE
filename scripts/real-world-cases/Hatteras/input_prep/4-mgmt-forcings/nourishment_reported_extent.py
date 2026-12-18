@@ -274,8 +274,8 @@ def main():
         so, no = sub.iloc[0], sub.iloc[1]
         ax.text(0.5, -0.02,
                 f"Reported {r['length_mi']:g} mi ({r['length_mi'] * MI / 1000:.1f} km); limits as located "
-                f"{so.located_length_km:.1f} km\nlimits in GIS {so.gis_domain} and {no.gis_domain}; "
-                f"model GIS {first}–{last} ({len(p.gis_domains) * 0.5:.1f} km)",
+                f"{so.located_length_km:.1f} km\nlimits in D{so.gis_domain} and {no.gis_domain}; "
+                f"model D{first}–{last} ({len(p.gis_domains) * 0.5:.1f} km)",
                 transform=ax.transAxes, ha="center", va="top", fontsize=7, color=INK, linespacing=1.35)
     handles = [Line2D([], [], color=INK, lw=3.0, label="Reported extent"),
                Line2D([], [], color=INK, lw=1.2, ls=(0, (4, 2)), label="Reported limit"),

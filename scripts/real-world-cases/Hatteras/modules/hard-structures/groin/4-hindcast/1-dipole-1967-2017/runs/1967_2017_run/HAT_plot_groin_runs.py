@@ -174,7 +174,7 @@ def fig_position_change(runs_data):
     ax.axhline(0, color="gray", ls="--", lw=1, alpha=0.7)
     _mark_groin(ax)
     ax.set_xticks(np.arange(FIRST_FILE_NUMBER, LAST_FILE_NUMBER + 1, DOMAIN_TICK_STEP))
-    ax.set_xlabel(f"GIS Domain ID ({FIRST_FILE_NUMBER}–{LAST_FILE_NUMBER})")
+    ax.set_xlabel(f"Domain ({FIRST_FILE_NUMBER}–{LAST_FILE_NUMBER})")
     ax.set_ylabel("Shoreline change (m)  [erosion ▲]")
     ax.set_title(f"Shoreline change {START_YEAR}–{final_year} (end − start)   |   "
                  f"erosion up / accretion down   |   updrift = D6+  downdrift = D5−")
@@ -197,7 +197,7 @@ def fig_change_rate(runs_data):
     ax.axhline(0, color="gray", ls="--", lw=1, alpha=0.7)
     _mark_groin(ax)
     ax.set_xticks(np.arange(FIRST_FILE_NUMBER, LAST_FILE_NUMBER + 1, DOMAIN_TICK_STEP))
-    ax.set_xlabel(f"GIS Domain ID ({FIRST_FILE_NUMBER}–{LAST_FILE_NUMBER})")
+    ax.set_xlabel(f"Domain ({FIRST_FILE_NUMBER}–{LAST_FILE_NUMBER})")
     ax.set_ylabel("Shoreline change rate (m/yr)  [erosion ▲]")
     ax.set_title(f"Modeled Shoreline Change Rate – Hatteras Island | "
                  f"SLR={SEA_LEVEL_RISE_RATE * 1000:.1f} mm/yr | "
@@ -283,7 +283,7 @@ def fig_model_vs_observed(runs_data):
     _updrift_downdrift_shading(axP)
     _mark_groin(axP)
     axP.set_xticks(np.arange(FIRST_FILE_NUMBER, LAST_FILE_NUMBER + 1, DOMAIN_TICK_STEP))
-    axP.set_xlabel(f"GIS Domain ID (D{FIRST_FILE_NUMBER}–D{LAST_FILE_NUMBER})")
+    axP.set_xlabel(f"Domain (D{FIRST_FILE_NUMBER}–D{LAST_FILE_NUMBER})")
     axP.set_ylabel("Shoreline position (m)  [landward ▲]")
     axP.set_title(f"Absolute shoreline position: start vs modeled end")
     axP.set_ylim(axP.get_ylim()[::-1])   # invert: seaward down, landward/erosion up
@@ -310,7 +310,7 @@ def fig_model_vs_observed(runs_data):
     axC.axhline(0, color="gray", ls="--", lw=1, alpha=0.7)
     _mark_groin(axC)
     axC.set_xticks(np.arange(FIRST_FILE_NUMBER, LAST_FILE_NUMBER + 1, DOMAIN_TICK_STEP))
-    axC.set_xlabel(f"GIS Domain ID (D{FIRST_FILE_NUMBER}–D{LAST_FILE_NUMBER})")
+    axC.set_xlabel(f"Domain (D{FIRST_FILE_NUMBER}–D{LAST_FILE_NUMBER})")
     axC.set_ylabel("Shoreline change since 1967 (m)  [erosion ▲]")
     axC.set_title("Change vs observed targets (~10-yr increments)   |   validate "
                   "UPDRIFT D6–D12 (downdrift D2–D5 not a target: Cape dynamics)")
@@ -342,7 +342,7 @@ def fig_position_planform(runs_data):
     _updrift_downdrift_shading(ax)
     _mark_groin(ax)
     ax.set_xticks(np.arange(FIRST_FILE_NUMBER, LAST_FILE_NUMBER + 1, DOMAIN_TICK_STEP))
-    ax.set_xlabel(f"GIS Domain ID (D{FIRST_FILE_NUMBER}–D{LAST_FILE_NUMBER})")
+    ax.set_xlabel(f"Domain (D{FIRST_FILE_NUMBER}–D{LAST_FILE_NUMBER})")
     up_word = "landward" if OCEAN_AT_BOTTOM else "seaward"
     ax.set_ylabel(f"Cross-shore position (m, rel. {START_YEAR} mean)\n{up_word} ▲")
     ax.set_title(f"Island planform: {START_YEAR} reference vs modeled end   "
@@ -368,7 +368,7 @@ def fig_difference(runs_data):
     _updrift_downdrift_shading(ax)
     ax.axhline(0, color="gray", ls="--", lw=1, alpha=0.7)
     _mark_groin(ax)
-    ax.set_xlabel(f"GIS Domain ID ({FIRST_FILE_NUMBER}–{LAST_FILE_NUMBER})")
+    ax.set_xlabel(f"Domain ({FIRST_FILE_NUMBER}–{LAST_FILE_NUMBER})")
     ax.set_ylabel("Δ shoreline change vs baseline (m)  [erosion ▲]")
     ax.set_title("Isolated groin signal   (run − baseline)   "
                  "|   validate UPDRIFT D6–D12")

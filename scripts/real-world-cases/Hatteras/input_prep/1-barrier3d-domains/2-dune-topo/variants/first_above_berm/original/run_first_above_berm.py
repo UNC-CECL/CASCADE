@@ -466,7 +466,7 @@ def plot_domain_comparison(number, source, result, road, width, constant, *, col
     original_ax, cascade_ax, color_ax = [fig.add_subplot(grid[0, i]) for i in range(3)]
     cmap, norm = map_colors(source, limits=color_limits)
     draw_source(original_ax, source, result, road, cmap, norm, show_interior_start=show_interior_start)
-    original_ax.set_title("Original GIS domain · water margins cropped")
+    original_ax.set_title("Original domain · water margins cropped")
     image = draw_cascade(cascade_ax, result, road, cmap, norm, berm_elevation=berm_elevation,
                          show_interior_start=show_interior_start)
     # Square 10 m cells preserve the actual map shape in this comparison.

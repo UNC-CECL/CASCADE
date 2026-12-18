@@ -235,7 +235,7 @@ def timing(region="buxton"):
         zn = next((n.split(",")[0] for n, r in Z.ZONES_AVN2.items() if g in r), None)
         if zn:
             ax.text(0.995, 0.06, f"{zn} zone", transform=ax.transAxes, ha="right", fontsize=7, color="0.35")
-        ax.set_title(f"GIS {g}", loc="left", fontsize=9, fontweight="bold")
+        ax.set_title(f"D{g}", loc="left", fontsize=9, fontweight="bold")
         ax.set_ylabel("Crest (m NAVD88)", fontsize=8)
         ax.grid(axis="y", color="0.92", lw=0.5)
         ax.spines[["top", "right"]].set_visible(False)

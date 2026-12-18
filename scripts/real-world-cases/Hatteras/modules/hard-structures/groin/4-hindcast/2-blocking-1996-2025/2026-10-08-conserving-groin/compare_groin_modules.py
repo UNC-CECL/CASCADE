@@ -157,7 +157,7 @@ def main():
             ax.tick_params(labelsize=6.5)
             if i == 0:
                 ax.set_ylabel("Shoreline change\nfrom 1996 (m, seaward +)")
-            ax.set_xlabel("GIS domain (S to N)", fontsize=7)
+            ax.set_xlabel("Domain (S to N)", fontsize=7)
             ax.grid(axis="y")
             open_frame(ax)
             _title(ax, i, v["name"])
@@ -199,7 +199,7 @@ def main():
         ax.text(2004.1, -lim_gap * 0.9, "2004: failure", fontsize=6.5, color=INK_MUTED, va="bottom")
         ax.set_xlim(START, START + n - 1)
         ax.set_ylim(-lim_gap, lim_gap)
-        ax.set_ylabel("GIS 5|6 gap change\nfrom 1996 (m)")
+        ax.set_ylabel("D5|6 gap change\nfrom 1996 (m)")
         ax.set_xlabel("Year (1 January)")
         ax.grid(axis="y")
         open_frame(ax)
@@ -208,7 +208,7 @@ def main():
 
     handles = [Line2D([], [], color=C["BASE"], lw=1.3, label="no groin")]
     handles += [Line2D([], [], color=v["col"], lw=1.8, label=v["name"]) for v in vs]
-    handles += [Line2D([], [], color=C["GROIN"], lw=0.9, label="groin (GIS 5|6)"),
+    handles += [Line2D([], [], color=C["GROIN"], lw=0.9, label="groin (D5|6)"),
                 Line2D([], [], color=INK, lw=0.9, ls=(0, (3, 2)), marker="o", ms=3.5, mfc=INK,
                        mec="white", label="CoastSat 1996-2009"),
                 Line2D([], [], ls="", marker="o", ms=5, mfc=INK, mec="white", label="photos")]

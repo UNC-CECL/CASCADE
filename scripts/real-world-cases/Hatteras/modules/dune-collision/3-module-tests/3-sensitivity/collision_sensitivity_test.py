@@ -124,7 +124,7 @@ def main() -> None:
     b.axhline(obs, color=C["REF"], lw=1.0, ls="--")
     bw = d.beach_width_m
     b.axvspan(bw.min(), bw.max(), color="0.93", lw=0, zorder=0)
-    b.text((bw.min() + bw.max()) / 2, 1.9, f"GIS {args.gis}\nbeaches", ha="center", fontsize=7, color=INK_MUTED, va="bottom")
+    b.text((bw.min() + bw.max()) / 2, 1.9, f"D{args.gis}\nbeaches", ha="center", fontsize=7, color=INK_MUTED, va="bottom")
     b.set(xlim=(0, 110), ylim=(0, None), xlabel="Beach limit W0 (m)", ylabel=f"Mean crest lowering over {args.year} (m)")
     b.legend(loc="upper left", frameon=False, fontsize=7)
     open_frame(b)

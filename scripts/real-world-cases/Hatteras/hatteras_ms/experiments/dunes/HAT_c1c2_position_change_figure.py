@@ -71,7 +71,7 @@ def main():
         print(f"{per}: RMSE default {res['default'][0]['pos_rmse_island']:.1f}, C {res['C'][0]['pos_rmse_island']:.1f}; "
               f"C - default mean {d.mean():+.1f} m; hot spots: " +
               ", ".join(f"{n} {d.loc[lo:hi].mean():+.1f}" for n, (lo, hi) in B.HOTSPOTS.items()))
-    axs[1].set_xlabel("Model domain (GIS 1–90, south to north; 500 m each)")
+    axs[1].set_xlabel("Model domain (D1–90, south to north; 500 m each)")
     fig.suptitle("Shoreline position change: dune-lowering rule C against Barrier3D's default C1/C2, and CoastSat",
                  fontsize=13, fontweight="bold", x=.01, ha="left")
     fig.text(.01, -.015, "Model per domain, CoastSat domain medians, unsmoothed. 1996–2009: crest start, NC-12 relocated "

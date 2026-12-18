@@ -109,7 +109,7 @@ def panel_compare_alongshore(ax, c, fs, fig=None):
     ax.set_xlim(0.5, 90.5)
     v = pd.concat([dom.toe_m_navd88, dom.toe_window_m_navd88, dom.toe_free_m_navd88])
     ax.set_ylim(np.floor(v.min() - 0.3), np.ceil(v.max() + 1.0))
-    ax.set_xlabel(getattr(fs, "DOMAIN_AXIS_LABEL", "GIS domain (south → north)"))
+    ax.set_xlabel(getattr(fs, "DOMAIN_AXIS_LABEL", "Domain (south → north)"))
     ax.set_ylabel("Dune toe (m NAVD88)")
     fs.open_frame(ax)
     _legend(ax, ncol=3)
@@ -158,7 +158,7 @@ def dip_test(t, dom, profiles, *_):
         ax.plot(w.index, w[drop], color=col, lw=lw, ls="-" if drop == 1.0 else (0, (4, 2)),
                 zorder=5 if drop == 1.0 else 4, label=f"{drop:g} m dip" + (" (default)" if drop == 1.0 else ""))
     ax.set_xlim(0.5, 90.5)
-    ax.set_xlabel(getattr(fs, "DOMAIN_AXIS_LABEL", "GIS domain (south → north)"))
+    ax.set_xlabel(getattr(fs, "DOMAIN_AXIS_LABEL", "Domain (south → north)"))
     ax.set_ylabel("Dune toe (m NAVD88)")
     ax.set_ylim(np.floor(w.min().min() - 0.3), np.ceil(w.max().max() + 1.0))
     fs.open_frame(ax)

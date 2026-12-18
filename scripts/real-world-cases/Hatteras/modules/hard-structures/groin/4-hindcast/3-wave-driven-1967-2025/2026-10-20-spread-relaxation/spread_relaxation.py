@@ -71,7 +71,7 @@ VARIANTS = {
 # Its controls are run here ("nogroin", "face" = the runner's groin), not taken from the taper study: the end rates
 # were re-solved at 22:39 (c8092db1), after the taper study's 2009 runs
 TEST_VARIANTS = {"wE": (0.06, 0.08, 0.10, 0.12, 0.16), "face": (0.08, 0.10, 0.12, 0.16), "nogroin": (0.0,)}
-CONTROL_LABELS = {"face": "runner (all in GIS 6)", "nogroin": "no groin"}
+CONTROL_LABELS = {"face": "runner (all in D6)", "nogroin": "no groin"}
 # --current: the calibration rerun of 2026-10-21 on the runner exactly as committed (no dune-growth pin; end rates
 # and 1996 offset of c8092db1), in its own folders (current-<variant>/) with its own controls
 CURRENT_PLAN = [(0.0, "nogroin"), (0.13, "face"), (0.16, "face"), (0.19, "face"),

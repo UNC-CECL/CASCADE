@@ -446,7 +446,7 @@ def zoom_panel(ax, dom, lines, roads, b, imagery=True):
     for _, r in seg.iterrows():
         c = r.geometry.centroid
         if b[1] < c.y < b[3]:
-            ax.text(b[2] - 0.03 * (b[2] - b[0]), c.y, f"GIS {r.gis}", fontsize=6.5,
+            ax.text(b[2] - 0.03 * (b[2] - b[0]), c.y, f"D{r.gis}", fontsize=6.5,
                     color="white", ha="right", va="center", zorder=9,
                     path_effects=_halo(1.8, "black"))
     _scalebar(ax, 200, show_cells=False)
@@ -481,7 +481,7 @@ def zoom_figures(dom, lines, roads, sites, imagery):
         fig, ax = plt.subplots(figsize=figsize("single", aspect=min(H / W, 1.6) + 0.15),
                                constrained_layout=True)
         zoom_panel(ax, dom, lines, roads, boxes[key], imagery)
-        ax.set_title(f"{title}, GIS {c - ZOOM_HALF}–{c + ZOOM_HALF}", loc="left",
+        ax.set_title(f"{title}, D{c - ZOOM_HALF}–{c + ZOOM_HALF}", loc="left",
                      fontsize=9, pad=4)
         _zoom_legend(fig)
         caption(fig, _zoom_caption(f"{title}, GIS {c - ZOOM_HALF}–{c + ZOOM_HALF} "

@@ -268,7 +268,7 @@ def fig_when_where(model: pd.DataFrame, record: pd.DataFrame) -> Path:
         Patch(facecolor=INK, label="extent flagged in the management record"),
         Line2D([], [], marker=">", ls="none", markerfacecolor="white",
                markeredgecolor=INK, markersize=5,
-               label="Pea Island / Oregon Inlet fill, north of GIS 90 (not modelled)"),
+               label="Pea Island / Oregon Inlet fill, north of D90 (not modelled)"),
     ]
     fig.legend(handles=handles, loc="outside lower center", ncol=2, frameon=False)
 

@@ -424,7 +424,7 @@ def crest_picker(gis=None, flagged=False):
             ml, mc = medians(alls)
             f = lambda v: "—" if v is None else f"{v:.2f}"
             n_done = sum(str(r["id"]) in picks for r in rs)
-            fig.suptitle(f"GIS {g}   domain toe with these crests: line method {f(ml)}  ·  Stockdon {f(mc)} m   "
+            fig.suptitle(f"D{g}   domain toe with these crests: line method {f(ml)}  ·  Stockdon {f(mc)} m   "
                          f"({n_done}/{len(rs)} checked; domain {i + 1} of {len(order)})\n{CREST_HELP}\n"
                          "brown triangle = automatic crest, amber = yours    circle = line toe    diamond = Stockdon "
                          "toe    teal band = the model's dune window    dotted = berm    "
@@ -613,7 +613,7 @@ def qc(gis=None, flagged=False):
             d = dom[g]
             f = lambda v: "—" if v is None else f"{v:.2f}"
             n_done = sum(str(r["id"]) in edits for r in rs)
-            fig.suptitle(f"GIS {g}   domain toe: auto {f(a)}  ·  with your checks {f(b)}  ·  window {f(d['window'])}"
+            fig.suptitle(f"D{g}   domain toe: auto {f(a)}  ·  with your checks {f(b)}  ·  window {f(d['window'])}"
                          f"  ·  current {f(d['current'])} m   ({n_done}/{len(rs)} checked)"
                          + (f"   quick review: {len(rs)} of {len(alls)} transects shown, domain {i + 1} of "
                             f"{len(order)}" if flagged else "") + f"\n{QC_HELP}",

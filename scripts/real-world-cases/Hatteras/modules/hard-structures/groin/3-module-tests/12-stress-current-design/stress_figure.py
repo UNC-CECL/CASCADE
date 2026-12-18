@@ -76,7 +76,7 @@ def main():
         ax.set_yticks(y, full.label if ax is axs[1, 0] else [])
         ax.margins(x=.12)
     axs[1, 0].set_title("Full model at Buxton, 1996–2009 (strength, asymmetry / high-angle)", loc="left", fontsize=12)
-    fig.suptitle("Stress test of the current groin design (strength 0.80, loss tapered to GIS 9)", x=.01, ha="left",
+    fig.suptitle("Stress test of the current groin design (strength 0.80, loss tapered to D9)", x=.01, ha="left",
                  fontsize=16, fontweight="bold")
     path = out / "figures" / "stress_current_design.png"
     fig.savefig(path, dpi=125, facecolor="white", bbox_inches="tight")

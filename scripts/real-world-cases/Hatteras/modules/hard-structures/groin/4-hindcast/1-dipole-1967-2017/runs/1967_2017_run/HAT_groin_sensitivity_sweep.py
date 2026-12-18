@@ -200,7 +200,7 @@ def fig_best_fit_profile(best, observed):
     _updrift_downdrift_shading(ax)
     _mark_groin(ax)
     ax.set_xticks(np.arange(FIT_DOMAINS_GIS[0], FIT_DOMAINS_GIS[-1] + 1, DOMAIN_TICK_STEP))
-    ax.set_xlabel(f"GIS Domain ID (D{FIT_DOMAINS_GIS[0]}-D{FIT_DOMAINS_GIS[-1]})")
+    ax.set_xlabel(f"Domain (D{FIT_DOMAINS_GIS[0]}-D{FIT_DOMAINS_GIS[-1]})")
     ax.set_ylabel(f"Shoreline change {hc.START_YEAR}->{MODEL_FIT_YEAR}/"
                   f"{OBSERVED_FIT_YEAR} (m)  [+ = landward]")
     ax.set_title("Best-fit sweep result vs observed shoreline position")
@@ -237,7 +237,7 @@ def fig_top_n_profiles(all_ok, observed, n=5):
     _updrift_downdrift_shading(ax)
     _mark_groin(ax)
     ax.set_xticks(np.arange(FIT_DOMAINS_GIS[0], FIT_DOMAINS_GIS[-1] + 1, DOMAIN_TICK_STEP))
-    ax.set_xlabel(f"GIS Domain ID (D{FIT_DOMAINS_GIS[0]}-D{FIT_DOMAINS_GIS[-1]})")
+    ax.set_xlabel(f"Domain (D{FIT_DOMAINS_GIS[0]}-D{FIT_DOMAINS_GIS[-1]})")
     ax.set_ylabel(f"Shoreline change {hc.START_YEAR}->{MODEL_FIT_YEAR}/"
                   f"{OBSERVED_FIT_YEAR} (m)  [+ = landward]")
     ax.set_title(f"Top {len(top)} sweep results vs observed shoreline position")

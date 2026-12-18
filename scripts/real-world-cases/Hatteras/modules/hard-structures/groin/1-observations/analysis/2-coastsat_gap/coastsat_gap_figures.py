@@ -139,7 +139,7 @@ def fig_map():
     fig = plt.figure(figsize=figsize("double", height=4.3), constrained_layout=True)
     gs = fig.add_gridspec(1, 3, width_ratios=(1, 1, 0.5))
     axes = [fig.add_subplot(gs[0, k]) for k in range(2)]
-    titles = ("Which transects make up GIS 6 and GIS 5?",
+    titles = ("Which transects make up D6 and D5?",
               f"Which transects lie within {NEAR_M:.0f} m of the groins?")
     for i, (ax, name) in enumerate(zip(axes, ("domain", "near_field"))):
         for f in dom["features"]:
@@ -202,7 +202,7 @@ def fig_map():
                Line2D([], [], color=SIDE_COL["downdrift"], lw=1.6, label="transects, south side (downdrift)"),
                Line2D([], [], color=C["GROIN"], lw=2.4, label="Buxton groins"),
                Line2D([], [], color=INK, lw=1.0, label="CoastSat mean shoreline, Oct 1995-Oct 1997"),
-               Patch(facecolor="0.92", edgecolor="0.7", label="model domains (GIS)"),
+               Patch(facecolor="0.92", edgecolor="0.7", label="model domains"),
                Line2D([], [], color=C["LOCATOR"], lw=1.4, label="extent of (a) and (b)")]
     fig.legend(handles=handles, loc="outside lower center", ncol=3, frameon=False, fontsize=7.5)
     n = used.groupby(["gap", "side"]).size()
@@ -436,7 +436,7 @@ def fig_break_sides():
         s = rates[rates["domain"] == d].set_index("era").reindex(eras)
         x = np.arange(len(eras)) + (k - 2) * w
         ax.bar(x, s["rate_m_yr"], width=w * 0.9, yerr=s["se_m_yr"], color=dcol[d],
-               alpha=1 if d in (5, 6) else 0.5, capsize=1.5, error_kw=dict(lw=0.6), label=f"GIS {d}")
+               alpha=1 if d in (5, 6) else 0.5, capsize=1.5, error_kw=dict(lw=0.6), label=f"D{d}")
     ax.axhline(0, color=INK_MUTED, lw=0.6)
     names = ("before", "Gordon,\nto the repair", "after the repair,\nto Isabel", "after Isabel,\nto the fill")
     ax.set_xticks(range(len(eras)), [f"{n}\n{e}" for n, e in zip(names, eras)], fontsize=6.6)
@@ -636,11 +636,11 @@ def fig_placement():
     ax.axhline(0, color=INK_MUTED, lw=0.6)
     for name, x in bounds.items():
         ax.axvline(x, color=INK, lw=0.9, ls="--", zorder=1)
-        ax.text(x, 0.985, f" GIS {name}", transform=ax.get_xaxis_transform(), fontsize=6.8, va="top")
+        ax.text(x, 0.985, f" D{name}", transform=ax.get_xaxis_transform(), fontsize=6.8, va="top")
     for x in groin_y:
         ax.plot(x, 0, transform=ax.get_xaxis_transform(), marker="^", ms=6, color=C["GROIN"], clip_on=False, zorder=6)
     for d, x in mids.items():
-        ax.text(x, 0.03, f"GIS {d}", transform=ax.get_xaxis_transform(), fontsize=6.5, color=INK_MUTED, ha="center")
+        ax.text(x, 0.03, f"D{d}", transform=ax.get_xaxis_transform(), fontsize=6.5, color=INK_MUTED, ha="center")
     ax.set_xlabel("Northing of the transect from the southern groin (m), south → north")
     ax.set_ylabel("Shoreline rate (m/yr)\n+ = building out")
     ax.legend(frameon=False, fontsize=6.6, loc="lower right", bbox_to_anchor=(1.0, 0.07))
@@ -650,7 +650,7 @@ def fig_placement():
     ax = axes[1]
     for (s, n), col in zip(BOUNDARIES, (C["ACCENT"], INK)):
         ax.plot(b.index, b[f"gap_{s}_{n}_m"], color=col, lw=1.2, marker="o", ms=2.8,
-                label=f"across GIS {s}/{n}: GIS {n} minus GIS {s}")
+                label=f"across D{s}/{n}: D{n} minus D{s}")
     ax.axhline(0, color=INK_MUTED, lw=0.6)
     ax.set_xlim(1983, 2027)
     fill_shade(ax)

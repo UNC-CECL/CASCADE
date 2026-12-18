@@ -102,7 +102,7 @@ def main():
                       ps.HATTERAS_DOMAINS.last_gis_id + 0.5)
     for ax in axes:
         ps.site_zones(ax)
-    axes[-1].set_xlabel("Alongshore position (GIS domain, south → north)")
+    axes[-1].set_xlabel("Alongshore position (Domain, south → north)")
     handles, labels = axes[0].get_legend_handles_labels()
     bottom_h, bottom_l = axes[1].get_legend_handles_labels()
     handles = [handles[1], handles[2], bottom_h[2], handles[0]]

@@ -276,7 +276,7 @@ def fig_distance_profile(all_raw, domains, out_path, reference_key=None):
         color = cmap(norm(sort_key))
         ax.plot(domains, vals, "o-", color=color, lw=1.4, ms=4, alpha=0.85, label=label)
 
-    ax.set_xlabel("GIS Domain ID")
+    ax.set_xlabel("Domain")
     ylabel = (f"Change from {reference_key} (m)" if reference_key in all_raw
               else "Distance to datum (m)")
     ax.set_ylabel(ylabel)

@@ -108,7 +108,7 @@ def main():
                 ax.axvline(GROIN_FACE, color=fs.C["GROIN"], lw=0.8)
                 ax.text(GROIN_FACE + 0.2, 0.97, "groin", transform=ax.get_xaxis_transform(),
                         color=fs.C["GROIN"], fontsize=6.5, va="top")
-                ax.set_title(f"Around the groin, RMSE GIS {lo}-{hi}\nno groin {rmse['no groin']:.1f} m, "
+                ax.set_title(f"Around the groin, RMSE D{lo}-{hi}\nno groin {rmse['no groin']:.1f} m, "
                              f"groin {rmse['groin']:.1f} m", fontsize=7, loc="left")
             else:
                 ax.set_xlim(0.5, 90.5)

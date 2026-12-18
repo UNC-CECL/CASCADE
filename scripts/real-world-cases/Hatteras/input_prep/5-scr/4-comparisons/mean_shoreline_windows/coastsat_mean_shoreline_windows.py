@@ -302,7 +302,7 @@ def lines_figure(d, cal, dem, period, folder, gis, tag, what):
         ax.set_xticks([])
         ax.set_yticks([])
         fs.spines_for_image(ax)
-        ax.set_title("({0})  GIS {1}\n{2:+.1f} m".format(
+        ax.set_title("({0})  D{1}\n{2:+.1f} m".format(
             chr(97 + i), g, d.loc[g, "diff_m"]), loc="left", fontsize=8.5, pad=3)
     fs._scalebar(axes[0], 20.0, show_cells=False)
     fs._north_arrow(axes[-1], x=0.75, y=0.06)
@@ -385,7 +385,7 @@ def island_figure(t, d, cal, dem, period, folder):
         ax.set_aspect("equal")
         ax.set_xticks([])
         ax.set_yticks([])
-        ax.set_title("({0})  GIS {1}–{2}".format(chr(97 + i), lo, hi), loc="left",
+        ax.set_title("({0})  D{1}–{2}".format(chr(97 + i), lo, hi), loc="left",
                      fontsize=8.5, pad=3)
     fs._scalebar(axes[0], 1000.0, show_cells=False)
     fs._north_arrow(axes[0], x=0.12, y=0.84, length=0.03)

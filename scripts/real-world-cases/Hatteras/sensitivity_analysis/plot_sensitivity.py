@@ -542,7 +542,7 @@ def plot_skill_overview(cells, index, start_year, preset, out_dir, scores=None,
     end_year = HATTERAS_PERIODS[start_year].get("end_year", start_year + 20)
     caption = (f"Parameter sensitivity, {start_year}–{end_year}, {preset}"
                f"{groin_text(bool(cells.groin.iloc[0]))}. "
-               f"Interior domains (GIS 2–89).{note}")
+               f"Interior domains (D2–89).{note}")
     if footnotes:
         caption += "  " + "; ".join(footnotes) + "."
     fig.suptitle(caption, y=1.035, fontsize=10)
@@ -666,7 +666,7 @@ def plot_alongshore(cells, sweep, start_year, preset, cs_series, target,
     fig, ax = plt.subplots(figsize=(9.6, 4.5), constrained_layout=True)
     entries, drawn = draw_alongshore(ax, cells, sweep, start_year, preset, cs_series,
                                      target, position=position, shown=shown)
-    ax.set_xlabel("Alongshore position (GIS domain, south → north)")
+    ax.set_xlabel("Alongshore position (Domain, south → north)")
 
     # Legend below the axes: the observed curve, then the transect dots
     handles, labels = ax.get_legend_handles_labels()
@@ -714,7 +714,7 @@ def plot_alongshore_panels(cells, start_year, preset, cs_series, target, out_dir
             for text in ax.texts:
                 if text.get_text() in towns:
                     text.set_visible(False)
-    axes[-1].set_xlabel("Alongshore position (GIS domain, south → north)")
+    axes[-1].set_xlabel("Alongshore position (Domain, south → north)")
 
     # Cap the shared y axis; each line cut off is named with its extreme where it leaves
     limits = PANEL_YLIM_M.get(groin) if position is not None else None
@@ -731,7 +731,7 @@ def plot_alongshore_panels(cells, start_year, preset, cs_series, target, out_dir
                     if lo <= y[k] <= hi:
                         continue
                     # Ink text, since the light end of the ramp does not read on white
-                    ax.annotate(f"{text}: {y[k]:+.0f} m at GIS {x_all[k]:g} (off scale)"
+                    ax.annotate(f"{text}: {y[k]:+.0f} m at D{x_all[k]:g} (off scale)"
                                 .replace("-", "−"),
                                 xy=(x_all[k], edge), xytext=(16, dy), textcoords="offset points",
                                 ha="left", va=va, fontsize=7.5, color=INK,

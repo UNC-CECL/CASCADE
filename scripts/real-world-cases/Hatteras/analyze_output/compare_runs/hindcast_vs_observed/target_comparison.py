@@ -494,7 +494,7 @@ def paired_figure(observations, frames, half, skill_df, ends, smoothed=False):
         fig.supylabel(y_label(), fontsize=9)
         handles = [(Line2D([], [], color=obs.C_ACCRETE, lw=1.0),
                     Line2D([], [], color=obs.C_ERODE, lw=1.0))]
-        labels = [("Target as graded (raw GIS 1–10, LOWESS beyond)"
+        labels = [("Target as graded (raw D1–10, LOWESS beyond)"
                    if smoothed else _target_legend())]
         if smoothed:
             handles.append((Line2D([], [], color=obs.C_ACCRETE, marker="o", ms=3, lw=0),
@@ -507,9 +507,9 @@ def paired_figure(observations, frames, half, skill_df, ends, smoothed=False):
                    handler_map={tuple: HandlerTuple(ndivide=None, pad=0.3)})
         (c1, c90, _), (d1, d90, _) = ends[("coastsat", o.window)], ends[(rw.MAIN_DUNE, o.window)]
         fig.suptitle(_targets_line(o) + chr(10)
-                     + "{}–{}: source/sink correction at the end domains (GIS 1 and 90) "
-                       "only; none on GIS 2–89".format(*o.window) + chr(10)
-                     + f"end terms GIS 1 / 90 (m/yr): (a) {c1:+.1f} / {c90:+.1f}   "
+                     + "{}–{}: source/sink correction at the end domains (D1 and D90) "
+                       "only; none on D2–89".format(*o.window) + chr(10)
+                     + f"end terms D1 / D90 (m/yr): (a) {c1:+.1f} / {c90:+.1f}   "
                        f"(b) {d1:+.1f} / {d90:+.1f}", fontsize=8.5)
         m = o.meta
         caption(fig, (
@@ -590,7 +590,7 @@ def unsolved_figure(observations, frames, half, skill_df, ends, smoothed=False):
         fig.supylabel(y_label(), fontsize=9)
         handles = [(Line2D([], [], color=obs.C_ACCRETE, lw=1.0),
                     Line2D([], [], color=obs.C_ERODE, lw=1.0))]
-        labels = [("Target as graded (raw GIS 1–10, LOWESS beyond)"
+        labels = [("Target as graded (raw D1–10, LOWESS beyond)"
                    if smoothed else _target_legend())]
         if smoothed:
             handles.append((Line2D([], [], color=obs.C_ACCRETE, marker="o", ms=3, lw=0),
@@ -661,7 +661,7 @@ def runs_vs_coastsat_figure(observations, frames, half, skill_df, ends, smoothed
         fig, axes = plt.subplots(2, 1, sharex=True, sharey=True, constrained_layout=True,
                                  figsize=figsize("double", height=5.6))
         c1, c90, _ = ends[("coastsat", o.window)]
-        titles = (f"edgeBE, ends solved on CoastSat (GIS 1 / 90: {c1:+.1f} / {c90:+.1f} m/yr)",
+        titles = (f"edgeBE, ends solved on CoastSat (D1 / D90: {c1:+.1f} / {c90:+.1f} m/yr)",
                   "zeroBE, no source/sink in any domain")
         for i, (ax, (key, _)) in enumerate(zip(axes, rows)):
             col_model = f"model_{MODEL_SETS[key]}" + ("_lowess_m" if smoothed else "_m")
@@ -685,7 +685,7 @@ def runs_vs_coastsat_figure(observations, frames, half, skill_df, ends, smoothed
         fig.supylabel(y_label(), fontsize=9)
         handles = [(Line2D([], [], color=obs.C_ACCRETE, lw=1.0),
                     Line2D([], [], color=obs.C_ERODE, lw=1.0))]
-        labels = [("CoastSat target as graded (raw GIS 1–10, LOWESS beyond)"
+        labels = [("CoastSat target as graded (raw D1–10, LOWESS beyond)"
                    if smoothed else cs_label())]
         if smoothed:
             handles.append((Line2D([], [], color=obs.C_ACCRETE, marker="o", ms=3, lw=0),

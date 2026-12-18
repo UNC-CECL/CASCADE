@@ -129,7 +129,7 @@ def main():
         ax.tick_params(labelsize=8, left=False, labelleft=False)
         for sp in ("left", "right", "top"):
             ax.spines[sp].set_visible(False)
-        ax.set_xlabel("GIS domain (south → north; north is right, the ocean below)", fontsize=8.5)
+        ax.set_xlabel("Domain (south → north; north is right, the ocean below)", fontsize=8.5)
         for name, lo, hi in R.VILLAGES:
             if hi >= a and lo <= b:
                 ax.axvspan(max(lo, a) - 0.5, min(hi, b) + 0.5, color="#EEF2F6", zorder=0)

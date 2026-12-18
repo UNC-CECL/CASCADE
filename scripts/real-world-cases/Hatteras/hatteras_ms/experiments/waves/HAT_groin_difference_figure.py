@@ -59,7 +59,7 @@ def main():
         print(lab, np.round(d, 0), "S", round(d[:5].sum()), "N", round(d[5:8].sum()), "up", round(d[8:14].sum()))
     print("needed", np.round(need, 0))
     ax.set_xticks(G)
-    ax.set_xlabel("GIS domain (south → north)")
+    ax.set_xlabel("Domain (south → north)")
     ax.set_ylabel("Groin on − groin off, 1996–2009 (m, + = seaward)")
     ax.set_title("What the groin changes near Buxton, against what CoastSat says it should change",
                  loc="left", fontsize=13, fontweight="bold")
@@ -67,7 +67,7 @@ def main():
                 textcoords="offset points", color="#c1121f", fontsize=10)
     ax.grid(alpha=.3)
     ax.legend(fontsize=10, loc="upper right")
-    fig.text(.01, -.03, "Hs 3.0, high-angle 0.49, asymmetry 0.55. Groin sits between GIS 5 and 6; drift is from the "
+    fig.text(.01, -.03, "Hs 3.0, high-angle 0.49, asymmetry 0.55. Groin sits between D5 and D6; drift is from the "
              "north, so north = updrift.", fontsize=9.5, color="0.35")
     out = EXP / "figures" / "groin_difference_on_minus_off.png"
     fig.savefig(out, dpi=140, facecolor="white", bbox_inches="tight")

@@ -132,7 +132,7 @@ def make(period, data, frame):
         o = obs[y].reindex(gx)
         axp.plot(gx, o.to_numpy(), color=rf.OBS_C, lw=1.2, marker="s", ms=3.5, mfc="white")
         axp.axvline(5.5, color=C["GROIN"], lw=2.0)
-        axp.text(5.6, hi - 4, "groins\n(GIS 5|6)", fontsize=6.3, color=C["GROIN"], va="top")
+        axp.text(5.6, hi - 4, "groins\n(D5|6)", fontsize=6.3, color=C["GROIN"], va="top")
         axp.axhline(0, color=INK_MUTED, lw=0.5)
         e6, e5 = gr[gx == 6][0] - no[gx == 6][0], gr[gx == 5][0] - no[gx == 5][0]
         axp.text(0.98, 0.04, f"groin on minus off:\nGIS 6 (north) {e6:+.0f} m\nGIS 5 (south) {e5:+.0f} m",
@@ -141,7 +141,7 @@ def make(period, data, frame):
         axp.set_xlim(gx[0] - 0.4, gx[-1] + 0.4)
         axp.set_ylim(lo, hi)
         axp.set_xticks(gx)
-        axp.set_xlabel("GIS domain (south to north; drift runs north to south)")
+        axp.set_xlabel("Domain (south to north; drift runs north to south)")
         axp.set_ylabel(f"Shoreline change since {period} (m, seaward +)", fontsize=7.5)
         axp.grid(axis="y")
         open_frame(axp)

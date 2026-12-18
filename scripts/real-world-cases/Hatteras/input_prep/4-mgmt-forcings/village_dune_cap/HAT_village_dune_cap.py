@@ -113,7 +113,7 @@ def main():
         ax.text(i + 0.4, caps[n], f"{caps[n]:.1f}", va="center", ha="left", fontsize=7, color=fs.C["ACCENT"],
                 zorder=5, bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
     ax.set_xticks(range(1, len(names) + 1))
-    ax.set_xticklabels([f"{n}\n(GIS {VILLAGES[n][0]}–{VILLAGES[n][1]})" for n in names])
+    ax.set_xticklabels([f"{n}\n(D{VILLAGES[n][0]}–{VILLAGES[n][1]})" for n in names])
     ax.set_xlim(0.4, len(names) + 0.75)
     ax.set_ylim(0, 9.5)
     ax.set_ylabel("Dune crest elevation (m NAVD88)")

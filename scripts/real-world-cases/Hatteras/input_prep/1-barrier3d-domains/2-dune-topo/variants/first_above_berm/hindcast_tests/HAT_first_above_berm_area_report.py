@@ -304,7 +304,7 @@ def main():
                                 Line2D([], [], ls="", marker="o", ms=6, mfc="none", mec=C_MODEL,
                                        label="Model dune rows")] + road_handles([g]),
                        loc="upper right", ncol=4, frameon=False, fontsize=9.5, bbox_to_anchor=(.9, .985))
-            fig.suptitle(f"Figure 1.{fig_no[1]}. Dune position, GIS {g}", **TITLE_KW)
+            fig.suptitle(f"Figure 1.{fig_no[1]}. Dune position, D{g}", **TITLE_KW)
             caption(fig, f"Lidar surveys and the 1996 start for GIS {g}, ocean at the bottom. Run {rd.name}.")
             pdf.savefig(fig)
             plt.close(fig)
@@ -365,7 +365,7 @@ def main():
                                 Line2D([], [], color="#4a90c2", lw=.7, label="MHW"),
                                 Line2D([], [], color="0.4", lw=.6, ls=":", label="Berm")] + road_handles([g]),
                        loc="upper right", ncol=8, frameon=False, fontsize=9.5, bbox_to_anchor=(.99, .945))
-            fig.suptitle(f"Figure 2.{fig_no[2]}. Cross-sections through time, GIS {g}", **TITLE_KW)
+            fig.suptitle(f"Figure 2.{fig_no[2]}. Cross-sections through time, D{g}", **TITLE_KW)
             fig.subplots_adjust(left=.06, right=.99, top=.87, bottom=.1)
             caption(fig, f"Median of the domain's 50 cross-shore profiles, aligned on each profile's 1996 dune pick. "
                     f"Run {rd.name}.", y=.015)

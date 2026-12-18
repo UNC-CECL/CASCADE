@@ -174,19 +174,19 @@ def summary_positions(reloc=False, berm=False):
             if r == 0:
                 ax.set_title(sn, fontsize=9.5, color=ink, pad=6)
             if r == 2:
-                ax.set_xlabel("Alongshore position (GIS domain, south to north)", fontsize=9.5, color=ink)
+                ax.set_xlabel("Alongshore position (Domain, south to north)", fontsize=9.5, color=ink)
             if c == 1:
                 ax.yaxis.set_label_position("right")
                 ax.set_ylabel(en, fontsize=9.5, color=ink, rotation=270, labelpad=14)
     fig.supylabel("Shoreline position change, 1996–2009 (m)", fontsize=9.5, color=ink)
     handles = [Line2D([], [], color="#08306B", lw=1.5, label="Observed (CoastSat, 7-domain LOWESS)"),
-               Line2D([], [], color="#9ECAE1", marker="o", ls="none", ms=3, label="Observed transects (GIS 1–10)"),
+               Line2D([], [], color="#9ECAE1", marker="o", ls="none", ms=3, label="Observed transects (D1–10)"),
                Line2D([], [], color="#A6A6A6", lw=1.0, label="No collision module"),
                Line2D([], [], color="#C0602A", lw=1.2,
                       label=("Berm toe (1.7 m NAVD88)" if berm else "Domain-averaged toes") + r", $C_s$ = "
                             + _cs_tex(cs_list[0]) + " to " + _cs_tex(cs_list[-1]) + " (light to dark)")]
     if reloc:
-        handles.append(Patch(color="#AE017E", alpha=0.18, lw=0, label="NC-12 relocated, 1999 (GIS 9–14)"))
+        handles.append(Patch(color="#AE017E", alpha=0.18, lw=0, label="NC-12 relocated, 1999 (D9–14)"))
     fig.legend(handles=handles, loc="outside lower center", ncol=3, frameon=False, fontsize=8,
                handlelength=2.6, columnspacing=1.6)
     fig.suptitle("Shoreline response to " + ("the berm as the dune toe" if berm else "domain-averaged dune toes")

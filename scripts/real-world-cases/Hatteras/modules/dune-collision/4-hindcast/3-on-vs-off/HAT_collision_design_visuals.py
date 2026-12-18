@@ -134,7 +134,7 @@ def main(key="faceretreat_equal", cs=3):
     for name, r in Z.ZONES_AVN2.items():
         axs[-1].text(np.mean(list(r)), years[0] - 0.2, name.split(",")[0], ha="center", va="top", fontsize=7,
                      color="0.15", bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
-    axs[-1].set_xlabel("Alongshore position (GIS domain, south → north)")
+    axs[-1].set_xlabel("Alongshore position (Domain, south → north)")
     axs[-1].set_xticks(range(0, 91, 10))
     o = out / "dune_rows_1996_2009.png"
     S.save(fig, o, bbox_inches="tight", close=True)
@@ -183,7 +183,7 @@ def main(key="faceretreat_equal", cs=3):
                     ax.set_ylabel(f"{who}\nlandward of 1996 shoreline (m)", fontsize=8)
                 ax.set_xticks(list(gis))
         for ax in axs[-1]:
-            ax.set_xlabel("GIS domain")
+            ax.set_xlabel("Domain")
         cb = fig.colorbar(im, ax=axs[:2], pad=0.01, fraction=0.025)
         cb.set_label("Elevation (m NAVD88)", fontsize=8)
         fig.suptitle(f"Model grid at {zname}: {ref.name} (top), {lab} (middle), difference (bottom)",
@@ -247,7 +247,7 @@ def side_by_side(cs=3):
             if i == 0:
                 ax.set_title(d.name.split(",")[0], fontsize=9.5, fontweight="bold", color=colour)
             if j == 0:
-                ax.set_ylabel(f"{place}, GIS {g}\nm above berm", fontsize=8)
+                ax.set_ylabel(f"{place}, D{g}\nm above berm", fontsize=8)
     axs[0, 0].set_ylim(-0.2, 7.5)
     axs[0, 0].set_xlim(-6, 26)
     h = [Line2D([], [], color="0.55", lw=1.3, ls=(0, (3, 2)), label="model start (1996, both rows equal)"),

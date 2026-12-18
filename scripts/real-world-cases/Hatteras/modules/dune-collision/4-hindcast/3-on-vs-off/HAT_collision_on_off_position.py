@@ -897,7 +897,7 @@ def villagemigcrests():
             ax.axvline(x, color="0.75", lw=0.6, ls=":")
         where = next((n for n, (lo, hi) in (("Buxton", (7, 8)), ("Avon", (21, 31)), ("Tri-Village", (68, 83)))
                       if lo <= gg <= hi), "")
-        ax.set_title(f"GIS {gg}" + (f", {where}" if where else ""), loc="left", fontsize=8.5, fontweight="bold")
+        ax.set_title(f"D{gg}" + (f", {where}" if where else ""), loc="left", fontsize=8.5, fontweight="bold")
         ax.grid(axis="y", color="0.92", lw=0.5)
         ax.spines[["top", "right"]].set_visible(False)
     for x, n in Z.EVENTS:
@@ -1035,7 +1035,7 @@ DESIGN_CAPTION = ("growth 0.02-0.04, groin 0.16, the road fix, no road rule, Rod
                   "(the seaward face cut back: the front row keeps its height until its sand is gone, then the back "
                   "row). Start: equal rows (both rows at the highest cell of each profile's hand-picked window; "
                   "solid) or low back row (the back row at the window median; dashed). Shaded: the hotspot zones of "
-                  "the missed crest drops (grey), Buxton GIS 9-14, Avon south 23-26, Rodanthe 82-89; no erosion is "
+                  "the missed crest drops (grey), Buxton D9-14, Avon south 23-26, Rodanthe 82-89; no erosion is "
                   "added in them here.")
 
 

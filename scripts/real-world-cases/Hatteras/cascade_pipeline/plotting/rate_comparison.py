@@ -416,7 +416,7 @@ def _wave_tag(wave_climate):
 def _publication_axes(ax, run, config=DEFAULT_RATE_COMPARISON):
     """Axis labels and the one-line tag (period and wave settings) that
     replace the title and provenance lines."""
-    ax.set_xlabel("Alongshore position (GIS domain, south → north)")
+    ax.set_xlabel("Alongshore position (Domain, south → north)")
     ax.set_ylabel("Shoreline position change (m)"
                   if config.quantity == "position"
                   else "Shoreline change rate, LRR (m/yr)")

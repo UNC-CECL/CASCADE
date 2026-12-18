@@ -132,7 +132,7 @@ def draw(p, d, t, summary_row, windows):
     if pd.notna(of):
         ax_b.annotate("", xy=(of - 0.5, 0.94), xytext=(ol + 0.5, 0.94), xycoords=("data", "axes fraction"),
                       arrowprops=dict(arrowstyle="|-|", color=INK, lw=1.0, mutation_scale=3), annotation_clip=False)
-        ax_b.text((of + ol) / 2, 0.96, f"CoastSat core, GIS {int(of)}–{int(ol)}", transform=ax_b.get_xaxis_transform(),
+        ax_b.text((of + ol) / 2, 0.96, f"CoastSat core, D{int(of)}–{int(ol)}", transform=ax_b.get_xaxis_transform(),
                   ha="center", va="bottom", fontsize=7.5, color=INK)
 
     # (c) true scale on imagery, centred on the largest smoothed gain inside the footprint
@@ -160,12 +160,12 @@ def draw(p, d, t, summary_row, windows):
     ax_c.plot([sx, sx + 200], [sy, sy], color="white", lw=3, solid_capstyle="butt", zorder=6)
     ax_c.text(sx + 100, sy + 35, "200 m", color="white", ha="center", va="bottom", fontsize=8, zorder=6,
               path_effects=X_DARK)
-    ax_c.text(0.04, 0.97, f"(c) GIS {int(c.domain_number)}, true scale", transform=ax_c.transAxes,
+    ax_c.text(0.04, 0.97, f"(c) D{int(c.domain_number)}, true scale", transform=ax_c.transAxes,
               color="white", fontsize=8.5, va="top", fontweight="bold", path_effects=X_DARK)
     ax_c.text(0.04, 0.925, f"{c.change_m:+.0f} m here", transform=ax_c.transAxes,
               color="white", fontsize=8, va="top", path_effects=X_DARK)
 
-    fig.suptitle(f"{p.name} {p.year}: model GIS {first}–{last}, placed {d.start_date} to {d.end_date}",
+    fig.suptitle(f"{p.name} {p.year}: model D{first}–{last}, placed {d.start_date} to {d.end_date}",
                  x=0.08, ha="left", y=0.985, fontsize=10.5, color=INK)
     handles = [Line2D([], [], color=C_1984, lw=1.4, label=f"Before: median {win_b}"),
                Line2D([], [], color=C_1997, lw=1.4, label=f"After: median {win_a}"),

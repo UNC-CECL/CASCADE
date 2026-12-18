@@ -139,7 +139,7 @@ def main():
         axs[0].text((lo + hi) / 2, 1.02, name, transform=axs[0].get_xaxis_transform(), ha="center", fontsize=7,
                     color="0.25")
     axs[-1].set_xticks(range(10, 91, 10))
-    axs[-1].set_xlabel("GIS domain (south to north)")
+    axs[-1].set_xlabel("Domain (south to north)")
     counts = d[d.cls < 4].cls.astype(int).value_counts()
     h = [Patch(color=c, label=f"{n} ({counts.get(k, 0)})") for k, (n, c) in enumerate(CLASSES)]
     h.append(Patch(color="0.82", label=f"Survey covers < {MIN_CELLS} cells"))

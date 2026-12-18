@@ -152,7 +152,7 @@ def main():
             ax.annotate("", xy=(ext[0].x, 0.93), xytext=(ext[1].x, 0.93),
                         xycoords=("data", "axes fraction"),
                         arrowprops=dict(arrowstyle="|-|", color=C["ACCENT"], lw=1.4, mutation_scale=3))
-            ax.text((ext[0].x + ext[1].x) / 2, 0.96, f"CoastSat GIS {ext[0].domain_number}–{ext[1].domain_number}",
+            ax.text((ext[0].x + ext[1].x) / 2, 0.96, f"CoastSat D{ext[0].domain_number}–{ext[1].domain_number}",
                     transform=ax.get_xaxis_transform(), ha="center", va="bottom", fontsize=8, color=C["ACCENT"])
         ax.set_xlim(t.x.min() - 0.5, t.x.max() + 0.5)
         ax.set_ylabel("After − before (m)")

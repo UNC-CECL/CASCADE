@@ -227,7 +227,7 @@ def annotate_axes_publication(ax, domain_per_transect, ylim, domain_tick_every=5
     tick_pos     = [transect_index(domain_per_transect, d) for d in domain_ticks]
     ax.set_xticks(tick_pos)
     ax.set_xticklabels([str(d) for d in domain_ticks], fontsize=6)
-    ax.set_xlabel("GIS domain (south → north)", fontsize=7)
+    ax.set_xlabel("Domain (south → north)", fontsize=7)
 
 
 # Run: load every transect, draw the decade panels and the seasonal GIF
@@ -342,7 +342,7 @@ def main():
         ax.set_ylim(shared_ylim)
 
         ax.set_xlabel(
-            "GIS domain (south → north)",
+            "Domain (south → north)",
             fontsize=9)
         ax.set_ylabel(
             "Shoreline deviation from 1984 baseline (m)\n▲ accretion (seaward)   ▼ erosion (landward)",

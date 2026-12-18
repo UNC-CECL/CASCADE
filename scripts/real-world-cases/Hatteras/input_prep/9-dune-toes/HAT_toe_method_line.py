@@ -264,7 +264,7 @@ def panel_map(ax, c, fs, fig):
     im = ax.imshow(gz, cmap="terrain", vmin=-1, vmax=8, alpha=0.8, extent=ext, origin="upper", zorder=2,
                    interpolation="bilinear")
     ax.plot(*(np.array(poly.exterior.coords) - [e0, y0]).T, color=fs.INK, lw=0.8, ls=(0, (4, 2)), zorder=3,
-            label=f"GIS {c.gis} domain")
+            label=f"D{c.gis} domain")
     for i in c.ids:
         _, _, pi, p, pw, wa = c.profiles[i][:6]
         ax.plot(p[:, 0] - e0, p[:, 1] - y0, color=TOE, lw=0.9, zorder=4)
@@ -286,7 +286,7 @@ def panel_map(ax, c, fs, fig):
     cb.outline.set_linewidth(0.5)
     ax.text(0.985, 0.5, "Ocean", transform=ax.transAxes, ha="right", va="center", rotation=90, fontsize=7,
             style="italic", color="white")
-    ax.text(6, y1 - y0 - 8, f"GIS {c.gis}", fontsize=7, ha="left", va="top", color=fs.INK)
+    ax.text(6, y1 - y0 - 8, f"D{c.gis}", fontsize=7, ha="left", va="top", color=fs.INK)
 
 
 def panel_profiles(ax, c, fs, fig=None):
@@ -388,7 +388,7 @@ def panel_domain(ax, c, fs, fig=None):
     ax.set_ylim(min(vals) - 0.4, max(vals) + 0.9)
     ax.set_xlim(-0.5, len(c.ids) - 0.5)
     ax.set_xticks(xs, [str(i) for i in c.ids])
-    ax.set_xlabel(f"Transect (GIS {c.gis}, south → north)")
+    ax.set_xlabel(f"Transect (D{c.gis}, south → north)")
     ax.set_ylabel("Dune toe (m NAVD88)")
     fs.open_frame(ax)
     _legend(ax, ncol=2)
@@ -410,7 +410,7 @@ def panel_alongshore(ax, c, fs, fig=None):
     ax.set_xlim(0.5, 90.5)
     q = kk.toe_m_navd88.quantile([0.005, 0.995])
     ax.set_ylim(np.floor(q.iloc[0] - 0.3), np.ceil(q.iloc[1] + 0.8))
-    ax.set_xlabel(getattr(fs, "DOMAIN_AXIS_LABEL", "GIS domain (south → north)"))
+    ax.set_xlabel(getattr(fs, "DOMAIN_AXIS_LABEL", "Domain (south → north)"))
     ax.set_ylabel("Dune toe (m NAVD88)")
     fs.open_frame(ax)
     _legend(ax, ncol=2)
@@ -537,7 +537,7 @@ def overview():
                 ax.plot(km(c[:, 0], x0), km(c[:, 1], y0), color=TOE, lw=0.4, zorder=3)
     for g in range(10, 91, 10):                                  # every tenth domain named beside it
         b = poly[g].bounds
-        ax.text(km(b[0], x0) - 0.1, km(b[1], y0) + 0.25, f"GIS {g}", fontsize=6.5, color=fs.INK, ha="right",
+        ax.text(km(b[0], x0) - 0.1, km(b[1], y0) + 0.25, f"D{g}", fontsize=6.5, color=fs.INK, ha="right",
                 va="center", zorder=4)
     ax.set_xlim(0, km(x1, x0))
     ax.set_ylim(0, km(y1, y0))

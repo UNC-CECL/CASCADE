@@ -225,7 +225,7 @@ def fig_where():
     finish(b, 1)
     ov = ovw.reindex(gis).fillna(0)
     c.bar(gis, ov, 0.8, color=fs.C_1984)
-    c.set(ylabel="Images with\noverwash", xlabel="Domain (GIS ID, south to north)", ylim=(0, max(3, ov.max() + 0.5)),
+    c.set(ylabel="Images with\noverwash", xlabel="Domain (south to north)", ylim=(0, max(3, ov.max() + 0.5)),
           xlim=(0.4, 90.6))
     c.set_xticks(range(0, 91, 10))
     finish(c, 2)
@@ -258,7 +258,7 @@ def profile_panel(ax, gis, i, note=None):
     ax.axhline(X.MHW_M, color=fs.INK_MUTED, lw=0.6, ls=":")
     ax.text(win[0] + 3, ax.get_ylim()[0] + 0.2 if False else -0.6, "dune window", fontsize=6, color=fs.INK_MUTED)
     ax.set(xlim=(-40, win[1] + 60), ylim=(-1, 9.5), xlabel="Distance landward of the 1996 shoreline (m)")
-    title = f"GIS {gis}" + (f", {note}" if note else "")
+    title = f"D{gis}" + (f", {note}" if note else "")
     ax.text(0.97, 0.95, title, transform=ax.transAxes, ha="right", va="top", fontsize=7, fontweight="bold")
     finish(ax, i)
 
@@ -414,7 +414,7 @@ def fig_dem_maps(gis):
     both = (p96 >= 0) & (p09 >= 0)
     shift = (p09[both] - p96[both]) * fs.CELL_M
     label = next(lab for lab, doms in STABLE.items() if gis in doms)
-    fig.suptitle(f"GIS {gis} ({label})", fontsize=8, fontweight="bold", x=0.01, ha="left")
+    fig.suptitle(f"D{gis} ({label})", fontsize=8, fontweight="bold", x=0.01, ha="left")
     save(fig, f"stable_dune_gis{gis}_dem",
          f"The same dune in both surveys, GIS {gis}. (a) The 1996 lidar (ALACE, lowered 0.24 m) and (b) the 2009 "
          f"lidar (USACE) at 1 m, north up, true scale, over a hillshade; grey where that year's own survey has no "
@@ -448,7 +448,7 @@ def alongshore_panel(ax, doms, label, i=None, name=None):
     for g in list(doms)[1:]:
         ax.axvline((g - min(doms)) * 500, color=fs.INK_MUTED, lw=0.5, ls=":")
     for g in doms if name is None else ():        # one domain: its name is in the corner label
-        ax.text((g - min(doms)) * 500 + 250, 9.3, f"GIS {g}", ha="center", fontsize=6.5, color=fs.INK_MUTED)
+        ax.text((g - min(doms)) * 500 + 250, 9.3, f"D{g}", ha="center", fontsize=6.5, color=fs.INK_MUTED)
     ax.text(0.99, 0.04, f"{name or label}: 1996 vs 2009 alongshore r = {r:.2f}, median rise "
             f"{np.median(both[2009] - both[1996]):+.2f} m", transform=ax.transAxes, ha="right", fontsize=6.5,
             color=STABLE_C[label], fontweight="bold")
@@ -531,7 +531,7 @@ def fig_domain_surveys(gis):
     ax.fill_between(years, w.quantile(0.25).to_numpy(), w.quantile(0.75).to_numpy(), color=STABLE_C[lab],
                     alpha=0.2, lw=0, label="Observed: middle half of the cells")
     ax.plot(years, w.median().to_numpy(), color=STABLE_C[lab], lw=2, marker="o", ms=4,
-            label=f"Observed: GIS {gis}, median")
+            label=f"Observed: D{gis}, median")
     ax.axvline(2003.7, color=fs.INK_MUTED, lw=0.6, ls="--")
     ax.text(2003.8, 9.25, "Isabel", fontsize=6.5, color=fs.INK_MUTED)
     ax.axhline(5.58, color=fs.INK_MUTED, lw=0.6, ls="-.")
@@ -576,7 +576,7 @@ def fig_domain_crest_shift(gis):
     d = crest_shift(gis)
     lab = stretch_of(gis)
     fig, ax = plt.subplots(figsize=fs.figsize("single", height=2.6), layout="constrained")
-    ax.hist(d, bins=np.arange(-65, 70, 10), color=STABLE_C[lab], rwidth=0.85, label=f"Observed: GIS {gis}")
+    ax.hist(d, bins=np.arange(-65, 70, 10), color=STABLE_C[lab], rwidth=0.85, label=f"Observed: D{gis}")
     within = np.mean(np.abs(d) <= fs.CELL_M)
     ax.axvline(0, color=fs.INK, lw=0.6, ls="--")
     ax.text(0.98, 0.95, f"{within:.0%} of {len(d)} rows within\none 10 m cell", transform=ax.transAxes,
@@ -756,7 +756,7 @@ def fig_fit_island_alongshore():
     fig, axes = plt.subplots(2, 1, figsize=fs.figsize("double", height=5.6), layout="constrained", sharex=True)
     stats = {sc: alongshore_fit_panel(ax, run, title, i)
              for i, (ax, (sc, (run, title))) in enumerate(zip(axes, SCENARIOS.items()))}
-    axes[-1].set_xlabel("Domain (GIS ID)")
+    axes[-1].set_xlabel("Domain")
     for x, ha, text in ((0.0, "left", A.low_end_label), (1.0, "right", A.high_end_label)):
         axes[-1].annotate(text, (x, 0), xycoords="axes fraction", xytext=(0, -24), textcoords="offset points",
                           ha=ha, va="top", fontsize=6.5, color=fs.INK_MUTED)
@@ -815,7 +815,7 @@ def gif_fit_island_alongshore(stat="median"):
             ax.plot(obs.index, obs, color=C09, lw=0.8, alpha=0.35, zorder=3, label=f"Last survey ({year})")
         ax.set_title(f"1 January {first + k}", loc="left", fontsize=11, fontweight="bold", color=fs.INK)
         ax.set_title(note if fresh else " ", loc="right", fontsize=7, color=fs.INK_MUTED)
-        ax.set(xlabel="Domain (GIS ID), south to north", ylabel=f"Domain-{stat} dune crest (m NAVD88)",
+        ax.set(xlabel="Domain (south to north)", ylabel=f"Domain-{stat} dune crest (m NAVD88)",
                xlim=(0.4, 90.6), ylim=(0, 10))
         ax.set_xticks(range(0, 91, 10))
         finish(ax)

@@ -89,7 +89,7 @@ def main():
         ax.axhline(H.TOE_AT_BERM_M, color="0.55", lw=0.8, label="Berm, 1.7 m (the toe)")
         for x, _ in EVENTS:
             ax.axvline(x, color="0.7", lw=0.6, ls=":")
-        ax.set_title(f"GIS {g}", loc="left", fontsize=9, fontweight="bold")
+        ax.set_title(f"D{g}", loc="left", fontsize=9, fontweight="bold")
         ax.set_ylabel("Crest (m)", fontsize=8)
         ax.grid(axis="y", color="0.92", lw=0.5)
         ax.spines[["top", "right"]].set_visible(False)

@@ -244,7 +244,7 @@ def draw_strip(ax, group, bounds, roads):
     ax.set_yticks([])
     for s in ax.spines.values():
         s.set_edgecolor(P.INK_MUTED)
-    ax.set_title(f"GIS {group[0]}–{group[-1]}", loc="left", fontsize=9.5,
+    ax.set_title(f"D{group[0]}–{group[-1]}", loc="left", fontsize=9.5,
                  color=P.INK_SECOND, pad=3)
     return im
 
@@ -322,7 +322,7 @@ def main() -> int:
     cb.outline.set_edgecolor(P.INK_MUTED)
 
     fig.text(0.022, 0.985,
-             "NC-12 as digitised, on the 2009 DEM — map frame, GIS 1–90",
+             "NC-12 as digitised, on the 2009 DEM — map frame, D1–90",
              fontsize=15, va="top", weight="semibold")
     fig.text(0.022, 0.952,
              "1 m bare-earth LiDAR in its native UTM 18N grid; the geojsons "
@@ -342,8 +342,8 @@ def main() -> int:
              "The two road lines COINCIDE almost everywhere — NC-12 did not "
              "move between these dates outside the relocation blocks, so the "
              "1978 casing under the 2008 dashes is the expected reading. Look "
-             "for two separate lines only around GIS 9–16 (1999 inter-village) "
-             "and GIS 84–88 (1989 Pea Island).",
+             "for two separate lines only around D9–16 (1999 inter-village) "
+             "and D84–88 (1989 Pea Island).",
              fontsize=9, color=P.INK_SECOND, va="top", linespacing=1.55)
 
     fig.legend(handles=[

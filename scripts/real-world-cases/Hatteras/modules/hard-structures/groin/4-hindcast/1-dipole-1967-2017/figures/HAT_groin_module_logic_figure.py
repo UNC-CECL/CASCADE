@@ -90,10 +90,10 @@ def draw_mechanics(axis):
 
     # The two shorelines, each labelled at its outer end, away from the arrows
     axis.plot([0.8, 5], [6.2, 6.2], color=DOWN_COLOR, linewidth=2.4, zorder=4)
-    axis.text(0.8, 6.45, "downdrift (GIS 5)", fontsize=7.5, color=DOWN_COLOR,
+    axis.text(0.8, 6.45, "downdrift (D5)", fontsize=7.5, color=DOWN_COLOR,
               va="bottom")
     axis.plot([5, 9.2], [4.6, 4.6], color=UP_COLOR, linewidth=2.4, zorder=4)
-    axis.text(9.2, 4.3, "updrift (GIS 6)", fontsize=7.5, color=UP_COLOR,
+    axis.text(9.2, 4.3, "updrift (D6)", fontsize=7.5, color=UP_COLOR,
               ha="right", va="top")
 
     # What the module applies each year, each label beyond its own arrowhead

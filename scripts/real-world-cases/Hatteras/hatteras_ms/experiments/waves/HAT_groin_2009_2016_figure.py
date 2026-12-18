@@ -84,10 +84,10 @@ def main():
     for k, (_, c, ls) in RUNS.items():
         if c:
             ax.plot(G[:20], prof[k][:20], color=c, ls=ls, lw=2.6,
-                    label=f"{k} (RMSE GIS 4–9: {t.set_index('run').rmse4_9[k]:.0f} m; "
-                          f"GIS 1–8: {t.set_index('run').rmse1_8[k]:.0f} m)")
+                    label=f"{k} (RMSE D4–9: {t.set_index('run').rmse4_9[k]:.0f} m; "
+                          f"D1–8: {t.set_index('run').rmse1_8[k]:.0f} m)")
     ax.set_xticks(G[:20])
-    ax.set_xlabel("GIS domain (south → north); dotted line: the groin")
+    ax.set_xlabel("Domain (south → north); dotted line: the groin")
     ax.set_ylabel("Shoreline position change 2009–2016 (m)")
     ax.set_title("2009–2016, while the groin is on (designs picked on 1996–2009, unchanged)", loc="left", fontsize=13,
                  fontweight="bold")

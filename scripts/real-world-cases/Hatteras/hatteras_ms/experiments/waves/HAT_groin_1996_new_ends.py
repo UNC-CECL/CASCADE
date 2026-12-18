@@ -104,9 +104,9 @@ def main():
     score = t.set_index("run").rmse1_8
     for k, c, ls in (("Groin off, new ends", "#fdae61", "-"), ("Current design, old ends", "#41ab5d", "--"),
                      ("Current design, new ends", "#6a3d9a", "-")):
-        ax.plot(G[:20], prof[k][:20], color=c, ls=ls, lw=2.6, label=f"{k} (RMSE GIS 1–8: {score[k]:.1f} m)")
+        ax.plot(G[:20], prof[k][:20], color=c, ls=ls, lw=2.6, label=f"{k} (RMSE D1–8: {score[k]:.1f} m)")
     ax.set_xticks(G[:20])
-    ax.set_xlabel("GIS domain (south → north); dotted line: the groin")
+    ax.set_xlabel("Domain (south → north); dotted line: the groin")
     ax.set_ylabel("Shoreline position change 1996–2009 (m)")
     ax.set_title("1996–2009 with end rates re-solved at the current waves (groin strength 0.80)", loc="left", fontsize=13,
                  fontweight="bold")

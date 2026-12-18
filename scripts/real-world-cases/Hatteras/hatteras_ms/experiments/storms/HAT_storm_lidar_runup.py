@@ -363,13 +363,13 @@ def run(storm, ev):
     lo_, hi_ = split["Buxton GIS 8-14"][:2]
     if np.isfinite(lo_):
         ax.fill_between([8, 15], lo_, hi_, color="0.3", alpha=.25, lw=0, zorder=0,
-                        label=f"Buxton GIS 8-14: level that best separates overwashed from held crests, "
+                        label=f"Buxton D8-14: level that best separates overwashed from held crests, "
                               f"{lo_:.2f}-{hi_:.2f} m")
     for name, lo, hi in HATTERAS_NCDOT_HOTSPOTS.values():
         if lo <= t.gis.max():
             ax.axvspan(lo, min(hi, t.gis.max()) + 1, color="#e66101", alpha=.08, lw=0)
     ax.set_xlim(t.gis.min(), t.gis.max() + 1)
-    ax.set_xlabel("GIS domain (alongshore, south to north)")
+    ax.set_xlabel("Domain (alongshore, south to north)")
     ax.set_ylabel("Elevation (m NAVD88)")
     ax.set_title(f"{ev['title']} run-up from {ev['flights']} against each storm series' Rhigh", loc="left",
                  fontsize=11.5, fontweight="bold")

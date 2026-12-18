@@ -289,7 +289,7 @@ def figure(t, v):
             sp.set_linewidth(0.6)
         lo, hi = MAP_DOMAINS[name]
         _panel_title(ax, i, name)
-        ax.text(0.04, 0.985, f"GIS {lo}–{hi}", transform=ax.transAxes, ha="left", va="top", fontsize=7,
+        ax.text(0.04, 0.985, f"D{lo}–{hi}", transform=ax.transAxes, ha="left", va="top", fontsize=7,
                 color=fs.INK_MUTED, bbox=dict(facecolor="white", alpha=0.85, edgecolor="none", pad=1.2))
         r = vv.loc[name]
         ax.text(0.04, 0.02, f"{100 * r.hard_oceanfront:.1f}% built or paved\nNC-12 {r.nc12_from_shore_m:.0f} m back",

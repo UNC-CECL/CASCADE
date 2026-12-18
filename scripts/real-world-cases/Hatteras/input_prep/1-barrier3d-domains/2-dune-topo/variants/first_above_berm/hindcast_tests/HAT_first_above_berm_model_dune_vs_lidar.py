@@ -182,7 +182,7 @@ def pages(arrays, picks, prof, dom_tab, states, run_name, out, lo, hi):
                                 Line2D([], [], ls="", marker="o", ms=5, mfc="none", mec=MODEL_C,
                                        label="model dune rows at that survey")],
                        loc="upper right", ncol=2, fontsize=9, frameon=False, bbox_to_anchor=(.9, .975))
-            fig.suptitle(f"GIS {g}: the model's dunes on every survey, 1996–2009", x=.125, ha="left", y=.975,
+            fig.suptitle(f"D{g}: the model's dunes on every survey, 1996–2009", x=.125, ha="left", y=.975,
                          fontsize=13, fontweight="bold")
             fig.text(.125, .935, f"Model − lidar: the higher model dune row minus the highest lidar cell from one "
                      f"cell seaward of the model's front row to its back row, median over the profiles. Run {run_name}.",

@@ -238,7 +238,7 @@ def draw(axes, fr, start, toe, hist, years):
             active.add("overwash")
         if n_co:
             active.add("collision")
-    a.set(xlim=(0, 500), ylim=(0, 10), xlabel=f"Alongshore in GIS {GIS} (m, south → north)",
+    a.set(xlim=(0, 500), ylim=(0, 10), xlabel=f"Alongshore in D{GIS} (m, south → north)",
           ylabel="Elevation (m NAVD88)")
     a.set_title(head, fontsize=9, loc="center")
     open_frame(a)

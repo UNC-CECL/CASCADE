@@ -163,7 +163,7 @@ def panel_main(ax, qow, pr, first, last, cmap, norm):
     ax.set_ylim(0.5, 90.5)
     ax.set_yticks([g for g, _ in PLACES], [lab for _, lab in PLACES], fontsize=7)
     ax.yaxis.set_minor_locator(MultipleLocator(5))
-    ax.set_ylabel("Domain (GIS, south → north)")
+    ax.set_ylabel("Domain (south → north)")
     ax.xaxis.set_minor_locator(MultipleLocator(1))
     ax.set_xlabel("Year")
     # image dates as ticks along the top edge

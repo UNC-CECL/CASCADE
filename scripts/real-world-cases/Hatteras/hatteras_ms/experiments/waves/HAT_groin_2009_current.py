@@ -79,9 +79,9 @@ def main():
     for k, c, ls in (("Groin off", "#fdae61", "-"), ("Previous design, 0.75", "#41ab5d", "--"),
                      ("Current design, 0.80", "#6a3d9a", "-")):
         ax.plot(G[:20], prof[k][:20], color=c, ls=ls, lw=2.6,
-                label=f"{k} (RMSE GIS 1–8: {t.set_index('run').rmse1_8[k]:.1f} m)")
+                label=f"{k} (RMSE D1–8: {t.set_index('run').rmse1_8[k]:.1f} m)")
     ax.set_xticks(G[:20])
-    ax.set_xlabel("GIS domain (south → north); dotted line: the groin")
+    ax.set_xlabel("Domain (south → north); dotted line: the groin")
     ax.set_ylabel("Shoreline position change 2009–2025 (m)")
     ax.set_title("Current groin design on 2009–2025, unchanged from 1996–2009 (groin off from 2017)", loc="left",
                  fontsize=13, fontweight="bold")

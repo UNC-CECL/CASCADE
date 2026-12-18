@@ -183,7 +183,7 @@ def figure(t, by_survey, out_dir):
         axes[1].hist(d.line_minus_toe_m.clip(-60, 60), bins=np.arange(-60, 61, 10), histtype="step", lw=1.5,
                      color=colors[year], label=f"{year}: median {d.line_minus_toe_m.median():+.0f} m")
     axes[0].axhline(0, color="k", lw=0.8)
-    axes[0].set(xlabel="GIS domain", ylabel="Dune line minus lidar toe (m)\n+ = line landward of the toe",
+    axes[0].set(xlabel="Domain", ylabel="Dune line minus lidar toe (m)\n+ = line landward of the toe",
                 title="Where the imagery dune line sits against the lidar toe, per domain (median of cells)")
     axes[0].legend(fontsize=7, ncol=2, frameon=False)
     axes[1].axvline(0, color="k", lw=0.8)
@@ -269,7 +269,7 @@ def maps(t):
             ax.plot([sx, sx + 50], [sy, sy], color="white", lw=2.5, zorder=6)
             ax.text(sx + 25, sy + 0.025 * 2 * half, "50 m", color="white", ha="center", va="bottom", fontsize=7, zorder=6)
             med = k.line_minus_toe_m.median()
-            ax.set_title(f"GIS {g}: {agree.mean():.0%} agree, median {med:+.0f} m" if np.isfinite(med) else f"GIS {g}",
+            ax.set_title(f"D{g}: {agree.mean():.0%} agree, median {med:+.0f} m" if np.isfinite(med) else f"D{g}",
                          fontsize=8)
             if c == 0:
                 ax.set_ylabel(label, fontsize=8)

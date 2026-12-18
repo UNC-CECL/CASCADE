@@ -282,7 +282,7 @@ def cmd_figure(_a):
         bottom.set_xticks(FIG_GIS)
     axes[0, 0].set_ylabel(f"Shoreline change over the window (m)\nseaward +")
     axes[1, 0].set_ylabel("Groin's effect: model less\nno-groin model (m), seaward +")
-    axes[1, 0].text(7.0, 0.03, "taper's GIS 6-8", transform=axes[1, 0].get_xaxis_transform(), ha="center",
+    axes[1, 0].text(7.0, 0.03, "taper's D6-8", transform=axes[1, 0].get_xaxis_transform(), ha="center",
                     va="bottom", fontsize=6.3, color=fs.INK_MUTED)
     handles = [Line2D([], [], color="black", lw=1.8, marker="o", ms=3, label="observed (CoastSat)")]
     handles += [Line2D([], [], marker="o", ms=2.5, label=lab, **styles[lay]) for lay, lab in
@@ -341,7 +341,7 @@ def cmd_positions(_a):
         ax.plot([xg - 150, xg + 60], [yg, yg], color=fs.C["GROIN"], lw=2.0, solid_capstyle="butt", zorder=1)
         ax.text(xg + 70, yg, "groin", color=fs.C["GROIN"], fontsize=6.5, va="center")
         for g, y in zip(PLAN_GIS, y0):
-            ax.text(lo + 15, y + 250, f"GIS {g}", fontsize=6.5, color=fs.INK_MUTED, va="center")
+            ax.text(lo + 15, y + 250, f"D{g}", fontsize=6.5, color=fs.INK_MUTED, va="center")
         ax.set_aspect("equal")
         ax.set_xlim(lo, max(start.max(), obs_end.max()) + 120)
         ax.set_ylim(y0[0], y0[-1] + 500)
@@ -355,8 +355,8 @@ def cmd_positions(_a):
                Line2D([], [], ls="", marker="o", ms=5, mfc="white", mec="black", mew=1.2,
                       label="Observed: end shoreline (start + CoastSat net change)"),
                Line2D([], [], label="Model, end: no groin", **styles[None]),
-               Line2D([], [], label="Model, end: runner's groin (all of the gain in GIS 6)", **styles["face"]),
-               Line2D([], [], label="Model, end: taper (1/2, 1/3, 1/6 of the gain in GIS 6, 7, 8)", **styles["taper"])]
+               Line2D([], [], label="Model, end: runner's groin (all of the gain in D6)", **styles["face"]),
+               Line2D([], [], label="Model, end: taper (1/2, 1/3, 1/6 of the gain in D6, D7, D8)", **styles["taper"])]
     fig.legend(handles=handles, loc="outside lower center", ncol=1, frameon=False, fontsize=6.6)
     out = fs.save(fig, workspace_twin(HERE) / "figures" / "tapered_fillet_plan_1996_2009_2009_2025", dpi=300, close=True)
     print(*out, sep="\n")

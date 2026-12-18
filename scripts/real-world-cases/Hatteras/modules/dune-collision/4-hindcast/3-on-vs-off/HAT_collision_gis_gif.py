@@ -140,11 +140,11 @@ def main(run=DEFAULT_RUN, g0=DEFAULT_GIS[0], g1=DEFAULT_GIS[1]):
         cb.ax.tick_params(labelsize=7)
         cb.outline.set_linewidth(0.6)
     place = PLACE.get((g0, g1))
-    fig.text(0.08, 0.96, f"Modelled barrier evolution{', ' + place if place else ''} (GIS {g0}–{g1}), "
+    fig.text(0.08, 0.96, f"Modelled barrier evolution{', ' + place if place else ''} (D{g0}–{g1}), "
              f"{first - 1}–{first + n - 2}", fontsize=11, fontweight="bold", ha="left", va="center")
     fig.text(0.08, 0.922, f"Barrier3D/CASCADE hindcast {with_module}",
              fontsize=8.5, color="0.3", ha="left", va="center")
-    fig.text(0.08, 0.035, f"Barrier3D 10 m model cells at true scale. Dashed: 1996 shoreline; dotted: GIS domain "
+    fig.text(0.08, 0.035, f"Barrier3D 10 m model cells at true scale. Dashed: 1996 shoreline; dotted: domain "
              f"boundaries. Blue: below mean high water ({mhw:.2f} m NAVD88).\n"
              f"Run {run}.", fontsize=6.5, color="0.4", ha="left", va="center", linespacing=1.4)
     stamp = fig.text(0.88, 0.96, "", fontsize=11, fontweight="bold", ha="right", va="center")
@@ -167,7 +167,7 @@ def main(run=DEFAULT_RUN, g0=DEFAULT_GIS[0], g1=DEFAULT_GIS[1]):
         ax.set_title(title, loc="left", fontsize=9, pad=3 if not top_labels else 14)
         if top_labels:
             for i, g in enumerate(gis):
-                ax.text((i + 0.5) * 0.5, 1.015, f"GIS {g}", transform=ax.get_xaxis_transform(), ha="center",
+                ax.text((i + 0.5) * 0.5, 1.015, f"D{g}", transform=ax.get_xaxis_transform(), ha="center",
                         va="bottom", fontsize=7, color="0.3")
 
     def draw(t):
@@ -199,7 +199,7 @@ def main(run=DEFAULT_RUN, g0=DEFAULT_GIS[0], g1=DEFAULT_GIS[1]):
                       fontsize=8.5, color="0.4")
             ttl = "Elevation change over the year"
         frame_axes(ax_d, "b", ttl, False)
-        ax_d.set_xlabel(f"Alongshore distance from the south edge of GIS {g0} (km, south → north)", fontsize=8)
+        ax_d.set_xlabel(f"Alongshore distance from the south edge of D{g0} (km, south → north)", fontsize=8)
 
     tag = f"gis{g0:02d}-{g1:02d}_{first - 1}_{first + n - 2}"
     out = design.folder / folder

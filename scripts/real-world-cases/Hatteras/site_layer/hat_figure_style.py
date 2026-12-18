@@ -129,7 +129,7 @@ def figsize(width="double", aspect=0.5, height=None):
 
 
 # One label for the alongshore axis; the endpoints belong in the caption
-DOMAIN_AXIS_LABEL = "GIS domain (south → north)"
+DOMAIN_AXIS_LABEL = "Domain (south → north)"
 
 
 def town_bands(ax, where="top", label=True, shade="0.94", spans=None,

@@ -100,7 +100,7 @@ def crests_over_time(S, plt, runs):
         ax.axhline(H.TOE_AT_BERM_M, color="0.55", lw=0.8, label="Berm, 1.7 m (the toe)")
         ax.axvline(EVENT_YEAR, color="#AE017E", lw=0.8, ls=":")
         moved = " (road relocated)" if g in RELOCATED_GIS else ""
-        ax.set_title(f"GIS {g}{moved}", loc="left", fontsize=9, fontweight="bold")
+        ax.set_title(f"D{g}{moved}", loc="left", fontsize=9, fontweight="bold")
         ax.set_ylabel("Crest (m)", fontsize=8)
         ax.grid(axis="y", color="0.92", lw=0.5)
         ax.spines[["top", "right"]].set_visible(False)
@@ -149,9 +149,9 @@ def differences(S, plt, runs):
         ax.set_ylabel(f"Relocated − not\n{lab}", fontsize=8)
         ax.grid(axis="y", color="0.92", lw=0.5)
         ax.spines[["top", "right"]].set_visible(False)
-    axs[0].text(np.mean(RELOCATED_GIS), 1.02, "road relocated, GIS 9–14", transform=axs[0].get_xaxis_transform(),
+    axs[0].text(np.mean(RELOCATED_GIS), 1.02, "road relocated, D9–14", transform=axs[0].get_xaxis_transform(),
                 ha="center", fontsize=7, color="#AE017E")
-    axs[-1].set_xlabel("GIS domain")
+    axs[-1].set_xlabel("Domain")
     axs[-1].set_xticks(list(DIFF_GIS))
     h, l = axs[0].get_legend_handles_labels()
     fig.legend(h, l, loc="outside lower center", ncol=3, fontsize=7.5, frameon=False)
@@ -194,7 +194,7 @@ def _zoom(ax):
         x, _ = t.get_position()
         if t.get_transform() is not ax.transData or not 7.5 <= x <= 15.5:
             t.set_visible(False)
-    ax.text(11.5, 0.97, "road relocated, GIS 9–14", transform=ax.get_xaxis_transform(), ha="center", va="top",
+    ax.text(11.5, 0.97, "road relocated, D9–14", transform=ax.get_xaxis_transform(), ha="center", va="top",
             fontsize=8, color="#AE017E")
     fig = ax.figure
     fig.set_size_inches(7.0, fig.get_size_inches()[1])
@@ -328,7 +328,7 @@ def shift_designs():
         v = ("cal_step2_growth_noscrape_vdefault_reloc_shift" if d.run == "cal_step2_growth_noscrape_vdefault"
              else d.run + "_reloc_shift")
         runs.append((v, d.name, d.colour, 1.6, d.linestyle))
-    caption = ("no other change; NC-12 moved 20-80 m landward at GIS 9-14 in 1999 and, at GIS 9-12, the dune line "
+    caption = ("no other change; NC-12 moved 20-80 m landward at D9-14 in 1999 and, at D9-12, the dune line "
                "moved with it after the 1999 storms (front interior rows removed by the road's displacement, both "
                "dune rows set to the 2004 lidar's independent crest, the removed width added to the beach) in every "
                "run; one line per collision design, each with its own Cs (colour: erosion design; dashed: low back "
@@ -429,7 +429,7 @@ def now(runs=NOW_RUNS, text=NOW_TEXT):
             ax.plot(ind.survey.astype(float) + 0.5, ind.independent_crest_m, "o", mfc="none", mec="#1A1A1A", ms=5,
                     label="Lidar, highest point seaward of the road (median)", zorder=5)
         ax.axvline(EVENT_YEAR, color="#AE017E", lw=0.8, ls=":")
-        ax.set_title(f"GIS {g}" + (" (road relocated)" if g in RELOCATED_GIS else ""), loc="left", fontsize=9,
+        ax.set_title(f"D{g}" + (" (road relocated)" if g in RELOCATED_GIS else ""), loc="left", fontsize=9,
                      fontweight="bold")
         ax.grid(axis="y", color="0.92", lw=0.5)
         ax.spines[["top", "right"]].set_visible(False)

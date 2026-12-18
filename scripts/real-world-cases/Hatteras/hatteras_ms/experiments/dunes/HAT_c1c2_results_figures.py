@@ -135,7 +135,7 @@ def fig_domain(dom):
         ax.set_ylim(0, None)
         ax.set_xlim(.5, 90.5)
         ax.grid(alpha=.3)
-    axs[1].set_xlabel("Model domain (GIS, south to north; 500 m each)")
+    axs[1].set_xlabel("Domain (south to north; 500 m each)")
     fig.legend(*axs[0].get_legend_handles_labels(), loc="outside lower center", ncol=4, frameon=False)
     f = OUT / "2_crest_error_by_domain.png"
     fig.savefig(f, dpi=200, facecolor="white")

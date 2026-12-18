@@ -134,8 +134,8 @@ def strip(ax, offs, before, after, i, title, note, lim, changed=None, show_befor
             ax.annotate("", xy=(o, after[offs == o][0]), xytext=(o, before[offs == o][0]),
                         arrowprops=dict(arrowstyle="-|>", color=C["ADDED"], lw=1.6, shrinkA=0, shrinkB=0))
     ax.plot([0.5, 0.5], [-lim * 0.75, lim * 0.95], color=C["GROIN"], lw=2.4, solid_capstyle="butt")
-    ax.text(-CELLS + 0.7, -lim * 0.93, "← GIS 5", fontsize=6.3, color=INK_MUTED)
-    ax.text(CELLS + 0.3, -lim * 0.93, "GIS 6 →", fontsize=6.3, color=INK_MUTED, ha="right")
+    ax.text(-CELLS + 0.7, -lim * 0.93, "← D5", fontsize=6.3, color=INK_MUTED)
+    ax.text(CELLS + 0.3, -lim * 0.93, "D6 →", fontsize=6.3, color=INK_MUTED, ha="right")
     ax.set_xlabel(note, fontsize=6.4, linespacing=1.25, color=INK)
     ax.set_xlim(-CELLS + 0.5, CELLS + 0.5)
     ax.set_ylim(-lim, lim)

@@ -126,14 +126,14 @@ def main():
         for k, c, ls in (("Groin off, new ends", "#fdae61", "-"), ("Current design, old ends", "#41ab5d", "--"),
                          ("Current design, new ends", "#6a3d9a", "-")):
             ax.plot(G[:20], prof[k][:20], color=c, ls=ls, lw=2.6,
-                    label=f"{k} (RMSE GIS 4–9: {rmse((prof[k] - og)[3:9]):.0f} m; GIS 1–8: {rmse((prof[k] - og)[:8]):.0f} m)")
+                    label=f"{k} (RMSE D4–9: {rmse((prof[k] - og)[3:9]):.0f} m; D1–8: {rmse((prof[k] - og)[:8]):.0f} m)")
         ax.set_xticks(G[:20])
-        ax.set_xlabel("GIS domain (south → north); dotted line: the groin")
+        ax.set_xlabel("Domain (south → north); dotted line: the groin")
         ax.set_title(f"2009–{year}" + (", groin on" if year == 2016 else ", groin off since 2017"), loc="left", fontsize=13)
         ax.grid(alpha=.3)
         ax.legend(fontsize=10)
     axs[0].set_ylabel("Shoreline position change (m)")
-    fig.suptitle("Test window with the GIS 1 end rate converged (groin strength 0.80)", x=.01, ha="left", fontsize=15,
+    fig.suptitle("Test window with the D1 end rate converged (groin strength 0.80)", x=.01, ha="left", fontsize=15,
                  fontweight="bold")
     t = pd.DataFrame(rows)
     t.to_csv(W.EXP / "tables" / "groin_2009_new_ends.csv", index=False, float_format="%.3f")

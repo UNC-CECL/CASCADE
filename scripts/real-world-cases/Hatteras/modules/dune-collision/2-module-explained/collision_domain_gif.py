@@ -59,7 +59,7 @@ def draw(axes, d, st, steps, k, phase, year, gis):
         a.axhspan(0, storm.r_m, color=E.C_WATER, alpha=0.55, lw=0, zorder=3)
         a.text(497, storm.r_m + 0.12, f"storm water level {storm.r_m:.2f} m", ha="right", va="bottom",
                fontsize=8, color=C["LATE"], zorder=4)
-    a.set(xlim=(0, 500), ylim=(0, 9), xlabel=f"Alongshore in GIS {gis} (m, south → north)",
+    a.set(xlim=(0, 500), ylim=(0, 9), xlabel=f"Alongshore in D{gis} (m, south → north)",
           ylabel="Elevation (m NAVD88)")
     a.legend(loc="upper left", ncol=2, frameon=False, fontsize=8)
     open_frame(a)

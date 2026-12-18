@@ -169,7 +169,7 @@ def main():
     ax.axhline(reb.crest_before_m_navd88.median(), color="#e66101", lw=1.4)
     ax.axhline(DESIGN_M_NAVD88, color=fs.INK, lw=1.0, ls="-.")
     ax.set_xticks(x)
-    ax.set_xticklabels([f"GIS {r.gis}\n{r.from_survey}–{str(r.to_survey)[2:]}" for r in reb.itertuples()], fontsize=6.5)
+    ax.set_xticklabels([f"D{r.gis}\n{r.from_survey}–{str(r.to_survey)[2:]}" for r in reb.itertuples()], fontsize=6.5)
     ax.set_xlim(-0.6, len(reb) - 0.4)
     ax.set_ylim(1, 6.5)
     ax.set_ylabel("Dune crest (m NAVD88)")

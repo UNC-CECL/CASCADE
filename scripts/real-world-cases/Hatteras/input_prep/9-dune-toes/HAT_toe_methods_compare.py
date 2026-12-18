@@ -142,7 +142,7 @@ def figure(c, d, S):
         if k == 0:
             ax.set_ylabel("Elevation (m NAVD88)")
             ax.text(-18, BERM_M + 0.12, f"Berm ({BERM_M:g} m)", fontsize=7, color=CREST)
-        ax.set_title(f"Transect {tid} (GIS {int(r.gis)})", fontsize=8.5, loc="left")
+        ax.set_title(f"Transect {tid} (D{int(r.gis)})", fontsize=8.5, loc="left")
         fs.open_frame(ax)
         ax.text(-0.02, 1.02, "ab"[k], transform=ax.transAxes, fontsize=10, fontweight="bold", ha="right",
                 va="bottom")
@@ -157,7 +157,7 @@ def figure(c, d, S):
         ax_al.plot(g, d[m], "-", marker=METHODS[m][2], ms=3, lw=lw, color=METHODS[m][1], zorder=zo,
                    label=METHODS[m][0])
     ax_al.set_xlim(0.5, 90.5)
-    ax_al.set_xlabel("GIS domain (south → north)")
+    ax_al.set_xlabel("Domain (south → north)")
     ax_al.set_ylabel("Domain dune toe (m NAVD88)")
     fs.open_frame(ax_al)
     extra = [plt.Line2D([], [], lw=0, marker=METHODS[m][2], ms=5, color=METHODS[m][1], label=METHODS[m][0])

@@ -119,7 +119,7 @@ def main():
         bx.set_ylim(0, max(3, d[["rebuilds", "rebuilds_150"]].to_numpy().max() + 1))
         bx.text(0.995, 0.92, f"total: gates {d.rebuilds.sum()}, 150 m {d.rebuilds_150.sum()}",
                 transform=bx.transAxes, ha="right", va="top", fontsize=8, color="#555555")
-    axes[-1].set_xlabel("GIS domain (south → north)")
+    axes[-1].set_xlabel("Domain (south → north)")
     axes[-1].set_xlim(5.5, 90.5)
     h = [Line2D([], [], color=ROAD_C, marker="o", ls="", ms=5), Line2D([], [], color=GATE_C, lw=2),
          Line2D([], [], color=UNIFORM_C, lw=2, ls="--"), Patch(color=BAND_C),

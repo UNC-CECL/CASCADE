@@ -303,7 +303,7 @@ class Strip:
         for gis, m in self.mids.items():
             ax.text(m / 1000, 1.06, f"{gis}", transform=ax.get_xaxis_transform(), ha="center", va="bottom",
                     fontsize=7.5)
-        ax.text(1.0, 1.06, " GIS domain", transform=ax.transAxes, ha="left", va="bottom", fontsize=7,
+        ax.text(1.0, 1.06, " Domain", transform=ax.transAxes, ha="left", va="bottom", fontsize=7,
                 color="0.3", style="italic")
 
 

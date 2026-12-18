@@ -112,7 +112,7 @@ def main():
         ax.plot(*data.lines[y], color=rf.OBS_C, lw=OBS_LW, zorder=3.5)
         pv.map_furniture(ax, data, x0, x1, y0, y1, 500, "plain", MAP_TEXT_DARK, segments=1)
         # the offsets on the map: model minus observed, GIS 5 and 6, seaward +
-        ax.text(0.97, 0.39, "model $-$ observed (m)\n           GIS 5  GIS 6", transform=ax.transAxes, ha="right",
+        ax.text(0.97, 0.39, "model $-$ observed (m)\n           D5  D6", transform=ax.transAxes, ha="right",
                 va="bottom", fontsize=5.8, family="monospace", color=INK_MUTED, zorder=9)
         for j, (label, col, _ls) in enumerate(runs):
             off = domain_offsets(data, files[period][label], period, y, start)

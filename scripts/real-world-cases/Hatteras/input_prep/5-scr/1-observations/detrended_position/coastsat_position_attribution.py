@@ -271,7 +271,7 @@ def draw_step(M, dom, prefill, out_dir):
     bx.axhline(0.0, color=fs.C["INK"], lw=0.8, zorder=2)
     bx.set_xlim(0.5, 90.5)
     fs.town_bands(bx, label=True)
-    bx.set_xlabel("GIS domain (south → north)")
+    bx.set_xlabel("Domain (south → north)")
     bx.set_ylabel("step (m)")
     fs._title(bx, 1, "Where: seaward almost everywhere, before any 2022 sand")
     bx.legend(handles=[

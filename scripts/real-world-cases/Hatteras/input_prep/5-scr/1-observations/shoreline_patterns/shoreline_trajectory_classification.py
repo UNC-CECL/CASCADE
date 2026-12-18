@@ -452,7 +452,7 @@ def plot_classification_bar(metrics, out_path):
            alpha=0.85, zorder=2)
     ax.axhline(VARIABILITY_THRESHOLD, color="#d73027", lw=0.8, ls="--", zorder=1)
     ax.set_ylabel("Variability\n(m std dev)", fontsize=7)
-    ax.set_xlabel("GIS domain (south → north)", fontsize=8)
+    ax.set_xlabel("Domain (south → north)", fontsize=8)
     ax.tick_params(labelsize=7)
     ax.set_xlim(0.5, NUM_REAL_DOMAINS + 0.5)
     add_geo_annotations(ax, "horizontal")

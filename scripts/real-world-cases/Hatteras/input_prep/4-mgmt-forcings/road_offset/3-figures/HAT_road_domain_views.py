@@ -304,7 +304,7 @@ def plot_domain(gis: int, year: int, setback_m: float, out_dir: Path):
     vcol = C_ROAD if g["drowns"] else C_INK
     note = " (village: manager built but never updated)" if is_village(gis) else ""
     fig.suptitle(
-        f"GIS {gis}  |  {year} setback {setback_m:.0f} m  |  {verdict}{note}\n"
+        f"D{gis}  |  {year} setback {setback_m:.0f} m  |  {verdict}{note}\n"
         f"array is {n_rows} rows tall, but land ends at row "
         f"{g['edge'].min()}-{g['edge'].max()} (median {int(np.median(g['edge']))})",
         fontsize=13, fontweight="bold", color=vcol, y=0.98)
@@ -358,7 +358,7 @@ def plot_overview(year: int, setbacks: dict, out_dir: Path):
                 color=C_ROAD, mew=1.6, zorder=5,
                 label="would drown, but village (never updated)")
 
-    ax.set_xlabel("GIS domain (south → north)")
+    ax.set_xlabel("Domain (south → north)")
     ax.set_ylabel("distance behind the dune line (m)")
     ax.set_title(f"Where the {year} road sits, against how far the 2009 island "
                  f"actually extends\n"
@@ -560,7 +560,7 @@ def plot_grid(gis, year, setback_m, out_dir):
 
     verdict = "DROWNS in year 1" if g["drowns"] else "road fits"
     note = "  (village: manager built but never updated)" if is_village(gis) else ""
-    fig.suptitle(f"GIS {gis}  ·  {year} setback {setback_m:.0f} m  ·  {verdict}{note}",
+    fig.suptitle(f"D{gis}  ·  {year} setback {setback_m:.0f} m  ·  {verdict}{note}",
                  fontsize=14, fontweight="bold",
                  color=C_ROAD if g["drowns"] else C_INK, y=0.995)
 
@@ -598,7 +598,7 @@ def draw(fig, axes, gis, year, setback_m):
 
     got = load_grid(gis)
     if got is None:
-        ax_map.text(0.5, 0.5, f"GIS {gis}: no topography array",
+        ax_map.text(0.5, 0.5, f"D{gis}: no topography array",
                     ha="center", va="center", transform=ax_map.transAxes)
         return None
     interior, dune_h = got
@@ -676,7 +676,7 @@ def draw(fig, axes, gis, year, setback_m):
     village = "  ·  village: manager built but never updated" \
         if is_village(gis) else ""
     fig.suptitle(
-        f"GIS {gis}  ·  {year} setback {setback_m:.0f} m  ·  road_ele "
+        f"D{gis}  ·  {year} setback {setback_m:.0f} m  ·  road_ele "
         f"{road_ele:.2f} m MHW  ·  {verdict}{village}\n"
         f"road rows {g['road_start']}–{g['road_end'] - 1} of {n_rows}  ·  "
         f"land ends at row {edge.min()}–{edge.max()} (median "

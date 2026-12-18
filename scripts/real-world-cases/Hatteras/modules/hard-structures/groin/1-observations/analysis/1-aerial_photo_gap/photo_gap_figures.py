@@ -114,7 +114,7 @@ def domain_boxes(ax, doms, label=True, ids=None, x_label=None):
         ax.fill(x, y, facecolor="0.95" if d % 2 else "0.90", edgecolor="0.72", lw=0.5, zorder=0)
         if label:
             cx = poly.bounds[0] + 60 if x_label is None else x_label
-            ax.text(cx, poly.centroid.y, f"GIS {d}", fontsize=6.5, color=INK_MUTED, va="center", zorder=6,
+            ax.text(cx, poly.centroid.y, f"D{d}", fontsize=6.5, color=INK_MUTED, va="center", zorder=6,
                     clip_on=True)
 
 
@@ -167,7 +167,7 @@ def fig_lines():
     sm = plt.cm.ScalarMappable(norm=norm, cmap=ListedColormap(cmap(np.linspace(0.08, 0.90, 256))))
     fig.colorbar(sm, cax=cax, label="survey year")
     fig.legend(handles=[Line2D([], [], color=C["GROIN"], lw=2.2, label="Buxton groins"),
-                        Patch(facecolor="0.92", edgecolor="0.72", label="model domains (GIS), 500 m alongshore")],
+                        Patch(facecolor="0.92", edgecolor="0.72", label="model domains, 500 m alongshore")],
                loc="outside lower center", ncol=2, frameon=False, fontsize=7)
     png = out("1_wetdry_lines")
     save(fig, png, close=True)
@@ -224,7 +224,7 @@ def fig_measure():
             bbox=dict(boxstyle="square,pad=0.2", fc="white", ec="none", alpha=0.85), zorder=8)
     scale_bar_km(ax, length_m=200, segments=1, unit="m", x=0.06, y=0.07, text_kw=MAP_TEXT_DARK)
     _letter_inside(ax, 0)
-    ax.set_title("One survey (Oct 1996), GIS 4-7", loc="center")
+    ax.set_title("One survey (Oct 1996), D4-7", loc="center")
 
     # (b) the steps, in words, with this survey's numbers for GIS 5 and 6
     ax = fig.add_subplot(gs[0, 1])
@@ -251,7 +251,7 @@ def fig_measure():
     ax.text(0.0, yy - 0.02, "This survey", fontsize=7.3, fontweight="bold", va="top", transform=ax.transAxes)
     for k, d in enumerate((6, 5)):
         ax.text(0.30, yy - 0.02 - 0.06 * k,
-                f"GIS {d}:  {d96[d]:,.0f} m  (1967: {d67[d]:,.0f} m)  →  {ch[d]:+.0f} m",
+                f"D{d}:  {d96[d]:,.0f} m  (1967: {d67[d]:,.0f} m)  →  {ch[d]:+.0f} m",
                 fontsize=6.9, va="top", transform=ax.transAxes,
                 color=SIDE_COL["north"] if d == 6 else SIDE_COL["south"])
     png = out("2_measuring_position")
@@ -448,8 +448,8 @@ def gif_sides(story_line=True):
             ax.plot([n, n], [500, 330], color=SIDE_COL["north"], lw=1.0, ls=(0, (2, 1.5)))
             ax.annotate("", xy=(so, 360), xytext=(n, 360), arrowprops=dict(arrowstyle="<->", color=C["ACCENT"], lw=1.4))
         ax.text(-310, 390, f"gap\n{gap:.0f} m", fontsize=9, color=C["ACCENT"], fontweight="bold", va="center")
-        ax.text(-310, 760, "GIS 6\nnorth", fontsize=7, va="center")
-        ax.text(-310, 110, "GIS 5\nsouth", fontsize=7, va="center")
+        ax.text(-310, 760, "D6\nnorth", fontsize=7, va="center")
+        ax.text(-310, 110, "D5\nsouth", fontsize=7, va="center")
         ax.set_xlim(-320, 140)
         ax.set_ylim(0, 1000)
         ax.set_aspect("equal")
@@ -542,12 +542,12 @@ def placement_axes(ax, bounds, groin_y, mids, label=True):
     for name, x in bounds.items():
         ax.axvline(x, color=INK, lw=0.9, ls="--", zorder=1)
         if label:
-            ax.text(x, 0.985, f" GIS {name}", transform=ax.get_xaxis_transform(), fontsize=6.8, va="top")
+            ax.text(x, 0.985, f" D{name}", transform=ax.get_xaxis_transform(), fontsize=6.8, va="top")
     for x in groin_y:
         ax.plot(x, 0, transform=ax.get_xaxis_transform(), marker="^", ms=6, color=C["GROIN"], clip_on=False,
                 zorder=6)
     for d, x in mids.items():
-        ax.text(x, 0.03, f"GIS {d}", transform=ax.get_xaxis_transform(), fontsize=6.5, color=INK_MUTED,
+        ax.text(x, 0.03, f"D{d}", transform=ax.get_xaxis_transform(), fontsize=6.5, color=INK_MUTED,
                 ha="center")
 
 
@@ -577,7 +577,7 @@ def fig_placement():
     ax = axes[1]
     for (s, n), col in zip(BOUNDARIES, (C["ACCENT"], INK)):
         k = f"gap_{s}_{n}_m"
-        ax.plot(g.index, g[k], color=col, lw=1.2, marker="s", ms=3.4, label=f"across GIS {s}/{n}: GIS {n} minus GIS {s}")
+        ax.plot(g.index, g[k], color=col, lw=1.2, marker="s", ms=3.4, label=f"across D{s}/{n}: D{n} minus D{s}")
     ax.axhline(0, color=INK_MUTED, lw=0.6)
     ax.axvspan(*LOSSES, color=C["ADDED_FILL"], alpha=0.5, lw=0, zorder=0)
     ax.set_xlim(1965, 2026)

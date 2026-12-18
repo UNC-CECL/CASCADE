@@ -378,7 +378,7 @@ def draw(gis, xs, profiles, anchors, surveys, factors, offsets, datum, path, hea
     gs = fig.add_gridspec(1, 2, width_ratios=[1, 2.1])
     axm, axp = fig.add_subplot(gs[0]), fig.add_subplot(gs[1])
     draw_map(axm, z, extent, anchors, xlim)
-    title(axm, 0, f"GIS {gis}, {BASEMAP_YEAR} lidar")
+    title(axm, 0, f"D{gis}, {BASEMAP_YEAR} lidar")
     sm, drawn = draw_profiles(axp, xs, profiles, years, xlim)
     title(axp, 1, heading)
     cb = fig.colorbar(sm, ax=axp, fraction=0.04, pad=0.01)

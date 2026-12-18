@@ -50,10 +50,10 @@ def main():
     ax.plot(g[~filled], new[~filled], "o", ms=3, color=TOE, zorder=4)
     if filled.any():
         ax.plot(g[filled], new[filled], "o", ms=4.5, mfc="white", mec=TOE, mew=1.2, zorder=5, lw=0,
-                label="Filled from neighbours (" + ", ".join(f"GIS {x}" for x in g[filled]) + ")")
+                label="Filled from neighbours (" + ", ".join(f"D{x}" for x in g[filled]) + ")")
     ax.set_xlim(0.5, 90.5)
     ax.set_ylim(BERM_M - 0.15, np.nanmax([new, cur]) + 0.4)
-    ax.set_xlabel("GIS domain (south → north)")
+    ax.set_xlabel("Domain (south → north)")
     ax.set_ylabel("Dune toe (m NAVD88)")
     ax.legend(fontsize=7.5, frameon=False, loc="upper center", ncol=3)
     fs.open_frame(ax)

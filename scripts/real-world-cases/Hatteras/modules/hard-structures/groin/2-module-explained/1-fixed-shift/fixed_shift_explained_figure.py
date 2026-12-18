@@ -105,7 +105,7 @@ def fig_model_year():
     ax.bar(gis + w / 2, after, width=w, color=[MOVED_C if g in (5, 6) else "0.45" for g in gis],
            label="to BRIE, after the fixed-shift groin")
     ax.axvline(5.5, color=C["GROIN"], lw=2.2)
-    ax.text(5.6, -sc.M * 1.3, "groin (GIS 5/6)", color=C["GROIN"], fontsize=6.8, va="bottom")
+    ax.text(5.6, -sc.M * 1.3, "groin (D5/6)", color=C["GROIN"], fontsize=6.8, va="bottom")
     ax.annotate(f"+{sc.M:g} m", xy=(6 + w / 2, after[gis == 6][0]), xytext=(7.0, sc.M * 0.85), fontsize=7,
                 color=MOVED_C, arrowprops=dict(arrowstyle="-", color=MOVED_C, lw=0.6))
     ax.annotate(f"−{sc.M:g} m", xy=(5 + w / 2, after[gis == 5][0]), xytext=(3.0, -sc.M * 1.05), fontsize=7,
@@ -150,8 +150,8 @@ def sketch(ax):
     ax.text(5, 2.0, "groin", ha="center", va="bottom", fontsize=7.5, color=C["GROIN"])
     ax.text(7.8, 1.6, "land", fontsize=7, color=INK_MUTED)
     ax.text(0.3, -3.9, "ocean", fontsize=7, color=INK_MUTED)
-    ax.text(1.3, 0.9, "GIS 5 (south):\n−M each year", ha="center", fontsize=7, color=INK_MUTED)
-    ax.text(8.6, -1.05, "GIS 6 (north):\n+M each year", ha="center", fontsize=7, color=INK_MUTED)
+    ax.text(1.3, 0.9, "D5 (south):\n−M each year", ha="center", fontsize=7, color=INK_MUTED)
+    ax.text(8.6, -1.05, "D6 (north):\n+M each year", ha="center", fontsize=7, color=INK_MUTED)
     # the drift, drawn but not read
     ax.annotate("", xy=(5.3, -3.4), xytext=(9.7, -3.4),
                 arrowprops=dict(arrowstyle="-|>", color=INK_MUTED, lw=1.4, ls="--"))
@@ -159,7 +159,7 @@ def sketch(ax):
     # 1. the fixed transfer
     ax.annotate("", xy=(5.6, -1.5), xytext=(4.4, -1.5),
                 arrowprops=dict(arrowstyle="-|>", color=MOVED_C, lw=1.8, connectionstyle="arc3,rad=0.6"))
-    ax.text(3.0, -2.45, f"1. moves a fixed M = {sc.M:g} m\nfrom GIS 5 to GIS 6", ha="center", va="center",
+    ax.text(3.0, -2.45, f"1. moves a fixed M = {sc.M:g} m\nfrom D5 to D6", ha="center", va="center",
             fontsize=7.5, color=MOVED_C)
     # 2. BRIE spreads it
     ax.annotate("", xy=(4.4, 1.2), xytext=(5.6, 1.2),

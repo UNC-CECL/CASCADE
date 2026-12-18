@@ -98,7 +98,7 @@ def draw(ax, axis, gis, obs, cur, old, fig=None, colorbar=True):
     ax.plot(gis, cur, color=MAGENTA, lw=2.6, ls=(0, (5, 2)), zorder=7)
     ax.plot(gis, old, color="#111111", lw=1.1, ls=(0, (3, 2)), zorder=7)
     ax.set_xlim(0.5, 90.5)
-    ax.set_xlabel("Alongshore position (GIS domain, south → north)")
+    ax.set_xlabel("Alongshore position (Domain, south → north)")
     ax.set_ylabel("Shoreline position change (m)")
     if colorbar:
         cmap = mpl.colors.ListedColormap(cols)
@@ -223,7 +223,7 @@ def grid():
         ax.set_title(f"Hs {h:g} m", loc="left")
         ax.set_ylabel("Shoreline position change (m)")
         ax.set_xlim(0.5, 90.5)
-    axs[-1].set_xlabel("Alongshore position (GIS domain, south → north)")
+    axs[-1].set_xlabel("Alongshore position (Domain, south → north)")
     cmap = mpl.colors.ListedColormap(cols)
     norm = mpl.colors.BoundaryNorm(np.arange(len(asym_vals) + 1), cmap.N)
     cb = fig.colorbar(mpl.cm.ScalarMappable(norm=norm, cmap=cmap), ax=list(axs), pad=0.01, shrink=0.5,
@@ -322,7 +322,7 @@ def search():
         ax.set_title(f"High-angle fraction {fval:g}", fontsize=9)
     axs[0].set_ylabel("Wave height Hs (m)")
     cb = fig.colorbar(im, ax=list(axs), pad=0.02)
-    cb.set_label("RMS difference from CoastSat, GIS 9–84 (m)")
+    cb.set_label("RMS difference from CoastSat, D9–84 (m)")
     out = out_dir / "wave_search_fit_maps.png"
     S.save(fig, out, close=True)
     S.record_caption(out, (
@@ -358,7 +358,7 @@ def search():
                               label=f"#{k + 1}: Hs {rw.hs:g} m, asymmetry {rw.asymmetry:g}, high-angle "
                                     f"{rw.high_angle:g} (RMS {rw.rmse_m:.1f} m)"))
     ax.set_xlim(0.5, 90.5)
-    ax.set_xlabel("Alongshore position (GIS domain, south to north)")
+    ax.set_xlabel("Alongshore position (Domain, south to north)")
     ax.set_ylabel("Shoreline position change, 1996–2009 (m)")
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)

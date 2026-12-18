@@ -206,7 +206,7 @@ def draw_domains(ax, boxes, b, lw=0.8, labels=True):
         ax.plot(xs, ys, lw=lw, **DOMAIN_STYLE)
         if labels:
             gy0, gy1 = max(g.bounds[1], y0), min(g.bounds[3], y1)
-            ax.text(x0 + 0.04 * (x1 - x0), (gy0 + gy1) / 2, f"GIS {gis}", fontsize=7.5,
+            ax.text(x0 + 0.04 * (x1 - x0), (gy0 + gy1) / 2, f"D{gis}", fontsize=7.5,
                     va="center", ha="left", color=C_LINE, zorder=5, clip_on=True,
                     bbox=dict(facecolor="white", alpha=0.85, edgecolor="none",
                               boxstyle="square,pad=0.2"))
@@ -306,7 +306,7 @@ def site_figure(df, pos, boxes, imagery, centre, key, window, out_dir, norm):
             handles.append(_domain_handle())
             labels.append("Barrier3D domains")
         fig.legend(handles, labels, loc="outside lower center", ncol=len(handles), frameon=False)
-        fig.suptitle(f"GIS {centre - HALF}–{centre + HALF}", fontsize=9.5)
+        fig.suptitle(f"D{centre - HALF}–{centre + HALF}", fontsize=9.5)
         what = "" if version == "line" else f"_{sub}"
         stem = f"mean_shoreline_{window.label}_on_imagery{what}_GIS{centre:02d}_{key}"
         dot_text = (" Dots: every satellite position the mean was taken over, geolocated along "

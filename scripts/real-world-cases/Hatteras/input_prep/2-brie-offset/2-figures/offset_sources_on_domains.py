@@ -261,7 +261,7 @@ def _overview(year, off, zero, approach, ver, out_dir):
             ax.axvspan(lo - 0.5, hi + 0.5, color="0.95", lw=0, zorder=0)
         if k:
             ax.axvline(lo - 0.5, color="0.55", lw=0.6, ls=(0, (3, 2)), zorder=1)
-        ax.text((lo + hi) / 2, 0.02, f"GIS {lo}–{hi}", transform=ax.get_xaxis_transform(),
+        ax.text((lo + hi) / 2, 0.02, f"D{lo}–{hi}", transform=ax.get_xaxis_transform(),
                 ha="center", va="bottom", fontsize=7, color=C["INK_MUTED"])
     ax.set_xlim(0.5, 90.5)
     ax.grid(axis="y", lw=0.4, color="0.88")

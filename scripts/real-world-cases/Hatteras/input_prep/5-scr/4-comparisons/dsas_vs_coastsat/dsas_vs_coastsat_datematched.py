@@ -110,7 +110,7 @@ def figure(d, cs, stats, cover, slide=False):
         ax.set_axisbelow(True)
         ax.set_title(f"({chr(97 + i)}) ±{_w(w)}", loc="left", fontsize=8)
         open_frame(ax)
-    axes[-1].set_xlabel("GIS domain (S → N)" if slide else DOMAIN_AXIS_LABEL)
+    axes[-1].set_xlabel("Domain (S → N)" if slide else DOMAIN_AXIS_LABEL)
     fig.supylabel("Shoreline change rate (m/yr)", fontsize=9)
     fig.legend([Line2D([], [], color=C_DSAS, lw=lw),
                 Line2D([], [], color=C_CS, lw=lw)],

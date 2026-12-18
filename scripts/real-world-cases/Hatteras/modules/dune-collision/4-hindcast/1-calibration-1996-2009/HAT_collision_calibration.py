@@ -286,7 +286,7 @@ def cmd_hs(_):
     ax = axs[0, 0]
     for z, col in zip(order, shades):
         ax.plot(t.hs_m, t[f"lrr_rmse_{z}"], "o-", color=col, lw=1.3, label=z.replace("_", " "))
-    ax.plot(t.hs_m, t.rmse, "o-", color="#333333", lw=2.6, label="island (GIS 2-89)")
+    ax.plot(t.hs_m, t.rmse, "o-", color="#333333", lw=2.6, label="island (D2-89)")
     ax.set_ylabel("Shoreline LRR RMSE against CoastSat (m/yr)")
     ax.legend(fontsize=7, ncol=2)
     ax = axs[0, 1]
@@ -295,14 +295,14 @@ def cmd_hs(_):
     ax.plot(t.hs_m, t.crest_rmse_island, "o-", color="#333333", lw=2.6)
     ax.set_ylabel("Median dune crest RMSE against lidar (m)")
     ax = axs[1, 0]
-    ax.plot(t.hs_m, t.gap_rmse, "o-", color="#333333", lw=2.2, label="annual GIS 5 - 6 gap")
-    ax.plot(t.hs_m, t.net_rmse_4_9, "s--", color="#D95F02", lw=1.6, label="net change, GIS 4-9")
-    ax.plot(t.hs_m, t.net_rmse_2_89, "^:", color="#7570B3", lw=1.6, label="net change, GIS 2-89")
+    ax.plot(t.hs_m, t.gap_rmse, "o-", color="#333333", lw=2.2, label="annual D5 - 6 gap")
+    ax.plot(t.hs_m, t.net_rmse_4_9, "s--", color="#D95F02", lw=1.6, label="net change, D4-9")
+    ax.plot(t.hs_m, t.net_rmse_2_89, "^:", color="#7570B3", lw=1.6, label="net change, D2-89")
     ax.set_ylabel("Groin fit, RMSE against CoastSat (m)")
     ax.legend(fontsize=7)
     ax = axs[1, 1]
-    ax.plot(t.hs_m, t.end_gis1, "o-", color="#1B9E77", lw=2, label="GIS 1 (Cape Point)")
-    ax.plot(t.hs_m, t.end_gis90, "o-", color="#E6AB02", lw=2, label="GIS 90 (Rodanthe)")
+    ax.plot(t.hs_m, t.end_gis1, "o-", color="#1B9E77", lw=2, label="D1 (Cape Point)")
+    ax.plot(t.hs_m, t.end_gis90, "o-", color="#E6AB02", lw=2, label="D90 (Rodanthe)")
     ax.set_ylabel("End rate solved to the net change (m/yr)")
     ax.legend(fontsize=7)
     for ax, k in zip(axs.flat, "abcd"):
@@ -342,19 +342,19 @@ def cmd_gsweep(_):
     ax.plot(t.strength, t.gap_rmse, "o-", color="#333333", lw=2.2, label="RMSE")
     ax.plot(t.strength, t.gap_bias, "s--", color="#D95F02", lw=1.6, label="bias (model - CoastSat)")
     ax.axhline(0, color="0.6", lw=0.8)
-    ax.set_ylabel("Annual GIS 5 - 6 gap against CoastSat (m)")
+    ax.set_ylabel("Annual D5 - 6 gap against CoastSat (m)")
     ax.legend(fontsize=7)
     ax = axs[1]
-    ax.plot(t.strength, t.net_rmse_4_9, "o-", color="#D95F02", lw=1.8, label="GIS 4-9")
-    ax.plot(t.strength, t.net_rmse_2_12, "s--", color="#1B9E77", lw=1.6, label="GIS 2-12")
-    ax.plot(t.strength, t.net_rmse_2_89, "^:", color="#7570B3", lw=1.6, label="GIS 2-89")
+    ax.plot(t.strength, t.net_rmse_4_9, "o-", color="#D95F02", lw=1.8, label="D4-9")
+    ax.plot(t.strength, t.net_rmse_2_12, "s--", color="#1B9E77", lw=1.6, label="D2-12")
+    ax.plot(t.strength, t.net_rmse_2_89, "^:", color="#7570B3", lw=1.6, label="D2-89")
     ax.set_ylabel("Net change 1996-2009, RMSE against CoastSat (m)")
     ax.legend(fontsize=7)
     ax = axs[2]
     shades = ["#1B9E77", "#D95F02", "#7570B3", "#E7298A", "#66A61E", "#E6AB02"]
     for (z, *_), col in zip(ZONES, shades):
         ax.plot(t.strength, t[f"lrr_rmse_{z}"], "o-", color=col, lw=1.3, label=z.replace("_", " "))
-    ax.plot(t.strength, t.rmse, "o-", color="#333333", lw=2.6, label="island (GIS 2-89)")
+    ax.plot(t.strength, t.rmse, "o-", color="#333333", lw=2.6, label="island (D2-89)")
     ax.set_ylabel("Shoreline LRR RMSE against CoastSat (m/yr)")
     ax.legend(fontsize=7, ncol=2)
     for ax, k in zip(axs, "abc"):
@@ -451,16 +451,16 @@ def cmd_buxton(_):
         shades = ["#C6DBEF", "#9ECAE1", "#6BAED6", "#4292C6", "#2171B5", "#08519C"]
         ax = axs[0]
         for g, col in zip(per_gis, shades):
-            ax.plot(per_gis.index, per_gis[g], "o-", color=col, lw=1.4, ms=3.5, label=f"GIS {g} ({n_transects[g]})")
+            ax.plot(per_gis.index, per_gis[g], "o-", color=col, lw=1.4, ms=3.5, label=f"D{g} ({n_transects[g]})")
         ax.set_ylabel(f"CoastSat shoreline position (m)\nseaward +, from the {w['base'][0]}-{w['base'][1] % 100:02d} "
                       "median")
-        ax.legend(fontsize=7, ncol=3, loc="lower left", title="transects per GIS", title_fontsize=7)
+        ax.legend(fontsize=7, ncol=3, loc="lower left", title="transects per domain", title_fontsize=7)
         ax = axs[1]
         slope, icpt = fit(stretch, *w["trend"])
         yrs = np.arange(w["trend"][0], w["years"][1] + 1)
         ax.plot(yrs, np.polyval([slope, icpt], yrs), "--", color="0.45", lw=1.2,
                 label=f"{w['trend'][0]}-{w['trend'][1] % 100:02d} trend extended ({slope:+.2f} m/yr)")
-        ax.plot(stretch.index, stretch, "o-", color="#08519C", lw=2.2, ms=4, label="CoastSat, GIS 10-15 median")
+        ax.plot(stretch.index, stretch, "o-", color="#08519C", lw=2.2, ms=4, label="CoastSat, D10-15 median")
         styles = {"cal_control": ("s-", "#8C8C8C", "model, no collision"),
                   "cal_r03": ("^-", "#D95F02", "model, collision module")}
         # the model starts at the CoastSat value in its start year so the two share a zero

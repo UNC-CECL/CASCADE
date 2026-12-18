@@ -145,7 +145,7 @@ for r, g in enumerate(GIS):
         if r == 0:
             ax.set_title((f"{key} lidar" + (f" ({OFFSET[key]:+.2f} m)" if key in OFFSET else "")) if kind == "dem" else key, fontsize=8)
         if c == 0:
-            ax.set_ylabel(f"GIS {g}", fontsize=9)
+            ax.set_ylabel(f"D{g}", fontsize=9)
     ax = axes[r, -1]
     dist = xs[i0:i1] - shore
     for y, col in ((2009, "#b2182b"), (2011, "#2166ac"), (2014, "#5a5a5a")):

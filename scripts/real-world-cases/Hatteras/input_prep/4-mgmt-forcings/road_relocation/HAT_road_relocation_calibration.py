@@ -222,7 +222,7 @@ def draw_overview(ax):
             moved = g in MOVED
             ax.text(p.x, my1 + 0.06 * h, str(g), ha="center", va="bottom", fontsize=FS - 0.5,
                     color=INK if moved else INK_MUTED, fontweight="bold" if moved else "normal")
-    ax.text(mx1 + 0.012 * (mx1 - mx0), my1 + 0.06 * h, "GIS", ha="left", va="bottom", fontsize=FS - 0.5,
+    ax.text(mx1 + 0.012 * (mx1 - mx0), my1 + 0.06 * h, "Domain", ha="left", va="bottom", fontsize=FS - 0.5,
             color=INK_MUTED, style="italic")
     # The moved stretch, named once
     m = STRIP[STRIP.domain_id.isin(MOVED)].total_bounds
@@ -293,7 +293,7 @@ def draw_buxton(ax):
         gx0, gy0, gx1, gy1 = row.geometry.bounds
         cy = gy0 + 0.16 * (gy1 - gy0) if g == SITE[0] else (gy0 + gy1) / 2   # GIS 8: below the road's bend
         moved = g in MOVED
-        label = f"GIS {g}\n{model_m[g]:.0f} m" if moved else f"GIS {g}\nnot moved"
+        label = f"D{g}\n{model_m[g]:.0f} m" if moved else f"D{g}\nnot moved"
         ax.text(gx0 + 0.035 * (gx1 - gx0), cy, label, ha="left", va="center", fontsize=FS, linespacing=1.25,
                 color="white", fontweight="bold" if moved else "normal", zorder=15, path_effects=MAP_HALO)
     ax.text(0.965, 0.30, "Atlantic Ocean", transform=ax.transAxes, rotation=90, ha="center", va="center",
@@ -304,7 +304,7 @@ def draw_buxton(ax):
 
 def buxton_handles():
     return [*road_handles(),
-            Line2D([], [], color="0.35", lw=0.6, label="GIS domain (label: modelled move)")]
+            Line2D([], [], color="0.35", lw=0.6, label="Domain (label: modelled move)")]
 
 
 # (c) The move per domain, rows aligned with the map's domains -------------------------

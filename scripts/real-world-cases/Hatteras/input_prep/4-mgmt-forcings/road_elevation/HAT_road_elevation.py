@@ -477,7 +477,7 @@ def qc_figure(rows, path: Path):
                 bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none",
                           alpha=0.8))
 
-    ax.set_xlabel("GIS domain (south → north)")
+    ax.set_xlabel("Domain (south → north)")
     ax.set_ylabel("Road elevation (m NAVD88)")
     ax.set_title(f"NC-12 {ROAD_LINE_YEAR} alignment on the 2009 LiDAR "
                  f"(1 m clip, {BUFFER_M:.1f} m buffer, mean of cells)"
@@ -582,7 +582,7 @@ def map_figure(rows, line, resamples: dict, path: Path):
         # Tie the map back to the profile and the CSV.
         for d, va in ((chunk[0], "bottom"), (chunk[-1], "top")):
             b = bounds[d]
-            ax.text(cx + half * 0.94, (b.bottom + b.top) / 2, f"GIS {d}",
+            ax.text(cx + half * 0.94, (b.bottom + b.top) / 2, f"D{d}",
                     fontsize=8, ha="right", va="center", color=C_INK, zorder=6,
                     bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="none",
                               alpha=0.8))

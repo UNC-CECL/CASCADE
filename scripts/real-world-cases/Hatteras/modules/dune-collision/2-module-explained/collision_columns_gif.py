@@ -139,7 +139,7 @@ def main() -> None:
                                        zorder=2))
         # the toe: one number for the domain, a level across the dune
         ax.plot([-BEACH_X, 20], [toe, toe], color=C_TOE, lw=1.1, ls=(0, (4, 2)), zorder=5)
-        ax.text(-BEACH_X + 1, toe + 0.1, f"GIS {a.gis} toe {toe:.2f} m", fontsize=7.5, color=C_TOE, zorder=6)
+        ax.text(-BEACH_X + 1, toe + 0.1, f"D{a.gis} toe {toe:.2f} m", fontsize=7.5, color=C_TOE, zorder=6)
         if water is not None:
             ax.fill_between([-BEACH_X, 0], BASE, water, color=C["WATER"], alpha=0.7, lw=0, zorder=4)
             ax.text(-BEACH_X + 1, water + 0.1 if water < toe - 0.4 or water > toe + 0.5 else water - 0.35,

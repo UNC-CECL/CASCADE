@@ -100,7 +100,7 @@ def score():
         ax.plot(g90, og, color="#6baed6", lw=3.4, label="CoastSat (domain median)")
         for n, p, c in runs:
             ax.plot(g90, p, color=c, lw=2.2, label=n)
-        ax.set(xlim=(0.5, top + 0.5), xlabel="GIS domain (south → north)", ylabel="Shoreline position change (m)")
+        ax.set(xlim=(0.5, top + 0.5), xlabel="Domain (south → north)", ylabel="Shoreline position change (m)")
         ax.set_title(title, loc="left", fontsize=13)
         ax.grid(alpha=.3)
     axs[1].set_xticks(range(1, 21))

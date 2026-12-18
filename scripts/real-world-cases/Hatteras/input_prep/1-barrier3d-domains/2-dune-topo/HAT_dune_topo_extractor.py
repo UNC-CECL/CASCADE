@@ -1543,7 +1543,7 @@ def summary_figure(rows: list, path: Path) -> None:
     ax2.plot(d, [r["interior rows"] for r in rows], color="#1565C0", lw=1.6,
              marker="o", ms=3, label="interior rows")
     ax2.set_ylabel("interior rows")
-    ax2.set_xlabel("GIS domain (south → north)")
+    ax2.set_xlabel("Domain (south → north)")
 
     flag = np.array([r["dunes filled"] > 0 or r["window source"] == "default"
                      for r in rows])
@@ -1936,7 +1936,7 @@ def island_plan_figure(summary: list, offsets: dict, run_dir: Path) -> None:
                     labels.append(str(n))
             ax.set_xticks(ticks)
             ax.set_xticklabels(labels, fontsize=9)
-            ax.set_xlabel("GIS domain (south → north)", fontsize=12,
+            ax.set_xlabel("Domain (south → north)", fontsize=12,
                           labelpad=8)
             ax.set_ylabel("Cross-shore cell (raw_offset frame)", fontsize=12)
             for k, n in enumerate(used):
@@ -2066,7 +2066,7 @@ def island_figure(summary: list, offsets: dict, path: Path) -> None:
     else:
         ax2.text(0.5, 0.5, "need both 1984 and 2004 offsets", ha="center",
                  va="center", transform=ax2.transAxes, fontsize=10, color="0.4")
-    ax2.set_xlabel("GIS domain (south → north)")
+    ax2.set_xlabel("Domain (south → north)")
     ax2.set_xlim(min(d.min(), 1) - 0.5, max(d.max(), 90) + 0.5)
 
     path.parent.mkdir(parents=True, exist_ok=True)

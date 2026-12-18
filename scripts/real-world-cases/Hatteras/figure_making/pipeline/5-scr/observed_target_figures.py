@@ -131,7 +131,7 @@ def fig_target(window):
     ts_ = target[target.index <= skip]
     ax.plot(tn.index, tn.values, "o-", color=INK, lw=1.6, ms=2.5, label="target: LOWESS averaged to domains",
             zorder=4)
-    ax.plot(ts_.index, ts_.values, "s", color=C["ACCENT"], ms=4, label=f"target: GIS 1-{skip} raw domain means",
+    ax.plot(ts_.index, ts_.values, "s", color=C["ACCENT"], ms=4, label=f"target: D1-{skip} raw domain means",
             zorder=5)
     ax.axvspan(0.5, skip + 0.5, color=C["ACCENT_FILL"], alpha=0.25, lw=0, zorder=0)
     lo, hi = np.nanpercentile(lrr, [0.5, 99.5])

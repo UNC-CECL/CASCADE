@@ -104,7 +104,7 @@ def render(runs, x0, target, start_label, target_label, frames, title, status, o
             if placed:
                 ax.plot([GROIN_X + 0.5, GIS[-1] + 0.45], [hi - 6, hi - 6], color=INK, lw=1.0, zorder=6)
                 ax.text((GROIN_X + 0.5 + GIS[-1] + 0.45) / 2, hi - 9, f"{' and '.join(placed)} fill"
-                        f"{'s' if len(placed) > 1 else ''} (GIS 6-16)", fontsize=6.2, ha="center", va="top",
+                        f"{'s' if len(placed) > 1 else ''} (D6-16)", fontsize=6.2, ha="center", va="top",
                         color=INK, zorder=6)
             if i < n - 1:
                 ax.text(GIS[0] - 0.4, lo + 5, "ocean", fontsize=6.5, color=INK_MUTED, style="italic", va="bottom")
@@ -115,7 +115,7 @@ def render(runs, x0, target, start_label, target_label, frames, title, status, o
             ax.tick_params(labelsize=6.8)
             open_frame(ax)
             ax.set_title(panel_title(chr(ord("a") + i), ttl), fontsize=7.8, loc="left", color=INK, pad=3)
-        axes[-1].set_xlabel("GIS domain (500 m each), south to north; drift runs north to south", fontsize=7.5)
+        axes[-1].set_xlabel("Domain (500 m each), south to north; drift runs north to south", fontsize=7.5)
         fig.supylabel("Cross-shore position about the coast's general trend (m; land up)", fontsize=7, x=0.015)
         ax = axes[-1]                                         # scale bars, bottom right
         x1, yb = GIS[-1] + 0.05, lo + 8

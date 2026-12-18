@@ -89,7 +89,7 @@ def mark_clipped(ax, frame, half):
             ax.plot([g], [y * 0.97], marker="^" if v > 0 else "v", ms=4.5,
                     color=cw.C_ACCRETE if v > 0 else cw.C_ERODE, zorder=7,
                     clip_on=False)
-            ax.text(g + 0.9, y * 0.93, f"GIS {int(g)}: {v:+.1f}", fontsize=6.5,
+            ax.text(g + 0.9, y * 0.93, f"D{int(g)}: {v:+.1f}", fontsize=6.5,
                     ha="left", va="top" if v > 0 else "bottom", color=cw.INK,
                     zorder=7)
             out.append((int(g), float(v)))

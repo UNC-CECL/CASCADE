@@ -354,7 +354,7 @@ def review(gis=None, every=False, sample=0, preview=None):
             axes[-1].set_xlabel("m landward of the most seaward shoreline (as the maps; dot = this transect's shoreline)",
                                 fontsize=9)
             done = sum(_is_checked(rv.get(str(r["id"]), {})) for r in rs)
-            fig.suptitle(f"GIS {g}   CLICK MODE: {state['mode'].upper()}   ({done}/{len(rs)} checked; domain {i + 1} of "
+            fig.suptitle(f"D{g}   CLICK MODE: {state['mode'].upper()}   ({done}/{len(rs)} checked; domain {i + 1} of "
                          f"{len(order)})\n{HELP}\npurple triangle = Automorph's crest, yellow = yours    "
                          + ("" if FRESH else "open yellow triangle above = the crest you reviewed earlier    ")
                          + "dark square = toe, yellow = yours    teal "

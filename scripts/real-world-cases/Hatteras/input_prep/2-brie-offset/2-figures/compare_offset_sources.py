@@ -247,14 +247,14 @@ def main(argv=None):
         k = int(np.argmax(beach))
         _title(ax, i, "GIS {0}–{1}".format(lo, hi))
         # The beach as a number, inside the panel
-        ax.annotate("beach {0:.0f}–{1:.0f} m\nwidest at GIS {2}".format(
+        ax.annotate("beach {0:.0f}–{1:.0f} m\nwidest at D{2}".format(
                         beach.min(), beach.max(), dom[k]),
                     xy=(0.5, 0.008), xycoords="axes fraction", ha="center",
                     va="bottom", fontsize=6.5, color=INK_MUTED,
                     bbox=dict(facecolor="white", alpha=0.85, edgecolor="none",
                               boxstyle="square,pad=0.2"))
 
-    fig.supylabel("GIS domain (south → north)", fontsize=9)
+    fig.supylabel("Domain (south → north)", fontsize=9)
     fig.supxlabel("Distance from the offshore datum (m)   —   "
                   "landward ←   |   → ocean", fontsize=9)
     # Legend above the panels, clear of the shared offset label below
@@ -313,7 +313,7 @@ def _one_panel(out, ya, yb, a, b, lab_a, lab_b, year, path):
     ax.invert_yaxis()          # stations grow landward, so the ocean is up
     ax.xaxis.set_major_locator(mticker.MultipleLocator(10))
     town_bands(ax, where="bottom")
-    ax.set_xlabel("GIS domain (south → north)")
+    ax.set_xlabel("Domain (south → north)")
     ax.set_ylabel("Distance from the offshore datum (m)\nlandward ↓   ↑ ocean")
     ax.legend(loc="upper left", fontsize=7, frameon=False)
     beach = va - vb

@@ -215,12 +215,12 @@ def figure(stem, lo, hi, with_target=False, slide=False, with_lowess=False,
     elif slide:
         ax.set_xlabel((f"Along-coast distance ({xunit})" if metres
                        else "CoastSat transect, S → N")
-                      + f", GIS {lo}–{hi}")
+                      + f", D{lo}–{hi}")
     else:
         ax.set_xlabel(
-            (f"Along-coast distance from GIS {DOM.first_gis_id} ({xunit}), "
+            (f"Along-coast distance from D{DOM.first_gis_id} ({xunit}), "
              "south → north" if metres else "CoastSat transect, south → north")
-            + f" (GIS {lo}–{hi})"
+            + f" (D{lo}–{hi})"
             + (", domain shaded and numbered" if banded else ""))
     ax.set_ylabel(cw.Y_LABEL)
     cw.open_frame(ax)

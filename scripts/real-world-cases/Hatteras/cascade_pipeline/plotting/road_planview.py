@@ -339,7 +339,7 @@ def plot_roadway_island(elevation_paths, offset_cells, setbacks_m, geometry,
             np.asarray(offset_cells)[pads],
             np.asarray(setbacks_m)[pads],
             sub_geometry,
-            title=f"GIS {first_gis}-{last_gis}  |  {label}",
+            title=f"D{first_gis}-{last_gis}  |  {label}",
             relocated_m=(None if relocated_m is None
                          else np.asarray(relocated_m)[pads]),
             drowning_gis=drowning_gis, crop=True, legend=False,

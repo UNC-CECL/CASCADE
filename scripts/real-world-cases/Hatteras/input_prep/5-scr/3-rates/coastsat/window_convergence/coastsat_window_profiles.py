@@ -228,7 +228,7 @@ def draw_panels(sweep, corr, windows, direction, out_dir, chosen=None, years=Non
             # The panel above an empty slot is the bottom of its column, so it carries the x-axis
             above = axes.flat[k - ncol]
             above.tick_params(labelbottom=True)
-            above.set_xlabel("GIS domain", fontsize=PANEL_LABEL_PT)
+            above.set_xlabel("Domain", fontsize=PANEL_LABEL_PT)
             continue
         start, end, moving = drawn[k]
         is_ref = (start, end) == (REF_START, REF_END)
@@ -253,7 +253,7 @@ def draw_panels(sweep, corr, windows, direction, out_dir, chosen=None, years=Non
                 spine.set_linewidth(CHOSEN_LW)
                 spine.set_zorder(10)
     for ax in axes[-1]:
-        ax.set_xlabel("GIS domain", fontsize=PANEL_LABEL_PT)
+        ax.set_xlabel("Domain", fontsize=PANEL_LABEL_PT)
     for ax in axes[:, 0]:
         ax.set_ylabel("m/yr", fontsize=PANEL_LABEL_PT)
     fig.suptitle(figure_title(direction), x=0.01, ha="left")

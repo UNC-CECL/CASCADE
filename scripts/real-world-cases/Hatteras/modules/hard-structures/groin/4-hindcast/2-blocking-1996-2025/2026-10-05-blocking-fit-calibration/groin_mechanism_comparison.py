@@ -137,9 +137,9 @@ def main():
     ax.axvline(2009, color=INK, lw=0.6)
     ax.set_xlim(1996, 2025)
     ax.set_ylabel("Applied change\n(m/yr, seaward +)")
-    ax.text(1996.3, ax.get_ylim()[1] * 0.75, "GIS 6 (north of groin) held seaward", fontsize=6.5,
+    ax.text(1996.3, ax.get_ylim()[1] * 0.75, "D6 (north of groin) held seaward", fontsize=6.5,
             color=INK_MUTED)
-    ax.text(1996.3, ax.get_ylim()[0] * 0.8, "GIS 5 (south) held landward", fontsize=6.5,
+    ax.text(1996.3, ax.get_ylim()[0] * 0.8, "D5 (south) held landward", fontsize=6.5,
             color=INK_MUTED)
     ax.grid(axis="y")
     open_frame(ax)
@@ -162,7 +162,7 @@ def main():
     ax.axvline(2017.5, color=INK_MUTED, lw=0.6, ls=(0, (2, 2)))
     ax.text(2017.6, ax.get_ylim()[1] * 0.9, "Buxton fill", fontsize=6.5, color=INK_MUTED, va="top")
     ax.set_xlim(1996, 2025)
-    ax.set_ylabel("GIS 5-6 gap change\nfrom period start (m)")
+    ax.set_ylabel("D5-6 gap change\nfrom period start (m)")
     ax.set_xlabel("Year (calibration run 1996-2008 | test run 2009-2024, each from its own start)")
     ax.grid(axis="y")
     open_frame(ax)

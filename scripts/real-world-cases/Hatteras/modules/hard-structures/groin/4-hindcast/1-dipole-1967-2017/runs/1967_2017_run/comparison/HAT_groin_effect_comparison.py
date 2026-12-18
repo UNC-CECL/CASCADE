@@ -240,7 +240,7 @@ def fig_combined_overview(no_groin_m, groin_m, no_groin_name, groin_name,
     _updrift_downdrift_shading(ax)
     _mark_groin(ax)
     ax.set_xticks(np.arange(FIRST_FILE_NUMBER, LAST_FILE_NUMBER + 1, DOMAIN_TICK_STEP))
-    ax.set_xlabel(f"GIS Domain ID (D{FIRST_FILE_NUMBER}–D{LAST_FILE_NUMBER})",
+    ax.set_xlabel(f"Domain (D{FIRST_FILE_NUMBER}–D{LAST_FILE_NUMBER})",
                   fontsize=AXIS_LABEL_FONTSIZE, fontweight="bold")
 
     secax = ax.secondary_xaxis("top", functions=(_dom_to_km, _km_to_dom))
@@ -323,7 +323,7 @@ def fig_checkpoint(no_groin_m, groin_m, no_groin_name, groin_name,
     _updrift_downdrift_shading(ax)
     _mark_groin(ax)
     ax.set_xticks(np.arange(FIRST_FILE_NUMBER, LAST_FILE_NUMBER + 1, DOMAIN_TICK_STEP))
-    ax.set_xlabel(f"GIS Domain ID (D{FIRST_FILE_NUMBER}–D{LAST_FILE_NUMBER})",
+    ax.set_xlabel(f"Domain (D{FIRST_FILE_NUMBER}–D{LAST_FILE_NUMBER})",
                   fontsize=AXIS_LABEL_FONTSIZE, fontweight="bold")
 
     # Top axis: km alongshore from the window's left edge
@@ -412,7 +412,7 @@ def make_shoreline_evolution_gif(no_groin_m, groin_m, no_groin_name, groin_name,
     _updrift_downdrift_shading(ax)
     _mark_groin(ax)
     ax.set_xticks(np.arange(FIRST_FILE_NUMBER, LAST_FILE_NUMBER + 1, DOMAIN_TICK_STEP))
-    ax.set_xlabel(f"GIS Domain ID (D{FIRST_FILE_NUMBER}–D{LAST_FILE_NUMBER})",
+    ax.set_xlabel(f"Domain (D{FIRST_FILE_NUMBER}–D{LAST_FILE_NUMBER})",
                   fontsize=AXIS_LABEL_FONTSIZE, fontweight="bold")
 
     secax = ax.secondary_xaxis("top", functions=(_dom_to_km, _km_to_dom))

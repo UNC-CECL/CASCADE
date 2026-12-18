@@ -212,7 +212,7 @@ def plot_target(tbl_display, change_df):
     ax2.axvspan(GROIN_BOUNDARY, END_DOMAIN + 0.5, alpha=0.06, color="seagreen")
     ax2.text(GROIN_BOUNDARY, ax2.get_ylim()[1], " groin", color=GROIN_COLOR,
              fontsize=8, rotation=90, va="top", ha="left")
-    ax2.set_xlabel(f"GIS Domain ID (D{START_DOMAIN}-D{END_DOMAIN})")
+    ax2.set_xlabel(f"Domain (D{START_DOMAIN}-D{END_DOMAIN})")
     ax2.set_ylabel("Target shoreline change rate (m/yr)\n[+ = seaward]")
     ax2.set_title(f"TARGET for groin calibration  ({CHANGE_FROM}-{CHANGE_TO})  "
                   f"| downdrift amplified (red), updrift suppressed (green)")
@@ -268,7 +268,7 @@ def plot_quantification_dashboard(change_df, zone, foldsum):
                          xytext=(0, 4 if rate[d] >= 0 else -12),
                          ha="center", fontsize=7)
     ax_bars.set_xticks(doms)
-    ax_bars.set_xlabel(f"GIS Domain ID (D{DOMAINS[0]}-D{DOMAINS[-1]})")
+    ax_bars.set_xlabel(f"Domain (D{DOMAINS[0]}-D{DOMAINS[-1]})")
     ax_bars.set_ylabel("Rate (m/yr)  [+ seaward]")
     ax_bars.set_title(f"Per-domain shoreline change rate  {CHANGE_FROM}-{CHANGE_TO}   "
                       f"(red = downdrift / eroding, blue = updrift)")
@@ -394,7 +394,7 @@ def make_gif(tbl_display, out_path):
         ax.axvspan(GROIN_BOUNDARY, max(doms) + 0.5, alpha=0.06, color="seagreen")
         ax.set_ylim(ymax + pad, ymin - pad)   # inverted: landward down
         ax.set_xlim(min(doms) - 0.5, max(doms) + 0.5)
-        ax.set_xlabel(f"GIS Domain ID (D{min(doms)}-D{max(doms)})")
+        ax.set_xlabel(f"Domain (D{min(doms)}-D{max(doms)})")
         ref = DISPLAY_REFERENCE
         ref_txt = (f"ref {ref[1]}" if isinstance(ref, tuple) else "raw")
         ax.set_ylabel(f"Dune-line position (m) [{ref_txt}; + landward]")

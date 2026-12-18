@@ -224,7 +224,7 @@ def plot():
     ax.set_xlabel("Cross-shore distance from the 1998 crest (m, ocean left)")
     ax.set_ylabel("Elevation (m NAVD88)")
     ax.legend(loc="upper left", fontsize=7)
-    title(ax, "a", f"Dennis at GIS {PROFILE_GIS}")
+    title(ax, "a", f"Dennis at D{PROFILE_GIS}")
 
     # (b) when, at Buxton
     ax = axs[0, 1]
@@ -252,7 +252,7 @@ def plot():
     ax.set_ylim(1.0, 8.6)
     ax.set_ylabel("Dune crest (m NAVD88)")
     ax.legend(loc="lower left", fontsize=7)
-    title(ax, "b", f"Dune crests, GIS {lo_g}–{hi_g}")
+    title(ax, "b", f"Dune crests, D{lo_g}–{hi_g}")
 
     # (c) when, island-wide
     ax = axs[1, 0]
@@ -414,7 +414,7 @@ def two_dunes():
                 ha="left", va="top", fontsize=8.5, color=INK,
                 bbox=dict(facecolor="white", edgecolor="0.8", boxstyle="round,pad=0.3"))
         ax.set_title(f"({'ab'[letter]})", loc="left", fontweight="bold")
-        ax.set_title(f"{key.capitalize()} beach: GIS {g}", loc="center")
+        ax.set_title(f"{key.capitalize()} beach: D{g}", loc="center")
         ax.set_xlim(*TWO_DUNES_X)
         ax.set_xlabel("Distance from the 1998 crest (m, ocean left)")
         rows.append(dict(dune=key, gis=g, cell=c, beach_width_m=w, beach_factor=round(factor, 3),

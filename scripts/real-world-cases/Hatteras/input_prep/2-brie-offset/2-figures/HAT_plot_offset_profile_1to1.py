@@ -102,16 +102,16 @@ def draw(path, geometry, first, last):
     # the surveyed reach and the extension
     x_real, y_real = along_km[real], off_km[real]
     ax.plot(x_real[surveyed], y_real[surveyed], color=C["BASE"], lw=1.4,
-            label=f"surveyed reach, GIS {lo_s}-{hi_s}")
+            label=f"surveyed reach, D{lo_s}-{hi_s}")
     if (~surveyed).any():
         k = np.where(~surveyed)[0]
         k = np.r_[k[0] - 1, k] if k[0] > 0 else k      # joined to the reach
         ax.plot(x_real[k], y_real[k], color=C_1997, lw=1.4,
-                label=f"extension, GIS {hi_s + 1}-{last}")
+                label=f"extension, D{hi_s + 1}-{last}")
     for g in (1, 30, 60, 90, last):
         if first <= g <= last:
             i = buf + (g - first)
-            ax.annotate(f"GIS {g}", (along_km[i], off_km[i]), xytext=(0, 6),
+            ax.annotate(f"D{g}", (along_km[i], off_km[i]), xytext=(0, 6),
                         textcoords="offset points", ha="center", fontsize=6.5,
                         color=INK_MUTED)
     ax.set_aspect("equal")

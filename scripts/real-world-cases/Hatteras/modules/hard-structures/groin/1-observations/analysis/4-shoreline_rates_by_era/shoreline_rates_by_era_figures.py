@@ -304,7 +304,7 @@ def fig_zones(e, inc5, inc10):
         x = np.arange(len(keys)) + (k - 0.5) * 0.24
         ax.errorbar(x, s["mean"], yerr=s["se"], fmt="o", ms=5, capsize=2.5, lw=1.0, color=side_col[side],
                     label=f"{'south (downdrift)' if side == 'downdrift' else 'north (updrift)'}, "
-                          f"GIS {ZONES[side][0]}-{ZONES[side][1]}")
+                          f"D{ZONES[side][0]}-{ZONES[side][1]}")
         for xi, (_, r) in zip(x, s.iterrows()):
             ax.text(xi, r["mean"] + (r["se"] if np.isfinite(r["se"]) else 0) + 0.3, f"n={int(r['n'])}",
                     ha="center", fontsize=6, color=side_col[side])

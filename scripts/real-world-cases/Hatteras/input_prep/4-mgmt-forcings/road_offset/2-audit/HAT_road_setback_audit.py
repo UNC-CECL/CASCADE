@@ -104,7 +104,7 @@ SCENARIOS = [
          source=road_setback_file(1996)),
     # Audited at zero modelled retreat: the worst case, so clean here is clean always
     *[
-        dict(label=f"{e.year} relocation (GIS "
+        dict(label=f"{e.year} relocation (D"
                    f"{min(e.displacement_m)}-{max(e.displacement_m)}) "
                    f"- zero-retreat bound",
              kind="relocation", product="1996-start",

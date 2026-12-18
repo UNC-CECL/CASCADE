@@ -80,7 +80,7 @@ def draw(new, old, out, new_lab, old_lab, start=1996, words=("new", "old")):
                 o_on = o_pos[np.searchsorted(gis_x, np.asarray(model.get_xdata(), float))]
                 ax.plot(model.get_xdata(), o_on, ls=(0, (2, 1.5)), color="0.2", lw=1.8, zorder=model.get_zorder() - .1)
                 ax.text(.54, .97, f"RMSE vs CoastSat (domain medians): {words[0]} {rmse(n_pos):.1f} m, {words[1]} {rmse(o_pos):.1f} m;"
-                        f" largest difference {np.nanmax(np.abs(n_pos - o_pos)[island]):.1f} m (GIS 1-90)", transform=ax.transAxes,
+                        f" largest difference {np.nanmax(np.abs(n_pos - o_pos)[island]):.1f} m (D1-90)", transform=ax.transAxes,
                         ha="center", va="top", fontsize=9, bbox=dict(fc="white", ec="0.7", alpha=.9), zorder=30)
                 for leg in fig.legends:
                     labs = [t.get_text() for t in leg.get_texts()]

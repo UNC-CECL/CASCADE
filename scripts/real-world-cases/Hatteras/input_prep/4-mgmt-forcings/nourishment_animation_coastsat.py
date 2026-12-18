@@ -135,7 +135,7 @@ def animate(p, d, A):
     ax_b.set_xlim(x.min() - 0.3, x.max() + 0.3)
     ax_b.set_ylabel("Change from the\npre-fill line (m)")
     ax_b.set_xlabel(DOMAIN_AXIS_LABEL)
-    fig.text(0.10, 0.965, f"{p.name} {p.year}: model GIS {first}–{last}, placed {d.start_date} to {d.end_date}",
+    fig.text(0.10, 0.965, f"{p.name} {p.year}: model D{first}–{last}, placed {d.start_date} to {d.end_date}",
              fontsize=10, color=INK, va="top")
     date_txt = fig.text(0.97, 0.915, "", fontsize=11, fontweight="bold", color=INK, ha="right", va="top")
     stat_txt = fig.text(0.10, 0.915, "", fontsize=9.5, fontweight="bold", va="top")

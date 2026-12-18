@@ -32,11 +32,11 @@ TESTS = (("cal_step2_growth_noscrape_vdefault_reloc", "(1) Road relocated, dunes
           "(2) Dunes shifted, shoreline moved back with them", "#F28E2B", 2.4, "-"),
          ("cal_step2_growth_noscrape_vdefault_reloc_flat_ridge",
           "(3) Old dune lowered to post-Dennis height, new ridge built behind it", "#1A9850", 2.4, "-"))
-CAPTION = ("No collision module, slope 0.06 storms, groin on; NC-12 moved 20-80 m landward at GIS 9-14 in 1999 in all "
-           "three. (1) Dunes left in place (red). (2) The GIS 9-14 dune line moved landward by the road's "
+CAPTION = ("No collision module, slope 0.06 storms, groin on; NC-12 moved 20-80 m landward at D9-14 in 1999 in all "
+           "three. (1) Dunes left in place (red). (2) The D9-14 dune line moved landward by the road's "
            "displacement after the 1999 storms, rebuilt at the 2004 lidar crest, and the move recorded as shoreline "
            "retreat: the shoreline and shoreface moved landward with it, the back-barrier left in place (orange; "
-           "run cal_step2_growth_noscrape_vdefault_reloc_shift14_retreat). (3) No shift: the GIS 10-12 dunes lowered to "
+           "run cal_step2_growth_noscrape_vdefault_reloc_shift14_retreat). (3) No shift: the D10-12 dunes lowered to "
            "their post-Dennis 1999 lidar crest after the 1999 storms and a 20 m ridge raised just seaward of the road at "
            "the start of 2001 to the 2004 lidar crest; the shoreline retreats only through the model's own response "
            "(green; run cal_step2_growth_noscrape_vdefault_reloc_flat_ridge).")
@@ -66,7 +66,7 @@ def buxton():
     ax.set_xlim(lo, hi)
     ax.set_xticks(range(6, 18))
     ax.set_ylim(-60, 15)
-    ax.set_xlabel("Model domain (GIS number, south to north)")
+    ax.set_xlabel("Domain (south to north)")
     ax.set_ylabel("Shoreline position change, 1996–2009 (m)")
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)

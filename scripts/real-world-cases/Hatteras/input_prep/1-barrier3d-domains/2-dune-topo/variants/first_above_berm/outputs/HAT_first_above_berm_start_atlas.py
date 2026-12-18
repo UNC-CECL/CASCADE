@@ -102,7 +102,7 @@ def main():
             hx.legend(fontsize=8, ncol=3, loc="upper right")
             road_note = (f"road {road3[g]:.0f} m (old) / {roadn[g]:.0f} m (new) behind the dune rows"
                          if g in road3 else "no road")
-            fig.suptitle(f"GIS {g}  |  starting island, {args.start}  |  median dune height above berm: old "
+            fig.suptitle(f"D{g}  |  starting island, {args.start}  |  median dune height above berm: old "
                          f"{np.median(f3) * DAM:.1f} m, new front {np.median(fn) * DAM:.1f} m / back "
                          f"{np.median(bn) * DAM:.1f} m\ncoloured line: end of the dune rows  |  dashed: NC-12, "
                          f"{road_note}", fontsize=10)

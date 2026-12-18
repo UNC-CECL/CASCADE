@@ -154,7 +154,7 @@ def main():
             fig.legend(handles=[Line2D([], [], ls="", marker="o", ms=4, color=D1_C, label="1996 front row (D1)"),
                                 Line2D([], [], ls="", marker="o", ms=4, color=D2_C, label="1996 back row (D2)")],
                        loc="upper right", ncol=2, fontsize=9, frameon=False, bbox_to_anchor=(.9, .975))
-            fig.suptitle(f"GIS {g}: the 1996 dune picks ({VERSION}) on every survey, 1996–2009", x=.125, ha="left",
+            fig.suptitle(f"D{g}: the 1996 dune picks ({VERSION}) on every survey, 1996–2009", x=.125, ha="left",
                          y=.975, fontsize=13, fontweight="bold")
             fig.text(.125, .935, "The picks stay where they were made in 1996, so a dune that moved, eroded or was "
                      "rebuilt shows as ground changing under the dots. 1996–2005 are coarse grids (3–9 m): dunes look "

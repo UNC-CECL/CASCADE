@@ -342,7 +342,7 @@ def area_gif(data, lo, hi, title, out, overwash=False, fps=FPS, last_png=False):
                 txt.set_position((txt.get_position()[0], v))
                 txt.set_text(f"{v:.0f}" if t else "")
             t_q.set_text(f"(c) Model overwash, {y}" if t else "(c) Model overwash")
-        head.set_text(f"{title}, GIS {lo}–{hi}: " + ("1996, the start" if t == 0 else f"end of {y}"))
+        head.set_text(f"{title}, D{lo}–{hi}: " + ("1996, the start" if t == 0 else f"end of {y}"))
         if t == 0:
             sub.set_text("")
             return

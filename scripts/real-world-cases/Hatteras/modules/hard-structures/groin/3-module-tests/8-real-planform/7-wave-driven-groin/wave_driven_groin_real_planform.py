@@ -178,7 +178,7 @@ def main():
         ax.plot(years, frame[frame.module == m].gap_change_m, color=sc.MODULES[m]["col"], lw=1.6)
     ax.axhline(0, color=INK_MUTED, lw=0.6)
     ax.set_xlabel("Model year (0 = 1996 start)")
-    ax.set_ylabel("GIS 6 minus GIS 5, against no groin\n(m, updrift seaward +)")
+    ax.set_ylabel("D6 minus D5, against no groin\n(m, updrift seaward +)")
     ax.grid(axis="y")
     open_frame(ax)
     _title(ax, 1, "How big a step does the groin hold?")

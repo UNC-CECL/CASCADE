@@ -288,7 +288,7 @@ def draw(d, window, geom, out_path, run_desc):
     ax.set_xlim(-0.5, n - 0.5)
     ax.set_ylim(0.5, 90.5)
     ax.set_yticks([1, 10, 20, 30, 40, 50, 60, 70, 80, 90])
-    ax.set_ylabel("GIS domain (south → north)")
+    ax.set_ylabel("Domain (south → north)")
     ax.set_xlabel("Image date")
     spines_for_image(ax)
     _title(ax, 3, "Each image, domain by domain")

@@ -142,8 +142,8 @@ def fig_end_solve():
     ax.plot(sg.gis1_imposed, sg.gis1_residual, "D", color=INK_MUTED, ms=4, mfc="white",
             label="split12 storms")
     ax.axvline(carried[2010]["1"], color=INK, lw=0.8, ls=(0, (3, 2)))
-    ax.set_xlabel("GIS 1 source/sink imposed (m/yr)")
-    ax.set_ylabel("GIS 1 residual (m/yr)")
+    ax.set_xlabel("D1 source/sink imposed (m/yr)")
+    ax.set_ylabel("D1 residual (m/yr)")
     ax.legend(frameon=False, fontsize=7)
     open_frame(ax)
     _title(ax, 4, "2010 · GIS 1 response")

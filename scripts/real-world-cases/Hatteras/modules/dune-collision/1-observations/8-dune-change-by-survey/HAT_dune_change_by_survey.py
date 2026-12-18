@@ -198,7 +198,7 @@ def profiles(r, surv, g, dom, roads, S_, plt):
             ax.axvline(s_new - s_old, color=L.ROAD_C, lw=1.0, ls=(0, (4, 2)), zorder=4)
         ax.set_xlim(-r.land_m, r.sea_m)
         ax.set_ylim(-1, 9)
-        ax.text(0.02, 0.96, f"({chr(97 + k)}) GIS {gis}", transform=ax.transAxes, fontsize=8, fontweight="bold",
+        ax.text(0.02, 0.96, f"({chr(97 + k)}) D{gis}", transform=ax.transAxes, fontsize=8, fontweight="bold",
                 va="top")
         ax.grid(color="0.93", lw=0.4)
         ax.spines[["top", "right"]].set_visible(False)
@@ -555,7 +555,7 @@ def crest_check_figure(t, S_, plt):
             axs[i, 0].plot(d.survey, d.picked_crest_m, "-o", color=c, ms=3, lw=1.2)
             axs[i, 0].plot(d.survey, d.independent_crest_m, "--", color=c, lw=1.0)
             axs[i, 1].plot(d.survey, d.independent_crest_m - d.picked_crest_m, "-o", color=c, ms=3, lw=1.2,
-                           label=f"GIS {g}")
+                           label=f"D{g}")
             axs[i, 2].plot(d.survey, d.independent_crest_seaward_of_road_m, "-o", color=c, ms=3, lw=1.2)
         axs[i, 0].set_ylabel(f"{label}\nCrest (m NAVD88)", fontsize=8)
         axs[i, 1].set_ylabel("Independent minus\npicked crest (m)", fontsize=8)

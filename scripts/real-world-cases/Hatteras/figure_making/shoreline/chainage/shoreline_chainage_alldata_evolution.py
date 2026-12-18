@@ -239,7 +239,7 @@ def annotate_axes_publication(ax, domain_per_transect, ylim, domain_tick_every=5
     tick_pos     = [transect_index(domain_per_transect, d) for d in domain_ticks]
     ax.set_xticks(tick_pos)
     ax.set_xticklabels([str(d) for d in domain_ticks], fontsize=6)
-    ax.set_xlabel("GIS domain (south → north)", fontsize=7)
+    ax.set_xlabel("Domain (south → north)", fontsize=7)
 
     # Top x-axis: transect index numbers
     transect_ticks = np.arange(0, len(domain_per_transect), 100)

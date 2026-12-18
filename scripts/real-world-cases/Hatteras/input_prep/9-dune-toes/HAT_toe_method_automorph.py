@@ -295,7 +295,7 @@ def method_figure(profiles, gis_of):
         ax = axes[0, col]                                        # 1: the crest
         for i in a["peaks"]:
             ax.plot(x[i], z[i], "^", ms=7 if i == ci else 5.5, mfc=AM if i == ci else "white", mec=AM, mew=0.9, zorder=6)
-        ax.text(0.02, 0.97, f"Transect {tid} (GIS {gis_of[tid]})", transform=ax.transAxes, fontsize=8, va="top",
+        ax.text(0.02, 0.97, f"Transect {tid} (D{gis_of[tid]})", transform=ax.transAxes, fontsize=8, va="top",
                 color=PROFILE)
         ax = axes[1, col]                                        # 2: the first toe and the berm
         if ci is not None and t1 is not None:

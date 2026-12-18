@@ -85,7 +85,7 @@ def main(rows_gis=((GIS, None),), out_name="collision_buxton_dennis.png", captio
             r = d[d.run == v].sort_values("survey_year")
             ax.plot(r.survey_year, r.model_median_m, color=c, ls=ls, lw=1.6, label=name)
         ax.plot(lid.survey_year, lid.survey_median_m, "o", color="#2166AC", ms=4, label="Lidar", zorder=5)
-        ax.set_title(f"GIS {g}", loc="center", fontsize=9)
+        ax.set_title(f"D{g}", loc="center", fontsize=9)
         ax.text(0.03, 0.97, f"({chr(97 + i)})", transform=ax.transAxes, ha="left", va="top", fontweight="bold")
         ax.set_xlim(1996, 2010)
         ax.set_xticks([1998, 2002, 2006, 2010])

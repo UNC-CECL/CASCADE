@@ -96,9 +96,9 @@ def make(period):
         ax.axhline(0, color=fs.INK_MUTED, lw=1.0, ls=(0, (4, 3)), zorder=2, label=f"{START} shoreline (start)")
         ax.plot(GIS, obs.to_numpy(), zorder=3, label=f"observed {END} (CoastSat)", **OBSERVED)
         ax.plot(GIS, off[k], marker="o", ms=3.5, zorder=4, label="model, no groin", **NOGROIN)
-        ax.plot(GIS, on[k], marker="o", ms=3.5, zorder=5, label=f"model, groin, all in GIS 6 ({s_face:.2f})", **GROIN)
+        ax.plot(GIS, on[k], marker="o", ms=3.5, zorder=5, label=f"model, groin, all in D6 ({s_face:.2f})", **GROIN)
         ax.plot(GIS, taper[k], marker="o", ms=3.5, zorder=6,
-                label=f"model, groin, tapered over GIS 6-8 ({s_taper:.2f})", **TAPER)
+                label=f"model, groin, tapered over D6-8 ({s_taper:.2f})", **TAPER)
         ax.text(0.985, 0.04, str(y), transform=ax.transAxes, ha="right", va="bottom", fontsize=18,
                 fontweight="bold", color=fs.INK)
         if off_from is not None and y >= off_from:
@@ -110,8 +110,8 @@ def make(period):
         ax.grid(axis="y")
         fs.open_frame(ax)
         ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=3, frameon=False, fontsize=7.5)
-        ax.set_title(f"Buxton groins, {period} run {START}-{END}: all the trapped sand in GIS 6, or tapered over "
-                     f"GIS 6-8", fontsize=9, loc="left")
+        ax.set_title(f"Buxton groins, {period} run {START}-{END}: all the trapped sand in D6, or tapered over "
+                     f"D6-8", fontsize=9, loc="left")
 
     OUT = workspace_twin(HERE) / "figures" / f"tapered_simple_{period}.gif"
     OUT.parent.mkdir(parents=True, exist_ok=True)

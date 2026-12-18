@@ -68,7 +68,7 @@ def _locator(frame, dom, outline, lo, hi, window):
     # Section name on the sound side of the box, villages on the ocean side
     sea = frame.seaward
     sound_y = (y1 + BOX_PAD_M if sea[1] < 0 else y0 - BOX_PAD_M)
-    ax.text((x0 + x1) / 2, sound_y + (-sea[1]) * 250, f"GIS {lo}–{hi}", ha="center",
+    ax.text((x0 + x1) / 2, sound_y + (-sea[1]) * 250, f"D{lo}–{hi}", ha="center",
             va="bottom" if sea[1] < 0 else "top", fontsize=11, fontweight="bold",
             color=C["LOCATOR"], zorder=8, path_effects=HALO)
     box_sea_edge = (y0 - BOX_PAD_M) if sea[1] < 0 else (y1 + BOX_PAD_M)

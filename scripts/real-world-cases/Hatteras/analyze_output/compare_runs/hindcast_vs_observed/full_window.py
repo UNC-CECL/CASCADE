@@ -289,7 +289,7 @@ def positions_figure(preset, rd, obs_net_raw):
         "2025 (the start moved by the calendar-2025 mean minus the start mean, per domain), "
         "dark the modelled shoreline on 1 Jan 2026. Domain values, unsmoothed. The CoastSat "
         "mean is centred about half a year before the model end. Scores: modelled minus "
-        "observed change, seaward positive, over the interior GIS 2-89.")
+        "observed change, seaward positive, over the interior D2-89.")
     pngs = [rd / "figures" / "start_and_end_positions_1996_2025.png",
             OUT / "positions" / f"full_window_{preset}_full_management_{WINDOW}_start_and_end_positions.png"]
     for png in pngs:
@@ -330,7 +330,7 @@ def position_section_figures(preset, rd, obs_net_raw):
         town_bands(ax, label=True)
         ax.set_ylabel("Cross-shore position (m, rel. section start mean)\nlandward ▲")
         ax.set_xlabel(DOMAIN_AXIS_LABEL)
-        ax.set_title(f"GIS {g0}-{g1}", loc="left", fontsize=10)
+        ax.set_title(f"D{g0}-{g1}", loc="left", fontsize=10)
         fig.legend(handles=[
             Line2D([], [], color=INK_MUTED, ls=(0, (4, 3)), lw=0.9, label="1996 start"),
             Line2D([], [], color=INK, lw=1.6, label="Modelled 1 Jan 2026"),
