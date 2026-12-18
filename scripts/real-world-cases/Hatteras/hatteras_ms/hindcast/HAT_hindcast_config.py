@@ -154,8 +154,9 @@ _FIELDS: Tuple[Tuple[str, Tuple[str, ...], object, object], ...] = (
     # (hard-structures/groin/4-hindcast/3-wave-driven-1967-2025/2026-10-20-spread-relaxation).
     # 0.80 with the trap and spread shares below since 2026-12-15 (groin/PAPER_METHODS.md; 0.16 before).
     # `strength`, when set, overrides both and is the only way to run another start year with the groin on
-    ("groin_strength_1996",          ("groin", "strength_1996"),   _as_float, 0.80),
-    ("groin_strength_2009",          ("groin", "strength_2009"),   _as_float, 0.80),
+    # Option B since 2026-12-17: 0.20 (1996) / 0.10 (2009, fitted on 2009-2016, kept on through 2025)
+    ("groin_strength_1996",          ("groin", "strength_1996"),   _as_float, 0.20),
+    ("groin_strength_2009",          ("groin", "strength_2009"),   _as_float, 0.10),
     ("groin_strength",               ("groin", "strength"),        _as_opt_float, None),
     # Shares of GIS 6's loss across the groin face taken from GIS 6, 7, 8 and, with a 4th share, 9 (cascade.groin spread_weights)
     ("groin_spread_weights",         ("groin", "spread_weights"),  _as_spread_shares, (0.0, 1 / 2, 1 / 3, 1 / 6)),
@@ -170,15 +171,17 @@ _FIELDS: Tuple[Tuple[str, Tuple[str, ...], object, object], ...] = (
     ("groin_sand_fix",               ("groin", "sand_fix"),        _as_bool,  False),
     ("groin_face_block",             ("groin", "face_block"),      _as_float, 0.0),
     # The first year the groin no longer works (the 2017 Buxton fill)
-    ("groin_end_year",               ("groin", "end_year"),        _as_int,   2017),
+    # 2026 (on through 2025) since 2026-12-17, with option B; 2017 before
+    ("groin_end_year",               ("groin", "end_year"),        _as_int,   2026),
 
     # Wave climate: option A since 2026-09-27; moving one earns a name token (README)
     # Hs 3.0 since 2026-10-29 (was 2.0): best shoreline fit of 2.0/2.5/3.0 in both windows
     # (hatteras_ms/experiments/dunes/HAT_measured_dune_heights.py); the edgeBE ends were re-solved at 3.0 on 2026-10-28
-    # Asymmetry 0.55 and high-angle 0.49 since 2026-12-15 (were 0.6 / 0.5); the edgeBE ends were re-solved at them
+    # Asymmetry 0.55 and high-angle 0.49 2026-12-15 to 12-17 (were 0.6 / 0.5); option B, 0.60 / 0.49, since 2026-12-17
+    # (hatteras_init/14-wave-groin-options/options_ABC.yaml); the edgeBE ends were re-solved at each
     ("hs",                           ("physics", "wave_height_Hs"), _as_float, 3.0),
     ("wave_period_s",                ("physics", "wave_period_s"),  _as_float, 7.5),
-    ("wave_asymmetry",               ("physics", "wave_asymmetry"), _as_float, 0.55),
+    ("wave_asymmetry",               ("physics", "wave_asymmetry"), _as_float, 0.60),
     ("wave_angle_high_fraction",     ("physics", "wave_angle_high_fraction"),
                                                                     _as_float, 0.49),
 
